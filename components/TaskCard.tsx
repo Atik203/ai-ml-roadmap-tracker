@@ -33,7 +33,7 @@ const TYPE_STYLES: Record<string, { label: string; icon: LucideIcon; chip: strin
   ielts: { label: "IELTS", icon: Languages, chip: "bg-cyan-50 text-cyan-700 ring-cyan-200", bar: "bg-cyan-500" },
   review: { label: "Review", icon: RotateCcw, chip: "bg-neutral-100 text-neutral-600 ring-neutral-200", bar: "bg-neutral-400" },
   gate: { label: "Month Gate", icon: Flag, chip: "bg-lime-50 text-lime-800 ring-lime-300", bar: "bg-lime-500" },
-  rest: { label: "Rest", icon: Moon, chip: "bg-neutral-100 text-neutral-500 ring-neutral-200", bar: "bg-neutral-300" },
+  rest: { label: "Rest", icon: Moon, chip: "bg-neutral-100 text-neutral-700 ring-neutral-200", bar: "bg-neutral-300" },
 };
 
 export default function TaskCard({ task }: { task: Task }) {
