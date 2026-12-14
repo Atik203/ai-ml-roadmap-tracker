@@ -3,7 +3,7 @@
 **Goal:** choose metric + threshold from the business cost, not habit.
 
 Notebook: `03-model-quality.ipynb` (Steps 1–5). Dataset: synthetic 50,000 transactions, 1% positive, chronological 70/15/15 (spec in notebook Step 1).
-Deliverable: `reports/week03.md` — PR/ROC curves, cost-based threshold, calibration, leakage audit.
+Deliverable: `reports/week-03.md` — PR/ROC curves, cost-based threshold, calibration, leakage audit.
 
 ## Estimated lab time
 

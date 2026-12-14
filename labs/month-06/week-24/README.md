@@ -4,7 +4,7 @@
 
 Notebook: `04-ablations-reproducibility.ipynb`
 
-| Step | Section in notebook |
+| Notebook § | Section in notebook |
 |---|---|
 | 1 | Mock pipeline (retrieval/rerank/generator stand-ins) with toggleable components and seeded pure-Python scoring; per-example randoms drawn config-independently (paired by seed) |
 | 2 | Ablation table declared before running (full + one row per removed component) with fixed-budget guard (same n, same budget cap) |
@@ -28,3 +28,5 @@ Notebook: `04-ablations-reproducibility.ipynb`
 ## Estimated lab time
 
 ~5h of lab work this week per the task-card sub-step budget. Notebooks with TODO skeletons run longer if you implement every TODO yourself — budget accordingly.
+
+Step mapping (notebook § → roadmap lab task): §1 = mock pipeline + swap (Lab step 1), §2 = Lab step 1 (ablation toggles), §3 = Lab step 2, §4 = Lab step 3, §5 = Lab steps 4+5, §6 = record (no lab task).

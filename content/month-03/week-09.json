@@ -15,7 +15,7 @@
     "theoryMathPlanned": 120,
     "plannedTaskTotal": 1325
   },
-  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 (prescribed set uses buffer 150 - see assumptions). Planned tasks match lab/DSA/software/core/review exactly; reading tasks sum to 135 (PDF rows: Raschka Ch 2 90 + HF Ch 1 45), 15 min under the 150 line - absorbed as flex/buffer, not tasked; IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Buffer is not a task; unfilled focus-block time is flex/buffer. Day 1 AI/ML sub-block is 170 min (+20 over the 150 sub-block); day totals stay at or under the 300-min ceiling (290/265/220/200/210).",
+  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 (prescribed set uses buffer 150 - see assumptions). Planned tasks match lab/DSA/software/core/review exactly; reading tasks sum to 155 with the optional Raschka Ch.1 skim tasked (135 without it: Raschka Ch 2 90 + HF Ch 1 45) - absorbed as flex/buffer, not tasked; IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Buffer is not a task; unfilled focus-block time is flex/buffer. Day 1 AI/ML sub-block is 170 min (+20 over the 150 sub-block); day totals are 310/265/220/200/210/120/0 with the optional skim tasked (Day 1 = 290 without it; plannedTaskTotal 1325 includes the optional 20m, 1305 without it).",
   "keyModel": "Text -> tokens -> IDs -> embeddings of shape (batch, time, dim) -> model. The tokenizer is part of the model contract.",
   "workedExample": "For vocab size 10,000 and embedding dim 128, the embedding table has 1.28M parameters. Doubling vocabulary doubles that table but shortens sequences.",
   "checkpointQuestions": [
@@ -212,7 +212,7 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 1: Toy BPE merge loop on a small corpus",
-      "details": "Setup: small text corpus such as an IMDb subset or Shakespeare; 80/10/10 split; seed 42; one tokenizer version pinned for train and eval. Apply the cleaning choice recorded from the Raschka reading (normalise only what the task needs; record the choice). Implement a toy BPE merge loop on a small corpus and inspect the merges step by step. Run table: run 1 is the baseline configuration recorded here and revisited at lab step 5. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
+      "details": "Setup: small text corpus such as an IMDb subset or Shakespeare; 80/10/10 split; seed 42; one tokenizer version pinned for train and eval. Apply the cleaning choice recorded from the Raschka reading (normalise only what the task needs; record the choice). Implement a toy BPE merge loop on a small corpus and inspect the merges step by step. Run table: run 1 is the baseline configuration recorded here and revisited at lab step 5. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset. Train on the TRAIN split only to at least 256 merges (vocab >= 256 + initial symbols; the notebook demo default of 20 merges is a smoke test, not the tokenizer). Save merges + vocab as a tokenizer artifact (JSON) keyed by the corpus hash recorded at lab step 5; never rebuild vocabulary on validation/test text.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -220,11 +220,11 @@
           "plannedMinutes": 20
         },
         {
-          "title": "Toy BPE merge loop: repeatedly merge the most frequent adjacent pair",
+          "title": "Toy BPE merge loop on TRAIN split: repeatedly merge the most frequent adjacent pair, to >=256 merges",
           "plannedMinutes": 25
         },
         {
-          "title": "Inspect and list the merges; record vocabulary size",
+          "title": "Inspect and list the merges; record vocabulary size; save merges/vocab artifact",
           "plannedMinutes": 15
         }
       ],
@@ -241,7 +241,8 @@
       ],
       "doneWhen": [
         "Toy BPE merge loop implemented on the small corpus",
-        "Merges inspected and vocabulary size recorded"
+        "Merges inspected and vocabulary size recorded",
+        "Merges trained on train split only and saved (n_merges + vocab size recorded); validation/test encoded with the saved merges, never refit"
       ],
       "checkpoint": [
         "Baseline (week): TF-IDF with a linear classifier (trained and recorded at lab step 3).",
@@ -713,17 +714,47 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 3: Embedding plus classifier for one epoch; TF-IDF baseline",
-      "details": "Train an embedding plus classifier for one epoch on the tokenized corpus (80/10/10, seed 42) and inspect nearest neighbours in the embedding space. Train the week baseline - TF-IDF with a linear classifier - on the same split for the lab step 5 comparison. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
-      "plannedMinutes": 60,
+      "details": "Train an embedding plus classifier for one epoch on the tokenized corpus (80/10/10, seed 42) and inspect nearest neighbours in the embedding space. Train the week baseline - TF-IDF with a linear classifier - on the same split for the lab step 5 comparison. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset. Classifier input ids MUST be the BPE ids from lab steps 1-2 (saved merges), not word ids; word-level encoding is only the step-2 comparator. Report the vocabulary size actually embedded.",
+      "plannedMinutes": 40,
       "subSteps": [
         {
-          "title": "Embedding + classifier, one epoch (fixed seed)",
+          "title": "Embedding + classifier, one epoch (fixed seed) (BPE ids from step-1 artifact)",
           "plannedMinutes": 25
         },
         {
           "title": "Inspect nearest neighbours of selected tokens",
           "plannedMinutes": 15
-        },
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-03/week-09/01-tokenizer-dataprep.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Embedding classifier trained for one epoch; nearest neighbours inspected",
+        "TF-IDF linear baseline accuracy/F1 recorded on the same split",
+        "Embedding table trained on BPE ids (vocab size = saved BPE vocab)"
+      ],
+      "checkpoint": [
+        "Baseline (week): TF-IDF with a linear classifier.",
+        "Checkpoint: do nearest neighbours look semantically plausible? What would you check if not?",
+        "What would change at vocab 65 (char) vs ~300 (BPE) vs 8,000? (embedding params = vocab x emb_dim, from the Day-2 math task)"
+      ],
+      "prerequisites": [
+        "m3-w9-d2-lab-step2-tokenize-compare",
+        "m3-w9-d3-theory-1-4-embeddings"
+      ],
+      "aiMode": "attempt-first"
+    },
+    {
+      "id": "m3-w9-d3-lab-step3b-tfidf-baseline",
+      "week": 9,
+      "day": 3,
+      "order": 4,
+      "type": "lab",
+      "title": "Lab step 3b: TF-IDF baseline",
+      "details": "Baseline first: TF-IDF + linear classifier on the same split as the embedding classifier; record accuracy/F1 before judging the neural model.",
+      "plannedMinutes": 20,
+      "subSteps": [
         {
           "title": "Baseline: TF-IDF + linear classifier on the same split; record accuracy/F1",
           "plannedMinutes": 20
@@ -733,12 +764,12 @@
       "labPath": "labs/month-03/week-09/01-tokenizer-dataprep.ipynb",
       "resources": [],
       "doneWhen": [
-        "Embedding classifier trained for one epoch; nearest neighbours inspected",
         "TF-IDF linear baseline accuracy/F1 recorded on the same split"
       ],
       "checkpoint": [
         "Baseline (week): TF-IDF with a linear classifier.",
-        "Checkpoint: do nearest neighbours look semantically plausible? What would you check if not?"
+        "Checkpoint: do nearest neighbours look semantically plausible? What would you check if not?",
+        "What would change at vocab 65 (char) vs ~300 (BPE) vs 8,000? (embedding params = vocab x emb_dim, from the Day-2 math task)"
       ],
       "prerequisites": [
         "m3-w9-d2-lab-step2-tokenize-compare",
@@ -750,7 +781,7 @@
       "id": "m3-w9-d3-software-processing-contract",
       "week": 9,
       "day": 3,
-      "order": 4,
+      "order": 5,
       "type": "software",
       "title": "Software: processing contract and status/error responses",
       "details": "Extend the Day 1 contract with the processing side: document processing states (received -> processing -> ready/failed), a status lookup response, and structured errors for unsupported type or oversize uploads.",
@@ -781,7 +812,7 @@
       "id": "m3-w9-d3-dsa-lru-cache",
       "week": 9,
       "day": 3,
-      "order": 5,
+      "order": 6,
       "type": "dsa",
       "title": "DSA: LRU Cache",
       "details": "Solve 'LRU Cache' (Medium) in Python. Pattern: Design (hash map + doubly linked list). Invariant: The map points to list nodes; most-recently-used sits at one end and the least-recently-used node is evicted from the other, so get/put touch both ends in O(1). Complexity target: O(1) time per get/put, O(capacity) space. Before coding write the invariant, target complexity and two edge cases.",
@@ -830,7 +861,7 @@
       "id": "m3-w9-d3-ielts-reading",
       "week": 9,
       "day": 3,
-      "order": 6,
+      "order": 7,
       "type": "ielts",
       "title": "IELTS Reading: P2 matching",
       "details": "Complete the timed IELTS Reading task 'P2 matching' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
@@ -1105,7 +1136,8 @@
         "Production note: version the tokenizer with the model and store its hash - a tokenizer change is a model change."
       ],
       "prerequisites": [
-        "m3-w9-d4-lab-step4-padding-masks"
+        "m3-w9-d4-lab-step4-padding-masks",
+        "m3-w9-d3-lab-step3b-tfidf-baseline"
       ],
       "aiMode": "attempt-first"
     },

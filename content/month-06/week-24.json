@@ -87,8 +87,7 @@
     "Theory is scheduled by lab dependency: 1.1 Day 1 -> lab step 1; 1.2 Day 2 -> lab step 2; 1.3+1.4 Day 3 -> lab steps 3-4 (two labs share Day 3, deload pattern from Weeks 4/8/12/16/20); 1.5 Day 4 formalises the negative result evidenced at lab step 4 (dependency stated in its prerequisites) -> lab step 5. Day 3 AI/ML sub-block is 160 min (+10 over the 150 sub-block, flagged); day totals stay <= 300.",
     "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Fluent Python Ch.1 indexed from the local Books/Ref copy (2026-12-14); all 78 bookRefs now page-filled.",
     "DSA pattern/invariant/complexity are derived per problem (practice sheet p.59 states only the generic instruction: state the invariant before coding, derive complexity from the optimal solution; week pattern only).",
-    "IELTS Listening is assigned 'Full test' by the practice sheet (p.60) in every Month 6 week; a full listening test does not fit the 45-min slot whole, so the timed sections run inside the slot (30 min timed + 15 review, as in Months 4-5 deload practice) and the remainder is flexible follow-up - flagged partial in coverage-checklist.md.",
-    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Fluent Python Ch.1 indexed from the local Books/Ref copy (2026-12-14); all 78 bookRefs now page-filled."
+    "IELTS Listening is assigned 'Full test' by the practice sheet (p.60) in every Month 6 week; a full listening test does not fit the 45-min slot whole, so the timed sections run inside the slot (30 min timed + 15 review, as in Months 4-5 deload practice) and the remainder is flexible follow-up - flagged partial in coverage-checklist.md."
   ],
   "tasks": [
     {
@@ -189,14 +188,18 @@
       "subSteps": [
         {
           "title": "Ablation rows defined: full system + one-component removals",
-          "plannedMinutes": 25
-        },
-        {
-          "title": "Primary metric, fixed budget and seeds frozen per row",
           "plannedMinutes": 20
         },
         {
+          "title": "Primary metric, fixed budget and seeds frozen per row",
+          "plannedMinutes": 15
+        },
+        {
           "title": "Decision rule for a 'real' delta written before runs",
+          "plannedMinutes": 10
+        },
+        {
+          "title": "Pipeline swap: replace mock scoring with your Week 14–16/20 pipeline behind the same toggle interface, or record 'mock only' + exact interface mismatch (in/out/metric per component) in the report",
           "plannedMinutes": 15
         }
       ],
@@ -468,12 +471,12 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 2: Run each configuration with three seeds and record mean and std",
-      "details": "Run every ablation-table row with three seeds (same seed set for every row) and record the primary metric per run: mean and standard deviation per configuration, plus cost. Run table: 1 baseline = full system (step 1 row 1), 2 change one variable = one-component removals, 3 repeat with fixed seeds (this step). A row whose mean beats the full system by less than seed spread is flagged now, not argued later. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
-      "plannedMinutes": 60,
+      "details": "Run every ablation-table row with three seeds (same seed set for every row) and record the primary metric per run: mean and standard deviation per configuration, plus cost. Run table: 1 baseline = full system (step 1 row 1), 2 change one variable = one-component removals, 3 repeat with fixed seeds (this step). A row whose mean beats the full system by less than seed spread is flagged now, not argued later. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset. If your pipeline has no seed knob, vary its documented randomness source and state it; three identical deterministic runs reported as variance = failed step, recorded as n/a with reason.",
+      "plannedMinutes": 75,
       "subSteps": [
         {
           "title": "All ablation rows run x 3 seeds (identical seed set per row)",
-          "plannedMinutes": 30
+          "plannedMinutes": 40
         },
         {
           "title": "Mean + SD + cost recorded per configuration",
@@ -481,7 +484,7 @@
         },
         {
           "title": "Rows flagged where delta < seed spread",
-          "plannedMinutes": 10
+          "plannedMinutes": 15
         }
       ],
       "bookRef": null,
@@ -695,15 +698,15 @@
       "type": "lab",
       "title": "Lab step 3: Audit preprocessing, time order and duplicates for leakage",
       "details": "Run the leakage checklist (lab setup) against the pipeline: preprocessing fit scope, time ordering, duplicate/near-duplicate rows across splits, target-derived or post-outcome features, and test-set reuse count. Record pass/fail per check with evidence; any failure invalidates the affected rows' deltas until rerun clean - a leakage-driven score is a failed experiment, not a result. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
-      "plannedMinutes": 60,
+      "plannedMinutes": 45,
       "subSteps": [
         {
           "title": "Checklist executed: preprocessing / time order / duplicates / target features",
-          "plannedMinutes": 30
+          "plannedMinutes": 20
         },
         {
           "title": "Test-set reuse count audited",
-          "plannedMinutes": 15
+          "plannedMinutes": 10
         },
         {
           "title": "Pass/fail per check recorded with evidence",
@@ -734,19 +737,19 @@
       "type": "lab",
       "title": "Lab step 4: Report one negative result and what it rules out",
       "details": "Report one negative result from the runs (a component whose removal does not hurt, or a change that does not help beyond seed noise) and state precisely what it rules out: given the budget, seeds and population, the component/change contributes less than the measured bound. Negative results are reported, not deleted (theory 1.5 formalises this Day 4; the evidence is produced here). Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
-      "plannedMinutes": 60,
+      "plannedMinutes": 45,
       "subSteps": [
         {
           "title": "Negative result selected from the run table (delta within seed noise)",
-          "plannedMinutes": 25
-        },
-        {
-          "title": "What it rules out written with its bound (budget/seeds/population)",
           "plannedMinutes": 20
         },
         {
-          "title": "Result kept in the package (not deleted)",
+          "title": "What it rules out written with its bound (budget/seeds/population)",
           "plannedMinutes": 15
+        },
+        {
+          "title": "Result kept in the package (not deleted)",
+          "plannedMinutes": 10
         }
       ],
       "bookRef": null,
@@ -927,11 +930,11 @@
       "type": "lab",
       "title": "Lab step 5: Write a result table with deltas, intervals and scope; lab write-up",
       "details": "Write the final result table: per configuration, mean +/- SD over seeds, delta vs full system, interval for the delta, cost, and the stated scope (population, dataset, budget, seeds - theory 1.4), with leakage-audit verdicts and the negative result included. Then the one-page lab write-up and fresh-clone/repro check. Baseline vs changed: full system (step 1) versus the ablated rows with deltas (here). Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
-      "plannedMinutes": 60,
+      "plannedMinutes": 75,
       "subSteps": [
         {
           "title": "Result table: mean/SD, delta + interval, cost, scope per row",
-          "plannedMinutes": 25
+          "plannedMinutes": 35
         },
         {
           "title": "Leakage verdicts + negative result included in the table",
@@ -939,7 +942,7 @@
         },
         {
           "title": "One-page write-up + fresh-clone one-command repro check",
-          "plannedMinutes": 20
+          "plannedMinutes": 25
         }
       ],
       "bookRef": null,

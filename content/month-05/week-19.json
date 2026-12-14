@@ -15,7 +15,7 @@
     "theoryMathPlanned": 120,
     "plannedTaskTotal": 1340
   },
-  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 (prescribed set uses buffer 150 - see assumptions). Planned tasks match lab/DSA/software/core/review exactly and reading exactly (PDF rows: Raschka Ch 7: 90 + Domain SLMs Ch 2: 60 = 150 = the read line); IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Worked day totals: 290/280/220/200/210 (AI/ML sub-blocks 170/160/100/80/60 - Day 1 +20 and Day 2 +10 over the 150 sub-block, flagged; every day total <= 300). Buffer is not a task. Planned total from tasks: 1320.",
+  "budgetReconciliation": "Worked day totals (incl. optional skim): 295/265/250/215/195/120/0 — Planned total from tasks: 1340 incl. optional Raschka Ch.6 skim 20m (`m5-w19-d1-read-raschka-ch6`); mandatory total 1320. Every day total ≤310.",
   "keyModel": "Adaptation choice = f(failure type, data volume, latency, cost). Prompt -> retrieve -> fine-tune, in that order.",
   "workedExample": "For d=4096 and rank 8, one LoRA matrix pair has 2 x 4096 x 8 = 65,536 parameters. Full fine-tuning updates 16.8M weights in a single 4096x4096 matrix.",
   "checkpointQuestions": [
@@ -85,7 +85,6 @@
     "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Fluent Python Ch.1 indexed from the local Books/Ref copy (2026-12-14); all 78 bookRefs now page-filled.",
     "IELTS Listening 'Full test' does not fit the 45-min slot whole (30 timed + 15 review; remainder flexible) - flagged partial in coverage-checklist.md.",
     "DSA pattern/invariant/complexity are derived per problem (practice sheet p.49 states only the generic instruction: state the invariant before coding, derive complexity from the optimal solution; week pattern only).",
-    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Fluent Python Ch.1 indexed from the local Books/Ref copy (2026-12-14); all 78 bookRefs now page-filled.",
     "Raschka Ch. 6 (chapter map p.ix -> W19) added post-hoc as an optional 20m Day-1 skim (pages merged from books.json); Ch. 7 remains the governing reading."
   ],
   "tasks": [
@@ -197,7 +196,8 @@
       "labPath": null,
       "resources": [],
       "doneWhen": [
-        "Can state the intervention order (prompt -> retrieve -> fine-tune) and the failure type each step fixes"
+        "Can state the intervention order (prompt -> retrieve -> fine-tune) and the failure type each step fixes",
+        "Can state which arm (prompt-only or retrieval) the adapter must beat, and why beating prompt-only alone does not justify fine-tuning."
       ],
       "checkpoint": [
         "When is fine-tuning the wrong choice?"
@@ -215,19 +215,19 @@
       "type": "lab",
       "title": "Lab step 1: Curate and deduplicate the dataset; freeze a held-out split",
       "details": "Setup: 500-2,000 instruction pairs; 80/10/10 split; a small base model; LoRA rank 8 or 16; one GPU or a hosted trainer. Curate pairs for quality (deduplicate near-duplicates, consistent labels/format), then freeze an 80/10/10 train/val/test split with a recorded data hash - the held-out test split is locked before any training and never touched again. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
-      "plannedMinutes": 60,
+      "plannedMinutes": 45,
       "subSteps": [
         {
           "title": "Curate 500-2,000 instruction pairs; deduplicate and check label consistency",
-          "plannedMinutes": 25
-        },
-        {
-          "title": "Freeze 80/10/10 train/val/test split; record data hash",
           "plannedMinutes": 20
         },
         {
-          "title": "Decision recorded: why adaptation (not prompt/retrieval alone) for this failure",
+          "title": "Freeze 80/10/10 train/val/test split; record data hash",
           "plannedMinutes": 15
+        },
+        {
+          "title": "Decision recorded: why adaptation (not prompt/retrieval alone) for this failure",
+          "plannedMinutes": 10
         }
       ],
       "bookRef": null,
@@ -491,19 +491,23 @@
       "type": "lab",
       "title": "Lab step 2: Measure the prompt-only baseline on the held-out set",
       "details": "Before any training, measure the prompt-only baseline with the same base model on the frozen held-out test split (run 1 of the run table): task accuracy (or win rate vs a fixed reference), latency and cost per 1,000 requests. This is the number the adapter must beat - on held-out data, never on training data. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
-      "plannedMinutes": 60,
+      "plannedMinutes": 45,
       "subSteps": [
         {
           "title": "Prompt-only baseline run on the held-out test split (same base model)",
-          "plannedMinutes": 25
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Retrieval arm: answer the same held-out instructions with retrieved capstone evidence appended (or the W17 search fixture, labelled as such); same scorer. The adapter claim is against the better of prompt-only/retrieval.",
+          "plannedMinutes": 10
         },
         {
           "title": "Baseline latency + cost per 1,000 recorded",
-          "plannedMinutes": 20
+          "plannedMinutes": 10
         },
         {
           "title": "Baseline row entered in the run table (run 1)",
-          "plannedMinutes": 15
+          "plannedMinutes": 10
         }
       ],
       "bookRef": null,
@@ -730,18 +734,22 @@
       "type": "lab",
       "title": "Lab step 3: Train a LoRA adapter with prompt tokens masked",
       "details": "Train the LoRA/QLoRA adapter (rank 8 or 16) on the frozen train split with prompt tokens masked out of the loss. Record config, seeds and checkpoint in the manifest; keep the val split for early stopping/model selection and never train on it. Run table row 2 changes exactly one variable vs step 2: the adapter (same base model, same held-out test). Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
-      "plannedMinutes": 60,
+      "plannedMinutes": 90,
       "subSteps": [
         {
-          "title": "LoRA training run launched (rank 8/16, prompt masked, seeds recorded)",
-          "plannedMinutes": 25
-        },
-        {
-          "title": "Checkpoint + adapter weights saved; manifest updated (base+rank+data hash)",
+          "title": "Pin config + mask audit on ONE batch before training (assert prompt labels all −100 with the real tokenizer; print decoded spans; record BASE_MODEL/RANK/ALPHA/TARGET_MODULES/LR/EPOCHS in manifest)",
           "plannedMinutes": 20
         },
         {
-          "title": "Val-split check during training (no training on val/test)",
+          "title": "Launch training on GPU/hosted trainer (record start/end wall-clock; train time itself is async and excluded from this block)",
+          "plannedMinutes": 35
+        },
+        {
+          "title": "Save adapter+tokenizer (save_pretrained), reload-from-manifest smoke",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Val-split eval only — test split untouched",
           "plannedMinutes": 15
         }
       ],
@@ -931,11 +939,11 @@
       "type": "lab",
       "title": "Lab step 4: Evaluate quality, latency and cost against the baseline",
       "details": "Evaluate the adapter on the frozen held-out test split (touched for scoring only): task accuracy or win rate vs the step 2 prompt-only baseline, plus latency and cost per 1,000 requests with the adapter served. Run table row 3 repeats the winning configuration with a fixed seed to check run-to-run variance. An improvement that exists on training data but vanishes here is the named failure - report it as such. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
-      "plannedMinutes": 60,
+      "plannedMinutes": 75,
       "subSteps": [
         {
           "title": "Held-out evaluation: adapter vs prompt-only baseline (accuracy/win rate)",
-          "plannedMinutes": 25
+          "plannedMinutes": 30
         },
         {
           "title": "Latency + cost per 1,000 with adapter served",
@@ -944,6 +952,10 @@
         {
           "title": "Fixed-seed repeat (run 3); variance noted",
           "plannedMinutes": 15
+        },
+        {
+          "title": "Failure classified: leakage / mask / overfit / small-data",
+          "plannedMinutes": 10
         }
       ],
       "bookRef": null,
@@ -1098,19 +1110,19 @@
       "type": "lab",
       "title": "Lab step 5: Serve the adapter; lab write-up",
       "details": "Serve the adapter (merged or separate - record which and why) behind the same interface as the step 2 baseline and smoke-test one held-out-style request end to end. Record base model, rank and data hash with the served artifact. Write the one-page lab write-up (question/setup; baseline vs changed; one failure and its fix; what at 10x) plus the limitations note, and run the fresh-clone/repro check from the manifest alone. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
-      "plannedMinutes": 60,
+      "plannedMinutes": 45,
       "subSteps": [
         {
           "title": "Adapter served (merge-or-separate decision recorded) + smoke request",
-          "plannedMinutes": 20
+          "plannedMinutes": 15
         },
         {
           "title": "Limitations note written (data size, held-out result, when prompting would win)",
-          "plannedMinutes": 20
+          "plannedMinutes": 15
         },
         {
           "title": "One-page write-up + fresh-clone/repro check from manifest",
-          "plannedMinutes": 20
+          "plannedMinutes": 15
         }
       ],
       "bookRef": null,

@@ -68,7 +68,7 @@ lab 18 · math 4 · software 12 · core-cs 12 · dsa 20 · ielts 20 · review 9 
 | Done 1: notebook+SQLite from fresh clone | `m1-w1-d5-lab-step5-capstone-brief-report` (+ lab 1/2 `doneWhen`) |
 | Done 2: disjoint split, train-only fit, speed/loss recorded | `m1-w1-d3-lab-step3-split-vectorise`, `m1-w1-d4-lab-step4-gd-closed-form-bootstrap` |
 | Done 3: SQL keys/idempotent/totals checked vs pandas | `m1-w1-d2-lab-step2-sqlite-ingest-joins` |
-| Done 4: capstone scope+3 gaps; `reports/week01.md` baseline/metric/failure/next | `m1-w1-d5-lab-step5-capstone-brief-report` |
+| Done 4: capstone scope+3 gaps; `reports/week-01.md` baseline/metric/failure/next | `m1-w1-d5-lab-step5-capstone-brief-report` |
 | Production note: lockfile/seed/data snapshot/README clean checkout | `m1-w1-d1-software-repo-env-layout`, `m1-w1-d5-software-readme-first-test-calendar` |
 | Software thread: Git repo, locked env, layout, README, first test; TS structure/API/errors in known codebase | `m1-w1-d1-software-repo-env-layout` · `m1-w1-d3-software-typescript-structure` · `m1-w1-d5-software-readme-first-test-calendar` (also: 32-week calendar artifact) |
 | Core CS: OOP + Big-O; SQL tables/keys/joins/GROUP BY/transactions | `m1-w1-d2-core-cs-oop-big-o` · `m1-w1-d4-core-cs-sql-keys-joins` · `m1-w1-d5-core-cs-groupby-transactions` |
@@ -104,7 +104,7 @@ lab 18 · math 4 · software 12 · core-cs 12 · dsa 20 · ielts 20 · review 9 
 | Done 1: NumPy logistic within 0.01 log-loss of sklearn, same split | `m1-w2-d5-lab-step4-learning-curves-failure-report` (`checkpoint` record-actual check) + lab 3 table |
 | Done 2: learning curves saved; 1 overfit + 1 underfit | `m1-w2-d5-lab-step4-learning-curves-failure-report` |
 | Done 3: pipeline train-only, no leakage | `m1-w2-d5-lab-step3-compare-sklearn-pipeline` |
-| Done 4: `reports/week02.md` coef/pred gap + failure case | `m1-w2-d5-lab-step4-learning-curves-failure-report` |
+| Done 4: `reports/week-02.md` coef/pred gap + failure case | `m1-w2-d5-lab-step4-learning-curves-failure-report` |
 | Production note: versioned train-only pipelines; serving applies same transforms | `m1-w2-d5-lab-step3-compare-sklearn-pipeline` (details) |
 | Software: TS generics/narrowing/async-await/API validation + boundary & error-path tests | `m1-w2-d1-software-ts-generics-narrowing` · `m1-w2-d3-software-async-api-validation` · `m1-w2-d5-software-boundary-error-tests` |
 | Core CS: normalization, B-tree indexes, ACID, isolation | `m1-w2-d2-core-cs-normalization-btree` · `m1-w2-d4-core-cs-acid-isolation` · `m1-w2-d5-core-cs-btrees-in-practice` (applied consolidation) |
@@ -137,7 +137,7 @@ lab 18 · math 4 · software 12 · core-cs 12 · dsa 20 · ielts 20 · review 9 
 | Done 1: PR-AUC ≥0.5 & test cost ≤60% always-negative (honest actual) | `m1-w3-d5-lab-step4-threshold-cost` |
 | Done 2: reliability before/after; Brier+ECE | `m1-w3-d5-lab-step5-calibration-report` |
 | Done 3: model+threshold on validation, never test | `m1-w3-d5-lab-step4-threshold-cost` |
-| Done 4: `reports/week03.md` cost matrix + calibration + leakage audit | `m1-w3-d5-lab-step5-calibration-report` |
+| Done 4: `reports/week-03.md` cost matrix + calibration + leakage audit | `m1-w3-d5-lab-step5-calibration-report` |
 | Production note: monitor prevalence/threshold cost | `m1-w3-d5-lab-step5-calibration-report` (details) |
 | Software: React state/data flow; forms; loading/error; boundaries; result+uncertainty in UI | `m1-w3-d1-software-react-state-dataflow` · `m1-w3-d3-software-react-forms-loading-error` · `m1-w3-d5-software-react-boundaries-uncertainty-ui` |
 | Core CS: processes vs threads; stack vs heap; HTTP lifecycle | `m1-w3-d2-core-cs-processes-threads` · `m1-w3-d3-core-cs-stack-heap` · `m1-w3-d4-core-cs-http-lifecycle` |
@@ -169,7 +169,7 @@ lab 18 · math 4 · software 12 · core-cs 12 · dsa 20 · ielts 20 · review 9 
 | Done 1: grad-check <1e-6 float64 | `m1-w4-d2-lab-step2-gradient-check` |
 | Done 2: NumPy MLP val acc ≥97% (10k subset) | `m1-w4-d3-lab-step3-train-mnist-plot` |
 | Done 3: PyTorch within 0.3 pts | `m1-w4-d4-lab-step4-pytorch-reproduction-report` |
-| Done 4: `reports/week04.md` one instability + fix | `m1-w4-d4-lab-step4-pytorch-reproduction-report` |
+| Done 4: `reports/week-04.md` one instability + fix | `m1-w4-d4-lab-step4-pytorch-reproduction-report` |
 | Production note: stability + seed control = reproducibility | Lab 4 details; `m1-w4-d5-gate-month1-review` demo |
 | Software: typed API boundary (schema, validation, error response, 1 integration test) | `m1-w4-d1-software-api-request-schema` · `m1-w4-d2-software-api-validation-errors` · `m1-w4-d4-software-api-integration-test` |
 | Core CS: memory hierarchy; stack vs heap; cache locality; array layout | `m1-w4-d1-core-cs-memory-hierarchy-stack-heap` · `m1-w4-d4-core-cs-cache-locality` · `m1-w4-d4-core-cs-array-layout` |

@@ -47,6 +47,15 @@ export default function ImportProgress() {
       if (isPlainObject(payload.settings)) {
         localStorage.setItem("roadmap-settings-v1", JSON.stringify(payload.settings));
       }
+      if (isPlainObject(payload.reviews)) {
+        localStorage.setItem("roadmap-dsa-review-v1", JSON.stringify(payload.reviews));
+      }
+      if (isPlainObject(payload.reviewMeta)) {
+        localStorage.setItem("roadmap-dsa-review-meta-v1", JSON.stringify(payload.reviewMeta));
+      }
+      if (Array.isArray(payload.ieltsScores)) {
+        localStorage.setItem("roadmap-ielts-scores-v1", JSON.stringify(payload.ieltsScores));
+      }
       window.dispatchEvent(new Event(PROGRESS_EVENT));
       window.dispatchEvent(new Event(SETTINGS_EVENT));
       setMessage("Imported ✓ — refresh any open week pages if counts look stale.");

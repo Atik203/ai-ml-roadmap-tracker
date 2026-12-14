@@ -4,7 +4,7 @@
 
 Notebook: `01-bounded-tool-loop.ipynb` (+ `agent_tools.py` helper)
 
-| Step | Section in notebook |
+| Notebook § | Section in notebook |
 |---|---|
 | 1 | Tool contracts: search / calculator / read-only sandbox reader with JSON schemas + typed errors; allowlist + sandbox containment enforced (real) |
 | 2 | Bounded loop engine: max 8 steps, no-progress detector, success check; loop demo + step-limit demo (real) |
@@ -28,3 +28,5 @@ Notebook: `01-bounded-tool-loop.ipynb` (+ `agent_tools.py` helper)
 ## Estimated lab time
 
 ~5h of lab work this week per the task-card sub-step budget. Notebooks with TODO skeletons run longer if you implement every TODO yourself — budget accordingly.
+
+Step mapping (notebook § → roadmap lab task): §1 = Lab steps 1+3, §2 = Lab step 2, §3 = Lab step 4, §4 = Lab step 5, §5 = record (no lab task).

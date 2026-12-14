@@ -5,14 +5,14 @@
   "goal": "Know what the model optimises and where preprocessing leaks: implement linear and logistic regression in NumPy, then match scikit-learn on the same split. Mental model: a supervised model is a loss plus an optimizer.",
   "weekBudgetMinutes": {
     "read": 150,
-    "lab": 300,
+    "lab": 285,
     "dsa": 225,
     "ielts": 225,
     "software": 90,
     "core": 90,
     "review": 120,
     "buffer": 135,
-    "theoryMathPlanned": 140,
+    "theoryMathPlanned": 155,
     "plannedTaskTotal": 1340
   },
   "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135. Planned tasks match read/lab/DSA/software/core/review exactly; IELTS slot-fill 225 (+15 over line); theory+math 140 are AI/ML-block study not itemised in week-budget lines. Buffer is not a task.",
@@ -227,7 +227,7 @@
       "order": 5,
       "type": "dsa",
       "title": "DSA: Encode and Decode Strings",
-      "details": "Solve 'Encode and Decode Strings' (Medium) in Python. Pattern: Arrays & Hashing. Invariant: Prefix/suffix products, set membership. Complexity target: O(n) time, O(n) space. Before coding write the invariant, target complexity and two edge cases.",
+      "details": "Solve 'Encode and Decode Strings' (Medium) in Python. Pattern: Arrays & Hashing. Invariant: Length-prefixed framing: every chunk is stored as '<len>#<chunk>' so decoding is unambiguous. Complexity target: O(n) time, O(n) space. Before coding write the invariant, target complexity and two edge cases.",
       "plannedMinutes": 45,
       "subSteps": [
         {
@@ -263,7 +263,7 @@
         "Complexity and two edge cases stated aloud; one-line failure mode logged"
       ],
       "checkpoint": [
-        "State the invariant (Prefix/suffix products, set membership) and complexity target (O(n) time, O(n) space) without looking at notes."
+        "State the invariant (Length-prefixed framing: every chunk is stored as '<len>#<chunk>' so decoding is unambiguous) and complexity target (O(n) time, O(n) space) without looking at notes."
       ],
       "prerequisites": [],
       "aiMode": "attempt-first",
@@ -396,19 +396,19 @@
       "type": "math",
       "title": "Math: sigmoid derivative, cross-entropy gradient, normal equation",
       "details": "Derive the sigmoid derivative, the cross-entropy gradient for logistic regression, and the least-squares normal equation. Keep shapes explicit.",
-      "plannedMinutes": 20,
+      "plannedMinutes": 35,
       "subSteps": [
         {
-          "title": "Sigmoid derivative",
-          "plannedMinutes": 7
+          "title": "Sigmoid derivative, with numeric check at z=-2,0,2",
+          "plannedMinutes": 12
         },
         {
           "title": "Cross-entropy gradient derivation",
-          "plannedMinutes": 7
+          "plannedMinutes": 12
         },
         {
           "title": "Least-squares normal equation",
-          "plannedMinutes": 6
+          "plannedMinutes": 11
         }
       ],
       "bookRef": null,
@@ -616,7 +616,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 1: Linear regression: loss/gradient, mini-batch GD, closed form",
-      "details": "Setup: breast cancer dataset or a synthetic binary target; stratified 70/15/15; seed 42. Implement the linear-regression loss and gradient and train with mini-batch gradient descent; also compute the closed-form (normal-equation) solution per the theory-to-lab table and compare losses.",
+      "details": "Setup: breast cancer dataset or a synthetic binary target; stratified 70/15/15; seed 42. Implement the linear-regression loss and gradient and train with mini-batch gradient descent; also compute the closed-form (normal-equation) solution per the theory-to-lab table and compare losses. Notebook order note: the runnable split/pipeline scaffold lives in Step 3's cell - run it first to get train/val/test indices, then return here for closed-form vs GD on those indices.",
       "plannedMinutes": 75,
       "subSteps": [
         {
@@ -696,7 +696,7 @@
       "order": 5,
       "type": "dsa",
       "title": "DSA: Valid Sudoku",
-      "details": "Solve 'Valid Sudoku' (Medium) in Python. Pattern: Arrays & Hashing. Invariant: Prefix/suffix products, set membership. Complexity target: O(n) time, O(n) space. Before coding write the invariant, target complexity and two edge cases.",
+      "details": "Solve 'Valid Sudoku' (Medium) in Python. Pattern: Arrays & Hashing. Invariant: Per-row, per-column and per-3x3-box seen-digit sets: a repeated digit in any unit invalidates the board. Complexity target: O(n) time, O(n) space. Before coding write the invariant, target complexity and two edge cases.",
       "plannedMinutes": 45,
       "subSteps": [
         {
@@ -732,7 +732,7 @@
         "Complexity and two edge cases stated aloud; one-line failure mode logged"
       ],
       "checkpoint": [
-        "State the invariant (Prefix/suffix products, set membership) and complexity target (O(n) time, O(n) space) without looking at notes."
+        "State the invariant (Per-row, per-column and per-3x3-box seen-digit sets: a repeated digit in any unit invalidates the board) and complexity target (O(n) time, O(n) space) without looking at notes."
       ],
       "prerequisites": [],
       "aiMode": "attempt-first",
@@ -868,18 +868,23 @@
       "subSteps": [
         {
           "title": "ACID properties mapped to the lab ingestion",
-          "plannedMinutes": 15
+          "plannedMinutes": 10
         },
         {
           "title": "Isolation levels and one anomaly each",
-          "plannedMinutes": 15
+          "plannedMinutes": 10
+        },
+        {
+          "title": "Window function + multi-CTE rewrite of a Week-1 aggregate; EXPLAIN both",
+          "plannedMinutes": 10
         }
       ],
       "bookRef": null,
       "labPath": null,
       "resources": [],
       "doneWhen": [
-        "Can name one anomaly per isolation level and the level that prevents it"
+        "Can name one anomaly per isolation level and the level that prevents it",
+        "Window-function rewrite (running total per customer) and one multi-CTE query run on Week-1 orders; EXPLAIN output noted with where an index would change the plan"
       ],
       "checkpoint": [],
       "prerequisites": [],
@@ -892,7 +897,7 @@
       "order": 4,
       "type": "dsa",
       "title": "DSA: Longest Consecutive Sequence",
-      "details": "Solve 'Longest Consecutive Sequence' (Medium) in Python. Pattern: Arrays & Hashing. Invariant: Prefix/suffix products, set membership. Complexity target: O(n) time, O(n) space. Before coding write the invariant, target complexity and two edge cases.",
+      "details": "Solve 'Longest Consecutive Sequence' (Medium) in Python. Pattern: Arrays & Hashing. Invariant: Hash set membership plus run-start check: only expand from a value whose predecessor is absent. Complexity target: O(n) time, O(n) space. Before coding write the invariant, target complexity and two edge cases.",
       "plannedMinutes": 45,
       "subSteps": [
         {
@@ -928,7 +933,7 @@
         "Complexity and two edge cases stated aloud; one-line failure mode logged"
       ],
       "checkpoint": [
-        "State the invariant (Prefix/suffix products, set membership) and complexity target (O(n) time, O(n) space) without looking at notes."
+        "State the invariant (Hash set membership plus run-start check: only expand from a value whose predecessor is absent) and complexity target (O(n) time, O(n) space) without looking at notes."
       ],
       "prerequisites": [],
       "aiMode": "attempt-first",
@@ -1032,20 +1037,20 @@
       "order": 2,
       "type": "lab",
       "title": "Lab step 4: Learning curves, over/underfit examples, week report",
-      "details": "Plot learning curves and examine failure cases: save one overfit and one underfit example (adjusting capacity/regularization/epochs). Write reports/week02.md with the coefficient/prediction gap, learning curves and a leakage note.",
-      "plannedMinutes": 75,
+      "details": "Plot learning curves and examine failure cases: save one overfit and one underfit example (adjusting capacity/regularization/epochs). Write reports/week-02.md with the coefficient/prediction gap, learning curves and a leakage note. Report the NumPy-vs-sklearn log-loss gap with its uncertainty: paired-bootstrap 95% CI over per-example log-loss differences on the test split (200 resamples minimum; formalised in Week 3 lab step 5). A gap inside the CI is a tie - say so.",
+      "plannedMinutes": 60,
       "subSteps": [
         {
           "title": "Learning curves (train/val loss and metric vs epochs/size)",
-          "plannedMinutes": 25
+          "plannedMinutes": 20
         },
         {
           "title": "One overfit and one underfit example identified and explained",
-          "plannedMinutes": 25
+          "plannedMinutes": 20
         },
         {
-          "title": "Leakage note (fit-scope) and reports/week02.md",
-          "plannedMinutes": 25
+          "title": "Leakage note (fit-scope) and reports/week-02.md",
+          "plannedMinutes": 20
         }
       ],
       "bookRef": null,
@@ -1053,7 +1058,8 @@
       "resources": [],
       "doneWhen": [
         "Learning curves saved; one overfit and one underfit example explained",
-        "reports/week02.md has coefficient/prediction gap and a failure case"
+        "reports/week-02.md has coefficient/prediction gap and a failure case",
+        "Gap vs baseline reported with paired-bootstrap 95% CI (or 'tie within CI')"
       ],
       "checkpoint": [
         "Done-when check: NumPy logistic within 0.01 log-loss of scikit-learn on the same split (record actual).",
@@ -1071,7 +1077,7 @@
       "order": 3,
       "type": "software",
       "title": "Software: boundary and error-path unit tests",
-      "details": "Add one unit test for a boundary case (e.g. empty/extreme input) and one for an error path (e.g. invalid payload rejected) around this week's typed/validated examples.",
+      "details": "Add one unit test for a boundary case (e.g. empty/extreme input) and one for an error path (e.g. invalid payload rejected) around this week's typed/validated examples. Write both tests against the NumPy implementation from lab steps 1-2 (stable sigmoid at extreme logits; empty-batch guard), not only the sklearn pipeline.",
       "plannedMinutes": 30,
       "subSteps": [
         {
@@ -1134,7 +1140,7 @@
       "order": 5,
       "type": "dsa",
       "title": "DSA: Valid Palindrome",
-      "details": "Solve 'Valid Palindrome' (Easy) in Python. Pattern: Arrays & Hashing. Invariant: Prefix/suffix products, set membership. Complexity target: O(n) time, O(n) space. Before coding write the invariant, target complexity and two edge cases.",
+      "details": "Solve 'Valid Palindrome' (Easy) in Python. Pattern: Two Pointers (source week grouping: Arrays & Hashing). Invariant: Inward pair comparison: mirrored characters must match until the pointers cross. Complexity target: O(n) time, O(1) space. Before coding write the invariant, target complexity and two edge cases.",
       "plannedMinutes": 45,
       "subSteps": [
         {
@@ -1170,7 +1176,7 @@
         "Complexity and two edge cases stated aloud; one-line failure mode logged"
       ],
       "checkpoint": [
-        "State the invariant (Prefix/suffix products, set membership) and complexity target (O(n) time, O(n) space) without looking at notes."
+        "State the invariant (Inward pair comparison: mirrored characters must match until the pointers cross) and complexity target (O(n) time, O(1) space) without looking at notes."
       ],
       "prerequisites": [],
       "aiMode": "attempt-first",

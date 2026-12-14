@@ -21,6 +21,12 @@ export default function Home() {
     (n, w) => n + w.tasks.filter((t) => t.type === "ielts").length,
     0,
   );
+  const dsaLabels: Record<string, string> = {};
+  for (const w of weeks) {
+    for (const t of w.tasks) {
+      if (t.type === "dsa") dsaLabels[t.id] = t.title;
+    }
+  }
   const grouped = [...new Set(weeks.map((w) => w.month))]
     .sort((a, b) => a - b)
     .map((month) => ({
@@ -95,7 +101,7 @@ export default function Home() {
         }))}
       />
 
-      <DsaReviewQueue />
+      <DsaReviewQueue labels={dsaLabels} />
 
       {/* Months & weeks */}
       <section id="weeks" className="mt-12 scroll-mt-24">

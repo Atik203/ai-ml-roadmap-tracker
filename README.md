@@ -8,12 +8,12 @@ A complete, day-by-day execution system for the 32-week **AI/ML Engineer Roadmap
 ## What's inside
 
 - **1,059 timed tasks** across 32 weeks / 8 months — theory, exact book sections with
-  printed + PDF page numbers, labs, software & core-CS threads, DSA (150 problems),
+  printed + PDF page numbers, labs, software & core-CS threads, DSA (159 tasks · 150 unique problems — the exact NeetCode 150 set, plus 9 mixed-pattern mocks),
   and four-skill IELTS (160 tasks), each with sub-steps, done-when criteria,
   checkpoints, and interview focus
 - **32 lab notebooks** + helper modules (`labs/month-01…08/`), each linked from its
   task card with GitHub view, one-click **Open in Colab**, and `.ipynb` download
-- **40-book library** — page-indexed tech books, IELTS shelf, and free reference shelf
+- **40-book library** — 17 page-indexed tech books, 23 catalogue entries (no local copy indexed — no pages invented), IELTS shelf, and free reference shelf; 15 titles link to verified publisher/free pages
   (book *metadata only* is stored here; PDFs are never committed — see `content/books.json`)
 - **Tier 1/2 projects** (`/projects`) — a production capstone spine plus one
   senior-signal build brief per month
@@ -31,9 +31,9 @@ A complete, day-by-day execution system for the 32-week **AI/ML Engineer Roadmap
 | Frontend/backend | Next.js 16 (App Router, TypeScript, Tailwind CSS 4) on Vercel |
 | Database | Supabase Postgres — Prisma schema/migrations applied via Supabase CLI; runtime via Supabase JS + RLS |
 | Auth | Supabase Auth (GitHub OAuth — open to any GitHub user; RLS isolates each user's own rows) |
-| Content | Versioned JSON in `content/` (today: 32 week files, 40 books, projects), seeded metadata in Postgres |
+| Content | Versioned JSON in `content/` (today: 32 week files, 40 books, projects), only per-user progress/settings/scores/reviews in Postgres |
 
-Deep-audited 2026-12-14 (UI/UX, content, pedagogy, resources, code/security, labs) — findings and fixes in `docs/audits/deep-audit-2026-12-14.md`.
+Deep-audited 2026-12-14, updated 2026-12-15 (UI/UX, content, pedagogy, resources, code/security, labs) — findings and fixes in `docs/audits/deep-audit-2026-12-14, updated 2026-12-15.md`.
 
 ## Repository structure
 
@@ -42,7 +42,7 @@ app/                  Next.js pages: /, /week/[week], /projects, /settings, /aut
 components/           Sidebar/nav, task cards, status toggle, progress rings, auth button
 content/
   month-01…08/        week-01…32.json — day-by-day tasks (Day 1–7 per week) + coverage checklists
-  books.json          40-book library with verified chapter/section page ranges
+  books.json          40-book library (17 page-indexed with verified chapter/section ranges; 23 catalogue stubs)
   projects.json       Tier 1 capstone spine + Tier 2 monthly briefs
 labs/
   month-01…08/        weekly notebooks, helpers, READMEs, report templates
@@ -85,8 +85,8 @@ regenerable from the included scripts.
 
 ## Status
 
-Complete: all 32 weeks live; deep audit (7 tracks) applied 2026-12-14 — see
-`docs/audits/deep-audit-2026-12-14.md` for findings, fixes, and honest remaining items. Months deepen in place — new content ships as additional
+Complete: all 32 weeks live; deep audit (7 tracks) applied 2026-12-14, updated 2026-12-15 — see
+`docs/audits/deep-audit-2026-12-14, updated 2026-12-15.md` for findings, fixes, and honest remaining items. Months deepen in place — new content ships as additional
 `content/month-XX/week-*.json` files picked up automatically by the dynamic routes.
 
 ## License

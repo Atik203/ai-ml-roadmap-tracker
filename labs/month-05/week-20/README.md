@@ -4,7 +4,7 @@
 
 Notebook: `04-agent-eval-redteam.ipynb`
 
-| Step | Section in notebook |
+| Notebook § | Section in notebook |
 |---|---|
 | 1 | 30 programmatically generated tasks (5 kinds x 6) with real sandbox FS/sqlite end-state checks |
 | 2 | Trajectory harness: fresh sandbox per run, 3 runs/task, pass@k estimator (toy-checked), steps/redundant/unsafe/tool-accuracy metrics; single-run text-match baseline for contrast |
@@ -27,3 +27,5 @@ Notebook: `04-agent-eval-redteam.ipynb`
 ## Estimated lab time
 
 ~5h of lab work this week per the task-card sub-step budget. Notebooks with TODO skeletons run longer if you implement every TODO yourself — budget accordingly.
+
+Step mapping (notebook § → roadmap lab task): §1 = Lab step 1, §2 = Lab steps 2+3, §3 = Lab step 4, §4 = Lab step 5, §5 = record (no lab task).

@@ -1,5 +1,7 @@
 # UI/UX Audit — AI/ML Roadmap Tracker (Final phase)
 
+> **Superseded in part (updated 2026-12-15):** findings below were fixed in the deep-audit pass — see `docs/audits/deep-audit-2026-12-14.md` for current status.
+
 - **Date:** 2026-12-14
 - **Site:** https://ai-ml-roadmap-tracker.vercel.app (logged-out; progress via `localStorage` key `roadmap-progress-v1`)
 - **Scope:** Report-only. No code/content changed. This file is the only repo change.

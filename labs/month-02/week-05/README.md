@@ -25,3 +25,5 @@ Notebook: `01-tensor-dataloader.ipynb`
 ## Estimated lab time
 
 ~5h of lab work this week per the task-card sub-step budget. Notebooks with TODO skeletons run longer if you implement every TODO yourself — budget accordingly.
+
+**Step-number mapping:** notebook Steps 1-4 = task-card lab steps 1+2 (tensor ops + matmul timing), 3 (Dataset/DataLoader), 4 (autograd linear layer), 5 (profile/write-up); the run table closes notebook Step 4.

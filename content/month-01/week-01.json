@@ -11,11 +11,11 @@
     "software": 90,
     "core": 90,
     "review": 120,
-    "buffer": 135,
-    "theoryMathPlanned": 120,
+    "buffer": 115,
+    "theoryMathPlanned": 140,
     "plannedTaskTotal": 1305
   },
-  "budgetReconciliation": "PDF week budget 22h = read 135 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 150. Planned tasks match read/lab/DSA/software/core/review exactly; IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Buffer is not a task; unfilled focus-block time is flex/buffer. Planned total therefore approximates the 22h week including buffer.",
+  "budgetReconciliation": "PDF week budget 22h = read 135 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 150. Planned tasks match read/lab/DSA/software/core/review exactly; IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Buffer is not a task; unfilled focus-block time is flex/buffer. Planned total therefore approximates the 22h week including buffer. Update 2026-12-15: Theory 1-1 split into NumPy (1-1) + Python/pandas (1-1b), +20m (theoryMathPlanned 120->140, buffer 135->115, plannedTaskTotal 1305->1325).",
   "keyModel": "Shapes: X (n x d), y (n). Loss L(theta) = average of ell(y, f(x; theta)). Fit preprocessing on train only.",
   "workedExample": "Broadcasting: (2,3)+(3,) -> (2,3); (2,1)+(1,4) -> (2,4). A split is valid only when the test period is strictly after training.",
   "checkpointQuestions": [
@@ -121,8 +121,8 @@
       "day": 1,
       "order": 2,
       "type": "theory",
-      "title": "Theory 1-1: Python, NumPy, pandas",
-      "details": "Refresh list/dict/comprehension idioms, array shape and dtype, broadcasting rules, views versus copies, and pandas groupby/joins. Check every shape explicitly.",
+      "title": "Theory 1-1: NumPy shapes, broadcasting, views vs copies",
+      "details": "NumPy only: array shape and dtype, broadcasting rules, views versus copies. Check every shape explicitly; record the (3,1)x(1,4)->(3,4) rule from the checkpoint.",
       "plannedMinutes": 20,
       "subSteps": [
         {
@@ -138,7 +138,7 @@
       "labPath": null,
       "resources": [],
       "doneWhen": [
-        "Can explain and demonstrate broadcasting, views vs copies, groupby and a join on the lab data"
+        "Can explain and demonstrate broadcasting and views vs copies on the lab arrays"
       ],
       "checkpoint": [
         "Broadcasting: (2,3)+(3,) -> (2,3); (2,1)+(1,4) -> (2,4). Checkpoint: write the broadcasting rule for shapes (3,1) and (1,4) -> (3,4)."
@@ -147,10 +147,43 @@
       "aiMode": "attempt-first"
     },
     {
-      "id": "m1-w1-d1-theory-1-2-splits-leakage",
+      "id": "m1-w1-d1-theory-1-1b-python-pandas",
       "week": 1,
       "day": 1,
       "order": 3,
+      "type": "theory",
+      "title": "Theory 1-1b: Python idioms, pandas groupby/joins",
+      "details": "Python list/dict/comprehension idioms plus pandas groupby and joins on the orders data: compute monthly totals with groupby, then reproduce the same totals with a join, and check every shape explicitly.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Python idioms walkthrough on the lab arrays",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "pandas groupby + join check on orders data",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can groupby orders by month and join customers to orders on the lab data"
+      ],
+      "checkpoint": [
+        "Which pandas operation first: groupby-then-sum or join-then-groupby for monthly totals per customer, and why?"
+      ],
+      "prerequisites": [
+        "m1-w1-d1-read-geron-ch1"
+      ],
+      "aiMode": "attempt-first"
+    },
+    {
+      "id": "m1-w1-d1-theory-1-2-splits-leakage",
+      "week": 1,
+      "day": 1,
+      "order": 4,
       "type": "theory",
       "title": "Theory 1-2: Train/validation/test and leakage",
       "details": "Compare stratified, temporal and group splits. Establish the rule: fit preprocessing on train only; a valid time split has the test period strictly after training.",
@@ -183,7 +216,7 @@
       "id": "m1-w1-d1-lab-step1-load-clean-inspect",
       "week": 1,
       "day": 1,
-      "order": 4,
+      "order": 5,
       "type": "lab",
       "title": "Lab step 1: Generate orders CSV and inspect both datasets",
       "details": "Setup: California housing (i.i.d.) plus seed-42 synthetic orders (5,000 orders, 500 customers, timestamps across 12 months). Generate the orders CSV (order ID, customer, timestamp, amount, status); inspect housing and orders for shape, types, missing values and duplicate keys. Lock the Python environment.",
@@ -228,14 +261,18 @@
         "Baseline for this week: loop-based distance and a naive split (recorded at lab step 3).",
         "What duplicate-key or dtype problems did inspection reveal?"
       ],
-      "prerequisites": [],
+      "prerequisites": [
+        "m1-w1-d1-theory-1-1-python-numpy-pandas",
+        "m1-w1-d1-theory-1-1b-python-pandas",
+        "m1-w1-d1-theory-1-2-splits-leakage"
+      ],
       "aiMode": "attempt-first"
     },
     {
       "id": "m1-w1-d1-software-repo-env-layout",
       "week": 1,
       "day": 1,
-      "order": 5,
+      "order": 6,
       "type": "software",
       "title": "Software: Git repo, locked environment, package layout",
       "details": "Create the Git repository, a locked Python environment, and a minimal package layout that the diagnostic notebook runs inside.",
@@ -265,7 +302,7 @@
       "id": "m1-w1-d1-dsa-contains-duplicate",
       "week": 1,
       "day": 1,
-      "order": 6,
+      "order": 7,
       "type": "dsa",
       "title": "DSA: Contains Duplicate",
       "details": "Solve 'Contains Duplicate' (Easy) in Python. Pattern: Arrays & Hashing. Invariant: Hash map/set membership and counts. Complexity target: O(n) time, O(n) space. Before coding write the invariant, target complexity and two edge cases.",
@@ -314,7 +351,7 @@
       "id": "m1-w1-d1-ielts-writing-t1",
       "week": 1,
       "day": 1,
-      "order": 7,
+      "order": 8,
       "type": "ielts",
       "title": "IELTS Writing T1: diagnostic bar chart",
       "details": "Complete the timed IELTS Writing T1 task 'diagnostic bar chart' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
@@ -410,7 +447,7 @@
       "order": 2,
       "type": "theory",
       "title": "Theory 1-3: Linear algebra",
-      "details": "Refresh vectors, matrices, dot products, norms and matrix multiplication, always checking shapes (X is n x d, y is n). Key model: loss L(theta) is the average of ell(y, f(x; theta)).",
+      "details": "Refresh vectors, matrices, dot products, norms and matrix multiplication, always checking shapes (X is n x d, y is n). Key model: loss L(theta) is the average of ell(y, f(x; theta)). Worked anchor: X is (n x d), w is (d,), so Xw is (n,); ||x||2 for x=(3,4) is 5; (X^T X) is (d x d) - state each shape before computing.",
       "plannedMinutes": 20,
       "subSteps": [
         {
@@ -467,7 +504,8 @@
       "doneWhen": [
         "Second ingestion run leaves row counts unchanged (idempotent)",
         "SQL monthly totals match pandas totals",
-        "Keys, dates and counts validated against pandas"
+        "Keys, dates and counts validated against pandas",
+        "One LEFT JOIN orphan check run (orders with no matching customer counted, not silently dropped)"
       ],
       "checkpoint": [
         "Compare: SQL result versus pandas result - where could they silently disagree?"
@@ -609,7 +647,7 @@
       "order": 1,
       "type": "theory",
       "title": "Theory 1-4: Probability",
-      "details": "Refresh random variables, expectation, variance, conditional probability, Bayes' rule and independence. This feeds the bootstrap interval in lab step 4.",
+      "details": "Refresh random variables, expectation, variance, conditional probability, Bayes' rule and independence. This feeds the bootstrap interval in lab step 4. Worked anchor (1% prevalence, forward reference to Week 3): with P(fraud)=0.01, a detector with 99% sensitivity and 1% false-positive rate still flags mostly innocent transactions - P(fraud|flag) = 0.99*0.01 / (0.99*0.01 + 0.01*0.99) = 0.5. Compute this by hand before the checkpoint.",
       "plannedMinutes": 20,
       "subSteps": [
         {
@@ -1111,7 +1149,7 @@
       "order": 1,
       "type": "lab",
       "title": "Lab step 5: Capstone brief, skill gaps and week report",
-      "details": "Choose one scoped capstone or roadmap lab; brief user/problem, data, baseline, metric, scope boundary and one Month 4-8 end-to-end slice; list three skill gaps. Write reports/week01.md recording baseline, metric, failure and next step. Run the notebook and SQLite pipeline from a fresh clone using only the README. Capstone rule: land this week's artifact in your capstone repo (corpus + primary metric frozen in Week 1) — each month's lab must feed the Tier 1 spine, not a throwaway dataset.",
+      "details": "Choose one scoped capstone or roadmap lab; brief user/problem, data, baseline, metric, scope boundary and one Month 4-8 end-to-end slice; list three skill gaps. Write reports/week-01.md recording baseline, metric, failure and next step. Run the notebook and SQLite pipeline from a fresh clone using only the README. Capstone rule: land this week's artifact in your capstone repo (corpus + primary metric frozen in Week 1) — each month's lab must feed the Tier 1 spine, not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -1123,7 +1161,7 @@
           "plannedMinutes": 10
         },
         {
-          "title": "Write reports/week01.md (baseline/metric/failure/next step)",
+          "title": "Write reports/week-01.md (baseline/metric/failure/next step)",
           "plannedMinutes": 15
         },
         {
@@ -1136,7 +1174,7 @@
       "resources": [],
       "doneWhen": [
         "Capstone brief lists scope and three skill gaps",
-        "reports/week01.md records baseline, metric, failure and next step",
+        "reports/week-01.md records baseline, metric, failure and next step",
         "Notebook and SQLite pipeline run from a fresh clone"
       ],
       "checkpoint": [
@@ -1155,7 +1193,7 @@
       "order": 2,
       "type": "software",
       "title": "Software: README, first test, 32-week calendar",
-      "details": "Finish the workspace README so a clean checkout reproduces the lab (production note: lockfile, seed, data-version snapshot). Add the first test (e.g. split disjointness or ingestion idempotency). Draft the 32-week calendar artifact from the roadmap map.",
+      "details": "Finish the workspace README so a clean checkout reproduces the lab (production note: lockfile, seed, data-version snapshot). Add the first test (e.g. split disjointness or ingestion idempotency). Draft the 32-week calendar artifact from the roadmap map. The first test is a regression test, not a demo: it must fail if split disjointness breaks (state how you verified that).",
       "plannedMinutes": 30,
       "subSteps": [
         {
@@ -1455,5 +1493,5 @@
       "prerequisites": []
     }
   ],
-  "plannedTaskTotal": 1305
+  "plannedTaskTotal": 1325
 }

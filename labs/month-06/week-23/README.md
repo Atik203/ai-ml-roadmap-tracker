@@ -4,7 +4,7 @@
 
 Notebook: `03-error-analysis.ipynb`
 
-| Step | Section in notebook |
+| Notebook § | Section in notebook |
 |---|---|
 | 1 | 1,000-example synthetic eval set; 200-row error worksheet with slice metadata schema (source/length/difficulty); starting taxonomy (retrieval/reasoning/label/format/ambiguous/shift) with seeded stand-in labels |
 | 2 | Per-slice metric functions; overall vs per-slice accuracy; worst slice (with minimum-n guard) and source x difficulty cross-tab |
@@ -27,3 +27,5 @@ Notebook: `03-error-analysis.ipynb`
 ## Estimated lab time
 
 ~5h of lab work this week per the task-card sub-step budget. Notebooks with TODO skeletons run longer if you implement every TODO yourself — budget accordingly.
+
+Step mapping (notebook § → roadmap lab task): §1 = Lab step 1, §2 = Lab step 2, §3 = Lab step 3, §4 = Lab step 4, §5 = Lab step 5, §6 = record (no lab task).

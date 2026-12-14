@@ -6,7 +6,7 @@ Notebook: `02-semantic-search.ipynb`
 
 | Step | Section in notebook |
 |---|---|
-| 1 | Synthetic corpus generator: 320 docs w/ metadata + 30 labelled queries (built-in code, seed 42) |
+| 1 | Synthetic corpus generator: 320 docs w/ metadata + 50 labelled queries (built-in code, seed 42) |
 | 2 | Two chunking strategies (fixed-word overlap vs sentence-grouped) with chunk counts (real functions) |
 | 3 | Lexical baseline: pure-Python BM25 + TF-IDF cosine labelled as lexical baseline |
 | 4 | Dense retrieval GUARDED: sentence-transformers importorskip pattern + TF-IDF-vector fallback (no implicit download) |

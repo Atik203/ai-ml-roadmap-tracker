@@ -59,6 +59,7 @@ class WorkflowState:
     sent: dict | None = None
     status: str = "pending"            # pending|running|awaiting_approval|...
     completed_nodes: list = field(default_factory=list)
+    memory_items: list = field(default_factory=list)  # long-term memory dicts: text/source/timestamp/expiry/quarantined
 
     @classmethod
     def initial(cls, run_id: str, task: str) -> "WorkflowState":
@@ -77,7 +78,8 @@ class WorkflowState:
                 "approval": self.approval,
                 "approval_decided_by": self.approval_decided_by,
                 "sent": copy.deepcopy(self.sent), "status": self.status,
-                "completed_nodes": list(self.completed_nodes)}
+                "completed_nodes": list(self.completed_nodes),
+                "memory_items": copy.deepcopy(self.memory_items)}
 
     @classmethod
     def from_dict(cls, data: dict) -> "WorkflowState":
@@ -87,7 +89,8 @@ class WorkflowState:
                    approval_decided_by=data.get("approval_decided_by"),
                    sent=copy.deepcopy(data.get("sent")),
                    status=data.get("status", "pending"),
-                   completed_nodes=list(data.get("completed_nodes", [])))
+                   completed_nodes=list(data.get("completed_nodes", [])),
+                   memory_items=copy.deepcopy(data.get("memory_items", [])))
 
     def clone(self) -> "WorkflowState":
         return WorkflowState.from_dict(self.to_dict())
@@ -232,6 +235,27 @@ class CheckpointStore:
 # Mock executors + approver (deterministic; no LLM, no network)
 # --------------------------------------------------------------------------
 
+
+def active_memory_items(state: "WorkflowState") -> list:
+    """Long-term memory minus quarantined/expired items (draft input filter).
+
+    Expiry is an ISO date string; items without expiry never expire.
+    Quarantining an item excludes it from draft input without deleting the
+    checkpoint that cited it.
+    """
+    from datetime import date
+
+    today = date.today().isoformat()
+    out = []
+    for m in state.memory_items or []:
+        if not isinstance(m, dict) or m.get("quarantined"):
+            continue
+        exp = str(m.get("expiry") or "")
+        if exp and exp < today:
+            continue
+        out.append(m)
+    return out
+
 @dataclass
 class MockExecutors:
     """research/draft/send stand-ins. `outbox` is the ONLY side effect."""
@@ -255,7 +279,10 @@ class MockExecutors:
 
     def draft(self, state: WorkflowState) -> str:
         self._maybe_fail("draft")
-        notes = "; ".join(state.research_notes)
+        # Memory tiers: only active (non-quarantined, unexpired) long-term
+        # items may enter draft input; quarantined items stay in state.
+        mem_texts = [str(m.get("text", "")) for m in active_memory_items(state) if m.get("text")]
+        notes = "; ".join(list(state.research_notes) + mem_texts)
         return (f"Subject: Update on your request\n\n"
                 f"Hello,\nHere is the update you asked for: {notes}\n"
                 f"Thanks for your patience.")

@@ -21,6 +21,9 @@ export default function ExportProgress() {
         progress: safeParse("roadmap-progress-v1"),
         notes: safeParse("roadmap-notes-v1"),
         settings: safeParse("roadmap-settings-v1"),
+      reviews: safeParse("roadmap-dsa-review-v1"),
+      reviewMeta: safeParse("roadmap-dsa-review-meta-v1"),
+      ieltsScores: safeParse("roadmap-ielts-scores-v1"),
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], {
         type: "application/json",

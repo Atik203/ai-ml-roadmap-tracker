@@ -58,10 +58,30 @@ export function useSettings() {
         if (!userId) return;
         const { data: row } = await supabase
           .from("user_settings")
-          .select("start_date,schedule")
+          .select("start_date,schedule,updated_at")
           .eq("user_id", userId)
           .maybeSingle();
-        if (row) {
+        const localSettings = loadLocal();
+        let localTs: string | null = null;
+        try {
+          localTs = (JSON.parse(localStorage.getItem("roadmap-settings-meta-v1") ?? "{}") as { updatedAt?: string }).updatedAt ?? null;
+        } catch {
+          localTs = null;
+        }
+        const remoteTs = (row as { updated_at?: string } | null)?.updated_at ?? null;
+        const pushLocal = () => {
+          void supabase.from("user_settings").upsert(
+            {
+              id: userId,
+              user_id: userId,
+              start_date: localSettings.startDate ? `${localSettings.startDate}T00:00:00.000Z` : null,
+              schedule: { weeklyHours: localSettings.weeklyHours, ieltsTarget: localSettings.ieltsTarget },
+              updated_at: localTs ?? new Date().toISOString(),
+            },
+            { onConflict: "user_id" },
+          );
+        };
+        if (row && !(localTs && remoteTs && localTs > remoteTs)) {
           const sched = row.schedule as { weeklyHours?: number; ieltsTarget?: number } | null;
           const next: RoadmapSettings = {
             startDate: row.start_date ? String(row.start_date).slice(0, 10) : null,
@@ -69,7 +89,17 @@ export function useSettings() {
             ieltsTarget: sched?.ieltsTarget ?? null,
           };
           localStorage.setItem(KEY, JSON.stringify(next));
+          if (remoteTs) {
+            try {
+              localStorage.setItem("roadmap-settings-meta-v1", JSON.stringify({ updatedAt: remoteTs }));
+            } catch {
+              /* ignore */
+            }
+          }
           setSettings(next);
+        } else if (localTs) {
+          // Local settings are newer (or no remote row yet): push, don't overwrite.
+          pushLocal();
         }
       };
       void sync();
@@ -85,6 +115,11 @@ export function useSettings() {
   const save = useCallback((next: RoadmapSettings) => {
     setSettings(next);
     localStorage.setItem(KEY, JSON.stringify(next));
+    try {
+      localStorage.setItem("roadmap-settings-meta-v1", JSON.stringify({ updatedAt: new Date().toISOString() }));
+    } catch {
+      /* ignore */
+    }
     window.dispatchEvent(new Event(SETTINGS_EVENT));
     const userId = userIdRef.current;
     if (isSupabaseConfigured && userId) {

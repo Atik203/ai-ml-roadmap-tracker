@@ -26,3 +26,5 @@ Notebook: `03-cnn-transfer.ipynb`
 ## Estimated lab time
 
 ~5h of lab work this week per the task-card sub-step budget. Notebooks with TODO skeletons run longer if you implement every TODO yourself — budget accordingly.
+
+**Step-number mapping:** notebook Steps 1-3 split task-card lab step 1 into data (1), CNN (2), training loop (3); task-card lab steps 2 (SGD vs Adam) and 3 (regularizers) are the ablation runs in notebook Step 4; notebook Step 5 = task-card lab step 4 (transfer), Step 6 = task-card lab step 5 (diagnosis).

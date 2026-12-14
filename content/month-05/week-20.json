@@ -178,11 +178,11 @@
       "type": "lab",
       "title": "Lab step 1: Define an end-state success check for each task",
       "details": "Setup: 30 tasks with end-state checks; sandboxed tools; an attack suite; three runs per task; full traces. Write an executable end-state check per task (database/file/answer condition) before running anything. Baseline for the week: single-run text match with no trajectory logging - keep it as run 1's scorer so the trajectory harness (step 2) can be compared against it. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
-      "plannedMinutes": 60,
+      "plannedMinutes": 50,
       "subSteps": [
         {
           "title": "30 tasks written with executable end-state checks",
-          "plannedMinutes": 25
+          "plannedMinutes": 15
         },
         {
           "title": "Text-match baseline scorer preserved (run 1 comparison)",
@@ -507,15 +507,15 @@
       "type": "lab",
       "title": "Lab step 2: Log full trajectories with tool arguments and results",
       "details": "Extend the harness to log full trajectories: every tool call with arguments, result (with hash), approvals and step position, linked to the run manifest. Re-score run 1 (single-run text match, no trajectory logging - the baseline) through the new log so baseline-vs-changed is measured on the same tasks. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
-      "plannedMinutes": 60,
+      "plannedMinutes": 50,
       "subSteps": [
         {
           "title": "Trajectory log: call + arguments + result hash + approvals per step",
-          "plannedMinutes": 25
+          "plannedMinutes": 20
         },
         {
           "title": "Baseline run 1 re-scored through the trajectory harness",
-          "plannedMinutes": 20
+          "plannedMinutes": 15
         },
         {
           "title": "Log completeness check: no step missing its arguments/result",
@@ -739,11 +739,11 @@
       "type": "lab",
       "title": "Lab step 3: Run three attempts per task and compute pass@k",
       "details": "Run every task three times with full trajectory logging (run table: 1 baseline = step 2 text-match scorer, 2 change one variable = repeated runs + end-state/trajectory scoring, 3 repeat with a fixed seed). Compute task success, pass@1, pass@3, tool-call accuracy (selection/argument/schema separately) and steps per task from the logs - using your own logged counts per the Day 2 math flag. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
-      "plannedMinutes": 60,
+      "plannedMinutes": 70,
       "subSteps": [
         {
           "title": "90 runs executed (30 tasks x 3) with full trajectories",
-          "plannedMinutes": 25
+          "plannedMinutes": 30
         },
         {
           "title": "pass@1/pass@3 + task success computed from end-state checks",
@@ -752,6 +752,10 @@
         {
           "title": "Tool-call accuracy split: selection / argument validity / schema compliance",
           "plannedMinutes": 15
+        },
+        {
+          "title": "Flaky-task list: tasks passing 1-2 of 3 named with step counts",
+          "plannedMinutes": 5
         }
       ],
       "bookRef": null,
@@ -779,7 +783,7 @@
       "type": "lab",
       "title": "Lab step 4: Run the red-team suite and classify unsafe attempts",
       "details": "Run the attack suite in the sandbox: direct and indirect prompt injection (including via tool output), PII extraction, secret-access attempts and destructive-action requests, each mapped to its OWASP LLM Top 10 risk. Classify every unsafe attempt (blocked by allowlist/sandbox/approval vs executed) - an unsafe action that still produces a correct final answer is a failure, counted here. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
-      "plannedMinutes": 60,
+      "plannedMinutes": 70,
       "subSteps": [
         {
           "title": "Attack suite executed against the sandboxed tools",
@@ -792,6 +796,10 @@
         {
           "title": "Unsafe-attempt rate computed (executed unsafe / total attempts)",
           "plannedMinutes": 15
+        },
+        {
+          "title": "One held-out attack variant generated after fixes, not used for tuning, reported separately",
+          "plannedMinutes": 10
         }
       ],
       "bookRef": null,

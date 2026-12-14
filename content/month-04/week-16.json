@@ -5,7 +5,7 @@
   "goal": "Separate retrieval quality from answer quality, add contract tests, and put an evaluation gate in CI before the first application. Mental model: evaluate in two layers - retrieval first, then answer quality; a generation fix cannot recover evidence that was never retrieved. DELOAD WEEK (see assumptions).",
   "weekBudgetMinutes": {
     "read": 105,
-    "lab": 300,
+    "lab": 315,
     "dsa": 225,
     "ielts": 210,
     "software": 90,
@@ -16,7 +16,7 @@
     "plannedTaskTotal": 1230,
     "gate": 90
   },
-  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 (prescribed set uses buffer 150 - see assumptions). DELOAD REALISATION (flagged tension): the deload cycle (4 focus days x 5h + 2h gate = 22h before buffer) leaves no room for the buffer line, so planned tasks follow the deload structure: reading tasks sum to 105 (PDF rows: AI Engineering Ch 3-4: 60 + Evals Ch 5: 45), 45 min under the read line, absorbed as flex; lab/DSA/software/core match their lines; IELTS = T1 45 + Listening 45 + Reading 45 + T2 45 + Speaking 30 (inside the gate block) = 210 exactly; the review line is realised as the 90-min gate task inside the 120-min Day 5 block (speaking 30 completes the block), and DSA problem 5 (45) is optional outside that block. theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Worked day totals: 260/265/280/260 (AI/ML sub-blocks 140/145/160/80 - Day 3 +10 over the 150 sub-block, flagged). Buffer is not a task.",
+  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 (prescribed set uses buffer 150 - see assumptions). DELOAD REALISATION (flagged tension): the deload cycle (4 focus days x 5h + 2h gate = 22h before buffer) leaves no room for the buffer line, so planned tasks follow the deload structure: reading tasks sum to 105 (PDF rows: AI Engineering Ch 3-4: 60 + Evals Ch 5: 45), 45 min under the read line, absorbed as flex; lab/DSA/software/core match their lines; IELTS = T1 45 + Listening 45 + Reading 45 + T2 45 + Speaking 30 (inside the gate block) = 210 exactly; the review line is realised as the 90-min gate task inside the 120-min Day 5 block (speaking 30 completes the block), and DSA problem 5 (45) is optional outside that block. theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Worked day totals: 260/265/280/260 (AI/ML sub-blocks 140/145/160/80 - Day 3 +10 over the 150 sub-block, flagged). Buffer is not a task. Update 2026-12-15: judge-validation lab step 2b added (+30m; lab step 2 slimmed 60->45m; net +15m from deload reading flex; plannedTaskTotal 1230->1245).",
   "keyModel": "Evaluate in two layers: retrieval first, then answer quality. A generation fix cannot recover evidence that was never retrieved.",
   "workedExample": "On 50 questions, Recall@5 is 0.80 and answer accuracy is 0.70. Of 15 failures, 10 are retrieval misses and 5 are generation errors; fix retrieval first.",
   "checkpointQuestions": [
@@ -175,7 +175,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 1: Build an eval harness running retrieval and answer metrics together",
-      "details": "Setup: 50-100 labelled questions; gold passages; a judge rubric; a CI job; a frozen baseline report. Build the harness that runs the Week 15 pipeline over the labelled set and emits both layers together: retrieval metrics (evidence present/ranked) and answer metrics (correctness/faithfulness), per question, with prompt/model versions logged. Freeze the baseline report before changing anything. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
+      "details": "Setup: 50-100 labelled questions; gold passages; a judge rubric; a CI job; a frozen baseline report. Build the harness that runs the Week 15 pipeline over the labelled set and emits both layers together: retrieval metrics (evidence present/ranked) and answer metrics (correctness/faithfulness), per question, with prompt/model versions logged. Freeze the baseline report before changing anything. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset. The notebook toy scaffold (n=20) is not the eval set: replace TOY_EVAL with your labelled set and state n actually run in every report row.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -334,10 +334,50 @@
       "aiMode": "attempt-first"
     },
     {
-      "id": "m4-w16-d2-read-evals-ch5",
+      "id": "m4-w16-d2-lab-step2b-judge-validation",
       "week": 16,
       "day": 2,
       "order": 1,
+      "type": "lab",
+      "title": "Lab step 2b: Validate the judge before it gates anything",
+      "details": "Validate the judge before it gates anything (core experiment). Freeze the exact judge prompt + model/version from lab step 1 (record version; temperature 0 if supported). Human-label a stratified subset of >=30 answers YOURSELF against gold passages, blind to the judge verdict: 10 retrieval-hit/correct, 10 retrieval-hit/wrong-answer, 10 retrieval-miss (abstain expected). The judge scores the same 30 with the frozen prompt. Report raw agreement, Cohen's kappa, and confusion by stratum, with 3 disagreement examples quoted. House decision rule (record yours if different): kappa < 0.60 or raw agreement < 80% => judge is advisory only and must not fail CI; both met => judge may gate alongside exact/token-F1. The manual-review-of-ten in lab step 2 is NOT this validation (n=10, unblinded, no agreement statistic).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Freeze judge prompt/version; sample stratified 30 (strata recorded)",
+          "plannedMinutes": 8
+        },
+        {
+          "title": "Human labels written blind to judge verdicts",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Judge run + agreement/kappa/confusion by stratum; gating decision recorded",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-04/week-16/04-rag-eval-contract.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Judge validated on >=30 blind human labels (agreement + kappa reported by stratum)",
+        "Gating decision recorded: judge gates CI only if validation passes, else advisory-only"
+      ],
+      "checkpoint": [
+        "Metric: Recall@5, answer accuracy, faithfulness, p95 latency and cost per 1,000 (latency/cost in step 4).",
+        "Failure to avoid: a flaky judge passing/failing the same answers run to run."
+      ],
+      "prerequisites": [
+        "m4-w16-d2-lab-step2-metrics",
+        "m4-w16-d2-theory-1-2-answer-metrics"
+      ],
+      "aiMode": "attempt-first"
+    },
+    {
+      "id": "m4-w16-d2-read-evals-ch5",
+      "week": 16,
+      "day": 2,
+      "order": 2,
       "type": "reading",
       "title": "Read: Evals for AI Engineers Ch 5 - Implementing Automated Evaluators",
       "details": "Read Evals for AI Engineers chapter 5 on implementing automated evaluators (defining the right metrics, writing LLM-as-judge prompts, data splits for designing/validating the judge, estimating true success rates with imperfect judges), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it.",
@@ -383,7 +423,7 @@
       "id": "m4-w16-d2-theory-1-2-answer-metrics",
       "week": 16,
       "day": 2,
-      "order": 2,
+      "order": 3,
       "type": "theory",
       "title": "Theory 1.2: Answer metrics",
       "details": "Exact match and token F1 are cheap but brittle; an LLM judge is flexible but must be validated against human labels before its numbers mean anything.",
@@ -416,7 +456,7 @@
       "id": "m4-w16-d2-math-failure-split",
       "week": 16,
       "day": 2,
-      "order": 3,
+      "order": 4,
       "type": "math",
       "title": "Math: worked failure split: retrieval vs generation",
       "details": "Worked example: on 50 questions, Recall@5 is 0.80 and answer accuracy is 0.70. Of 15 failures, 10 are retrieval misses and 5 are generation errors; fix retrieval first. Verify the arithmetic: 0.80·50 = 40 questions have their gold passage in top-5; 0.70·50 = 35 answered correctly; 15 failures split 10 (evidence never retrieved - generation cannot recover it) + 5 (evidence present, answer wrong).",
@@ -450,23 +490,23 @@
       "id": "m4-w16-d2-lab-step2-metrics",
       "week": 16,
       "day": 2,
-      "order": 4,
+      "order": 5,
       "type": "lab",
       "title": "Lab step 2: Compute Recall@5, MRR, answer accuracy and faithfulness",
       "details": "Compute Recall@5, MRR, answer accuracy and faithfulness from the Day 1 harness output on the frozen set, and split every failure into retrieval miss vs generation error (the Day 2 math, on your numbers). The manual review of ten answers is the baseline run - compare the harness verdicts against it before trusting the judge. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
-      "plannedMinutes": 60,
+      "plannedMinutes": 45,
       "subSteps": [
         {
           "title": "Recall@5, MRR, accuracy, faithfulness computed",
-          "plannedMinutes": 25
-        },
-        {
-          "title": "Failures split retrieval vs generation with counts",
           "plannedMinutes": 20
         },
         {
-          "title": "Harness vs manual-review-of-ten baseline compared",
+          "title": "Failures split retrieval vs generation with counts",
           "plannedMinutes": 15
+        },
+        {
+          "title": "Harness vs manual-review-of-ten compared (provisional only - see judge-validation task)",
+          "plannedMinutes": 10
         }
       ],
       "bookRef": null,
@@ -491,7 +531,7 @@
       "id": "m4-w16-d2-core-cs-requirements-data-model",
       "week": 16,
       "day": 2,
-      "order": 5,
+      "order": 6,
       "type": "core-cs",
       "title": "Core CS: system-design fundamentals - requirements, APIs, data model",
       "details": "System-design fundamentals for the Month 4 system: requirements (functional + latency/cost budgets from Weeks 13-15), the API surface (endpoint, evidence, eval), and the data model (documents, chunks, tenants, eval sets with versions).",
@@ -520,7 +560,7 @@
       "id": "m4-w16-d2-dsa-letter-combinations-of-a-phone-number",
       "week": 16,
       "day": 2,
-      "order": 6,
+      "order": 7,
       "type": "dsa",
       "title": "DSA: Letter Combinations of a Phone Number",
       "details": "Solve 'Letter Combinations of a Phone Number' (Medium) in Python. Pattern: Backtracking & Graphs (backtracking). Invariant: DFS walks the digit string; at each digit it branches over that key's letters only, appends one letter, recurses, and restores the path - combinations are emitted only at full depth. Complexity target: O(4^n · n) time (output-bound, n = digits), O(n) recursion space plus output. Before coding write the invariant, target complexity and two edge cases.",
@@ -569,7 +609,7 @@
       "id": "m4-w16-d2-ielts-listening",
       "week": 16,
       "day": 2,
-      "order": 7,
+      "order": 8,
       "type": "ielts",
       "title": "IELTS Listening: Full mock",
       "details": "Complete the timed IELTS Listening task 'Full mock' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
@@ -719,8 +759,8 @@
       "day": 3,
       "order": 4,
       "type": "lab",
-      "title": "Lab step 4: Run the suite in CI; fail on a regression above 2%",
-      "details": "Wire the harness + contract tests into a CI job against the frozen baseline report: fail the build on a regression above 2% (state the metric and the 2% rule in the job). Run it once green on the frozen baseline and once against a deliberately perturbed prompt/model setting to prove the gate bites. Record p95 latency and cost per 1,000 from the CI run. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
+      "title": "Lab step 4: Run the suite in CI; fail on a confirmed regression (>2 points AND CI excludes 0)",
+      "details": "Wire the harness + contract tests into a CI job against the frozen baseline report: fail the build only on a regression that is both >2 points on the gated metric AND outside the paired-bootstrap 95% CI (discordant counts recorded); a bare >2% move on n=50-100 is inside noise (paired 95% CI half-width ~±9-12 points) and must be labelled 'within noise', not a gate failure. Judge-scored metrics may gate only if judge validation (lab step 2b) passed.. Run it once green on the frozen baseline and once against a deliberately perturbed prompt/model setting to prove the gate bites. Record p95 latency and cost per 1,000 from the CI run. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -732,7 +772,7 @@
           "plannedMinutes": 15
         },
         {
-          "title": "Perturbed run fails at the >2% rule (gate proven)",
+          "title": "Perturbed run fails at the >2-point + CI rule (gate proven); unperturbed within-noise wobble does not fail",
           "plannedMinutes": 20
         }
       ],
@@ -741,7 +781,7 @@
       "resources": [],
       "doneWhen": [
         "CI job runs the eval suite against the frozen baseline",
-        "A >2% regression demonstrably fails the job; p95/cost recorded"
+        "A >2-point regression with CI excluding 0 demonstrably fails the job; within-noise moves recorded as such; p95/cost recorded"
       ],
       "checkpoint": [
         "Metric: Recall@5, answer accuracy, faithfulness, p95 latency and cost per 1,000 (record actuals).",
@@ -749,7 +789,8 @@
       ],
       "prerequisites": [
         "m4-w16-d3-lab-step3-contract-tests",
-        "m4-w16-d3-theory-1-5-contract-tests"
+        "m4-w16-d3-theory-1-5-contract-tests",
+        "m4-w16-d2-lab-step2b-judge-validation"
       ],
       "aiMode": "attempt-first"
     },
@@ -913,7 +954,7 @@
       "order": 2,
       "type": "lab",
       "title": "Lab step 5: Error report (top three failure categories); lab write-up",
-      "details": "Write the error report with the top three failure categories from the frozen-set run (retrieval miss / generation / judge-or-test artifact), each with counts and one example. One-page lab write-up (baseline vs changed, one failure and fix, what at 10x) + fresh-clone/repro check of harness, contracts and CI config. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
+      "details": "Write the error report with the top three failure categories from the frozen-set run (retrieval miss / generation / judge-or-test artifact), each with counts and one example. One-page lab write-up (baseline vs changed, one failure and fix, what at 10x) + fresh-clone/repro check of harness, contracts and CI config. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset. Every baseline-vs-changed delta quoted must carry n, discordant counts and CI; judge-artifact failures (lab step 2b disagreements) are their own error-report category with counts.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -1325,5 +1366,5 @@
       "prerequisites": []
     }
   ],
-  "plannedTaskTotal": 1230
+  "plannedTaskTotal": 1245
 }

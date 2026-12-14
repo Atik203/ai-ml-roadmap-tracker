@@ -310,6 +310,18 @@ class ToolRegistry:
     def public_schemas(self) -> list[dict]:
         return [self._specs[n].public_schema() for n in self.tool_names()]
 
+    # -- MCP-shaped boundary (in-process stub, no server) ---------------------
+    # MCP tools/list advertises the same name/description/JSON-schema contract
+    # this registry already exposes; tools/call goes through execute(), so the
+    # allowlist/sandbox/schema checks cannot be bypassed by the transport.
+    def mcp_tools_list(self) -> dict:
+        return {"tools": [{"name": s["name"], "description": s["description"],
+                           "inputSchema": s["parameters"]}
+                          for s in self.public_schemas()]}
+
+    def mcp_tools_call(self, name: str, args: Any) -> dict:
+        return self.execute(name, args)
+
     def is_allowed(self, name: str) -> bool:
         return name in self._specs and (self.allowlist is None or name in self.allowlist)
 
@@ -629,3 +641,42 @@ def build_demo_tasks() -> list[dict]:
     # t20b-style argument failure is exercised separately in the notebook
     # (bad calculator expression); 20 tasks above keep the roadmap count.
     return tasks
+
+
+def register_search_fn(registry: "ToolRegistry", search_fn) -> None:
+    """Register a capstone retriever `search_fn(query, top_k) -> list[dict]` as the `search` tool.
+
+    Reuses the default search ToolSpec (description + schema) so the policy
+    surface is unchanged; replaces the fixture handler. Result dicts are
+    mapped tolerantly: doc_id (or id) -> doc_id, title, text/snippet/content
+    truncated to 180 chars, score passthrough (default 0).
+    """
+    existing = registry._specs.get("search")
+    description = existing.description if existing else (
+        "Search the in-memory document index. Returns the best-matching "
+        "document titles and snippets for a keyword query.")
+    schema = existing.schema if existing else {
+        "type": "object", "required": ["query"], "additionalProperties": False,
+        "properties": {
+            "query": {"type": "string", "minLength": 1, "maxLength": 200},
+            "top_k": {"type": "integer", "minimum": 1, "maximum": 5}}}
+
+    def _handler(args: dict) -> dict:
+        query = args["query"]
+        top_k = int(args.get("top_k", 3))
+        raw = search_fn(query, top_k) or []
+        results = []
+        for r in list(raw)[:top_k]:
+            if isinstance(r, dict):
+                doc_id = str(r.get("doc_id") or r.get("id") or "?")
+                title = str(r.get("title") or r.get("doc_id") or "?")
+                text = str(r.get("text") or r.get("snippet") or r.get("content") or "")
+                score = r.get("score", 0)
+            else:
+                doc_id, title, text, score = "?", str(r)[:80], str(r), 0
+            results.append({"doc_id": doc_id, "title": title,
+                            "snippet": text[:180], "score": score})
+        return {"query": query, "results": results}
+
+    registry.register(ToolSpec(name="search", description=description,
+                               schema=schema, handler=_handler))

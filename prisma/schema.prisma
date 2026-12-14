@@ -68,6 +68,7 @@ model DailyLog {
   @@map("daily_logs")
 }
 
+// NOTE: problem_slug stores the roadmap taskId by design (see lib/progress.ts review sync) — not a LeetCode slug.
 model DsaAttempt {
   id         String   @id @default(dbgenerated("gen_random_uuid()::text"))
   userId     String   @db.Uuid @map("user_id")

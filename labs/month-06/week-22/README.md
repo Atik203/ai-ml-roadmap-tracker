@@ -4,7 +4,7 @@
 
 Notebook: `02-paired-tests-ab.ipynb`
 
-| Step | Section in notebook |
+| Notebook § | Section in notebook |
 |---|---|
 | 1 | Two model outputs on the same 1,000 examples with correlated correctness (shared per-example component, seeded) |
 | 2 | Paired bootstrap 95% CI for the accuracy delta (B-A) + Cohen's h effect size |
@@ -29,3 +29,5 @@ Notebook: `02-paired-tests-ab.ipynb`
 ## Estimated lab time
 
 ~5h of lab work this week per the task-card sub-step budget. Notebooks with TODO skeletons run longer if you implement every TODO yourself — budget accordingly.
+
+Step mapping (notebook § → roadmap lab task): §1 = data gen (no lab task), §2 = Lab step 1, §3 = Lab step 2, §4 = Lab step 3, §5 = Lab step 4, §6 = peeking (in Lab step 5), §7 = Lab step 5.

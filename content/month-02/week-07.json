@@ -203,7 +203,7 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 1: Train a small CNN; plot train versus validation loss every epoch",
-      "details": "Train a small CNN and plot train versus validation loss every epoch. Setup: CIFAR-10 or a small custom image set; 70/15/15; seed 42; one GPU if available; fixed augmentation policy recorded in the config. Record the baseline choice (three-layer CNN or logistic regression on pixels - the week baseline) before training. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
+      "details": "Train a small CNN and plot train versus validation loss every epoch. Setup: CIFAR-10 or a small custom image set; 70/15/15; seed 42; one GPU if available; fixed augmentation policy recorded in the config. Record the baseline choice (three-layer CNN or logistic regression on pixels - the week baseline) before training. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset. Notebook runtime data is synthetic images generated in-notebook (offline stand-in); CIFAR-10 swap-in is the marked TODO - metrics on either source are valid if the source is recorded.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -479,7 +479,7 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 2: Compare SGD with momentum against Adam at matched epochs",
-      "details": "Compare SGD with momentum against Adam at matched epochs (same data order/seed, LR from theory 1.1 sweep logic, batch-size/LR pairing from theory 1.2). BatchNorm/dropout must be in the same mode during evaluation (theory 1.4). Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
+      "details": "Compare SGD with momentum against Adam at matched epochs (same data order/seed, LR from theory 1.1 sweep logic, batch-size/LR pairing from theory 1.2). BatchNorm/dropout must be in the same mode during evaluation (theory 1.4). Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset. Add the eval-mode guard as a test: evaluate() under model.eval()/no_grad must return identical metrics on a repeated call (BatchNorm/dropout leak check) - theory 1.4's named failure, caught by test not by eye.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -491,7 +491,7 @@
           "plannedMinutes": 20
         },
         {
-          "title": "Compare val accuracy/curves; record eval-mode settings",
+          "title": "Compare val accuracy/curves; record eval-mode settings; eval-mode assert test",
           "plannedMinutes": 20
         }
       ],
@@ -1030,7 +1030,7 @@
       "order": 1,
       "type": "lab",
       "title": "Lab step 5: Diagnosis - overfit, underfit, or data problem; lab write-up",
-      "details": "Write the diagnosis from all curves/runs: overfit, underfit, or data problem (evidence: train/val curves, generalization gap, per-step regularizer effects). Complete the one-page write-up (question/setup; baseline versus changed metric; one failure and fix; what at 10x), repeat the chosen configuration with a fixed seed, and run the fresh-clone/repro check. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
+      "details": "Write the diagnosis from all curves/runs: overfit, underfit, or data problem (evidence: train/val curves, generalization gap, per-step regularizer effects). Complete the one-page write-up (question/setup; baseline versus changed metric; one failure and fix; what at 10x), repeat the chosen configuration with a fixed seed, and run the fresh-clone/repro check. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset. State the generalization gap (train loss - val loss) at the chosen epoch for the winning run; a diagnosis without the gap number is incomplete.",
       "plannedMinutes": 60,
       "subSteps": [
         {

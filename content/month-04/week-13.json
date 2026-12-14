@@ -171,7 +171,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 1: Build a 30-50 example eval set with a clear pass condition",
-      "details": "Setup: 30-50 task examples with expected outputs; two models; one JSON schema; temperature 0; API keys in environment variables. Build the eval set first: each example carries an input, the expected output (or its checkable parts) and a clear pass condition you can score without reading the model output charitably. Pin temperature 0 and keep keys in environment variables only. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
+      "details": "Setup: 30-50 task examples with expected outputs; two models; one JSON schema; temperature 0; API keys in environment variables. Build the eval set first: each example carries an input, the expected output (or its checkable parts) and a clear pass condition you can score without reading the model output charitably. Pin temperature 0 and keep keys in environment variables only. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset. Record n in the frozen file header. Power note: at n=36 a single accuracy near 0.80 carries a Wilson 95% CI of roughly +/-13 points, and a paired model difference is carried only by discordant items (where exactly one model is right) - a 2-point gap on 36 items is well inside noise. State this in the report; never promote a winner on a within-noise gap.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -460,7 +460,7 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 2: Compare two models and two prompt templates on the same set",
-      "details": "Run the 2x2 grid (two models x two prompt templates) on the frozen step 1 eval set at temperature 0. The baseline run (one default prompt with the default model) is run 1 of the run table; each other cell changes one variable. Score every cell with the step 1 pass conditions - no charitable reading. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
+      "details": "Run the 2x2 grid (two models x two prompt templates) on the frozen step 1 eval set at temperature 0. The baseline run (one default prompt with the default model) is run 1 of the run table; each other cell changes one variable. Score every cell with the step 1 pass conditions - no charitable reading. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset. Notebook providers are deterministic mocks with simulated latency/tokens: mock accuracy shows harness mechanics, mock p95/cost are NOT evidence. A real-provider run (same interface, pinned model id, temperature 0, key env-only) is optional stretch - if run, record provider/model/version per cell.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -481,7 +481,8 @@
       "resources": [],
       "doneWhen": [
         "2x2 comparison recorded on the same frozen set",
-        "Baseline (default/default) accuracy recorded separately"
+        "Baseline (default/default) accuracy recorded separately",
+        "Paired-bootstrap 95% CI + discordant-item count (b = baseline-only correct, c = challenger-only correct) recorded for winning-vs-baseline cell; winner named only if the CI excludes 0, otherwise labelled 'within noise on n=36'"
       ],
       "checkpoint": [
         "Metric: task accuracy on the frozen set (valid-output rate and cost follow in steps 3-4).",
@@ -893,7 +894,7 @@
       "plannedMinutes": 60,
       "subSteps": [
         {
-          "title": "Timed runs of the winning configuration; p50/p95 computed",
+          "title": "Timed runs of the winning configuration; p50/p95 computed (mock-simulated in notebook - label as such)",
           "plannedMinutes": 25
         },
         {
@@ -1059,14 +1060,18 @@
       "subSteps": [
         {
           "title": "Failure taxonomy with counts from all logged runs",
-          "plannedMinutes": 20
+          "plannedMinutes": 15
         },
         {
-          "title": "One-page write-up: question/setup; baseline vs changed; one failure and fix; what at 10x",
-          "plannedMinutes": 25
+          "title": "Paired-bootstrap 95% CI + discordant counts for the headline delta (reuse W3 lite-stats); state n and detectable gap",
+          "plannedMinutes": 10
         },
         {
           "title": "Fresh-clone/repro check: notebook re-runs from a clean checkout",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Fresh-clone/repro check",
           "plannedMinutes": 15
         }
       ],

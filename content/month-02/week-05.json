@@ -921,7 +921,7 @@
       "order": 2,
       "type": "lab",
       "title": "Lab step 4: Train one linear layer with autograd; compare against the closed form",
-      "details": "Train one linear layer with autograd (forward -> loss -> backward -> optimizer step -> zero_grad at every step) and compare against the closed-form solution on the same split/data. State the loss-decrease check aloud before running. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
+      "details": "Train one linear layer with autograd (forward -> loss -> backward -> optimizer step -> zero_grad at every step) and compare against the closed-form solution on the same split/data. State the loss-decrease check aloud before running. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset. Encode the loss-decrease check as a test function (assert final loss < epoch-0 loss on a fixed seed) in a tests/ file beside the notebook - this file becomes the Week 8 suite's first member.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -933,7 +933,7 @@
           "plannedMinutes": 20
         },
         {
-          "title": "Compare predictions/loss; record max abs error",
+          "title": "Compare predictions/loss; record max abs error; add loss-decrease assert test",
           "plannedMinutes": 15
         }
       ],
@@ -1088,7 +1088,7 @@
       "order": 1,
       "type": "lab",
       "title": "Lab step 5: Profile data loading versus compute; remove the larger cost; lab write-up",
-      "details": "Profile data loading versus compute (time one epoch with num_workers 0 versus 4 where applicable); remove the larger cost. Write the one-page lab write-up. Record the run table (baseline / changed metric / fixed-seed repeat) and run the fresh-clone/repro check. Capstone rule: land this week's artifact in your capstone repo (corpus + primary metric frozen in Week 1) — each month's lab must feed the Tier 1 spine, not a throwaway dataset. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
+      "details": "Profile data loading versus compute (time one epoch with num_workers 0 versus 4 where applicable); remove the larger cost. Write the one-page lab write-up. Record the run table (baseline / changed metric / fixed-seed repeat) and run the fresh-clone/repro check. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {

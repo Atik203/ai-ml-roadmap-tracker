@@ -84,8 +84,7 @@
     "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Fluent Python Ch.1 indexed from the local Books/Ref copy (2026-12-14); all 78 bookRefs now page-filled.",
     "Two-weeks-earlier re-solve substitution (flagged): the literal Week 20 Day 5 problem (House Robber) was an optional gate-day task, so the Day 6 re-solve uses the last required Week 20 problem (Min Cost Climbing Stairs, Day 4) - same treatment as Months 4-5.",
     "IELTS Listening is assigned 'Full test' by the practice sheet (p.60) in every Month 6 week; a full listening test does not fit the 45-min slot whole, so the timed sections run inside the slot (30 min timed + 15 review, as in Months 4-5 deload practice) and the remainder is flexible follow-up - flagged partial in coverage-checklist.md.",
-    "DSA pattern/invariant/complexity are derived per problem (practice sheet p.59 states only the generic instruction: state the invariant before coding, derive complexity from the optimal solution; week pattern only).",
-    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Fluent Python Ch.1 indexed from the local Books/Ref copy (2026-12-14); all 78 bookRefs now page-filled."
+    "DSA pattern/invariant/complexity are derived per problem (practice sheet p.59 states only the generic instruction: state the invariant before coding, derive complexity from the optimal solution; week pattern only)."
   ],
   "tasks": [
     {
@@ -262,7 +261,7 @@
       "order": 5,
       "type": "software",
       "title": "Software: reproducible experiment runner config (pre-registration)",
-      "details": "Build the reproducible experiment runner's config file: model/output identifiers, seed, alpha, primary metric, stopping rule and slice definitions - written and versioned before any result is inspected, so the analysis cannot quietly move its goalposts.",
+      "details": "Build the reproducible experiment runner's config file: model/output identifiers, seed, alpha, primary metric, stopping rule and slice definitions - written and versioned before any result is inspected, so the analysis cannot quietly move its goalposts. Slice definitions must name the fairness-relevant slices the data legitimately contains (source/locale/dialect, input-length band, difficulty, any protected-class proxy actually present) with n per slice; a slice below the minimum-n guard is reported as unmeasured, never as passing. Online-design fields (fill before launch): `randomization_unit` (user/session/request), `primary_metric`, `secondary_metrics`, `guardrail_metrics` (latency, error rate, unsafe-action rate — any breach pauses the experiment), `ramp` (1%→10%→50%), `holdout_exposure`, `analysis_population` (intention-to-treat, as-randomized), `srm_check` (observed vs expected split, chi-square, first read), `novelty/carryover` note (washout or switchback if users cross variants).",
       "plannedMinutes": 30,
       "subSteps": [
         {
@@ -658,7 +657,7 @@
       "order": 1,
       "type": "theory",
       "title": "Theory 1.5: Power",
-      "details": "Power depends on effect size, variance and sample size. 80% power means: if the true effect were the studied size, 80% of identical experiments would detect it at alpha - so a null result from a low-power test is weak evidence, not proof of no effect. Compute power/sample size before the experiment, not after a null result.",
+      "details": "Power depends on effect size, variance and sample size. 80% power means: if the true effect were the studied size, 80% of identical experiments would detect it at alpha - so a null result from a low-power test is weak evidence, not proof of no effect. Compute power/sample size before the experiment, not after a null result. Offline power is not an online guarantee: randomization unit, within-user correlation and sequential looks change effective n. State your peeking rule (fixed horizon, alpha-spending boundaries, or always-valid sequential test) — 'check daily, stop at p<0.05' is not a rule.",
       "plannedMinutes": 20,
       "subSteps": [
         {
@@ -724,7 +723,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 3: Calculate the sample size needed for the observed effect",
-      "details": "Using the observed delta and the paired-difference variance from lab steps 1-2, calculate the sample size needed to detect that effect at alpha 0.05 with 80% power (state the formula/assumptions used). Then state honestly what the current 1,000 examples can and cannot support: if the required n exceeds 1,000, the non-significant interpretation is 'underpowered', not 'no effect'. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
+      "details": "Using the observed delta and the paired-difference variance from lab steps 1-2, calculate the sample size needed to detect that effect at alpha 0.05 with 80% power (state the formula/assumptions used). Then state honestly what the current 1,000 examples can and cannot support: if the required n exceeds 1,000, the non-significant interpretation is 'underpowered', not 'no effect'. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset. Restate required-n for the online case: if randomization is by user with repeated requests, effective n ≈ users, not requests — record which unit your n=1,000 counts.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -736,7 +735,7 @@
           "plannedMinutes": 25
         },
         {
-          "title": "Verdict on current n=1,000 written (powered vs underpowered)",
+          "title": "Verdict on current n=1,000 written (powered vs underpowered) (incl. online randomization-unit restatement)",
           "plannedMinutes": 15
         }
       ],
@@ -884,19 +883,23 @@
       "order": 1,
       "type": "lab",
       "title": "Lab step 4: Test three slices and apply a multiple-comparison correction",
-      "details": "Test the paired difference on three pre-declared slices (e.g. length/source/difficulty slices defined in the config - not slices chosen because they look extreme). Apply the correction decided in theory 1.4 (Bonferroni alpha/3 or FDR) and report raw and corrected verdicts side by side; a slice that is significant only before correction is reported as such, not promoted. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
+      "details": "Test the paired difference on three pre-declared slices (e.g. length/source/difficulty slices defined in the config - not slices chosen because they look extreme). Apply the correction decided in theory 1.4 (Bonferroni alpha/3 or FDR) and report raw and corrected verdicts side by side; a slice that is significant only before correction is reported as such, not promoted. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset. Slices: the three pre-declared slices in the Day-1 config — at least one fairness-relevant (locale/source or smallest legitimate subgroup); easy/medium/hard terciles alone do not satisfy this.",
       "plannedMinutes": 60,
       "subSteps": [
         {
-          "title": "Three pre-declared slices tested with the paired procedure",
-          "plannedMinutes": 25
+          "title": "Per-slice paired bootstrap over the pre-declared slices",
+          "plannedMinutes": 15
         },
         {
-          "title": "Bonferroni/FDR correction applied (method stated)",
-          "plannedMinutes": 20
+          "title": "Per-slice McNemar",
+          "plannedMinutes": 15
         },
         {
-          "title": "Raw vs corrected verdicts tabulated",
+          "title": "Correction applied (Bonferroni + BH; method stated before p-values seen)",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Raw-vs-corrected verdict table with flips named",
           "plannedMinutes": 15
         }
       ],
@@ -1057,11 +1060,15 @@
       "subSteps": [
         {
           "title": "Decision paragraph written (effect + interval + test + caveat + decision)",
-          "plannedMinutes": 25
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Peeking interpretation + pre-registered stopping rule (from notebook Step 5: any-peek vs fixed-horizon FP rates)",
+          "plannedMinutes": 10
         },
         {
           "title": "One-page write-up: baseline vs changed, one failure and its fix",
-          "plannedMinutes": 20
+          "plannedMinutes": 15
         },
         {
           "title": "Fresh-clone/fixed-seed repro check of the runner",
@@ -1075,7 +1082,8 @@
         "Artifact saved: Synthetic experiment report with a paired test, confidence interval and a correct non-significant interpretation",
         "Baseline and changed metric recorded (delta alone vs delta + interval + test + effect)",
         "One failure explained",
-        "Fresh-clone/repro check passes"
+        "Fresh-clone/repro check passes",
+        "Peeking section of `reports/week-22.md` completed"
       ],
       "checkpoint": [
         "Metric: delta, 95% interval, p-value and standardized effect size (record actuals).",

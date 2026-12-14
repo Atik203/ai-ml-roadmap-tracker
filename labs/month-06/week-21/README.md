@@ -4,7 +4,7 @@
 
 Notebook: `01-metrics-calibration.ipynb`
 
-| Step | Section in notebook |
+| Notebook § | Section in notebook |
 |---|---|
 | 1 | Synthetic 5,000-row, 5%-positive (250) time-ordered dataset; chronological 70/15/15 split; NumPy logistic model with deliberately over-confident raw scores |
 | 2 | Confusion matrix, precision/recall/F1 at thresholds 0.1-0.7 (pure NumPy sweep) |
@@ -28,3 +28,5 @@ Notebook: `01-metrics-calibration.ipynb`
 ## Estimated lab time
 
 ~5h of lab work this week per the task-card sub-step budget. Notebooks with TODO skeletons run longer if you implement every TODO yourself — budget accordingly.
+
+Step mapping (notebook § → roadmap lab task): §1 = data/model (no lab task), §2 = Lab step 1, §3 = Lab step 2, §4 = Lab step 3, §5 = Lab step 4, §6 = Lab step 5.

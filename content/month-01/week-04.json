@@ -278,7 +278,7 @@
       "order": 6,
       "type": "dsa",
       "title": "DSA: Longest Substring Without Repeating Characters",
-      "details": "Solve 'Longest Substring Without Repeating Characters' (Medium) in Python. Pattern: Sliding Window. Invariant: Window validity + monotonic deque. Complexity target: O(n) time. Before coding write the invariant, target complexity and two edge cases.",
+      "details": "Solve 'Longest Substring Without Repeating Characters' (Medium) in Python. Pattern: Sliding Window. Invariant: Sliding window with last-seen indices: shrink from the left past any repeated character. Complexity target: O(n) time. Before coding write the invariant, target complexity and two edge cases.",
       "plannedMinutes": 45,
       "subSteps": [
         {
@@ -314,7 +314,7 @@
         "Complexity and two edge cases stated aloud; one-line failure mode logged"
       ],
       "checkpoint": [
-        "State the invariant (Window validity + monotonic deque) and complexity target (O(n) time) without looking at notes."
+        "State the invariant (Sliding window with last-seen indices: shrink from the left past any repeated character) and complexity target (O(n) time) without looking at notes."
       ],
       "prerequisites": [],
       "aiMode": "attempt-first",
@@ -540,7 +540,7 @@
       "order": 6,
       "type": "dsa",
       "title": "DSA: Longest Repeating Character Replacement",
-      "details": "Solve 'Longest Repeating Character Replacement' (Medium) in Python. Pattern: Sliding Window. Invariant: Window validity + monotonic deque. Complexity target: O(n) time. Before coding write the invariant, target complexity and two edge cases.",
+      "details": "Solve 'Longest Repeating Character Replacement' (Medium) in Python. Pattern: Sliding Window. Invariant: Sliding window plus max-frequency count: window valid while length - maxfreq <= k. Complexity target: O(n) time. Before coding write the invariant, target complexity and two edge cases.",
       "plannedMinutes": 45,
       "subSteps": [
         {
@@ -576,7 +576,7 @@
         "Complexity and two edge cases stated aloud; one-line failure mode logged"
       ],
       "checkpoint": [
-        "State the invariant (Window validity + monotonic deque) and complexity target (O(n) time) without looking at notes."
+        "State the invariant (Sliding window plus max-frequency count: window valid while length - maxfreq <= k) and complexity target (O(n) time) without looking at notes."
       ],
       "prerequisites": [],
       "aiMode": "attempt-first",
@@ -753,7 +753,7 @@
       "order": 4,
       "type": "dsa",
       "title": "DSA: Permutation in String",
-      "details": "Solve 'Permutation in String' (Medium) in Python. Pattern: Sliding Window. Invariant: Window validity + monotonic deque. Complexity target: O(n) time. Before coding write the invariant, target complexity and two edge cases.",
+      "details": "Solve 'Permutation in String' (Medium) in Python. Pattern: Sliding Window. Invariant: Fixed-size window frequency match against the target pattern's counts. Complexity target: O(n) time. Before coding write the invariant, target complexity and two edge cases.",
       "plannedMinutes": 45,
       "subSteps": [
         {
@@ -789,7 +789,7 @@
         "Complexity and two edge cases stated aloud; one-line failure mode logged"
       ],
       "checkpoint": [
-        "State the invariant (Window validity + monotonic deque) and complexity target (O(n) time) without looking at notes."
+        "State the invariant (Fixed-size window frequency match against the target pattern's counts) and complexity target (O(n) time) without looking at notes."
       ],
       "prerequisites": [],
       "aiMode": "attempt-first",
@@ -908,7 +908,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 4: Reproduce in PyTorch, compare, and write stability report",
-      "details": "Reproduce the same architecture in PyTorch on the same split/seed and compare results against the NumPy MLP and logistic baseline. Deliberately trigger or revisit one instability (e.g. unstable softmax/LR) and record the fix. Write reports/week04.md explaining one instability and its fix.",
+      "details": "Reproduce the same architecture in PyTorch on the same split/seed and compare results against the NumPy MLP and logistic baseline. Deliberately trigger or revisit one instability (e.g. unstable softmax/LR) and record the fix. Write reports/week-04.md explaining one instability and its fix.",
       "plannedMinutes": 75,
       "subSteps": [
         {
@@ -920,7 +920,7 @@
           "plannedMinutes": 20
         },
         {
-          "title": "Instability drill + reports/week04.md",
+          "title": "Instability drill + reports/week-04.md",
           "plannedMinutes": 25
         }
       ],
@@ -929,7 +929,7 @@
       "resources": [],
       "doneWhen": [
         "PyTorch reproduction within 0.3 accuracy points of NumPy MLP (record actual)",
-        "reports/week04.md explains one instability and how it was fixed"
+        "reports/week-04.md explains one instability and how it was fixed"
       ],
       "checkpoint": [
         "Metric: gradient-check relative error, validation accuracy, loss curve (summarise all three).",
@@ -1042,7 +1042,7 @@
       "order": 7,
       "type": "dsa",
       "title": "DSA: Minimum Window Substring",
-      "details": "Solve 'Minimum Window Substring' (Hard) in Python. Pattern: Sliding Window. Invariant: Window validity + monotonic deque. Complexity target: O(n) time. Before coding write the invariant, target complexity and two edge cases.",
+      "details": "Solve 'Minimum Window Substring' (Hard) in Python. Pattern: Sliding Window. Invariant: Sliding window with need/want formed-count: expand until formed == required, then shrink while recording the best window. Complexity target: O(n+m) time. Before coding write the invariant, target complexity and two edge cases.",
       "plannedMinutes": 45,
       "subSteps": [
         {
@@ -1078,7 +1078,7 @@
         "Complexity and two edge cases stated aloud; one-line failure mode logged"
       ],
       "checkpoint": [
-        "State the invariant (Window validity + monotonic deque) and complexity target (O(n) time) without looking at notes."
+        "State the invariant (Sliding window with need/want formed-count: expand until formed == required, then shrink while recording the best window) and complexity target (O(n+m) time) without looking at notes."
       ],
       "prerequisites": [],
       "aiMode": "attempt-first",

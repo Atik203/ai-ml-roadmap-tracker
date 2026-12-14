@@ -82,7 +82,7 @@
     "Budget-value flag (prescribed set vs PDF): weekBudgetMinutes uses the prescribed Month 3 set (read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 150), which sums to 1335 min (22.25h) - 15 min over the PDF 22h week line, whose buffer is 135 min (PDF pp.21/23/25/27). Buffer is not tasked and plannedTaskTotal is computed from the tasks; the main agent should set buffer to 135 if a strict 22h sum is required.",
     "Theory follows numeric order (1.1 Day 1 -> lab step 1; 1.2 Day 2 -> lab step 2; 1.5 Day 4 -> lab step 4) except that 1.3 Softmax/masking and 1.4 Causal mask both sit on Day 3 (two theory tasks) so the causal mask is formalised before lab step 3 tests it; all five theory items are covered.",
     "Day 1 AI/ML sub-block is 170 min (+20 over the 150-min sub-block) and Day 2 is 160 min (+10); day totals are 290/280 min, at or under the 300-min ceiling. No reading shortfall this week (90 + 60 = 150 exactly).",
-    "Karpathy video URL verified by web search/fetch on 2026-12-14: 'Let's build GPT: from scratch, in code, spelled out.' by Andrej Karpathy (YouTube, 2023-01-17, 1:56:20). The Week 10 page assigns a 60-min attention-in-code slice with NO segment timestamps, so startSec/endSec are null and no timestamps are tasked (per brief: timestamps only if the task text specifies them). Raschka Ch 3 Manning LiveBook URL verified by fetch (exact title '3 Coding attention mechanisms').",
+    "Karpathy video URL verified by web search/fetch on 2026-12-14: 'Let's build GPT: from scratch, in code, spelled out.' by Andrej Karpathy (YouTube, 2023-01-17, 1:56:20). Assigned slice pinned 2026-12-15 to 0:42:13-1:24:25 (startSec 2533, endSec 5065, verified chapter list), wired into the embedded player and task details. Raschka Ch 3 Manning LiveBook URL verified by fetch (exact title '3 Coding attention mechanisms').",
     "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Fluent Python Ch.1 indexed from the local Books/Ref copy (2026-12-14); all 78 bookRefs now page-filled."
   ],
   "tasks": [
@@ -330,7 +330,7 @@
       "order": 1,
       "type": "reading",
       "title": "Watch: Karpathy - Let's build GPT (attention in code)",
-      "details": "Watch Andrej Karpathy's 'Let's build GPT: from scratch, in code, spelled out.' attention-in-code portion (the assigned 60-min slice centred on the self-attention implementation, multi-head attention and scaling): pause to re-derive the softmax/scale step by hand, then write the read-with-purpose note (problem / assumption / what would break it). No segment timestamps are assigned in the week page, so none are tasked (see assumptions). Assigned slice 0:42:13–1:24:25 (chapters: 'version 1: averaging past context' → 'multi-headed self-attention'; the embedded player starts at the slice).",
+      "details": "Watch Andrej Karpathy's 'Let's build GPT: from scratch, in code, spelled out.' attention-in-code portion (the assigned 60-min slice centred on the self-attention implementation, multi-head attention and scaling): pause to re-derive the softmax/scale step by hand, then write the read-with-purpose note (problem / assumption / what would break it). Assigned slice 0:42:13–1:24:25 (chapters: 'version 1: averaging past context' → 'multi-headed self-attention'; the embedded player starts at the slice).",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -439,7 +439,7 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 2: Verify against torch.nn.functional.scaled_dot_product_attention",
-      "details": "Verify the raw implementation from lab step 1 against torch.nn.functional.scaled_dot_product_attention on identical inputs (same seed/shapes): report the maximum absolute difference. A mismatch here is a mask, scale or softmax-dimension bug - find it before lab step 3. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
+      "details": "Verify the raw implementation from lab step 1 against torch.nn.functional.scaled_dot_product_attention on identical inputs (same seed/shapes): report the maximum absolute difference. A mismatch here is a mask, scale or softmax-dimension bug - find it before lab step 3. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset. Record which SDPA backend dispatched on your device (math / efficient / FlashAttention) and whether the T x T score matrix was materialized. FlashAttention tiles the computation and avoids materializing T x T scores (activation memory ~O(T*d) instead of O(T^2) scores); on CPU expect the math backend - say so rather than claiming a Flash run.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -447,7 +447,7 @@
           "plannedMinutes": 25
         },
         {
-          "title": "Compare outputs; record maximum absolute difference",
+          "title": "Compare outputs; record maximum absolute difference; SDPA backend named",
           "plannedMinutes": 20
         },
         {
@@ -459,7 +459,8 @@
       "labPath": "labs/month-03/week-10/02-attention.ipynb",
       "resources": [],
       "doneWhen": [
-        "Hand attention verified against F.scaled_dot_product_attention (max abs diff recorded)"
+        "Hand attention verified against F.scaled_dot_product_attention (max abs diff recorded)",
+        "SDPA backend named (FlashAttention only if actually dispatched on CUDA)"
       ],
       "checkpoint": [
         "Compare: your softmax rows versus the reference - which dimension, and why does it matter?"
@@ -596,7 +597,7 @@
       "order": 1,
       "type": "theory",
       "title": "Theory 1-3: Softmax and masking",
-      "details": "Softmax normalizes each query row. Add negative infinity to masked positions before softmax so future tokens receive zero weight.",
+      "details": "Softmax normalizes each query row. Add negative infinity to masked positions before softmax so future tokens receive zero weight. On CUDA, PyTorch SDPA may dispatch to FlashAttention, which tiles softmax and never materializes the score matrix; the hand implementation in lab step 1 always materializes it - that memory difference is the point of lab step 2's backend record.",
       "plannedMinutes": 20,
       "subSteps": [
         {
@@ -822,7 +823,7 @@
       "order": 1,
       "type": "theory",
       "title": "Theory 1-5: Multi-head attention",
-      "details": "Split the model dimension across heads, attend independently, concatenate, then project with Wo. Each head can learn a different relation.",
+      "details": "Split the model dimension across heads, attend independently, concatenate, then project with Wo. Each head can learn a different relation. Production variants group query heads over shared KV heads (GQA/MQA, formalised at the Week-12 KV cache): shapes are Q heads = n_q, K/V heads = n_kv <= n_q.",
       "plannedMinutes": 20,
       "subSteps": [
         {

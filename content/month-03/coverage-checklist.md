@@ -15,7 +15,7 @@ book chapter map (p. ix), Month 3 gate (p. 81).
   3×/week (90 min each line) as in Months 1–2; the remaining block occurrences stay flex.
   Flagged AI/ML sub-block overruns: Day 1 = 170 (+20) every week (90-min main reading + theory + lab),
   W10 Day 2 = 160 (+10), W12 Day 3 = 160 (+10); every day total stays ≤ the 300-min ceiling
-  (max 290; W12 Days 290/265/280/260).
+  (max 310 on W9 Day 1 with the optional skim, 290 otherwise; W12 Days 290/265/280/260).
 - **Week 12 DELOAD (explicit assumption, p. iv):** Days 1–4 focus, **Day 5 = 2 h Month-3 gate/review**
   (gate task 90 + IELTS Speaking 30 = 120), Days 6–7 rest. No Day 6 review day in Week 12.
   DSA #5 sits on gate Day 5 as an **optional** 45-min task outside the 120-min gate block.
@@ -50,7 +50,7 @@ book chapter map (p. ix), Month 3 gate (p. 81).
   study not itemised in the budget lines. Buffer is never a task. Per-week arithmetic is in each file's
   `budgetReconciliation`.
 
-Task counts: W9 33 · W10 33 · W11 33 · W12 32 = **131 tasks**. Types overall: theory 20 · reading 8 ·
+Task counts: W9 34 · W10 33 · W11 33 · W12 32 = **132 tasks**. Types overall: theory 20 · reading 8 ·
 lab 20 · math 4 · software 12 · core-cs 12 · dsa 20 · ielts 20 · review 9 · gate 1 · rest 5.
 Lab tasks carry the prescribed paths (`labs/month-03/week-09/01-tokenizer-dataprep.ipynb`,
 `…/week-10/02-attention.ipynb`, `…/week-11/03-transformer-block.ipynb`,
@@ -268,7 +268,7 @@ exactly 150). Two arithmetic tensions compound this: (a) the prescribed Month 3 
 (read 150 … buffer **150**) sums to 1335 min (22.25 h), 15 min over the PDF 22 h line whose buffer is
 135 — `weekBudgetMinutes` follows the prescribed set and the discrepancy is flagged in every week's
 `assumptions[]`/`budgetReconciliation[]` (set buffer to 135 for a strict 22 h sum; planned totals are
-computed from tasks either way: W9 1305 · W10 1320 · W11 1305 · W12 1260); (b) Week 12's card budgets
+computed from tasks either way: W9 1325 · W10 1320 · W11 1305 · W12 1260); (b) Week 12's card budgets
 22 h including a buffer line, while the deload cycle allows 4×5 h + 2 h = 22 h *before* buffer.
 Planned tasks follow the PDF reading rows + deload structure; gaps are flex/buffer. Content coverage
 is complete despite the arithmetic tensions.

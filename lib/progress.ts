@@ -25,6 +25,12 @@ let sharedUserId: string | null = null;
 let syncInFlight: { userId: string; promise: Promise<void> } | null = null;
 let syncStatus: "synced" | "pending" | "failed" = "synced";
 const failedWrites: { taskId: string; status: TaskStatus; note: TaskNote | undefined }[] = [];
+// Review writes use dsa_attempts with problem_slug := taskId (roadmap id, by design —
+// see prisma/schema.prisma note). Same fire-and-forget + one-retry-per-sync pattern.
+type FailedReviewWrite =
+  | { op: "upsert"; taskId: string; label: string; due: string; ts: string }
+  | { op: "delete"; taskId: string; ts: string };
+const failedReviewWrites: FailedReviewWrite[] = [];
 
 export function getSyncStatus(): "synced" | "pending" | "failed" {
   return syncStatus;
@@ -49,6 +55,10 @@ export function clearLocalProgress() {
     localStorage.removeItem(PROGRESS_KEY);
     localStorage.removeItem(NOTES_KEY);
     localStorage.removeItem(META_KEY);
+    localStorage.removeItem(REVIEW_KEY);
+    localStorage.removeItem(REVIEW_META_KEY);
+    localStorage.removeItem("roadmap-ielts-scores-v1");
+    window.dispatchEvent(new Event(REVIEW_EVENT));
   } catch {
     /* storage unavailable */
   }
@@ -81,6 +91,26 @@ function loadMeta(): Record<string, string> {
 }
 
 const REVIEW_KEY = "roadmap-dsa-review-v1";
+const REVIEW_META_KEY = "roadmap-dsa-review-meta-v1"; // taskId -> ISO edit ts (+ "__owner") for LWW/tombstones
+
+function loadReviewMeta(): Record<string, string> {
+  try {
+    return JSON.parse(localStorage.getItem(REVIEW_META_KEY) ?? "{}") as Record<string, string>;
+  } catch {
+    return {};
+  }
+}
+
+function stampReviewMeta(taskId: string, ts: string) {
+  try {
+    const meta = loadReviewMeta();
+    meta[taskId] = ts;
+    if (sharedUserId) meta["__owner"] = sharedUserId;
+    localStorage.setItem(REVIEW_META_KEY, JSON.stringify(meta));
+  } catch {
+    /* storage unavailable */
+  }
+}
 export const REVIEW_EVENT = "roadmap:reviews";
 
 export type ReviewEntry = { due: string; label: string };
@@ -95,25 +125,76 @@ export function loadReviews(): Record<string, ReviewEntry> {
 
 /** Schedule a +14-day spaced re-solve (matches the Day-6 two-week re-solve pattern). */
 export function scheduleReview(taskId: string, label: string) {
+  const ts = new Date().toISOString();
   try {
     const reviews = loadReviews();
     const due = new Date();
     due.setDate(due.getDate() + 14);
-    reviews[taskId] = { due: due.toISOString().slice(0, 10), label };
+    const dueStr = due.toISOString().slice(0, 10);
+    reviews[taskId] = { due: dueStr, label };
     localStorage.setItem(REVIEW_KEY, JSON.stringify(reviews));
+    stampReviewMeta(taskId, ts);
     window.dispatchEvent(new Event(REVIEW_EVENT));
+    const userId = sharedUserId;
+    if (isSupabaseConfigured && userId) {
+      setSyncStatus("pending");
+      void createClient()
+        .from("dsa_attempts")
+        .upsert(
+          {
+            id: `${userId}:${taskId}`,
+            user_id: userId,
+            problem_slug: taskId,
+            status: "done",
+            confidence: null,
+            failure_mode: null,
+            next_review: `${dueStr}T00:00:00.000Z`,
+            updated_at: ts,
+          },
+          { onConflict: "user_id,problem_slug" },
+        )
+        .then(({ error }: { error: unknown }) => {
+          if (error) {
+            console.error("review sync failed", error);
+            failedReviewWrites.push({ op: "upsert", taskId, label, due: dueStr, ts });
+            setSyncStatus("failed");
+          } else {
+            setSyncStatus("synced");
+          }
+        });
+    }
   } catch {
     /* storage unavailable */
   }
 }
 
 export function clearReview(taskId: string) {
+  const ts = new Date().toISOString();
   try {
     const reviews = loadReviews();
+    stampReviewMeta(taskId, ts); // tombstone: deletes the remote row even if absent locally
     if (taskId in reviews) {
       delete reviews[taskId];
       localStorage.setItem(REVIEW_KEY, JSON.stringify(reviews));
-      window.dispatchEvent(new Event(REVIEW_EVENT));
+    }
+    window.dispatchEvent(new Event(REVIEW_EVENT));
+    const userId = sharedUserId;
+    if (isSupabaseConfigured && userId) {
+      setSyncStatus("pending");
+      void createClient()
+        .from("dsa_attempts")
+        .delete()
+        .eq("user_id", userId)
+        .eq("problem_slug", taskId)
+        .then(({ error }: { error: unknown }) => {
+          if (error) {
+            console.error("review delete sync failed", error);
+            failedReviewWrites.push({ op: "delete", taskId, ts });
+            setSyncStatus("failed");
+          } else {
+            setSyncStatus("synced");
+          }
+        });
     }
   } catch {
     /* storage unavailable */
@@ -177,7 +258,7 @@ export function useTaskProgress() {
           rows.push(...(page as unknown as Row[]));
           if (page.length < PAGE) break;
         }
-        if (!rows.length && !Object.keys(loadProgress()).length) return;
+        if (!rows.length && !Object.keys(loadProgress()).length && !Object.keys(loadReviews()).length) return;
 
         // Owner guard: if this browser's stored progress belongs to a different
         // account (shared device, sign-out never tapped), discard it before merge.
@@ -186,6 +267,8 @@ export function useTaskProgress() {
         if (storedOwner && storedOwner !== userId) {
           localStorage.removeItem(PROGRESS_KEY);
           localStorage.removeItem(NOTES_KEY);
+          localStorage.removeItem(REVIEW_KEY);
+          localStorage.removeItem(REVIEW_META_KEY);
           meta = {};
         }
         const localMap = loadProgress();
@@ -213,6 +296,44 @@ export function useTaskProgress() {
         setMap(mergedMap);
         setNotes(mergedNotes);
 
+        // DSA review pull-merge (dsa_attempts.problem_slug stores the roadmap taskId).
+        let reviewMeta = loadReviewMeta();
+        if (storedOwner && storedOwner !== userId) reviewMeta = {};
+        const localReviews = loadReviews();
+        const mergedReviews = { ...localReviews };
+        const nextReviewMeta = { ...reviewMeta };
+        nextReviewMeta["__owner"] = userId;
+        type RevRow = { problem_slug: string; next_review: string | null; updated_at: string | null; status: string };
+        const revRows: RevRow[] = [];
+        for (let from = 0; ; from += PAGE) {
+          const { data: page, error } = await supabase
+            .from("dsa_attempts")
+            .select("problem_slug,next_review,updated_at,status")
+            .eq("user_id", userId)
+            .order("updated_at", { ascending: true })
+            .range(from, from + PAGE - 1);
+          if (error || !page?.length) break;
+          revRows.push(...(page as unknown as RevRow[]));
+          if (page.length < PAGE) break;
+        }
+        const remoteRevById = new Map(revRows.map((r) => [r.problem_slug, r]));
+        for (const r of revRows) {
+          const localTs = reviewMeta[r.problem_slug];
+          if (localTs && r.updated_at && localTs > r.updated_at) continue;
+          if (r.next_review && r.status === "done") {
+            mergedReviews[r.problem_slug] = {
+              due: r.next_review.slice(0, 10),
+              label: mergedReviews[r.problem_slug]?.label ?? r.problem_slug,
+            };
+          } else {
+            delete mergedReviews[r.problem_slug];
+          }
+          if (r.updated_at) nextReviewMeta[r.problem_slug] = r.updated_at;
+        }
+        localStorage.setItem(REVIEW_KEY, JSON.stringify(mergedReviews));
+        localStorage.setItem(REVIEW_META_KEY, JSON.stringify(nextReviewMeta));
+        window.dispatchEvent(new Event(REVIEW_EVENT));
+
         // Push local-only / local-newer rows so a first login (or a second
         // device's offline edits) actually reaches the server.
         const nowIso = new Date().toISOString();
@@ -237,6 +358,79 @@ export function useTaskProgress() {
             .from("task_progress")
             .upsert(toPush, { onConflict: "user_id,task_id" });
           if (error) console.error("progress push (login sync) failed", error);
+        }
+        // Push local-only/newer reviews; delete tombstoned remote rows.
+        const revToPush = Object.entries(localReviews)
+          .filter(([id]) => {
+            const r = remoteRevById.get(id);
+            if (!r) return true;
+            const lts = reviewMeta[id];
+            return !!(lts && (!r.updated_at || lts > r.updated_at));
+          })
+          .map(([id, e]) => ({
+            id: `${userId}:${id}`,
+            user_id: userId,
+            problem_slug: id,
+            status: "done",
+            confidence: null,
+            failure_mode: null,
+            next_review: `${e.due}T00:00:00.000Z`,
+            updated_at: reviewMeta[id] ?? nowIso,
+          }));
+        if (revToPush.length) {
+          const { error } = await supabase
+            .from("dsa_attempts")
+            .upsert(revToPush, { onConflict: "user_id,problem_slug" });
+          if (error) console.error("review push (login sync) failed", error);
+        }
+        for (const [tid, ts] of Object.entries(reviewMeta)) {
+          if (tid === "__owner" || tid in localReviews) continue;
+          const r = remoteRevById.get(tid);
+          if (r && (!r.updated_at || ts >= r.updated_at)) {
+            const { error } = await supabase
+              .from("dsa_attempts")
+              .delete()
+              .eq("user_id", userId)
+              .eq("problem_slug", tid);
+            if (error) console.error("review tombstone delete failed", error);
+          }
+        }
+        // Flush failed review writes (one retry per sync, same pattern as progress).
+        if (failedReviewWrites.length) {
+          const fw = [...failedReviewWrites];
+          failedReviewWrites.length = 0;
+          let revErr = false;
+          for (const w of fw) {
+            if (w.op === "upsert") {
+              const { error } = await supabase.from("dsa_attempts").upsert(
+                {
+                  id: `${userId}:${w.taskId}`,
+                  user_id: userId,
+                  problem_slug: w.taskId,
+                  status: "done",
+                  confidence: null,
+                  failure_mode: null,
+                  next_review: `${w.due}T00:00:00.000Z`,
+                  updated_at: w.ts,
+                },
+                { onConflict: "user_id,problem_slug" },
+              );
+              if (error) revErr = true;
+            } else {
+              const { error } = await supabase
+                .from("dsa_attempts")
+                .delete()
+                .eq("user_id", userId)
+                .eq("problem_slug", w.taskId);
+              if (error) revErr = true;
+            }
+          }
+          if (revErr) {
+            failedReviewWrites.push(...fw);
+            setSyncStatus("failed");
+          } else {
+            setSyncStatus("synced");
+          }
         }
         // Flush writes that failed earlier (e.g. offline) — one retry per sync.
         if (failedWrites.length) {

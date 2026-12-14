@@ -45,7 +45,8 @@
       "taskIds": [
         "m3-w11-d2-theory-1-3-layernorm",
         "m3-w11-d5-lab-step5-postnorm-diagram-writeup",
-        "m3-w11-d6-review-mock-checkpoint"
+        "m3-w11-d6-review-mock-checkpoint",
+        "m3-w11-d5-lab-step5b-diagram-writeup"
       ]
     },
     {
@@ -63,7 +64,8 @@
       "taskIds": [
         "m3-w11-d2-math-block-params",
         "m3-w11-d5-lab-step5-postnorm-diagram-writeup",
-        "m3-w11-d6-review-mock-checkpoint"
+        "m3-w11-d6-review-mock-checkpoint",
+        "m3-w11-d5-lab-step5b-diagram-writeup"
       ]
     },
     {
@@ -172,7 +174,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 1: One pre-norm transformer block with explicit shape checks",
-      "details": "Setup: Tiny Shakespeare or a small character corpus; context 128; two to four layers; CPU or one GPU; seed 42. Implement one pre-norm transformer block (x = x + Attention(LayerNorm(x)); x = x + FeedForward(LayerNorm(x))) reusing Week 10 attention, with explicit shape checks at every stage. Record context length, tokenizer and position scheme alongside the block. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
+      "details": "Setup: Tiny Shakespeare or a small character corpus; context 128; two to four layers; CPU or one GPU; seed 42. Implement one pre-norm transformer block (x = x + Attention(LayerNorm(x)); x = x + FeedForward(LayerNorm(x))) reusing Week 10 attention, with explicit shape checks at every stage. Record context length, tokenizer and position scheme alongside the block. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset. Label this stack char-level / decoder-only everywhere it is recorded (diagram, checkpoint, report): causal mask + char vocab (~65 symbols) is a mechanics model, not the Week-9 BPE tokenizer in production. Its perplexity must never be compared with a subword/BPE model's (same-tokenizer rule, Week 12 theory 1.4).",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -330,7 +332,7 @@
       "order": 1,
       "type": "reading",
       "title": "Read: Geron Ch 15 - Transformers for NLP",
-      "details": "Read Geron chapter 15 on transformers for natural language processing and chatbots (original transformer architecture, positional encodings, multi-head attention, encoder-only and decoder-only models), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it.",
+      "details": "Read Geron chapter 15 on transformers for natural language processing and chatbots (original transformer architecture, positional encodings, multi-head attention, encoder-only and decoder-only models), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it. Contrast explicitly in your purpose note: encoder-only/BERT-style models read bidirectionally, are typically pretrained with masked-token prediction, and are pooled for classification; your Week-11 stack is decoder-only (causal mask, next-token loss). State one task each architecture suits.",
       "plannedMinutes": 45,
       "subSteps": [
         {
@@ -364,7 +366,8 @@
         "Chapter 15 assigned sections read; purpose note written"
       ],
       "checkpoint": [
-        "How does Geron's block diagram match your lab step 1 block?"
+        "How does Geron's block diagram match your lab step 1 block?",
+        "Why can't a causal decoder-only model use future context the way BERT can?"
       ],
       "prerequisites": [],
       "aiMode": "attempt-first"
@@ -604,7 +607,7 @@
       "order": 1,
       "type": "theory",
       "title": "Theory 1-1: Positional information",
-      "details": "Attention is permutation-invariant. Sinusoidal, learned or rotary encodings inject order; position IDs must match the tokenizer and padding. Scheduled Day 3 before lab step 3 trains the character model - see assumptions.",
+      "details": "Attention is permutation-invariant. Sinusoidal, learned or rotary encodings inject order; position IDs must match the tokenizer and padding. Scheduled Day 3 before lab step 3 trains the character model - see assumptions. Rotary (RoPE): instead of adding a position vector, rotate each Q/K pair by an angle proportional to its position, so attention scores depend on relative distance; there is no learned position table. Sinusoidal and learned schemes are additive on the token embedding; RoPE is multiplicative on Q and K only - V is untouched.",
       "plannedMinutes": 20,
       "subSteps": [
         {
@@ -623,7 +626,8 @@
         "Can state why attention alone cannot see order and where position IDs must stay consistent"
       ],
       "checkpoint": [
-        "Checkpoint: why does attention need positional information?"
+        "Checkpoint: why does attention need positional information?",
+        "Additive learned/sinusoidal vs RoPE-on-Q/K: what changes, what is untouched?"
       ],
       "prerequisites": [
         "m3-w11-d2-theory-1-3-layernorm"
@@ -671,18 +675,14 @@
       "type": "lab",
       "title": "Lab step 3: Train a character language model; bigram baseline",
       "details": "Train the two-block stack as a character language model on Tiny Shakespeare (context 128) for a few hundred steps with the recorded position scheme; plot validation loss. Train/record the bigram baseline on the same split first for the lab step 4-5 comparisons. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
-      "plannedMinutes": 60,
+      "plannedMinutes": 30,
       "subSteps": [
         {
           "title": "Bigram baseline on the same split; record validation loss",
           "plannedMinutes": 15
         },
         {
-          "title": "Transformer-stack training run (a few hundred steps, fixed seed)",
-          "plannedMinutes": 30
-        },
-        {
-          "title": "Plot validation loss; record perplexity",
+          "title": "Wire TinyTransformerLM batches: assert x/y contract (batch,128)->(batch,128) from notebook get_batch_np",
           "plannedMinutes": 15
         }
       ],
@@ -705,10 +705,45 @@
       "aiMode": "attempt-first"
     },
     {
-      "id": "m3-w11-d3-software-server-side-fetching",
+      "id": "m3-w11-d3-lab-step3b-train-char-lm-run",
       "week": 11,
       "day": 3,
       "order": 4,
+      "type": "lab",
+      "title": "Lab step 3b: Train the transformer-stack char LM",
+      "details": "Run the transformer-stack training (a few hundred steps, fixed seed) from the wiring in lab step 3; plot validation loss and record char-level perplexity on the same split as the bigram baseline.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Transformer-stack training run (a few hundred steps, fixed seed)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Plot validation loss; record perplexity (char-level, this tokenizer only)",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-03/week-11/03-transformer-block.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Character LM trained for a few hundred steps; validation loss plotted",
+        "Bigram baseline validation loss recorded on the same split (from lab step 3)"
+      ],
+      "checkpoint": [
+        "Baseline (week): bigram character language model.",
+        "Metric preview: validation loss and perplexity (finalised at lab step 5)."
+      ],
+      "prerequisites": [
+        "m3-w11-d3-lab-step3-train-char-lm"
+      ],
+      "aiMode": "attempt-first"
+    },
+    {
+      "id": "m3-w11-d3-software-server-side-fetching",
+      "week": 11,
+      "day": 3,
+      "order": 5,
       "type": "software",
       "title": "Software: server-side data fetching in Next.js",
       "details": "Review server-side data fetching patterns (server components / fetch caching and invalidation) in the existing product codebase: where data is fetched, how it is cached, and what invalidates it - review and note, do not rewrite.",
@@ -739,7 +774,7 @@
       "id": "m3-w11-d3-dsa-binary-tree-right-side-view",
       "week": 11,
       "day": 3,
-      "order": 5,
+      "order": 6,
       "type": "dsa",
       "title": "DSA: Binary Tree Right Side View",
       "details": "Solve 'Binary Tree Right Side View' (Medium) in Python. Pattern: Trees (DFS, right first). Invariant: The rightmost node visited at each depth is the visible one: a right-first DFS records the first node seen at each depth. Complexity target: O(n) time, O(h) space (h = tree height). Before coding write the invariant, target complexity and two edge cases.",
@@ -788,7 +823,7 @@
       "id": "m3-w11-d3-ielts-reading",
       "week": 11,
       "day": 3,
-      "order": 6,
+      "order": 7,
       "type": "ielts",
       "title": "IELTS Reading: P2 summary",
       "details": "Complete the timed IELTS Reading task 'P2 summary' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
@@ -887,11 +922,13 @@
         "No-position ablation trained; validation-loss difference recorded on the same split/seed"
       ],
       "checkpoint": [
-        "Compare: with-position versus without-position validation loss - what did order buy?"
+        "Compare: with-position versus without-position validation loss - what did order buy?",
+        "Predicted (not run): what would RoPE change in this ablation? The no-position run is the floor; RoPE/sinusoidal/learned are three different ways to buy order back - record the scheme name with every run."
       ],
       "prerequisites": [
         "m3-w11-d3-lab-step3-train-char-lm",
-        "m3-w11-d4-theory-1-5-stacking"
+        "m3-w11-d4-theory-1-5-stacking",
+        "m3-w11-d3-lab-step3b-train-char-lm-run"
       ],
       "aiMode": "attempt-first"
     },
@@ -1030,22 +1067,14 @@
       "type": "lab",
       "title": "Lab step 5: Pre-norm to post-norm switch; architecture diagram and lab write-up",
       "details": "Switch the stack from pre-norm to post-norm, retrain identically, and record the stability difference (loss curve / divergence). Draw the architecture diagram for the lab stack (blocks, residuals, norms, position scheme, context/tokenizer recorded with the checkpoint). Write the one-page lab write-up and run the fresh-clone/repro check. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
-      "plannedMinutes": 60,
+      "plannedMinutes": 30,
       "subSteps": [
         {
           "title": "Post-norm switch + identical retrain; record stability difference",
           "plannedMinutes": 20
         },
         {
-          "title": "Architecture diagram (stack, residuals, norms, position scheme)",
-          "plannedMinutes": 15
-        },
-        {
-          "title": "One-page write-up + metric table (val loss, perplexity, parameter count)",
-          "plannedMinutes": 15
-        },
-        {
-          "title": "Fresh-clone/repro check: notebook re-runs end to end",
+          "title": "Stability verdict in 3 lines: diverged / flatter / same-seed curve, with loss at fixed step N",
           "plannedMinutes": 10
         }
       ],
@@ -1067,10 +1096,51 @@
       "aiMode": "attempt-first"
     },
     {
-      "id": "m3-w11-d5-software-migration-fetch-smoke",
+      "id": "m3-w11-d5-lab-step5b-diagram-writeup",
       "week": 11,
       "day": 5,
       "order": 2,
+      "type": "lab",
+      "title": "Lab step 5b: Diagram + write-up",
+      "details": "Produce the architecture diagram (stack, residuals, norms, position scheme, tokenizer recorded) and the one-page write-up with a fresh-clone/repro check.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Architecture diagram (stack, residuals, norms, position scheme, tokenizer recorded)",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "One-page write-up + metric table (val loss, perplexity, parameter count)",
+          "plannedMinutes": 10
+        },
+        {
+          "title": "Fresh-clone/repro check: notebook re-runs end to end",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-03/week-11/03-transformer-block.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Artifact saved: transformer block implementation and architecture diagram",
+        "Pre-norm vs post-norm stability difference recorded; baseline and changed metrics recorded (validation loss, perplexity, parameter count)",
+        "One failure explained in the write-up (shape drift, unstable post-norm training, or position IDs ignoring padding); fresh-clone/repro check passes"
+      ],
+      "checkpoint": [
+        "Metric: validation loss and perplexity, plus parameter count (record actuals).",
+        "Production note: record context length, tokenizer and position scheme with the checkpoint."
+      ],
+      "prerequisites": [
+        "m3-w11-d5-lab-step5-postnorm-diagram-writeup",
+        "m3-w11-d4-lab-step4-remove-positional"
+      ],
+      "aiMode": "attempt-first"
+    },
+    {
+      "id": "m3-w11-d5-software-migration-fetch-smoke",
+      "week": 11,
+      "day": 5,
+      "order": 3,
       "type": "software",
       "title": "Software: migration and fetching smoke check",
       "details": "Applied check on the product: run the reviewed migration path on a scratch database (up, then rollback where supported) and confirm the server-side fetching path still returns fresh data after invalidation - the Day 1+3 reviews as one smoke test.",
@@ -1094,7 +1164,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m3-w11-d3-software-server-side-fetching",
-        "m3-w11-d5-lab-step5-postnorm-diagram-writeup"
+        "m3-w11-d5-lab-step5-postnorm-diagram-writeup",
+        "m3-w11-d5-lab-step5b-diagram-writeup"
       ],
       "aiMode": "full-send-verify"
     },
@@ -1102,7 +1173,7 @@
       "id": "m3-w11-d5-core-cs-index-choice-applied",
       "week": 11,
       "day": 5,
-      "order": 3,
+      "order": 4,
       "type": "core-cs",
       "title": "Core CS: index choice for lab metadata (applied)",
       "details": "Applied consolidation: choose indexes for this month's experiment/document metadata - which lookups are exact (relational key) and which, if any, are similarity searches (vector index over chunk embeddings) - with the Day 4 trade-offs as the rationale.",
@@ -1133,7 +1204,7 @@
       "id": "m3-w11-d5-dsa-validate-binary-search-tree",
       "week": 11,
       "day": 5,
-      "order": 4,
+      "order": 5,
       "type": "dsa",
       "title": "DSA: Validate Binary Search Tree",
       "details": "Solve 'Validate Binary Search Tree' (Medium) in Python. Pattern: Trees (DFS with bounds). Invariant: Every node must lie strictly inside the (low, high) bounds inherited from its ancestors; children tighten one bound each. Complexity target: O(n) time, O(h) space (h = tree height). Before coding write the invariant, target complexity and two edge cases.",
@@ -1182,7 +1253,7 @@
       "id": "m3-w11-d5-ielts-speaking",
       "week": 11,
       "day": 5,
-      "order": 5,
+      "order": 6,
       "type": "ielts",
       "title": "IELTS Speaking: Part 2 object",
       "details": "Complete the timed IELTS Speaking task 'Part 2 object' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",

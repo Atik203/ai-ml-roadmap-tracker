@@ -23,7 +23,7 @@
     "When should the system abstain?",
     "How do you verify that a citation supports a claim?"
   ],
-  "labSetup": "100 questions with gold passages; two tenant IDs and a cross-tenant sentinel; dense and BM25 retrievers; cross-encoder reranker; NLI model; fixed prompt.",
+  "labSetup": "Notebook synthetic corpus: 80 docs / 2 tenants + cross-tenant sentinel (dense slot = TF-IDF fallback unless a pinned embedding model is opted in); labelled questions built in-notebook (faithfulness measured on 50 answers in lab step 5); cross-encoder reranker guarded/opt-in; NLI faithfulness stub completed in lab steps 4-5. Record the labelled-set size you actually ran.",
   "labBaseline": "Dense-only retrieval with no citations.",
   "labMetric": "Answer correctness, faithfulness, citation precision and p95 latency.",
   "labFailure": "A fluent answer unsupported by the retrieved context.",
@@ -35,7 +35,8 @@
       "taskIds": [
         "m4-w15-d1-theory-1-1-hybrid-retrieval",
         "m4-w15-d1-lab-step1-hybrid-retrieval",
-        "m4-w15-d6-review-mock-checkpoint"
+        "m4-w15-d6-review-mock-checkpoint",
+        "m4-w15-d1-lab-step1b-hybrid-compare"
       ]
     },
     {
@@ -170,19 +171,15 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 1: Build hybrid retrieval; compare it with each retriever alone",
-      "details": "Setup: 100 questions with gold passages; two tenant IDs and a cross-tenant sentinel; dense and BM25 retrievers; cross-encoder reranker; NLI model; fixed prompt. Build hybrid retrieval (from Week 14's retrievers) and compare it with each retriever alone on the same 100 questions. Each single retriever is a baseline run; hybrid changes the combination only. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
-      "plannedMinutes": 60,
+      "details": "Notebook synthetic corpus: 80 docs / 2 tenants + cross-tenant sentinel (dense slot = TF-IDF fallback unless a pinned embedding model is opted in); labelled questions built in-notebook (faithfulness measured on 50 answers in lab step 5); cross-encoder reranker guarded/opt-in; NLI faithfulness stub completed in lab steps 4-5. Record the labelled-set size you actually ran. Original lab intent preserved: Build hybrid retrieval (from Week 14's retrievers) and compare it with each retriever alone on the same 100 questions. Each single retriever is a baseline run; hybrid changes the combination only. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
+      "plannedMinutes": 35,
       "subSteps": [
         {
-          "title": "BM25-only and dense-only runs on the 100 questions (baselines)",
-          "plannedMinutes": 25
-        },
-        {
-          "title": "Hybrid retrieval (RRF or tuned weights) implemented",
+          "title": "BM25-only and dense-only runs on the labelled questions (baselines; count as recorded - see M4-9)",
           "plannedMinutes": 20
         },
         {
-          "title": "Hybrid vs single-retriever comparison recorded",
+          "title": "Hybrid retrieval (RRF or tuned weights) implemented",
           "plannedMinutes": 15
         }
       ],
@@ -191,7 +188,7 @@
       "resources": [
         {
           "kind": "dataset",
-          "label": "100 questions with gold passages; two tenant IDs + cross-tenant sentinel (setup)",
+          "label": "Synthetic 2-tenant corpus + sentinel; labelled questions built in-notebook (setup)",
           "url": null,
           "startSec": null,
           "endSec": null
@@ -211,10 +208,45 @@
       "aiMode": "attempt-first"
     },
     {
-      "id": "m4-w15-d1-software-evidence-display-contract",
+      "id": "m4-w15-d1-lab-step1b-hybrid-compare",
       "week": 15,
       "day": 1,
       "order": 4,
+      "type": "lab",
+      "title": "Lab step 1b: Hybrid vs single-retriever comparison",
+      "details": "Compare hybrid retrieval against the BM25-only and dense-only baselines on the labelled questions, with uncertainty; record the labelled-set size and gold-passage provenance you actually ran.",
+      "plannedMinutes": 25,
+      "subSteps": [
+        {
+          "title": "Hybrid vs single-retriever comparison recorded with paired-bootstrap CI over questions",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Labelled-query count + gold-passage provenance recorded (state exactly which labelled set you ran)",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-04/week-15/03-rag-citations.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Hybrid retrieval built and compared with each retriever alone",
+        "Single-retriever baselines recorded"
+      ],
+      "checkpoint": [
+        "Baseline (week): dense-only retrieval with no citations (generation baseline lands in step 5).",
+        "Checkpoint: why does hybrid retrieval help - which questions flipped?"
+      ],
+      "prerequisites": [
+        "m4-w15-d1-lab-step1-hybrid-retrieval"
+      ],
+      "aiMode": "attempt-first"
+    },
+    {
+      "id": "m4-w15-d1-software-evidence-display-contract",
+      "week": 15,
+      "day": 1,
+      "order": 5,
       "type": "software",
       "title": "Software: evidence/source display contract",
       "details": "Define the evidence display contract for the small UI thread: every answer shows its source documents and spans (title, span text, relevance), and a passage the user cannot access is never shown - display follows authorization (Day 3), not the other way round.",
@@ -243,7 +275,7 @@
       "id": "m4-w15-d1-dsa-combination-sum",
       "week": 15,
       "day": 1,
-      "order": 5,
+      "order": 6,
       "type": "dsa",
       "title": "DSA: Combination Sum",
       "details": "Solve 'Combination Sum' (Medium) in Python. Pattern: Backtracking. Invariant: Candidates are sorted; DFS carries a remaining target and a start index, may reuse the same candidate, and prunes as soon as the running sum exceeds the target. Complexity target: Exponential (search-tree) time pruned by the target; O(target/min candidate) recursion depth plus output space. Before coding write the invariant, target complexity and two edge cases.",
@@ -292,7 +324,7 @@
       "id": "m4-w15-d1-ielts-writing-t1",
       "week": 15,
       "day": 1,
-      "order": 6,
+      "order": 7,
       "type": "ielts",
       "title": "IELTS Writing T1: bar chart",
       "details": "Complete the timed IELTS Writing T1 task 'bar chart' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
@@ -448,7 +480,7 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 2: Add a reranker; measure precision, latency and cost",
-      "details": "Add the cross-encoder reranker after hybrid retrieval and measure precision (on the gold passages), p95 latency and cost per query against lab step 1's hybrid-only run. If precision does not pay for its latency/cost on this corpus, say so in the write-up - do not keep it on faith. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
+      "details": "Add the cross-encoder reranker after hybrid retrieval and measure precision (on the gold passages), p95 latency and cost per query against lab step 1's hybrid-only run. If precision does not pay for its latency/cost on this corpus, say so in the write-up - do not keep it on faith. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset. If the cross-encoder is unavailable or not opted in, record 'reranker skipped: <reason>' with the latency/cost avoided (Week-13 math) instead of a precision number - skipped-with-reason satisfies this step per the notebook README; never report TF-IDF order as reranked precision.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -460,7 +492,7 @@
           "plannedMinutes": 15
         },
         {
-          "title": "p95 latency and cost per query recorded",
+          "title": "p95 latency and cost per query recorded (or avoided-cost estimate if skipped)",
           "plannedMinutes": 20
         }
       ],
@@ -469,7 +501,8 @@
       "resources": [],
       "doneWhen": [
         "Reranker integrated after hybrid retrieval",
-        "Precision, p95 latency and cost measured against the no-rerank run"
+        "Precision, p95 latency and cost measured against the no-rerank run",
+        "OR reranker explicitly skipped with reason + avoided cost recorded"
       ],
       "checkpoint": [
         "Metric (running): answer correctness, faithfulness, citation precision and p95 latency.",
@@ -478,7 +511,8 @@
       "prerequisites": [
         "m4-w15-d1-lab-step1-hybrid-retrieval",
         "m4-w15-d2-theory-1-2-reranking",
-        "m4-w15-d2-math-rrf-fusion"
+        "m4-w15-d2-math-rrf-fusion",
+        "m4-w15-d1-lab-step1b-hybrid-compare"
       ],
       "aiMode": "attempt-first"
     },
@@ -607,7 +641,7 @@
       "order": 1,
       "type": "theory",
       "title": "Theory 1.3: Context construction",
-      "details": "Enforce tenant filters before retrieval and context assembly. Deduplicate, order by relevance, respect the token budget and keep source IDs attached to every span that enters the prompt.",
+      "details": "Enforce tenant filters before retrieval and context assembly. Deduplicate, order by relevance, respect the token budget and keep source IDs attached to every span that enters the prompt. Query-side levers (named here, not tasked as labs this month): query rewriting (expand/rephrase the user query before retrieval) and HyDE (generate a hypothetical answer document, embed it, and retrieve with that vector). Both attack vocabulary mismatch - where BM25 misses paraphrases and dense seeds poorly. Costs: one extra model call per query (latency + $/1k, per Week-13 math), plus HyDE drift risk (the hypothetical document can retrieve a plausible-but-wrong passage); tenant/metadata filters from the real query must still be applied first. Name which Week-14/15 failure class rewriting/HyDE would and would not fix before proposing either.",
       "plannedMinutes": 20,
       "subSteps": [
         {
@@ -626,7 +660,8 @@
         "Can list the context-assembly steps in order (filter -> retrieve/rerank -> dedupe -> budget -> source IDs) and where each fails"
       ],
       "checkpoint": [
-        "Checkpoint link: how do you verify that a citation supports a claim? (source IDs are the handle - see theory 1.4)"
+        "Checkpoint link: how do you verify that a citation supports a claim? (source IDs are the handle - see theory 1.4)",
+        "Which failure class does query rewriting fix that chunk size cannot?"
       ],
       "prerequisites": [
         "m4-w15-d2-lab-step2-reranker"
@@ -889,7 +924,8 @@
       "resources": [],
       "doneWhen": [
         "Abstain path returns an explicit insufficient-evidence response",
-        "Unanswerable questions abstain instead of improvising"
+        "Unanswerable questions abstain instead of improvising",
+        "Support threshold value + how chosen recorded (threshold sweep table: false-abstain vs unsupported-answer rates)"
       ],
       "checkpoint": [
         "Worked example applied: support/contradiction/neutral labels on the two-passage policy case.",
@@ -1033,16 +1069,20 @@
       "order": 1,
       "type": "lab",
       "title": "Lab step 5: Faithfulness on 50 answers; tenant assertion; lab write-up",
-      "details": "Measure faithfulness on 50 answers (claim-vs-context check: NLI support per claim, abstentions scored as correct abstentions, not guesses), inspect five failures, and assert no unauthorized passage reaches context (sentinel test). Compare against the dense-only/no-citations baseline. One-page write-up + fresh-clone/repro check. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
+      "details": "Measure faithfulness on 50 answers (claim-vs-context check: NLI support per claim, abstentions scored as correct abstentions, not guesses), inspect five failures, and assert no unauthorized passage reaches context (sentinel test). Compare against the dense-only/no-citations baseline. One-page write-up + fresh-clone/repro check. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset. Faithfulness is machine-scored (NLI/rubric) on 50 answers, then human-audited: you blind-check 10 of the 50 claim-by-claim against context and record agreement with the machine checker. If they disagree materially, report faithfulness as provisional (automated checker unvalidated on your corpus) - an unvalidated NLI/judge number must not be quoted as evidence.",
       "plannedMinutes": 60,
       "subSteps": [
         {
-          "title": "Faithfulness measured on 50 answers (claim-level)",
-          "plannedMinutes": 25
+          "title": "Faithfulness machine-scored on 50 answers (complete the notebook stub first)",
+          "plannedMinutes": 15
         },
         {
-          "title": "Five failures inspected; unauthorized-passage assertion run",
-          "plannedMinutes": 20
+          "title": "Human audit of 10/50 answers blind + five failures inspected + unauthorized-passage assertion run",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Paired-bootstrap CI over answers (cluster by answer, not claim) for faithfulness delta vs baseline; n=50 stated",
+          "plannedMinutes": 15
         },
         {
           "title": "One-page write-up + fresh-clone/repro check",
@@ -1055,7 +1095,8 @@
       "doneWhen": [
         "Artifact saved: Basic RAG pipeline with cited answers and retrieval metrics",
         "Faithfulness on 50 answers recorded vs the dense-only/no-citations baseline",
-        "Assertion passes: no unauthorized (cross-tenant) passage reaches context; fresh-clone passes"
+        "Assertion passes: no unauthorized (cross-tenant) passage reaches context; fresh-clone passes",
+        "Human-audit agreement on 10 answers recorded; faithfulness delta reported with CI (clustered by answer)"
       ],
       "checkpoint": [
         "Metric: answer correctness, faithfulness, citation precision and p95 latency (record actuals).",

@@ -714,19 +714,19 @@
       "type": "lab",
       "title": "Lab step 4: Version the dataset with DVC; record its hash in the run",
       "details": "Version the dataset with DVC (local remote), record its hash, and write that hash into the MLflow run from lab step 3 (log an additional param/metric or a new run referencing the hash). Confirm a fresh checkout can fetch the identical dataset. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
-      "plannedMinutes": 60,
+      "plannedMinutes": 45,
       "subSteps": [
         {
           "title": "DVC init + dataset versioned to local remote",
-          "plannedMinutes": 25
-        },
-        {
-          "title": "Record data hash in the MLflow run",
           "plannedMinutes": 20
         },
         {
-          "title": "Fresh-checkout fetch reproduces identical data (hash match)",
+          "title": "Record data hash in the MLflow run",
           "plannedMinutes": 15
+        },
+        {
+          "title": "Fresh-checkout fetch reproduces identical data (hash match)",
+          "plannedMinutes": 10
         }
       ],
       "bookRef": null,
@@ -908,15 +908,15 @@
       "type": "lab",
       "title": "Lab step 5: Five tests including a mocked provider; run in CI; lab write-up",
       "details": "Write five tests for the training path (shape/dtype/device asserts, one training step integration test, checkpoint logit-match, eval-mode switch, and a test against the mocked model provider), run them in CI, and write the one-page lab write-up (question/setup; baseline versus changed metric; one failure and fix; what at 10x). Include the fresh-clone/repro check. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
-      "plannedMinutes": 60,
+      "plannedMinutes": 75,
       "subSteps": [
         {
           "title": "Five tests: shapes/dtype, one training step, checkpoint logits, eval mode, mocked provider",
-          "plannedMinutes": 30
+          "plannedMinutes": 40
         },
         {
           "title": "Run suite in CI; record training-path coverage",
-          "plannedMinutes": 15
+          "plannedMinutes": 20
         },
         {
           "title": "One-page write-up + fresh-clone/repro check",

@@ -53,7 +53,8 @@
       "taskIds": [
         "m4-w14-d1-theory-1-2-chunking",
         "m4-w14-d5-lab-step5-failures-chunking-writeup",
-        "m4-w14-d6-review-mock-checkpoint"
+        "m4-w14-d6-review-mock-checkpoint",
+        "m4-w14-d5-lab-step5b-writeup"
       ]
     },
     {
@@ -375,7 +376,7 @@
       "order": 2,
       "type": "theory",
       "title": "Theory 1.1: Embeddings",
-      "details": "Dense vectors place related text nearby. Cosine similarity compares direction; normalize vectors when the index uses cosine. The embedding model pinned at index time must be the model used at query time.",
+      "details": "Dense vectors place related text nearby. Cosine similarity compares direction; normalize vectors when the index uses cosine. The embedding model pinned at index time must be the model used at query time. Off-the-shelf bi-encoders are contrastively pretrained (query + positive passage pulled together, in-batch negatives pushed apart). Fine-tuning one on THIS corpus would use your labelled pairs: positive = gold chunk, hard negative = the top-ranked wrong chunk from lab steps 3-4. It can fix domain vocabulary mismatch and can also overfit 50 queries while forgetting general paraphrase ability - hence it is a named next lever here, not a Week-14 lab. Trigger: dense retrieval loses specifically on paraphrase queries in lab step 4 while winning/tieing on exact-term queries. Full fine-tuning technique is Month 5 (W19); do not conflate it with LLM prompting-vs-fine-tuning (Week-13 interview focus).",
       "plannedMinutes": 20,
       "subSteps": [
         {
@@ -450,7 +451,7 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 2: Embed and load chunks into pgvector with metadata",
-      "details": "Embed the chunks with the one pinned embedding model and load them into pgvector with metadata (document id, chunk id, tenant/source fields, embedding model version). Store the embedding model version with the index - a query/index model mismatch is a named failure, not a tuning detail. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
+      "details": "Embed the chunks with the one pinned embedding model and load them into pgvector with metadata (document id, chunk id, tenant/source fields, embedding model version). Store the embedding model version with the index - a query/index model mismatch is a named failure, not a tuning detail. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset. In-notebook path: the pgvector SQL (notebook Step 5) is reference only and dense search falls back to TF-IDF cosine labelled 'dense-fallback-tfidf' unless you opt in to a pinned sentence-transformers model. Record which path produced your numbers; TF-IDF-fallback Recall@5 must never be reported as dense-retriever evidence. Executing pgvector needs your own Postgres - optional stretch.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -478,7 +479,7 @@
         }
       ],
       "doneWhen": [
-        "Chunks embedded and loaded into pgvector with metadata",
+        "Chunks embedded (pinned model OR labelled TF-IDF fallback) with metadata; pgvector load executed OR markdown-SQL path recorded with reason",
         "Embedding model version stored alongside the index"
       ],
       "checkpoint": [
@@ -706,7 +707,7 @@
       "labPath": "labs/month-04/week-14/02-semantic-search.ipynb",
       "resources": [],
       "doneWhen": [
-        "BM25 baseline and dense top-k both implemented on the same chunks",
+        "BM25 baseline and dense top-k (or labelled TF-IDF fallback) both run on the same chunks",
         "Top-k lists produced for all 50 labelled queries"
       ],
       "checkpoint": [
@@ -881,20 +882,24 @@
       "order": 2,
       "type": "lab",
       "title": "Lab step 4: Compare Recall@5 and MRR for lexical, dense and hybrid",
-      "details": "Compare Recall@5 and MRR for lexical (BM25), dense and hybrid retrieval on the 50 labelled queries, with retrieval latency per retriever. State k alongside every recall number. The hybrid is the one changed variable over the better single retriever. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
+      "details": "Compare Recall@5 and MRR for lexical (BM25), dense and hybrid retrieval on the 50 labelled queries, with retrieval latency per retriever. State k alongside every recall number. The hybrid is the one changed variable over the better single retriever. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset. Report every Recall@5/MRR delta with a paired-bootstrap 95% CI over queries (resample queries, paired across retrievers) at the labelled-query count actually run (notebook must be raised to 50 - see M4-9). At n=50 a single recall near 0.8 carries ~±11 points Wilson: name a winner only outside the CI.",
       "plannedMinutes": 60,
       "subSteps": [
         {
           "title": "Recall@5 + MRR computed for BM25 and dense",
-          "plannedMinutes": 25
+          "plannedMinutes": 20
         },
         {
           "title": "Hybrid retrieval scored the same way",
-          "plannedMinutes": 20
+          "plannedMinutes": 15
         },
         {
           "title": "Latency per retriever recorded; winner stated with k",
           "plannedMinutes": 15
+        },
+        {
+          "title": "Paired-bootstrap CI over queries for headline delta; n stated",
+          "plannedMinutes": 10
         }
       ],
       "bookRef": null,
@@ -902,11 +907,13 @@
       "resources": [],
       "doneWhen": [
         "Recall@5 and MRR recorded for lexical, dense and hybrid (k stated)",
-        "Retrieval latency recorded per retriever"
+        "Retrieval latency recorded per retriever",
+        "Headline retriever delta reported with paired-bootstrap CI and n"
       ],
       "checkpoint": [
         "Metric: Recall@5, MRR and retrieval latency (record actuals).",
-        "Checkpoint: when does BM25 beat dense retrieval in these numbers?"
+        "Checkpoint: when does BM25 beat dense retrieval in these numbers?",
+        "Is your dense failure vocabulary mismatch (fine-tune trigger) or ranking noise? Evidence from the failure classes?"
       ],
       "prerequisites": [
         "m4-w14-d3-lab-step3-topk-bm25",
@@ -1049,19 +1056,15 @@
       "type": "lab",
       "title": "Lab step 5: Inspect five failures, change one chunking decision; lab write-up",
       "details": "Inspect five retrieval failures from step 4 (gold chunk missing, wrong chunk ranked first, boundary split, stale index), classify each, and change exactly one chunking decision (size or overlap). Write the one-page lab write-up and run the fresh-clone/repro check. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
-      "plannedMinutes": 60,
+      "plannedMinutes": 35,
       "subSteps": [
         {
-          "title": "Five failures inspected and classified",
+          "title": "Five failures inspected and classified by class (boundary split / gold missing / vocabulary mismatch / stale index)",
           "plannedMinutes": 20
         },
         {
-          "title": "One chunking decision changed; Recall@5/MRR re-measured",
-          "plannedMinutes": 20
-        },
-        {
-          "title": "One-page write-up + fresh-clone/repro check",
-          "plannedMinutes": 20
+          "title": "One chunking decision changed; Recall@5/MRR re-measured (paired CI vs lab step 4)",
+          "plannedMinutes": 15
         }
       ],
       "bookRef": null,
@@ -1083,10 +1086,46 @@
       "aiMode": "attempt-first"
     },
     {
-      "id": "m4-w14-d5-software-ingestion-search-smoke",
+      "id": "m4-w14-d5-lab-step5b-writeup",
       "week": 14,
       "day": 5,
       "order": 2,
+      "type": "lab",
+      "title": "Lab step 5b: Write-up + named next lever",
+      "details": "Write up the failure classes and chunking decision; record the named next lever (query rewrite/HyDE trigger counts or embedding fine-tune trigger) — no new run, one variable per run.",
+      "plannedMinutes": 25,
+      "subSteps": [
+        {
+          "title": "One-page write-up + fresh-clone/repro check",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Named next lever recorded: query rewrite/HyDE trigger counts or embedding fine-tune trigger (M4-6/M4-7) - no new run, one variable per run",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-04/week-14/02-semantic-search.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Artifact saved: Semantic-search baseline with a small labelled query set",
+        "Baseline (BM25) and changed metrics recorded; one chunking change re-measured",
+        "One failure explained (missing evidence or embedding mismatch); fresh-clone passes"
+      ],
+      "checkpoint": [
+        "Metric: Recall@5, MRR and retrieval latency (record actuals, before/after the chunking change).",
+        "Failure modes: chunk boundary splits the answer; query/index embedding mismatch; stale index after a document update - which did you hit?"
+      ],
+      "prerequisites": [
+        "m4-w14-d5-lab-step5-failures-chunking-writeup"
+      ],
+      "aiMode": "attempt-first"
+    },
+    {
+      "id": "m4-w14-d5-software-ingestion-search-smoke",
+      "week": 14,
+      "day": 5,
+      "order": 3,
       "type": "software",
       "title": "Software: ingestion + search UI smoke check",
       "details": "Smoke check of the Week 14 UI thread end to end: ingest a document and watch its status reach ready, run one labelled query through the search states (including the empty state on a filtered-out query), and confirm a failed ingestion would surface as failed.",
@@ -1110,7 +1149,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m4-w14-d3-software-search-states",
-        "m4-w14-d5-lab-step5-failures-chunking-writeup"
+        "m4-w14-d5-lab-step5-failures-chunking-writeup",
+        "m4-w14-d5-lab-step5b-writeup"
       ],
       "aiMode": "full-send-verify"
     },
@@ -1118,7 +1158,7 @@
       "id": "m4-w14-d5-core-cs-index-choice-applied",
       "week": 14,
       "day": 5,
-      "order": 3,
+      "order": 4,
       "type": "core-cs",
       "title": "Core CS: index choice for lab metadata (applied)",
       "details": "Index choice applied: from the lab EXPLAIN plans and step 4 latency/recall, state the index/filter order you would keep for the Week 15 corpus (metadata filter first, vector index second) and what you would re-check at 10x documents.",
@@ -1150,7 +1190,7 @@
       "id": "m4-w14-d5-dsa-subsets",
       "week": 14,
       "day": 5,
-      "order": 4,
+      "order": 5,
       "type": "dsa",
       "title": "DSA: Subsets",
       "details": "Solve 'Subsets' (Medium) in Python. Pattern: Heaps & Backtracking (backtracking). Invariant: Backtracking maintains a current path; at each index the include branch adds nums[i] and the exclude branch does not, and every node of the recursion tree is one subset. Complexity target: O(n·2^n) time (output-bound), O(n) recursion space plus output. Before coding write the invariant, target complexity and two edge cases.",
@@ -1199,7 +1239,7 @@
       "id": "m4-w14-d5-ielts-speaking",
       "week": 14,
       "day": 5,
-      "order": 5,
+      "order": 6,
       "type": "ielts",
       "title": "IELTS Speaking: Part 2 person",
       "details": "Complete the timed IELTS Speaking task 'Part 2 person' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",

@@ -26,3 +26,6 @@ Extra this week: error report top-3 categories (count/share/example/fix layer); 
 - [ ] One failure explained with fix (roadmap); fresh-clone/repro check passes
 
 ## Next step
+- judge_agreement (lab step 2b, n>=30 blind): 
+- judge_kappa: 
+- judge_gates_ci (yes/no + rule): 

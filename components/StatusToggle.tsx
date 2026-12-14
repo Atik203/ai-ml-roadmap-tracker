@@ -54,6 +54,7 @@ export default function StatusToggle({
       knownEvidence: evidence.trim(),
     });
     setStatus(taskId, "skipped");
+    if (taskType === "dsa") clearReview(taskId);
     setKnownOpen(false);
   };
 

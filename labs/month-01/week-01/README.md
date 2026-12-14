@@ -11,7 +11,7 @@
 | 5 | Capstone brief + report | scope, baseline, metric, 3 skill gaps |
 
 Setup: California housing (iid) + seed-42 synthetic orders (`make_orders.py`, 5,000 orders / 500 customers / 12 months).
-Deliverable: see `reports/week01.md`.
+Deliverable: see `reports/week-01.md`.
 
 **Colab:** run the bootstrap cell first — it clones this repo and cd's into this folder (helper imports assume this folder is the working directory).
 

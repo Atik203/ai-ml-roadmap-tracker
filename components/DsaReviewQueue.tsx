@@ -11,7 +11,9 @@ function weekDayFromId(taskId: string): { week: number; day: number } | null {
   return { week: Number(m[1]), day: Number(m[2]) };
 }
 
-export default function DsaReviewQueue() {
+export default function DsaReviewQueue({ labels }: { labels?: Record<string, string> }) {
+  const labelFor = (e: { taskId: string; label: string }) =>
+    e.label && e.label !== e.taskId ? e.label : labels?.[e.taskId] ?? e.label;
   const [reviews, setReviews] = useState<Record<string, ReviewEntry>>({});
 
   useEffect(() => {
@@ -57,7 +59,7 @@ export default function DsaReviewQueue() {
                 return (
                   <li key={e.taskId} className="flex flex-wrap items-center gap-2 rounded-2xl bg-rose-50/70 px-4 py-3 ring-1 ring-rose-200">
                     <span className="min-w-0 flex-1 text-sm font-medium text-neutral-800">
-                      Re-solve: {e.label}
+                      Re-solve: {labelFor(e)}
                       <span className="block text-xs font-normal text-neutral-500">Due since {e.due} — AI-off first, then log the failure mode</span>
                     </span>
                     {wd && (
@@ -75,7 +77,7 @@ export default function DsaReviewQueue() {
           )}
           {upcoming.length > 0 && (
             <p className="mt-3 text-xs leading-relaxed text-neutral-500">
-              Upcoming: {upcoming.slice(0, 3).map((e) => `${e.label.split(":").pop()?.trim() ?? e.label} (${e.due})`).join(" · ")}
+              Upcoming: {upcoming.slice(0, 3).map((e) => `${labelFor(e).split(":").pop()?.trim() ?? labelFor(e)} (${e.due})`).join(" · ")}
               {upcoming.length > 3 ? ` · +${upcoming.length - 3} more` : ""}
             </p>
           )}

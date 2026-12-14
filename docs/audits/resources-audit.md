@@ -1,5 +1,7 @@
 # Resources Audit — FINAL phase
 
+> **Superseded in part (updated 2026-12-15):** findings below were fixed in the deep-audit pass — see `docs/audits/deep-audit-2026-12-14.md` for current status.
+
 - **Date:** 2026-12-14 (+06:00)
 - **Repo:** `E:\ROADMAP\ai-ml-roadmap-tracker` (origin `Atik203/ai-ml-roadmap-tracker`, branch `main`)
 - **Scope:** `content/month-*/week-*.json` → `tasks[].resources[]` (32 week files, 1,059 tasks, 430 resource references).
