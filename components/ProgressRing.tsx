@@ -61,7 +61,7 @@ export function WeekRing({ taskIds }: { taskIds: string[] }) {
   return (
     <div className="flex flex-col items-center gap-1.5">
       <ProgressRing done={counts.done} total={taskIds.length} size={84} stroke={7} />
-      <span className="text-[11px] font-medium text-neutral-500 tabular-nums">
+      <span className="text-[11px] font-medium text-neutral-600 tabular-nums">
         {counts.done}/{taskIds.length} tasks
       </span>
     </div>

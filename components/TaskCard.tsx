@@ -24,7 +24,7 @@ import TaskReflection from "./TaskReflection";
 
 const TYPE_STYLES: Record<string, { label: string; icon: LucideIcon; chip: string; bar: string }> = {
   theory: { label: "Theory", icon: GraduationCap, chip: "bg-sky-50 text-sky-700 ring-sky-200", bar: "bg-sky-500" },
-  reading: { label: "Reading", icon: BookOpen, chip: "bg-amber-50 text-amber-700 ring-amber-200", bar: "bg-amber-500" },
+  reading: { label: "Reading", icon: BookOpen, chip: "bg-amber-50 text-amber-800 ring-amber-200", bar: "bg-amber-500" },
   lab: { label: "Lab", icon: FlaskConical, chip: "bg-emerald-50 text-emerald-700 ring-emerald-200", bar: "bg-emerald-500" },
   math: { label: "Math", icon: Sigma, chip: "bg-violet-50 text-violet-700 ring-violet-200", bar: "bg-violet-500" },
   software: { label: "Software", icon: Code, chip: "bg-orange-50 text-orange-700 ring-orange-200", bar: "bg-orange-500" },
@@ -99,7 +99,7 @@ export default function TaskCard({ task }: { task: Task }) {
           >
             Notebook on GitHub
           </a>
-          <span className="hidden text-[11px] text-white/40 sm:inline">{task.labPath}</span>
+          <span className="hidden text-[11px] text-white/70 sm:inline">{task.labPath}</span>
           <a
             className="ml-auto inline-flex min-h-11 items-center gap-1 text-xs font-medium text-emerald-300 hover:text-emerald-200 sm:min-h-0"
             href={`https://colab.research.google.com/github/Atik203/ai-ml-roadmap-tracker/blob/main/${task.labPath}`}
