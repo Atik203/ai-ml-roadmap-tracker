@@ -278,7 +278,8 @@
         "State the invariant and complexity target without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m8-w29-d1-ielts-writing-t1",
@@ -549,7 +550,8 @@
         "State the invariant and complexity target without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m8-w29-d2-ielts-listening",
@@ -742,7 +744,8 @@
         "State the invariant and complexity target without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m8-w29-d3-ielts-reading",
@@ -936,7 +939,8 @@
         "State the invariant and complexity target without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m8-w29-d4-ielts-writing-t2",
@@ -1171,7 +1175,8 @@
         "State the invariant and complexity target without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m8-w29-d5-ielts-speaking",

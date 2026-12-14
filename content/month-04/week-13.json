@@ -286,7 +286,8 @@
         "State the invariant (Each trie node holds child links keyed by character plus an end-of-word flag; search explores matching branches only (with '.' branching over all children).) and complexity target (O(L) time per add (L = word length); search O(L) for a plain prefix, branching only at '.'; O(total stored characters) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m4-w13-d1-ielts-writing-t1",
@@ -568,7 +569,8 @@
         "State the invariant (The trie holds the dictionary; board DFS follows only trie children and prunes any path with no child; found words are removed from the trie so they cannot be reported twice.) and complexity target (O(m·n·4^L) worst-case board DFS (L = longest word), pruned hard by the trie; O(total dictionary characters + m·n) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m4-w13-d2-ielts-listening",
@@ -803,7 +805,8 @@
         "State the invariant (A size-k min-heap holds the k largest seen so far; its root is the current kth largest (equivalently quickselect partitions around the kth order statistic).) and complexity target (O(n log k) time with the size-k heap (O(n) average with quickselect), O(k) heap space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m4-w13-d3-ielts-reading",
@@ -994,7 +997,8 @@
         "State the invariant (A max-heap holds the stones; the invariant is that the two heaviest (roots) are smashed first and any remainder reinserted, with at most one stone left at the end.) and complexity target (O(n log n) time, O(n) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m4-w13-d4-ielts-writing-t2",
@@ -1193,7 +1197,8 @@
         "State the invariant (A size-k max-heap keyed by squared distance holds the k closest seen so far; its root is the farthest of the current k and is evicted by any nearer point.) and complexity target (O(n log k) time, O(k) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m4-w13-d5-ielts-speaking",

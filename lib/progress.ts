@@ -80,6 +80,46 @@ function loadMeta(): Record<string, string> {
   }
 }
 
+const REVIEW_KEY = "roadmap-dsa-review-v1";
+export const REVIEW_EVENT = "roadmap:reviews";
+
+export type ReviewEntry = { due: string; label: string };
+
+export function loadReviews(): Record<string, ReviewEntry> {
+  try {
+    return JSON.parse(localStorage.getItem(REVIEW_KEY) ?? "{}") as Record<string, ReviewEntry>;
+  } catch {
+    return {};
+  }
+}
+
+/** Schedule a +14-day spaced re-solve (matches the Day-6 two-week re-solve pattern). */
+export function scheduleReview(taskId: string, label: string) {
+  try {
+    const reviews = loadReviews();
+    const due = new Date();
+    due.setDate(due.getDate() + 14);
+    reviews[taskId] = { due: due.toISOString().slice(0, 10), label };
+    localStorage.setItem(REVIEW_KEY, JSON.stringify(reviews));
+    window.dispatchEvent(new Event(REVIEW_EVENT));
+  } catch {
+    /* storage unavailable */
+  }
+}
+
+export function clearReview(taskId: string) {
+  try {
+    const reviews = loadReviews();
+    if (taskId in reviews) {
+      delete reviews[taskId];
+      localStorage.setItem(REVIEW_KEY, JSON.stringify(reviews));
+      window.dispatchEvent(new Event(REVIEW_EVENT));
+    }
+  } catch {
+    /* storage unavailable */
+  }
+}
+
 function parseNote(raw: unknown): TaskNote | null {
   if (!raw) return null;
   if (typeof raw === "object") return raw as TaskNote;

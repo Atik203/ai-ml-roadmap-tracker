@@ -318,7 +318,8 @@
         "State the invariant (Sorted order and a moving pair) and complexity target (O(n) after sort) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m1-w3-d1-ielts-writing-t1",
@@ -586,7 +587,8 @@
         "State the invariant (Sorted order and a moving pair) and complexity target (O(n) after sort) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m1-w3-d2-ielts-listening",
@@ -883,7 +885,8 @@
         "State the invariant (Sorted order and a moving pair) and complexity target (O(n) after sort) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m1-w3-d3-ielts-reading",
@@ -1105,7 +1108,8 @@
         "State the invariant (Sorted order and a moving pair) and complexity target (O(n) after sort) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m1-w3-d4-ielts-writing-t2",
@@ -1309,7 +1313,8 @@
         "State the invariant (Sorted order and a moving pair (source invariant; this problem is a running-minimum scan)) and complexity target (O(n) after sort (source target; running-minimum is O(n) time, O(1) space)) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m1-w3-d5-ielts-speaking",

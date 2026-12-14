@@ -301,7 +301,8 @@
         "State the invariant (The longest increasing path from a cell is 1 + the max over neighbours with larger values (0 if none); values strictly increase along a path, so the state graph is acyclic and memoised DFS resolves each cell once.) and complexity target (O(m x n) time, O(m x n) space for memoisation) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m6-w24-d1-ielts-writing-t1",
@@ -577,7 +578,8 @@
         "State the invariant (dp[j] = number of distinct subsequences of t[:j] in s processed so far: a matching character s[i]==t[j-1] adds dp[j-1] (take it) plus the previous dp[j] (skip it) - iterating j descending per character is what prevents double-counting the same subsequence.) and complexity target (O(m x n) time, O(n) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m6-w24-d2-ielts-listening",
@@ -841,7 +843,8 @@
         "State the invariant (dp[i][j] = edit distance between word1[:i] and word2[:j]: matching last chars carry dp[i-1][j-1]; otherwise 1 + min(insert dp[i][j-1], delete dp[i-1][j], replace dp[i-1][j-1]).) and complexity target (O(m x n) time, O(n) space with rolling rows) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m6-w24-d3-ielts-reading",
@@ -1101,7 +1104,8 @@
         "State the invariant (In the open interval (l, r) with boundary values nums[l], nums[r], the LAST balloon burst is some k inside: coins = best(l,k) + best(k,r) + nums[l]*nums[k]*nums[r]; filling intervals by increasing length leaves best(0, n+1) as the answer.) and complexity target (O(n^3) time, O(n^2) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m6-w24-d4-ielts-writing-t2",
@@ -1286,7 +1290,8 @@
       ],
       "prerequisites": [],
       "optional": true,
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m6-w24-d6-rest",

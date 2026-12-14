@@ -290,7 +290,8 @@
         "State the invariant (A course can be taken only after its prerequisites, so the directed graph must be acyclic: Kahn removal of indegree-0 nodes (or DFS cycle detection) succeeds for every node exactly when no cycle exists.) and complexity target (O(V+E) time, O(V+E) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m5-w18-d1-ielts-writing-t1",
@@ -607,7 +608,8 @@
         "State the invariant (Kahn topological order: repeatedly take an indegree-0 course, append it to the order and decrement its successors; the appended order is a valid taking sequence, and fewer than V emitted courses means a cycle (empty result).) and complexity target (O(V+E) time, O(V+E) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m5-w18-d2-ielts-listening",
@@ -798,7 +800,8 @@
         "State the invariant (Union-Find maintains each tree component as one set; the first edge whose endpoints already share a set closes a cycle and is the redundant connection to remove.) and complexity target (O(V alpha(V)) time, O(V) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m5-w18-d3-ielts-reading",
@@ -989,7 +992,8 @@
         "State the invariant (Each successful union merges two components into one, so components = node count minus successful unions over all edges; isolated nodes count as their own components.) and complexity target (O(V+E alpha(V)) time, O(V) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m5-w18-d4-ielts-writing-t2",
@@ -1187,7 +1191,8 @@
         "State the invariant (A tree is connected and acyclic: BFS/DFS must visit every node, and edges must equal nodes-1 (any extra edge creates a cycle, any missing edge disconnects).) and complexity target (O(V+E) time, O(V) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m5-w18-d5-ielts-speaking",

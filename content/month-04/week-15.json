@@ -285,7 +285,8 @@
         "State the invariant (Candidates are sorted; DFS carries a remaining target and a start index, may reuse the same candidate, and prunes as soon as the running sum exceeds the target.) and complexity target (Exponential (search-tree) time pruned by the target; O(target/min candidate) recursion depth plus output space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m4-w15-d1-ielts-writing-t1",
@@ -556,7 +557,8 @@
         "State the invariant (DFS builds a path one unused element at a time over a used-set; swapping the choice back out on return restores the invariant for the next branch.) and complexity target (O(n·n!) time (output-bound), O(n) recursion/used-set space plus output) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m4-w15-d2-ielts-listening",
@@ -783,7 +785,8 @@
         "State the invariant (Input is sorted and the DFS skips duplicate values at the same depth, so each distinct subset is generated once; the current path is snapshotted at every node.) and complexity target (O(n·2^n) time (output-bound), O(n) recursion space plus output) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m4-w15-d3-ielts-reading",
@@ -973,7 +976,8 @@
         "State the invariant (Candidates are sorted and each may be used once; DFS skips duplicate values at the same depth and prunes when the running sum exceeds the target, so each distinct combination is generated once.) and complexity target (Exponential (search-tree) time pruned by target and duplicates; O(n) recursion depth plus output space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m4-w15-d4-ielts-writing-t2",
@@ -1173,7 +1177,8 @@
         "State the invariant (DFS from each cell explores 4 neighbours with the word index +1, marking the cell visited in place and restoring it on return, so a path never reuses a cell.) and complexity target (O(m·n·4^L) worst-case time (L = word length), O(L) recursion space plus board) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m4-w15-d5-ielts-speaking",

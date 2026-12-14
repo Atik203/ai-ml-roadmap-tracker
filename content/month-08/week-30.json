@@ -319,7 +319,8 @@
         "State the invariant and complexity target without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m8-w30-d1-ielts-writing-t1",
@@ -597,7 +598,8 @@
         "State the invariant and complexity target without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m8-w30-d2-ielts-listening",
@@ -790,7 +792,8 @@
         "State the invariant and complexity target without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m8-w30-d3-ielts-reading",
@@ -983,7 +986,8 @@
         "State the invariant and complexity target without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m8-w30-d4-ielts-writing-t2",
@@ -1145,8 +1149,8 @@
       "day": 5,
       "order": 4,
       "type": "dsa",
-      "title": "DSA: Power of Two",
-      "details": "Solve 'Power of Two' (Easy) in Python. Week pattern (p.79): Bit Manipulation. Derived invariant: a positive power of two has exactly one set bit, so n & (n-1) == 0 (with n > 0). Complexity target: O(1) time, O(1) space. Before coding write the invariant, target complexity and two edge cases (n = 0; negative n).",
+      "title": "DSA: Reverse Nodes in K Group",
+      "details": "Solve 'Reverse Nodes in K Group' (Hard) in Python. Month-8 spaced retrieval of the linked-list pattern: reverse the nodes k at a time and return the modified list. Derived invariant: a dummy head before the list lets each k-segment be reversed in place and spliced back (previous segment tail -> reversed segment head -> new tail -> next segment start), O(n) time, O(1) extra space with iterative reversal. Before coding write the invariant, target complexity and two edge cases (list length not divisible by k; k = 1). Hard problem: if unsolved in the block, log the exact sticking point — it becomes a spaced re-solve, not a failure.",
       "plannedMinutes": 45,
       "subSteps": [
         {
@@ -1171,21 +1175,22 @@
       "resources": [
         {
           "kind": "leetcode",
-          "label": "LeetCode - Power of Two",
-          "url": "https://leetcode.com/problems/power-of-two/",
+          "label": "LeetCode - Reverse Nodes in K Group",
+          "url": "https://leetcode.com/problems/reverse-nodes-in-k-group/",
           "startSec": null,
           "endSec": null
         }
       ],
       "doneWhen": [
-        "Power of Two solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Reverse Nodes in K Group solved or attempted within the timed block with invariant/complexity stated before coding",
         "Complexity and two edge cases stated aloud; one-line failure mode logged"
       ],
       "checkpoint": [
         "State the invariant and complexity target without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m8-w30-d5-ielts-speaking",

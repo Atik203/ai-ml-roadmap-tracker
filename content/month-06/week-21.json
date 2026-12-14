@@ -297,7 +297,8 @@
         "State the invariant (Breaking the circle into the two linear ranges (exclude first house / exclude last house), the answer is the max over both: within a range, best loot through house i is max(skip i, take i + best through i-2), so two rolling values suffice.) and complexity target (O(n) time, O(1) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m6-w21-d1-ielts-writing-t1",
@@ -580,7 +581,8 @@
         "State the invariant (Every palindrome has a centre (odd: one char, even: between two chars); expanding each centre while the ends match visits palindromes in increasing length, so the longest interval seen is the answer.) and complexity target (O(n^2) time, O(1) extra space (excluding the returned substring)) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m6-w21-d2-ielts-listening",
@@ -772,7 +774,8 @@
         "State the invariant (Expanding around each centre counts exactly the palindromic substrings centred there (each successful expansion adds one); summing over all centres counts every palindromic substring once.) and complexity target (O(n^2) time, O(1) extra space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m6-w21-d3-ielts-reading",
@@ -970,7 +973,8 @@
         "State the invariant (Ways to decode the suffix starting at i are the ways from i+1 (single digit, if not '0') plus the ways from i+2 (two-digit code 10-26); a leading zero kills the branch, which is the whole recurrence.) and complexity target (O(n) time, O(1) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m6-w21-d4-ielts-writing-t2",
@@ -1205,7 +1209,8 @@
         "State the invariant (Fewest coins for amount a is 1 + the best of (fewest coins for a-c) over coins c <= a, with dp[0]=0 and unreachable amounts at infinity; unlimited coins mean each amount builds only on smaller amounts.) and complexity target (O(amount x number of coins) time, O(amount) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m6-w21-d5-ielts-speaking",

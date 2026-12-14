@@ -28,17 +28,17 @@ buy table (p. v), book chapter map (p. ix), Month 8 gate (p. 81). Book edition/o
 - **DSA — new problems = 10 exactly:** Weeks 29-30 carry the ONLY new problems, the 10 on practice
   sheet p. 79 in sheet order, 1/focus-day (W29: Multiply Strings, Detect Squares, Single Number,
   Number of 1 Bits, Counting Bits · W30: Reverse Bits, Missing Number, Sum of Two Integers,
-  Reverse Integer, Power of Two). Every new-problem task embeds the sheet daily method in its
+  Reverse Integer, Reverse Nodes in K Group). Every new-problem task embeds the sheet daily method in its
   `subSteps` (5 restate invariant/edge cases · 30 solve · 5 complexity aloud · 5 compare + log).
   Per-problem invariant/complexity are derived (¶P8; sheet p. 79 states only the generic instruction;
   week patterns: W29 Math & Bit Manipulation · W30 Bit Manipulation).
 - **DSA — mock tasks counted separately (Weeks 31-32, NO new problems):** 9 type-`dsa` mock tasks,
   every title/details labelled MOCK/no-new-problem (p. ii: "Month 8 uses 10 problems plus two mock
   weeks"; p. 79 lists no Week 31-32 problems): W31 ×5 (Single Number+Number of 1 Bits ·
-  Counting Bits+Missing Number · Reverse Bits+Power of Two · Sum of Two Integers · Detect Squares) ·
-  W32 ×4 (Reverse Integer+Power of Two · Missing Number+Counting Bits · Sum of Two Integers ·
+  Counting Bits+Missing Number · Reverse Bits+Reverse Nodes in K Group · Sum of Two Integers · Detect Squares) ·
+  W32 ×4 (Reverse Integer+Reverse Nodes in K Group · Missing Number+Counting Bits · Sum of Two Integers ·
   Detect Squares+Multiply Strings). Plus review re-solves that are also mocks, not new problems:
-  W31 Day 6 re-solve (Counting Bits, origin W29 D5) and the W32 gate sample (Power of Two,
+  W31 Day 6 re-solve (Counting Bits, origin W29 D5) and the W32 gate sample (Reverse Nodes in K Group,
   origin W30 D5). Type stays `dsa` for mock tasks so counts stay honest as *mock* tasks (¶P2).
 - **IELTS:** 1/focus day in slot order (Writing T1 D1 · Listening D2 · Reading D3 · Writing T2 D4 ·
   Speaking D5; W32 Speaking = 30 inside the gate block), per ladder p. 80 slot-mapped with official
@@ -151,7 +151,7 @@ content task (main agent owns `labs/`).
 | Core CS: architecture diagrams, trade-offs, security review | `m8-w30-d2-core-cs-architecture-diagram` · `m8-w30-d4-core-cs-tradeoffs-security` · `m8-w30-d5-core-cs-security-signoff` |
 | Interview: Explain architecture in 5 min · Compare two alternatives · Debug incident timeline · Measure impact+cost · Design next 10x (pick 3, 2 stretch) | `interviewFocus[]` (5 items) + `m8-w30-d6-review-mock-checkpoint` |
 | Artifact: production case study + test report + postmortem + cost/latency evidence | `m8-w30-d5-lab-step5-reviewer-attack`; week-level `artifact` |
-| DSA (p.79, W30 ×5): Reverse Bits · Missing Number · Sum of Two Integers · Reverse Integer · Power of Two | `m8-w30-d{1..5}-dsa-*` in sheet order (¶P8) |
+| DSA (p.79, W30 ×5): Reverse Bits · Missing Number · Sum of Two Integers · Reverse Integer · Reverse Nodes in K Group | `m8-w30-d{1..5}-dsa-*` in sheet order (¶P8) |
 | IELTS (p.80, W30): T1 line graph · T2 two-part · Listening Full test · Reading 2 passages · Speaking Full mock | `m8-w30-d1-ielts-writing-t1` · `m8-w30-d4-ielts-writing-t2` · `m8-w30-d2-ielts-listening` · `m8-w30-d3-ielts-reading` · `m8-w30-d5-ielts-speaking` (¶P7) |
 
 ## Week 31 - Interview practice / MOCK WEEK (PDF pp. 75-76) · budget 22 h, mock deviation ¶P2-3
@@ -227,7 +227,7 @@ content task (main agent owns `labs/`).
 
 | Source item | Maps to task(s) |
 |---|---|
-| DSA method (invariant/complexity/2 edge cases before coding; reimplement hardest from memory after; Friday re-solve two weeks earlier; Sunday 20-min pattern-tagged error log; every 4th week mixed set of 10) | Daily method in every W29-30 DSA task `subSteps`; Day-6 `review-dsa-resolve` (re-solve + error log) W29 (origin W27 D5 Rotate Image) · W30 (origin W28 D5 Pow(x,n), optional deload problem — flagged) · W31 mock re-solve (Counting Bits, W29 D5); W32 gate sample (Power of Two, W30 D5) — full mixed-10 **partial** (¶P2) |
+| DSA method (invariant/complexity/2 edge cases before coding; reimplement hardest from memory after; Friday re-solve two weeks earlier; Sunday 20-min pattern-tagged error log; every 4th week mixed set of 10) | Daily method in every W29-30 DSA task `subSteps`; Day-6 `review-dsa-resolve` (re-solve + error log) W29 (origin W27 D5 Rotate Image) · W30 (origin W28 D5 Pow(x,n), optional deload problem — flagged) · W31 mock re-solve (Counting Bits, W29 D5); W32 gate sample (Reverse Nodes in K Group, W30 D5) — full mixed-10 **partial** (¶P2) |
 | DSA table W31-32 | **No rows exist** — mock weeks (¶P2); 9 mock type-dsa tasks + 2 mock re-solves, counted separately above |
 | DSA patterns/invariants table (W29 Math & Bit Manipulation; W30 Bit Manipulation; generic invariant/complexity instructions) | Week-level assumptions + per-task details (¶P8) |
 | IELTS ladder W29-32 (all 20 rows p.80) | 20 ielts tasks (5/week incl. W32 gate-block speaking 30) — table rows above (¶P7) |
@@ -241,7 +241,7 @@ content task (main agent owns `labs/`).
   evidence substep (15 min) — **partial**. Weeks 29-31 keep their full Day 6 review.
 - **¶P2 DSA mock weeks (verified count):** new problems = **10** (W29 ×5 + W30 ×5, sheet order).
   Mock type-`dsa` tasks = **9** (W31 ×5 + W32 ×4), each titled/details-labelled as mock/no-new-problem.
-  Mock re-solves outside type-dsa: W31 Day-6 review (Counting Bits) + W32 gate sample (Power of Two).
+  Mock re-solves outside type-dsa: W31 Day-6 review (Counting Bits) + W32 gate sample (Reverse Nodes in K Group).
   Practice-sheet cadence "every fourth week: mixed set of 10" is **partially mapped** (sampled in
   W32 gate/D3 mock; full 10 = optional extension), same treatment as Months 1-7 deloads. "Friday
   re-solve two weeks earlier / Sunday error log" cadence maps to Day-6 review tasks (cycle days,

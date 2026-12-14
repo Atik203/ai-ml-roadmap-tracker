@@ -290,7 +290,8 @@
         "State the invariant (Inorder traversal of a BST visits values in sorted order; stop as soon as the kth visited node is reached.) and complexity target (O(h + k) time, O(h) space (h = tree height)) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m3-w12-d1-ielts-writing-t1",
@@ -553,7 +554,8 @@
         "State the invariant (preorder[0] is the root; its position in inorder splits the left/right subtrees, and the preorder segment follows the same split sizes recursively.) and complexity target (O(n) time, O(n) space (index map + recursion)) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m3-w12-d2-ielts-listening",
@@ -817,7 +819,8 @@
         "State the invariant (gain(node) = val + max(0, gain(left), gain(right)); the best path through a node is val plus the positive child gains on both sides.) and complexity target (O(n) time, O(h) space (h = tree height)) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m3-w12-d3-ielts-reading",
@@ -1074,7 +1077,8 @@
         "State the invariant (Encode each node value or a null marker in a fixed traversal order; decoding rebuilds the same shapes in the same order.) and complexity target (O(n) time, O(n) space (encoded string)) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m3-w12-d4-ielts-writing-t2",
@@ -1244,8 +1248,8 @@
       "resources": [
         {
           "kind": "leetcode",
-          "label": "LeetCode - Implement Trie",
-          "url": "https://leetcode.com/problems/implement-trie/",
+          "label": "LeetCode - Implement Trie (Prefix Tree)",
+          "url": "https://leetcode.com/problems/implement-trie-prefix-tree/",
           "startSec": null,
           "endSec": null
         }
@@ -1259,7 +1263,8 @@
       ],
       "prerequisites": [],
       "aiMode": "attempt-first",
-      "optional": true
+      "optional": true,
+      "neetcode150": true
     },
     {
       "id": "m3-w12-d6-rest",

@@ -309,7 +309,8 @@
         "State the invariant (Dummy-head merge: repeatedly attach the smaller current node) and complexity target (O(n) time, O(1) space (plus dummy node)) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m2-w8-d1-ielts-writing-t1",
@@ -589,7 +590,8 @@
         "State the invariant (Find the middle, reverse the second half, then interleave the two halves) and complexity target (O(n) time, O(1) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m2-w8-d2-ielts-listening",
@@ -789,7 +791,8 @@
         "State the invariant (Dummy head plus two pointers kept n+1 apart (one-pass gap)) and complexity target (O(n) time, O(1) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m2-w8-d3-ielts-reading",
@@ -1080,7 +1083,8 @@
         "State the invariant (Interleave copied nodes beside originals, wire random pointers, then split the lists) and complexity target (O(n) time, O(1) auxiliary space (interleaved copies)) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m2-w8-d4-ielts-writing-t2",
@@ -1265,7 +1269,8 @@
       ],
       "prerequisites": [],
       "aiMode": "attempt-first",
-      "optional": true
+      "optional": true,
+      "neetcode150": true
     },
     {
       "id": "m2-w8-d6-rest",

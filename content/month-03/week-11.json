@@ -280,7 +280,8 @@
         "State the invariant (Descend from the root: while p and q lie in the same subtree go that way; the first node that splits them (or equals p or q) is the lowest common ancestor.) and complexity target (O(h) time, O(1) space (iterative; h = tree height)) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m3-w11-d1-ielts-writing-t1",
@@ -553,7 +554,8 @@
         "State the invariant (Process nodes level by level: snapshot the queue size, then drain exactly that many nodes as one level.) and complexity target (O(n) time, O(n) space (queue width)) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m3-w11-d2-ielts-listening",
@@ -779,7 +781,8 @@
         "State the invariant (The rightmost node visited at each depth is the visible one: a right-first DFS records the first node seen at each depth.) and complexity target (O(n) time, O(h) space (h = tree height)) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m3-w11-d3-ielts-reading",
@@ -969,7 +972,8 @@
         "State the invariant (A node is good only if it is >= every value on the path from the root to its parent; carry the running path maximum down the DFS.) and complexity target (O(n) time, O(h) space (h = tree height)) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m3-w11-d4-ielts-writing-t2",
@@ -1171,7 +1175,8 @@
         "State the invariant (Every node must lie strictly inside the (low, high) bounds inherited from its ancestors; children tighten one bound each.) and complexity target (O(n) time, O(h) space (h = tree height)) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m3-w11-d5-ielts-speaking",

@@ -301,7 +301,8 @@
         "State the invariant (Flood fill from each unvisited land cell marks the whole connected component visited and counts its cells; the answer is the maximum count over all components.) and complexity target (O(mn) time, O(mn) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m5-w17-d1-ielts-writing-t1",
@@ -568,7 +569,8 @@
         "State the invariant (Reverse search from both ocean borders over neighbours of equal-or-greater height marks every cell that can reach that ocean; cells reachable from both are the answer (forward flow is often blocked, reverse reachability is not).) and complexity target (O(mn) time, O(mn) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m5-w17-d2-ielts-listening",
@@ -805,7 +807,8 @@
         "State the invariant (Only regions connected to the border through O cells are safe; flood fill from every border O marks them, every unmarked O is surrounded and flips to X.) and complexity target (O(mn) time, O(mn) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m5-w17-d3-ielts-reading",
@@ -997,7 +1000,8 @@
         "State the invariant (Multi-source BFS seeded with every rotten orange at time 0: after k BFS levels exactly the oranges within k minutes of a rotten neighbour have rotted; any fresh orange left at the end is unreachable.) and complexity target (O(mn) time, O(mn) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m5-w17-d4-ielts-writing-t2",
@@ -1195,7 +1199,8 @@
         "State the invariant (Multi-source BFS from all gates at distance 0 simultaneously over empty rooms: the first visit to a cell arrives by a shortest path, so its recorded distance is final.) and complexity target (O(mn) time, O(mn) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m5-w17-d5-ielts-speaking",

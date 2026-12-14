@@ -317,7 +317,8 @@
         "State the invariant (Window validity + monotonic deque) and complexity target (O(n) time) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m1-w4-d1-ielts-writing-t1",
@@ -578,7 +579,8 @@
         "State the invariant (Window validity + monotonic deque) and complexity target (O(n) time) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m1-w4-d2-ielts-listening",
@@ -790,7 +792,8 @@
         "State the invariant (Window validity + monotonic deque) and complexity target (O(n) time) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m1-w4-d3-ielts-reading",
@@ -1078,7 +1081,8 @@
         "State the invariant (Window validity + monotonic deque) and complexity target (O(n) time) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m1-w4-d4-ielts-writing-t2",
@@ -1263,7 +1267,8 @@
       ],
       "prerequisites": [],
       "aiMode": "attempt-first",
-      "optional": true
+      "optional": true,
+      "neetcode150": true
     },
     {
       "id": "m1-w4-d6-rest",

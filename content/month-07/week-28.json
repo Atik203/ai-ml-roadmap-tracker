@@ -296,7 +296,8 @@
         "State the invariant (left/right/top/bottom boundaries shrink inward layer by layer; each step emits one full side in the current bounds, and the loop ends when a boundary crosses the opposite one.) and complexity target (O(m*n) time, O(1) extra space (output excluded)) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m7-w28-d1-ielts-writing-t1",
@@ -527,7 +528,8 @@
         "State the invariant (first row/column act as zero markers for the interior (with two booleans for the first row/column themselves - the classic self-reference trap); markers are applied only after the scan completes, so newly written zeroes never cascade.) and complexity target (O(m*n) time, O(1) extra space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m7-w28-d2-ielts-listening",
@@ -799,7 +801,8 @@
         "State the invariant (iterate sum of squared digits; Floyd's tortoise/hare (or a visited set) detects the unhappy cycle - reaching 1 means happy, meeting in a cycle that is not 1 means unhappy.) and complexity target (O(number of iterations) time, O(1) space with Floyd detection) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m7-w28-d3-ielts-reading",
@@ -1097,7 +1100,8 @@
         "State the invariant (add one from the least significant digit; carry propagates while a digit is 9 (turning to 0), and an all-9s input grows a leading 1 - the carry chain is the whole algorithm.) and complexity target (O(n) time, O(1) extra space beyond the output) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m7-w28-d4-ielts-writing-t2",
@@ -1280,7 +1284,8 @@
       ],
       "prerequisites": [],
       "aiMode": "attempt-first",
-      "optional": true
+      "optional": true,
+      "neetcode150": true
     },
     {
       "id": "m7-w28-d6-rest",

@@ -1,5 +1,6 @@
 import ExportProgress from "@/components/ExportProgress";
 import SettingsForm from "@/components/SettingsForm";
+import ImportProgress from "@/components/ImportProgress";
 import IeltsScores from "@/components/IeltsScores";
 import type { Metadata } from "next";
 
@@ -56,10 +57,10 @@ export default function SettingsPage() {
         <h2 className="text-lg font-semibold">Backup &amp; export</h2>
         <p className="mt-1.5 text-sm leading-relaxed text-neutral-600">
           Download every task status, your reflection notes (attempt / verified / Known evidence) and your settings as one JSON file. Stored progress
-          also lives in Supabase when you’re logged in — this export is your portable backup.
+          also lives in Supabase when you’re logged in — this export is your portable backup — Import progress (JSON) restores it on any device or browser.
         </p>
         <div className="mt-4">
-          <ExportProgress />
+          <span className="flex flex-wrap gap-3"><ExportProgress /><ImportProgress /></span>
         </div>
       </section>
     </main>

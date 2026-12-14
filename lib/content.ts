@@ -35,6 +35,7 @@ export type Task = {
   prerequisites?: string[];
   optional?: boolean;
   aiMode?: "attempt-first" | "full-send-verify";
+  neetcode150?: boolean;
 };
 export type WeekFile = {
   week: number;

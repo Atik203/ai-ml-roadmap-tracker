@@ -290,7 +290,8 @@
         "State the invariant (DFS builds the current partition left to right; a substring is taken only if it is a palindrome (precomputed table), and the path is restored on return.) and complexity target (O(n·2^n) time with precomputed palindromes (output-bound), O(n^2) palindrome table plus O(n) recursion) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m4-w16-d1-ielts-writing-t1",
@@ -561,7 +562,8 @@
         "State the invariant (DFS walks the digit string; at each digit it branches over that key's letters only, appends one letter, recurses, and restores the path - combinations are emitted only at full depth.) and complexity target (O(4^n · n) time (output-bound, n = digits), O(n) recursion space plus output) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m4-w16-d2-ielts-listening",
@@ -828,7 +830,8 @@
         "State the invariant (DFS places one queen per row; column and both diagonal sets hold the invariant that no placed queen attacks a candidate square, restored on backtrack.) and complexity target (O(n!) search tree pruned by the conflict sets (output-bound in practice), O(n) set/recursion space plus output) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m4-w16-d3-ielts-reading",
@@ -1084,7 +1087,8 @@
         "State the invariant (A visited grid enforces the invariant that each land cell is counted in exactly one flood fill; DFS/BFS from an unvisited '1' marks its whole island before the count increments again.) and complexity target (O(m·n) time, O(m·n) visited space worst case) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m4-w16-d4-ielts-writing-t2",
@@ -1269,7 +1273,8 @@
       ],
       "prerequisites": [],
       "optional": true,
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m4-w16-d6-rest",

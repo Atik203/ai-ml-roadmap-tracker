@@ -280,7 +280,8 @@
         "State the invariant (Depth of a node is 1 + max(depth of its children); a null node has depth 0.) and complexity target (O(n) time, O(h) space (h = tree height)) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m3-w10-d1-ielts-writing-t1",
@@ -545,7 +546,8 @@
         "State the invariant (For each node track its height; the diameter candidate through that node is leftHeight + rightHeight (in edges).) and complexity target (O(n) time, O(h) space (h = tree height)) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m3-w10-d2-ielts-listening",
@@ -770,7 +772,8 @@
         "State the invariant (A subtree is balanced only if both children are balanced and |height(left) - height(right)| <= 1; propagate the height upward, or a failure sentinel.) and complexity target (O(n) time, O(h) space (h = tree height)) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m3-w10-d3-ielts-reading",
@@ -960,7 +963,8 @@
         "State the invariant (Two trees are equal only if the roots match and both the left pair and the right pair of subtrees are equal.) and complexity target (O(n) time, O(h) space (h = tree height)) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m3-w10-d4-ielts-writing-t2",
@@ -1162,7 +1166,8 @@
         "State the invariant (Every node of s is a candidate root: check for a full structural match against t rooted at that node.) and complexity target (O(n*m) worst-case time (n = |s|, m = |t|), O(h) space (h = tree height)) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m3-w10-d5-ielts-speaking",

@@ -332,7 +332,8 @@
         "State the invariant (Track both the maximum and minimum product ending at i: a negative multiplier swaps their roles, so curMax = max(a[i], prevMax*a[i], prevMin*a[i]) and curMin = min(a[i], prevMax*a[i], prevMin*a[i]); the answer is the largest curMax seen.) and complexity target (O(n) time, O(1) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m6-w22-d1-ielts-writing-t1",
@@ -607,7 +608,8 @@
         "State the invariant (dp[i] is true when the prefix s[:i] can be segmented: dp[i] holds iff some j < i has dp[j] true and s[j:i] is a dictionary word; dp[0] is true (empty prefix) and the answer is dp[n].) and complexity target (O(n^2) time with substring checks (dictionary lookups on slices), O(n) space for dp plus dictionary) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m6-w22-d2-ielts-listening",
@@ -832,7 +834,8 @@
         "State the invariant (tails[k] is the smallest possible tail value of an increasing subsequence of length k+1 over the processed prefix; each x replaces the first tail >= x (lower_bound), which preserves optimality for shorter subseqs, and len(tails) is the answer.) and complexity target (O(n log n) time, O(n) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m6-w22-d3-ielts-reading",
@@ -992,7 +995,8 @@
         "State the invariant (A partition exists iff a subset sums to total/2 (odd total fails at once); reachable[s] propagates by iterating sums descending so each number is used once, and reachable[target] is the answer.) and complexity target (O(n x sum) time, O(sum) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m6-w22-d4-ielts-writing-t2",
@@ -1193,7 +1197,8 @@
         "State the invariant (Paths to cell (i,j) are paths from above plus paths from left; keeping one rolling row (dp[j] becomes dp[j] from above + dp[j-1] just updated from the left) carries the whole grid.) and complexity target (O(m x n) time, O(n) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m6-w22-d5-ielts-speaking",

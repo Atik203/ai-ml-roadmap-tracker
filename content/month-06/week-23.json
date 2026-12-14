@@ -290,7 +290,8 @@
         "State the invariant (dp[i][j] is the LCS length of the first i chars of text1 and first j of text2: equal chars extend dp[i-1][j-1]+1, otherwise the answer is max(dp[i-1][j], dp[i][j-1]) - the last character is either used or skipped.) and complexity target (O(m x n) time, O(n) space with rolling rows) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m6-w23-d1-ielts-writing-t1",
@@ -560,7 +561,8 @@
         "State the invariant (Three states per day: hold = best profit while holding a stock, sold = best profit just sold today, rest = best profit not holding and free to buy. Transitions: hold = max(prev hold, prev rest - price); sold = prev hold + price; rest = max(prev rest, prev sold) (cooldown forbids buying the day after selling, which the state order enforces); the answer is max(rest, sold) at the end.) and complexity target (O(n) time, O(1) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m6-w23-d2-ielts-listening",
@@ -800,7 +802,8 @@
         "State the invariant (dp[a] = number of combinations (order-independent) summing to a: iterate coins in the outer loop and amounts ascending in the inner loop (unlimited reuse, each combination counted once by coin order), so dp[a] accumulates dp[a-c] for every coin c.) and complexity target (O(amount x number of coins) time, O(amount) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m6-w23-d3-ielts-reading",
@@ -992,7 +995,8 @@
         "State the invariant (Assigning + to a subset P and - to the rest gives sum(P) - (total - sum(P)) = target, i.e. sum(P) = (target + total)/2; counting subsets with that sum (amounts descending, or a count map) is the answer, with parity/sign guards first.) and complexity target (O(n x sum) time, O(sum) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m6-w23-d4-ielts-writing-t2",
@@ -1193,7 +1197,8 @@
         "State the invariant (dp[i][j] is true when the first i chars of s1 and first j of s2 interleave into the first i+j chars of s3: the last taken char either matches s3[i+j-1] from s1 (dp[i-1][j]) or from s2 (dp[i][j-1]), with the length guard |s1|+|s2| = |s3| checked first.) and complexity target (O(m x n) time, O(n) space with rolling rows) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m6-w23-d5-ielts-speaking",

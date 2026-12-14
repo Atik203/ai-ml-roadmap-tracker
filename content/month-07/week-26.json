@@ -300,7 +300,8 @@
         "State the invariant (only triplets componentwise <= target can participate; reachable[i] becomes true when a kept triplet has a true component in some position i - if all three positions become reachable, the target is formable.) and complexity target (O(n) time, O(1) extra space (three reachable flags)) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m7-w26-d1-ielts-writing-t1",
@@ -576,7 +577,8 @@
         "State the invariant (the current segment end is the max last-occurrence over its characters; when the scan reaches that end, the segment is closed - no character crosses the cut.) and complexity target (O(n) time, O(1) extra space (26-letter alphabet)) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m7-w26-d2-ielts-listening",
@@ -772,7 +774,8 @@
         "State the invariant (low/high = min/max possible open balance treating '*' as both; clamp low at 0, fail if high goes negative, and the string is valid iff low can reach 0 at the end.) and complexity target (O(n) time, O(1) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m7-w26-d3-ielts-reading",
@@ -1012,7 +1015,8 @@
         "State the invariant (intervals left of the new one are copied, overlapping intervals are merged into it (min start / max end), intervals right of the merged result are copied - the output stays sorted because the input was.) and complexity target (O(n) time, O(n) output space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m7-w26-d4-ielts-writing-t2",
@@ -1220,7 +1224,8 @@
         "State the invariant (sorted by start, the current merged interval extends whenever the next start <= current end (max end wins); otherwise the current interval is emitted and a new one begins.) and complexity target (O(n log n) time, O(n) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m7-w26-d5-ielts-speaking",

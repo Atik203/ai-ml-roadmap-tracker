@@ -330,7 +330,8 @@
         "State the invariant (BFS over words where neighbours differ by one letter: BFS layer equals the number of transformations, so the first time the end word is reached the path is shortest; wildcard-pattern buckets generate each neighbour set once.) and complexity target (O(N x L^2) time (neighbour generation), O(N x L) space (pattern buckets) - N words of length L) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m5-w19-d1-ielts-writing-t1",
@@ -598,7 +599,8 @@
         "State the invariant (Hierholzer on the directed ticket multigraph: consume edges in lexicographic order (min-heap per airport), recurse, and append each airport post-order; reversing the post-order uses every ticket and yields the lexicographically smallest itinerary.) and complexity target (O(E log E) time, O(E) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m5-w19-d2-ielts-listening",
@@ -838,7 +840,8 @@
         "State the invariant (Minimum spanning tree over all points with Manhattan-distance edge weights: Prim's algorithm repeatedly attaches the cheapest point not yet in the tree, and the accumulated edge costs are minimal because every cut crossing is priced optimally.) and complexity target (O(n^2) time (dense Prim), O(n^2) space with a distance matrix or O(n) with on-the-fly distances) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m5-w19-d3-ielts-reading",
@@ -1037,7 +1040,8 @@
         "State the invariant (Dijkstra from the source: nodes are finalised in increasing shortest-time order when popped from the priority queue, so the answer is the maximum finalised time - or -1 if any node never finalises.) and complexity target (O(E log V) time, O(V+E) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m5-w19-d4-ielts-writing-t2",
@@ -1235,7 +1239,8 @@
         "State the invariant (Minimax path: track each cell's bottleneck (the maximum elevation along the path to it) and always expand the smallest current bottleneck from a priority queue - the first time the target is popped, its bottleneck is the minimal possible maximum elevation.) and complexity target (O(n^2 log n^2) time over the n x n grid, O(n^2) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m5-w19-d5-ielts-speaking",

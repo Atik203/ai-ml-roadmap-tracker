@@ -291,7 +291,8 @@
         "State the invariant (sorted by end time, keep an interval iff its start >= last kept end; earliest-finish-first leaves maximum room for everything after, so removals = n - kept.) and complexity target (O(n log n) time, O(1) extra space beyond the sort) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m7-w27-d1-ielts-writing-t1",
@@ -522,7 +523,8 @@
         "State the invariant (sorted by start, a room conflict exists iff some interval starts before the previous one ends - checking only neighbours suffices because any non-adjacent overlap implies an adjacent one under start order.) and complexity target (O(n log n) time, O(1) extra space beyond the sort) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m7-w27-d2-ielts-listening",
@@ -715,7 +717,8 @@
         "State the invariant (processing meetings by start, the heap holds end times of meetings in rooms; rooms needed = max heap size after expiring finished meetings - equivalently the peak overlap count.) and complexity target (O(n log n) time, O(n) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m7-w27-d3-ielts-reading",
@@ -979,7 +982,8 @@
         "State the invariant (sort intervals by left and queries ascending; add every interval with left <= query to a min-heap keyed by right, expire heap tops with right < query, and the heap minimum right is the smallest covering interval's right (queries answered -1 when the heap is empty).) and complexity target (O((I+Q) log I) time, O(I+Q) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m7-w27-d4-ielts-writing-t2",
@@ -1181,7 +1185,8 @@
         "State the invariant (rotating 90 degrees clockwise = transpose across the main diagonal, then reverse each row; after the transpose, element (i,j) sits where the rotation needs it, and reversal completes the mapping in place.) and complexity target (O(n^2) time, O(1) extra space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m7-w27-d5-ielts-speaking",

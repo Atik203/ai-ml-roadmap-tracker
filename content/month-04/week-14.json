@@ -286,7 +286,8 @@
         "State the invariant (A min-heap of size k holds the k largest values seen so far; its root is the current kth largest and older smaller values never re-enter.) and complexity target (O(log k) time per add, O(k) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m4-w14-d1-ielts-writing-t1",
@@ -568,7 +569,8 @@
         "State the invariant (A max-heap of remaining counts always runs the most frequent available task; idle slots are only taken when every remaining task is in cooldown.) and complexity target (O(n log A) time (A = distinct tasks), O(A) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m4-w14-d2-ielts-listening",
@@ -796,7 +798,8 @@
         "State the invariant (Each user feed is a newest-first list; getNewsFeed merges the followed users' lists with a max-heap keyed by timestamp and stops after 10, so unfollowed tweets never enter the merge.) and complexity target (O(F log U) time for a feed of F tweets from U followed users, O(F) space for the returned feed) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m4-w14-d3-ielts-reading",
@@ -988,7 +991,8 @@
         "State the invariant (A max-heap (lower half) and a min-heap (upper half) stay balanced within one element, every lower-half value <= every upper-half value, so the median is always at a heap root.) and complexity target (O(log n) time per add, O(1) median, O(n) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m4-w14-d4-ielts-writing-t2",
@@ -1188,7 +1192,8 @@
         "State the invariant (Backtracking maintains a current path; at each index the include branch adds nums[i] and the exclude branch does not, and every node of the recursion tree is one subset.) and complexity target (O(n·2^n) time (output-bound), O(n) recursion space plus output) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m4-w14-d5-ielts-speaking",

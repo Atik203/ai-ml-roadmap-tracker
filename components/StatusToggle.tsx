@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useState } from "react";
 import { Check, Circle, FastForward, LoaderCircle, X } from "lucide-react";
-import { useTaskProgress, type TaskStatus } from "@/lib/progress";
+import { clearReview, scheduleReview, useTaskProgress, type TaskStatus } from "@/lib/progress";
 
 const OPTIONS: { value: TaskStatus; label: string; short: string; icon: typeof Circle }[] = [
   { value: "todo", label: "Todo", short: "Todo", icon: Circle },
@@ -21,9 +21,11 @@ const ACTIVE: Record<TaskStatus, string> = {
 export default function StatusToggle({
   taskId,
   title,
+  taskType,
 }: {
   taskId: string;
   title?: string;
+  taskType?: string;
 }) {
   const { map, notes, setStatus, saveNote } = useTaskProgress();
   const status = map[taskId] ?? "todo";
@@ -80,6 +82,10 @@ export default function StatusToggle({
                 return;
               }
               setStatus(taskId, value);
+              if (taskType === "dsa") {
+                if (value === "done") scheduleReview(taskId, title ?? taskId);
+                if (value === "todo") clearReview(taskId);
+              }
             }}
             className={`inline-flex min-h-11 items-center gap-1 px-2.5 text-[11px] font-semibold whitespace-nowrap transition focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-inset focus-visible:outline-none lg:min-h-0 lg:px-3 lg:py-1.5 lg:text-xs ${
               status === value ? ACTIVE[value] : "text-neutral-500 hover:bg-neutral-100 hover:text-neutral-800"

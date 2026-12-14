@@ -325,7 +325,8 @@
         "State the invariant (A monotonic increasing stack of histogram bars; when a lower bar arrives, pop and resolve rectangles) and complexity target (O(n) time, O(n) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m2-w6-d1-ielts-writing-t1",
@@ -594,7 +595,8 @@
         "State the invariant (Backtracking on open/close counts: every prefix stays valid (never more closes than opens)) and complexity target (O(4^n / sqrt(n)) time over all valid combinations, O(n) space (recursion depth)) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m2-w6-d2-ielts-listening",
@@ -786,7 +788,8 @@
         "State the invariant (A shrinking sorted interval [lo, hi] that always contains the target if present) and complexity target (O(log n) time, O(1) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m2-w6-d3-ielts-reading",
@@ -978,7 +981,8 @@
         "State the invariant (Binary search over the flattened sorted matrix (virtual index m*n)) and complexity target (O(log (m*n)) time, O(1) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m2-w6-d4-ielts-writing-t2",
@@ -1181,7 +1185,8 @@
         "State the invariant (Binary search on the answer (speed k); feasibility sums ceil(pile/k) hours against h) and complexity target (O(n log maxPile) time, O(1) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m2-w6-d5-ielts-speaking",

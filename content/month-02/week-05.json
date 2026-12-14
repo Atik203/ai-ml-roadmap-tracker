@@ -368,7 +368,8 @@
         "State the invariant (LIFO matching: the stack holds unmatched opening brackets in order) and complexity target (O(n) time, O(n) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m2-w5-d1-ielts-writing-t1",
@@ -643,7 +644,8 @@
         "State the invariant (An auxiliary monotonic min-stack tracks the current minimum beside the main stack) and complexity target (O(1) time per operation, O(n) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m2-w5-d2-ielts-listening",
@@ -836,7 +838,8 @@
         "State the invariant (An operand stack: push numbers, pop two operands and apply the operator) and complexity target (O(n) time, O(n) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m2-w5-d3-ielts-reading",
@@ -1028,7 +1031,8 @@
         "State the invariant (A monotonic decreasing stack of indices stores unresolved warmer-day candidates) and complexity target (O(n) time, O(n) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m2-w5-d4-ielts-writing-t2",
@@ -1233,7 +1237,8 @@
         "State the invariant (A monotonic stack of fleet arrival times: a car joins the fleet ahead only if it would catch up) and complexity target (O(n log n) time (sort by position), O(n) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m2-w5-d5-ielts-speaking",

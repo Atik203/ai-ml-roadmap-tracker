@@ -320,7 +320,8 @@
         "State the invariant (Binary search on a rotated sorted array: the minimum lies past any descent (compare mid with the right end)) and complexity target (O(log n) time, O(1) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m2-w7-d1-ielts-writing-t1",
@@ -586,7 +587,8 @@
         "State the invariant (Binary search on a rotated sorted array: one half is always sorted; test membership there, else go the other way) and complexity target (O(log n) time, O(1) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m2-w7-d2-ielts-listening",
@@ -778,7 +780,8 @@
         "State the invariant (Per-key timestamp-sorted lists; binary search for the latest timestamp <= query time) and complexity target (O(log n) time per get, O(n) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m2-w7-d3-ielts-reading",
@@ -970,7 +973,8 @@
         "State the invariant (Binary-search partition of the smaller array so every left element <= every right element) and complexity target (O(log min(m, n)) time, O(1) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m2-w7-d4-ielts-writing-t2",
@@ -1173,7 +1177,8 @@
         "State the invariant (Iterative pointer reversal: prev/current/next relink each node directly (source invariant does not apply - see assumptions)) and complexity target (O(n) time, O(1) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m2-w7-d5-ielts-speaking",

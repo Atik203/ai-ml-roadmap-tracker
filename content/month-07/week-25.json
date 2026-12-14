@@ -293,7 +293,8 @@
         "State the invariant (running = max(x, running + x) and best = max(best, running) after each element: the best subarray ending at i either starts fresh at i or extends the best ending at i-1.) and complexity target (O(n) time, O(1) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m7-w25-d1-ielts-writing-t1",
@@ -564,7 +565,8 @@
         "State the invariant (reach = max(reach, i + nums[i]) over every index i already within reach; the end is reachable iff reach never falls behind the scan index before the last element.) and complexity target (O(n) time, O(1) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m7-w25-d2-ielts-listening",
@@ -796,7 +798,8 @@
         "State the invariant (within one jump layer, farthest = max(farthest, i + nums[i]); crossing the current layer boundary starts the next jump, so each layer costs exactly one jump.) and complexity target (O(n) time, O(1) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m7-w25-d3-ielts-reading",
@@ -987,7 +990,8 @@
         "State the invariant (tank accumulates gas - cost from the candidate start; total >= 0 is necessary for any feasible start, and when tank drops below 0 the next candidate must be i+1 (no earlier start can reach past i).) and complexity target (O(n) time, O(1) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m7-w25-d4-ielts-writing-t2",
@@ -1221,7 +1225,8 @@
         "State the invariant (processing values in ascending order, open = straights already needing this value; a value can only start new groups by the surplus over open, and groups of size W must complete exactly - a negative balance means impossible.) and complexity target (O(n log n) time, O(n) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m7-w25-d5-ielts-speaking",

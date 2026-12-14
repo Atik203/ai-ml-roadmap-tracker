@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, BookOpen, CalendarRange, CloudUpload, Trophy } from "lucide-react";
 import TodayCard from "@/components/TodayCard";
 import WeekProgress from "@/components/WeekProgress";
+import DsaReviewQueue from "@/components/DsaReviewQueue";
 import { MONTH_NAMES, getAvailableWeeks, getBooks } from "@/lib/content";
 
 export default function Home() {
@@ -93,6 +94,8 @@ export default function Home() {
           })),
         }))}
       />
+
+      <DsaReviewQueue />
 
       {/* Months & weeks */}
       <section id="weeks" className="mt-12 scroll-mt-24">

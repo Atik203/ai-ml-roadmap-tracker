@@ -22,6 +22,7 @@ import { GITHUB_REPO, type Task } from "@/lib/content";
 import StatusToggle from "./StatusToggle";
 import TaskReflection from "./TaskReflection";
 import YoutubeEmbed from "./YoutubeEmbed";
+import FocusTimer from "./FocusTimer";
 
 const TYPE_STYLES: Record<string, { label: string; icon: LucideIcon; chip: string; bar: string }> = {
   theory: { label: "Theory", icon: GraduationCap, chip: "bg-sky-50 text-sky-700 ring-sky-200", bar: "bg-sky-500" },
@@ -67,6 +68,14 @@ export default function TaskCard({ task }: { task: Task }) {
               Full-send + verify
             </span>
           )}
+          {task.neetcode150 && (
+            <span
+              className="inline-flex items-center rounded-full bg-orange-50 px-2.5 py-0.5 text-[11px] font-bold text-orange-700 ring-1 ring-orange-200"
+              title="Part of the NeetCode 150 problem set"
+            >
+              NeetCode 150
+            </span>
+          )}
           {task.optional && (
             <span className="inline-flex items-center rounded-full bg-neutral-100 px-2.5 py-0.5 text-[11px] font-bold text-neutral-700 ring-1 ring-neutral-300">
               Optional
@@ -75,8 +84,11 @@ export default function TaskCard({ task }: { task: Task }) {
           <span className="inline-flex items-center gap-1 text-xs font-medium text-neutral-500 tabular-nums">
             <Clock3 className="size-3.5" aria-hidden /> {task.plannedMinutes}m
           </span>
+          {(task.type === "dsa" || task.type === "lab" || task.type === "theory") && (
+            <FocusTimer key={task.id} minutes={task.plannedMinutes} />
+          )}
         </div>
-        <StatusToggle taskId={task.id} title={task.title} />
+        <StatusToggle taskId={task.id} title={task.title} taskType={task.type} />
       </div>
       <h3 className="mt-2.5 leading-snug font-semibold text-neutral-900">{task.title}</h3>
       <TaskReflection taskId={task.id} taskType={task.type} />

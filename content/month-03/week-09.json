@@ -328,7 +328,8 @@
         "State the invariant (Slow and fast pointers meet inside the cycle if and only if a cycle exists; the fast pointer gains one node per step.) and complexity target (O(n) time, O(1) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m3-w9-d1-ielts-writing-t1",
@@ -596,7 +597,8 @@
         "State the invariant (Read nums as a functional graph f(x)=nums[x]: the duplicate is the entrance of the cycle reached from index 0, so fast/slow pointers meet and a restart from the start meets again at the entrance.) and complexity target (O(n) time, O(1) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m3-w9-d2-ielts-listening",
@@ -821,7 +823,8 @@
         "State the invariant (The map points to list nodes; most-recently-used sits at one end and the least-recently-used node is evicted from the other, so get/put touch both ends in O(1).) and complexity target (O(1) time per get/put, O(capacity) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m3-w9-d3-ielts-reading",
@@ -1012,7 +1015,8 @@
         "State the invariant (The min-heap holds the current head of each list; repeatedly pop the smallest head and push its successor.) and complexity target (O(n log k) time, O(k) space (output list excluded)) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m3-w9-d4-ielts-writing-t2",
@@ -1214,7 +1218,8 @@
         "State the invariant (Swap the left and right children of every node; recursion visits each node once.) and complexity target (O(n) time, O(h) space for the recursion stack (h = tree height)) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m3-w9-d5-ielts-speaking",

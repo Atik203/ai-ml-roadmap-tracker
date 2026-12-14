@@ -73,3 +73,21 @@ body {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Print: paper week plans without chrome or interactive controls. */
+@media print {
+  aside,
+  header,
+  footer,
+  nav[aria-label="Days of this week"],
+  nav[aria-label="Week navigation"],
+  button {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+  main {
+    padding-top: 0 !important;
+  }
+}

@@ -266,7 +266,8 @@
         "State the invariant (Prefix/suffix products, set membership) and complexity target (O(n) time, O(n) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m1-w2-d1-ielts-writing-t1",
@@ -499,7 +500,8 @@
         "State the invariant (Prefix/suffix products, set membership) and complexity target (O(n) time, O(n) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m1-w2-d2-ielts-listening",
@@ -733,7 +735,8 @@
         "State the invariant (Prefix/suffix products, set membership) and complexity target (O(n) time, O(n) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m1-w2-d3-ielts-reading",
@@ -928,7 +931,8 @@
         "State the invariant (Prefix/suffix products, set membership) and complexity target (O(n) time, O(n) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m1-w2-d4-ielts-writing-t2",
@@ -1169,7 +1173,8 @@
         "State the invariant (Prefix/suffix products, set membership) and complexity target (O(n) time, O(n) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m1-w2-d5-ielts-speaking",

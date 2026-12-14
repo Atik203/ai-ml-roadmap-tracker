@@ -293,7 +293,8 @@
         "State the invariant (Adjacent word pairs constrain the first differing characters (u before v) as directed edges; a topological order of that graph is the alphabet, and a cycle (or a prefix word listed before its extension) means no valid order exists.) and complexity target (O(C) time over all characters/pairs, O(alphabet + pairs) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m5-w20-d1-ielts-writing-t1",
@@ -614,7 +615,8 @@
         "State the invariant (After i relaxation rounds the best-known price uses at most i stops (i edges); running k+1 rounds (or Dijkstra over (node, stops) states) bounds the search to the stop limit, and unreachable targets stay at infinity.) and complexity target (O((k+1) x E) time for bounded Bellman-Ford, O(V) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m5-w20-d2-ielts-listening",
@@ -886,7 +888,8 @@
         "State the invariant (Ways to reach step i are the ways to reach i-1 plus the ways to reach i-2 (last move 1 or 2 steps); two rolling values carry the whole table.) and complexity target (O(n) time, O(1) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m5-w20-d3-ielts-reading",
@@ -1142,7 +1145,8 @@
         "State the invariant (Minimum cost to reach step i is the cheaper of stepping from i-1 or i-2 plus that step's cost; rolling two values suffice because the recurrence only looks back two steps.) and complexity target (O(n) time, O(1) space) without looking at notes."
       ],
       "prerequisites": [],
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m5-w20-d4-ielts-writing-t2",
@@ -1327,7 +1331,8 @@
       ],
       "prerequisites": [],
       "optional": true,
-      "aiMode": "attempt-first"
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m5-w20-d6-rest",
