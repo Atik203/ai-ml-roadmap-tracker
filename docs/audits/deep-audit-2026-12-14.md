@@ -146,8 +146,7 @@ document.
    window/CTE depth (W2), decompression rules (W25/W28), scored viva inside W16/W20/W24 gates,
    IELTS peak-week flex (W3/W19/W25/W31), Tier-2 briefs chained to their labs (M3→W12 KV-cache,
    M7→W29 harness), IELTS scores wired into the UI (Settings tracker + `ielts_scores` sync).
-   Still future work: physically moving tasks between weeks (minute/structure cascade) and an
-   SRS review queue over `dsa_attempts.nextReview`.
+   Completed 2026-12-15 (Wave 2): within-month physical day-moves applied in M7 (W25 Maximum Subarray D1→D4, Hand of Straights D5→D6 flex; W28 rollback D3→D4 + Plus One D4→D2 — 4 ID regenerations with prerequisite/focus refs updated, budgets unchanged); cross-month moves rejected per spec (cost > benefit, decompress rules instead). SRS review queue shipped device-local and DB-synced to `dsa_attempts`.
 7. **Books library external links** — 15/40 titles now link (corpus-verified publisher/
    O'Reilly/Manning URLs + HTTP-verified free-edition/official pages). The remaining 25
    intentionally carry no URL rather than guessed links; "Buy Month 9" presentation is fixed.
