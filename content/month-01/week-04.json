@@ -187,7 +187,7 @@
         }
       ],
       "bookRef": null,
-      "labPath": "labs/month-01/week-04/04-numpy-mlp.ipynb",
+      "labPath": "labs/month-01/week-04/01-numpy-mlp.ipynb",
       "resources": [
         {
           "kind": "dataset",
@@ -475,7 +475,7 @@
         }
       ],
       "bookRef": null,
-      "labPath": "labs/month-01/week-04/04-numpy-mlp.ipynb",
+      "labPath": "labs/month-01/week-04/01-numpy-mlp.ipynb",
       "resources": [],
       "doneWhen": [
         "Gradient-check relative error < 1e-6 in float64 for every parameter (or failures diagnosed/fixed and recorded)"
@@ -712,7 +712,7 @@
         }
       ],
       "bookRef": null,
-      "labPath": "labs/month-01/week-04/04-numpy-mlp.ipynb",
+      "labPath": "labs/month-01/week-04/01-numpy-mlp.ipynb",
       "resources": [],
       "doneWhen": [
         "NumPy MLP validation accuracy recorded (target >=97% on the 10k subset; report actual)",
@@ -900,7 +900,7 @@
         }
       ],
       "bookRef": null,
-      "labPath": "labs/month-01/week-04/04-numpy-mlp.ipynb",
+      "labPath": "labs/month-01/week-04/01-numpy-mlp.ipynb",
       "resources": [],
       "doneWhen": [
         "PyTorch reproduction within 0.3 accuracy points of NumPy MLP (record actual)",
