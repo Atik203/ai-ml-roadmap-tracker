@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import {
   CheckCircle2,
   ExternalLink,
+  FolderGit2,
   LayoutDashboard,
   Lock,
   Menu,
@@ -119,6 +120,17 @@ export function SidebarNav({
           }`}
         >
           <SettingsIcon className="size-4" aria-hidden /> Settings &amp; backup
+        </Link>
+        <Link
+          href="/projects"
+          aria-current={pathname === "/projects" ? "page" : undefined}
+          className={`mt-1 flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium transition focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none ${
+            pathname === "/projects"
+              ? "bg-emerald-500/15 text-emerald-300"
+              : "text-white/70 hover:bg-white/5 hover:text-white"
+          }`}
+        >
+          <FolderGit2 className="size-4" aria-hidden /> Tier projects
         </Link>
 
         {groups.map((group) => (

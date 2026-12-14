@@ -1,51 +1,94 @@
 # AI/ML Roadmap Tracker
 
-Personal study/execution site for the 32-week AI/ML Engineer roadmap
+A complete, day-by-day execution system for the 32-week **AI/ML Engineer Roadmap**
 (AI/ML primary · Software secondary · Core CS integrated · DSA + IELTS throughout).
 
-- **Frontend:** Next.js (TypeScript) on Vercel — Month → Week → Day → Task views,
-  every task markable **Todo / In Progress / Done**, direct links to GitHub lab
-  notebooks, videos, LeetCode, docs and book sections.
-- **Backend/DB:** Supabase Postgres (project `ai-ml-roadmap-tracker`, `ap-southeast-1`) —
-  Prisma schema/migrations applied via Supabase CLI, runtime access via Supabase JS + RLS;
-  Supabase Auth (GitHub login, owner-only) + Storage.
-- **Content:** versioned JSON in `content/` (books, months/weeks/days/tasks),
-  seeded into Postgres. User progress/notes/scores live only in the database.
-- **Labs:** `labs/month-01/week-01…04/` notebooks/scripts/reports, linked from each task.
+**Live site:** https://ai-ml-roadmap-tracker.vercel.app
 
-> Purchased book PDFs are never committed to this repo — only section/page metadata.
+## What's inside
 
-## Opening notebooks
+- **1,059 timed tasks** across 32 weeks / 8 months — theory, exact book sections with
+  printed + PDF page numbers, labs, software & core-CS threads, DSA (150 problems),
+  and four-skill IELTS (160 tasks), each with sub-steps, done-when criteria,
+  checkpoints, and interview focus
+- **32 lab notebooks** + helper modules (`labs/month-01…08/`), each linked from its
+  task card with GitHub view, one-click **Open in Colab**, and `.ipynb` download
+- **40-book library** — page-indexed tech books, IELTS shelf, and free reference shelf
+  (book *metadata only* is stored here; PDFs are never committed — see `content/books.json`)
+- **Tier 1/2 projects** (`/projects`) — a production capstone spine plus one
+  senior-signal build brief per month
+- **AI-native learning protocol** — attempt-first reminders and verification reflections
+  on completion, a **Known** status to skip mastered topics, and `Todo / In Progress /
+  Done` progress synced across devices after GitHub login
+- **Dashboard** with start-date-driven “Today” plan, per-week/day progress rings,
+  settings + JSON progress export
 
-This repo is **private**, so Colab's one-click `colab.research.google.com/github/…`
-links only work when Colab is connected to your GitHub account (anonymous fetch → 404).
-With GitHub connected in Colab, **Open in Colab** on each task card opens the notebook
-directly. Fallbacks that always work:
+## Tech stack
 
-1. Open **Notebook on GitHub** in the tracker (works while logged into GitHub), or
-   use **Download .ipynb** on the task card.
-2. In Colab: **File → Upload** → select the downloaded `.ipynb`.
-3. Run week notebooks from their week folder (relative helper imports like
-   `make_orders.py` / `agent_tools.py` sit beside the notebook — upload those too
-   if the notebook imports them).
+| Layer | Choice |
+|---|---|
+| Frontend/backend | Next.js 16 (App Router, TypeScript, Tailwind CSS 4) on Vercel |
+| Database | Supabase Postgres — Prisma schema/migrations applied via Supabase CLI; runtime via Supabase JS + RLS |
+| Auth | Supabase Auth (GitHub OAuth, owner-allowlisted in production) |
+| Content | Versioned JSON in `content/` (today: 32 week files, 40 books, projects), seeded metadata in Postgres |
 
-If the repo is ever made public, one-click Colab GitHub links work again with no
-code change needed beyond restoring the direct Colab URL pattern.
+Lighthouse on the live site: **Accessibility 100 · Best Practices 100 · SEO 100**.
+
+## Repository structure
+
+```text
+app/                  Next.js pages: /, /week/[week], /projects, /settings, /auth/callback
+components/           Sidebar/nav, task cards, status toggle, progress rings, auth button
+content/
+  month-01…08/        week-01…32.json — day-by-day tasks (Day 1–7 per week) + coverage checklists
+  books.json          40-book library with verified chapter/section page ranges
+  projects.json       Tier 1 capstone spine + Tier 2 monthly briefs
+labs/
+  month-01…08/        weekly notebooks, helpers, READMEs, report templates
+prisma/               data model (progress, attempts, scores, settings, gates)
+supabase/
+  migrations/         applied SQL migrations (schema, snake_case rename, RLS policies)
+  config.jsonc        linked Supabase project configuration
+docs/
+  ARCHITECTURE.md     stack, content model, decisions
+  books/              per-book TOC/page audits
+  audits/             final UI/UX, content, and resources audit reports
+scripts/              book-page merge + additions tooling
+```
+
+## Run locally
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+```
+
+Optional — enable GitHub login + cross-device sync:
+
+```bash
+cp .env.example .env.local   # fill in your Supabase URL + publishable key
+```
+
+Without env vars the app is fully functional with browser-local progress.
+Production auth additionally needs a GitHub OAuth app pointed at your Supabase
+project callback (`https://<project-ref>.supabase.co/auth/v1/callback`) and the
+app domains allowlisted in Supabase Auth → URL Configuration.
+
+## Notebooks & Colab
+
+Every lab card links the notebook on GitHub, **Open in Colab** (one click when
+Colab is connected to GitHub; this repo is public), and `.ipynb` download as a
+fallback. Run notebooks from their week folder — helper modules (`make_orders.py`,
+`agent_tools.py`, …) sit beside them. Generated datasets are gitignored and
+regenerable from the included scripts.
 
 ## Status
 
-- [x] Architecture approved (see `docs/ARCHITECTURE.md`)
-- [x] Supabase project provisioned · GitHub repo created (private)
-- [ ] Phase 0: Month 1 day-by-day content + book page audit
-- [ ] Phase 1: Next.js skeleton deployed on Vercel (preview)
-- [ ] Phase 2: Month 1 pilot content + labs live
+Complete: all 32 weeks live, final audits (UI/UX, content, resources) applied,
+Lighthouse 100/100/100. Months deepen in place — new content ships as additional
+`content/month-XX/week-*.json` files picked up automatically by the dynamic routes.
 
-Structure:
+## License
 
-```text
-content/   books.json, month-01/week-01..04.json (day-by-day tasks)
-labs/      month-01/week-01..04/ notebooks, scripts, reports/
-supabase/  config.jsonc, migrations/ (CLI-managed, linked project)
-docs/      ARCHITECTURE.md, books/
-apps/web/  (or repo root) Next.js app — Phase 1
-```
+MIT — see [LICENSE](LICENSE). Book *contents* remain © their publishers; this repo
+stores only bibliographic metadata (titles, headings, page numbers).
