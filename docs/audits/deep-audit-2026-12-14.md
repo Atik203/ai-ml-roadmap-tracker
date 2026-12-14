@@ -124,15 +124,21 @@ document.
    (9/9 folio samples), 11 sections, ISBN 9781492056355 from the copyright page).
    All 78 bookRefs are now page-filled.
 4. **GPT-attention lecture timestamps** still author-to-pin (chapter-marker note added).
-5. **Torch execution**: Month-02 notebooks and torch branches of Month-03 remain
-   compile/inspection-verified only — needs one real Colab smoke run (new bootstrap cells make
-   this a 10-minute job).
+5. ~~Torch execution unverified~~ — **resolved 2026-12-14:** torch 2.15.0+cpu installed and
+   15 notebooks executed top-to-bottom (W01–W12 incl. all Month-2 torch notebooks and Month-3
+   torch branches, plus re-runs of edited W14/W15/W19): all pass. One real bug found and fixed
+   (W03 calibration used the removed sklearn `cv="prefit"` API → `FrozenEstimator` with legacy
+   fallback; threshold/calibration now use the best-on-validation model). Combined with the
+   pre-audit executions of Months 4–8, all 32 notebooks have now been run end-to-end at least
+   once. (W19's real LoRA training path remains guarded/opt-in by design — no GPU/model run.)
 6. **Curriculum v2 restructures** (not text appends): fully moving lite-stats teaching into
    W3/pre-W13, rewiring every month's lab onto the frozen capstone corpus, splitting W25/W28
    peak weeks, adding GBDT/feature-engineering + SQL-depth blocks, distributing scored mocks
    from M4, flexing IELTS in peak weeks, and wiring `IeltsScore`/`nextReview` (SRS) into the UI.
    The `aiMode` tags + appends in this pass are the mitigation layer, not the restructure.
-7. **Books library external links** (publisher/free-edition URLs for the 40 titles) not added —
-   needs per-title verification; "Buy Month 9" presentation is fixed meanwhile.
+7. **Books library external links** — partially resolved 2026-12-14: 12/40 titles now link
+   (7 corpus-verified publisher/O'Reilly/Manning URLs + 5 free-edition URLs, each HTTP-verified
+   before adding). The remaining 28 intentionally carry no URL rather than guessed links;
+   "Buy Month 9" presentation is fixed.
 8. Known-evidence is a recorded phrase, not a diagnostic pass-gate per topic; a Week-1
    diagnostic that unlocks Known per-pattern remains future work.
