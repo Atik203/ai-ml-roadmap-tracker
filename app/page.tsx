@@ -223,13 +223,7 @@ export default function Home() {
                       style={{ animationDelay: `${i * 60}ms` }}
                       className="week-card animate-rise group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-surface p-4 shadow-[0_1px_2px_rgba(16,24,20,0.04)] transition hover:-translate-y-0.5 hover:border-accent/70 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
                     >
-                      <span
-                        aria-hidden
-                        className="font-display pointer-events-none absolute -top-1 right-3 text-4xl leading-none font-semibold text-ink/5 select-none"
-                      >
-                        W{String(w.week).padStart(2, "0")}
-                      </span>
-                      <p className="flex flex-wrap items-center gap-1.5 pr-10 text-[10px] font-bold tracking-[0.16em] text-accent uppercase">
+                      <p className="flex flex-wrap items-center gap-1.5 text-[10px] font-bold tracking-[0.16em] text-accent uppercase">
                         Week {w.week} · {w.tasks.length} tasks · {mins}m
                         <span className="week-now chip chip-emerald hidden">This week</span>
                       </p>
