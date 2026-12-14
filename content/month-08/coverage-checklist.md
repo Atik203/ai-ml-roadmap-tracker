@@ -5,7 +5,7 @@ Checkpoint question, Software/Core thread, DSA problem/task, IELTS task, Intervi
 the Month 8 gate and the Month 8 practice sheets (DSA p. 79, IELTS p. 80) map to ≥1 task in
 `week-29.json` … `week-32.json`. Front matter used: Day 1-7 template (p. ii), deload rule (p. iv),
 buy table (p. v), book chapter map (p. ix), Month 8 gate (p. 81). Book edition/offset audit:
-`docs/books/month-08-index.md` + `content/books-additions-month-08.json`.
+`docs/books/month-08-index.md`.
 
 ## Allocation rules applied (assumptions)
 
@@ -46,7 +46,7 @@ buy table (p. v), book chapter map (p. ix), Month 8 gate (p. 81). Book edition/o
   in-task and in ¶P7.
 - Pages: merged from books.json (printed + PDF verified against purchased/local copies, incl. Fluent Python from Books/Ref).
   (per brief; verified merge data in `content/books.json` for pre-existing slugs, and in
-  `docs/books/month-08-index.md` / `content/books-additions-month-08.json` for the four Month 8 books).
+  `docs/books/month-08-index.md` for the four Month 8 books).
   Assigned refs: ml-system-design-interview Ch 1-3 (W31), Ch 8 + Ch 10 (W32); system-design-interview
   Ch 1-3 (W31); illustrated-guide-agents Ch 8 (W31); building-reasoning-model Ch 1 (W32 — Ch 2 was a
   Week 12 resource-only reading, not retasked); evals-ai-engineers Ch 12 (W30). Support refs

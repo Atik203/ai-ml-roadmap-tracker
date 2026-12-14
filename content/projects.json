@@ -177,10 +177,10 @@
       "id": "tier2-m8",
       "month": 8,
       "title": "Interview evidence pack",
-      "objective": "Assemble the hiring proof pack: polished case study + quantified STAR story bank (10 stories mapped to common prompts), mock-interview scorecard trends across 4 mocks, and a portfolio README that links every claim to a repo artifact.",
+      "objective": "Assemble the hiring proof pack: polished case study + quantified story bank (6 stories: 4 STAR mapped to BE-01..BE-05 + 2 debugging-discussion stories), mock-interview scorecard trends across 4 mocks, and a portfolio README that links every claim to a repo artifact.",
       "deliverables": [
         "Case study (5-min and 15-min versions)",
-        "STAR bank with metrics",
+        "Story bank with metrics (4 STAR + 2 debugging, quantified)",
         "Mock scorecard trend + fixed weakness evidence"
       ],
       "seniorSignals": [

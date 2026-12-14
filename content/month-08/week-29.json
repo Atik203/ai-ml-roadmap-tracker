@@ -438,7 +438,7 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 2: Inject worker death, 429 and 500 - verify behaviour",
-      "details": "Inject each failure with the Day 1 harness: kill a worker, force 429, force 500, and add latency. For each, verify the actual behaviour - retries (bounded?), timeouts, and controlled degradation/fallback instead of error cascades. Record behaviour per failure; a service that degrades into errors instead of a controlled fallback is this week's named failure mode. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
+      "details": "Inject each failure with the Day 1 harness: kill a worker, force 429, force 500, and add latency. For each, verify the actual behaviour - retries (bounded?), timeouts, and controlled degradation/fallback instead of error cascades. Record behaviour per failure; a service that degrades into errors instead of a controlled fallback is this week's named failure mode. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset. Game-day session (Tier2-M7): this injection table + Day 5 rollback-drill timing + Week 30 postmortem form the Tier2-M7 game-day report; detection/MTTR recorded per failure.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -1041,7 +1041,7 @@
           "plannedMinutes": 20
         },
         {
-          "title": "One-page write-up + artifact saved; fresh-clone/repro check passes",
+          "title": "One-page write-up + artifact saved; fresh-clone/repro check passes; runbook v2 lines appended (W28 runbook + W29 timings)",
           "plannedMinutes": 20
         }
       ],

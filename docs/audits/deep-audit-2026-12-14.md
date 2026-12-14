@@ -155,3 +155,32 @@ document.
    evidence and is counted separately from Done; on a public self-paced roadmap a hard
    per-topic diagnostic lock would be wrong tooling — the Week-1 diagnostic tasks are the
    proving set learners point evidence at.
+
+---
+
+## Wave-2 close-out (2026-12-15)
+
+Applied month-by-month from five parallel spec agents (M1–M2, M3–M4, M5–M6, M7–M8, global),
+validated centrally after each month (sub-step sums, day totals ≤310m, prerequisites/focus
+resolution, labPaths, NeetCode-150 exact set):
+
+- **Tasks:** 1,059 → **1,066** (+7 same-day splits: Theory 1-1b, TF-IDF baseline, char-LM run,
+  diagram/write-up, judge-validation lab, hybrid-compare, chunking write-up). Four M7 tasks
+  **moved days with regenerated IDs** (progress keys for those four tasks restart — the only
+  ID changes in the wave). W16 +15m (judge validation) and W17/W18 +15m each (MCP boundary,
+  memory tiers) funded from deload flex; all other weeks minute-neutral.
+- **Notebooks:** Colab bootstrap `labs/labs/` path bug fixed (all 10); W08 DVC cell reordered;
+  W09 BPE raised to 256 merges on train only; W14 labelled queries 30→50; W15/W21/W22/W23
+  markdown+schema+guarded-cell additions; W16 judge-validation helpers; W17 capstone-retriever
+  registration + MCP-shaped boundary; W18 memory tiers + quarantine filter; W19 group-split
+  leakage fix, encode boundary assert, val eval, adapter saving. Re-executed clean after edits:
+  W01–W12, W14–W19 (real LoRA subset: train + eval + adapter save), W21–W23. Full-data
+  (3-epoch, all-pairs) LoRA on this CPU was stopped at step 21/345 (~130 s/step, ETA ~12h) —
+  full training remains the learner's GPU/Colab opt-in, as the notebook itself designs.
+- **Global:** DSA reviews sync to `dsa_attempts` (`problem_slug := taskId`, tombstones,
+  LWW pull-merge, login push, retry queue); settings LWW + login push; export/import cover
+  reviews + IELTS scores; Known clears a DSA review; roadmap open to any GitHub user
+  (optional `OWNER_ONLY_LOGIN` lock). Book links now 15/40 HTTP-verified; the remaining 25
+  would require guessed URLs (ebook-ISBN/slug derivation is demonstrably unreliable here).
+- **Counts in this file's tables are the 2026-12-14 snapshot**; current corpus is 1,066 tasks
+  (DSA 159 tasks / 150 unique problems = exact NeetCode 150 set, IELTS 160, 40 books).

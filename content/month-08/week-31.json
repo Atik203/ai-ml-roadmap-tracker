@@ -15,15 +15,15 @@
     "theoryMathPlanned": 120,
     "plannedTaskTotal": 1350
   },
-  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135. MOCK-WEEK DEVIATION (flagged): the DSA line (225) is realised as five timed mixed-set/mock-coding tasks (45 each) re-solving Week 29-30 problems - no new problems in Week 31 (practice sheet p.79 lists Weeks 29-30 only; p.ii: Month 8 uses 10 problems plus two mock weeks). Reading tasks sum to 180 (PDF rows: ML SDI Ch 1-3: 90 + System Design Ch 1-3: 45 + Agents Guide Ch 8: 45), 30 min OVER the 150 line - the PDF rows govern, flagged, not trimmed; IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Day 1 AI/ML sub-block is 170 (+20 over the 150 sub-block because the whole 90-min ML SDI reading sits on Day 1). Buffer is not a task. Worked day totals: 290/245/245/200/250/120/0 (Days 1-7). Planned total from tasks: 1350.",
+  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135. MOCK-WEEK DEVIATION (flagged): the DSA line (225) is realised as five timed mixed-set/mock-coding tasks (45 each) re-solving Months 1-7 pattern problems (mixed-pattern mocks, see assumptions) - no new problems in Week 31 (practice sheet p.79 lists Weeks 29-30 only; p.ii: Month 8 uses 10 problems plus two mock weeks). Reading tasks sum to 180 (PDF rows: ML SDI Ch 1-3: 90 + System Design Ch 1-3: 45 + Agents Guide Ch 8: 45), 30 min OVER the 150 line - the PDF rows govern, flagged, not trimmed; IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Day 1 AI/ML sub-block is 170 (+20 over the 150 sub-block because the whole 90-min ML SDI reading sits on Day 1). Buffer is not a task. Worked day totals: 290/245/245/200/250/120/0 (Days 1-7). Planned total from tasks: 1350.",
   "keyModel": "Interview = structured thinking aloud + explicit trade-offs + evidence from your work. Silence is a negative signal.",
   "workedExample": "For 'design a RAG assistant': clarify users and corpus, sketch ingestion and retrieval, choose a model, define offline and online metrics, then cover latency, cost and failure modes in five layers.",
   "checkpointQuestions": [
     "What is your 60-second project pitch?",
     "What is your design template?",
-    "Which three STAR stories cover most questions?"
+    "Which four STAR stories cover BE-01..BE-05?"
   ],
-  "labSetup": "Four mock sessions; a question bank; a timer; a rubric with five dimensions; a recording device.",
+  "labSetup": "Four mock sessions; a question bank; a timer; a rubric with five dimensions; a recording device. Partner sourcing: mocks are partner-run and recorded; book the partner by Week 30 Day 5 (W30 software task). Solo fallback for every round if no partner: timed recording scored with question_bank.py rubric — never skip a round for lack of a partner.",
   "labBaseline": "First unscored mock.",
   "labMetric": "Rubric score per round and improvement between rounds.",
   "labFailure": "A correct answer delivered without structure or trade-offs. (Learn-page failure modes: jumping to a model, giving no metrics, rambling without structure, and blaming teammates in a behavioural answer.)",
@@ -421,7 +421,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 2: ML fundamentals mock - fix one weak topic",
-      "details": "Run an ML fundamentals mock (oral, recorded): bias-variance, regularization, metrics, transformers, evaluation - each answer must land a concrete example. Score each topic; pick the single weakest topic and fix it (targeted re-study + one re-asked question) before lab step 5. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
+      "details": "Run an ML fundamentals mock (oral, recorded): bias-variance, regularization, metrics, transformers, evaluation - each answer must land a concrete example. Score each topic; pick the single weakest topic and fix it (targeted re-study + one re-asked question) before lab step 5. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset. Mock format: partner-run and recorded; solo fallback is a timed recording self-scored with the question_bank.py rubric (same fallback as lab step 1).",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -675,7 +675,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 3: System design mock with a five-layer template",
-      "details": "Run a system design mock (one ML case per session; worked-example case: 'design a RAG assistant' - clarify users and corpus, sketch ingestion and retrieval, choose a model, define offline and online metrics, then cover latency, cost and failure modes in five layers). Score against the rubric, especially metrics named before modelling and trade-offs stated aloud. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
+      "details": "Run a system design mock (one ML case per session; worked-example case: 'design a RAG assistant' - clarify users and corpus, sketch ingestion and retrieval, choose a model, define offline and online metrics, then cover latency, cost and failure modes in five layers). Score against the rubric, especially metrics named before modelling and trade-offs stated aloud. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset. Mock format: partner-run and recorded; solo fallback is a timed recording self-scored with the question_bank.py rubric (same fallback as lab step 1).",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -843,7 +843,7 @@
       "order": 1,
       "type": "theory",
       "title": "Theory 1.4: Behavioural",
-      "details": "Use STAR: situation, task, action, result. Prepare conflict, failure, influence and ambiguity stories - three stories that cover most questions.",
+      "details": "Use STAR: situation, task, action, result. Prepare failure, conflict/influence, ambiguity and feedback stories - four stories covering BE-01..BE-05 (conflict+influence combined), each with a measured result.",
       "plannedMinutes": 20,
       "subSteps": [
         {
@@ -862,7 +862,7 @@
         "Can explain this item in plain language and apply it in the linked lab step"
       ],
       "checkpoint": [
-        "Which three STAR stories cover most questions? (failure, conflict/influence, ambiguity - each with a measured result)"
+        "Which four STAR stories cover BE-01..BE-05? (failure, conflict/influence, ambiguity, feedback - each with a measured result)"
       ],
       "prerequisites": [
         "m8-w31-d2-theory-1.1-ml-fundamentals"
@@ -875,12 +875,12 @@
       "day": 4,
       "order": 2,
       "type": "lab",
-      "title": "Lab step 4: Behavioural mock with three STAR stories",
-      "details": "Run a behavioural mock (recorded): three STAR stories (conflict, failure, influence/ambiguity) told to time, each ending in a measured result. Score structure and ownership - blaming teammates is a named failure mode. Keep the story bank: it is refreshed after every project (production note). Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
+      "title": "Lab step 4: Behavioural mock with four STAR stories",
+      "details": "Run a behavioural mock (recorded): four STAR stories (failure BE-01, conflict/influence BE-02/BE-04, ambiguity BE-03, feedback BE-05) told to time, each ending in a measured result. Score structure and ownership - blaming teammates is a named failure mode. Keep the story bank: it is refreshed after every project (production note). Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset. Mock format: partner-run and recorded; solo fallback is a timed recording self-scored with the question_bank.py rubric (same fallback as lab step 1).",
       "plannedMinutes": 60,
       "subSteps": [
         {
-          "title": "Behavioural mock run, recorded (3 STAR stories)",
+          "title": "Behavioural mock run, recorded (4 STAR stories, BE-01..BE-05)",
           "plannedMinutes": 35
         },
         {
@@ -897,7 +897,7 @@
       "resources": [],
       "doneWhen": [
         "Behavioural mock completed and recorded",
-        "Three STAR stories scored and banked",
+        "Four STAR stories scored and banked (BE-01..BE-05 mapped)",
         "No teammate-blaming; every story ends in a result"
       ],
       "checkpoint": [
@@ -1169,12 +1169,12 @@
       "plannedMinutes": 30,
       "subSteps": [
         {
-          "title": "Two debugging-discussion answers prepared from recordings",
-          "plannedMinutes": 20
+          "title": "Two debugging-discussion answers prepared from recordings, each with quantified impact",
+          "plannedMinutes": 15
         },
         {
-          "title": "Story bank refreshed (debugging + behavioural)",
-          "plannedMinutes": 10
+          "title": "Story bank refreshed: 4 STAR (lab step 4) + 2 debugging = 6 quantified stories mapped to prompts BE-01..BE-05/debugging",
+          "plannedMinutes": 15
         }
       ],
       "bookRef": null,
@@ -1182,7 +1182,7 @@
       "resources": [],
       "doneWhen": [
         "Debugging answers saved to the story bank",
-        "Story bank refreshed after the mocks"
+        "Story bank refreshed: 6 quantified stories (4 STAR + 2 debugging) mapped to prompts"
       ],
       "checkpoint": [],
       "prerequisites": [

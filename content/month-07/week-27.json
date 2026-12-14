@@ -1235,7 +1235,7 @@
       "order": 1,
       "type": "review",
       "title": "Review: DSA re-solve and error log",
-      "details": "Re-solve from memory, timed and explained aloud, one earlier problem: Hand of Straights (two weeks earlier) (origin: Week 25 Day 5). Then complete the weekly error log tagged by pattern, and fill the DSA log row (hardest problem, failure mode, re-solve).",
+      "details": "Re-solve from memory, timed and explained aloud, one earlier problem: Hand of Straights (two weeks earlier) (origin: Week 25 Day 6). Then complete the weekly error log tagged by pattern, and fill the DSA log row (hardest problem, failure mode, re-solve).",
       "plannedMinutes": 45,
       "subSteps": [
         {

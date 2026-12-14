@@ -5,7 +5,7 @@ Checkpoint question, Software/Core thread, DSA problem, IELTS task, Interview-fo
 Month 7 gate from PDF Weeks 25-28 (printed pp. 61-68) and the Month 7 practice sheets (DSA p. 69, IELTS
 p. 70) maps to ≥1 task in `week-25.json` … `week-28.json`. Front matter used: Day 1-7 template (p. ii),
 deload rule (p. iv), buy table (p. v), book chapter map (p. ix), Month 7 gate (p. 81). Book edition/offset
-audit: `docs/books/month-07-index.md` + `content/books-additions-month-07.json`.
+audit: `docs/books/month-07-index.md`.
 
 ## Allocation rules applied (assumptions)
 
@@ -16,7 +16,7 @@ audit: `docs/books/month-07-index.md` + `content/books-additions-month-07.json`.
   3x/week (90 min each line) as in Months 1-6; the remaining block occurrences stay flex.
   AI/ML sub-block overruns (flagged, ¶P5): W25 Day 1 = 170 (+20, the whole 90-min Huyen Ch 9 reading
   sits on Day 1); W28 Day 3 = 160 (+10, deload two-lab day). Every day total stays ≤ the 300-min ceiling
-  (W25 290/265/230/200/230 · W26 245/265/200/220/210 · W27 245/230/200/240/210 · W28 245/230/280/280,
+  (W25 245/265/230/245/185 · W26 245/265/200/220/210 · W27 245/230/200/240/210 · W28 245/230/280/280,
   Day-5 gate block 120 + optional DSA 45).
 - **Week 28 DELOAD (explicit assumption, p. iv):** Days 1-4 focus, **Day 5 = 2 h Month-7 gate/review**
   (gate task 90 + IELTS Speaking 30 = 120), Days 6-7 rest. No Day 6 review day in Week 28.
@@ -33,7 +33,7 @@ audit: `docs/books/month-07-index.md` + `content/books-additions-month-07.json`.
   weeks - see ¶P7.
 - Pages: merged from books.json (printed + PDF verified against purchased/local copies, incl. Fluent Python from Books/Ref).
   (per brief; verified merge data is in `content/books.json` for pre-existing slugs and in
-  `docs/books/month-07-index.md` / `content/books-additions-month-07.json` for Release It!). Assigned refs:
+  `docs/books/month-07-index.md` for Release It!). Assigned refs:
   ai-engineering Ch 9 (W25), ddia chapter range "1-2" (W26), evals-ai-engineers Ch 11 (W27),
   ai-engineering Ch 10 (W28). Support refs: **release-it Ch 5 sections in Week 26 only** (Decoupling
   Middleware → theory 1.1; Timeouts → theory 1.2; Circuit Breaker → theory 1.5; Create Back Pressure →
@@ -192,7 +192,7 @@ content task (main agent owns `labs/`).
 | Lab 1: build one artifact + vulnerability scan | `m7-w28-d1-lab-step1-build-scan` |
 | Lab 2: deploy to staging + smoke tests | `m7-w28-d2-lab-step2-staging-smoke` |
 | Lab 3: 5% canary, watch error rate + p95 | `m7-w28-d3-lab-step3-canary` |
-| Lab 4: trigger rollback + time recovery | `m7-w28-d3-lab-step4-rollback` |
+| Lab 4: trigger rollback + time recovery | `m7-w28-d4-lab-step4-rollback` |
 | Lab 5: runbook + migration plan (+ write-up) | `m7-w28-d4-lab-step5-runbook-migration-writeup` |
 | Baseline: manual deploy, no canary · Metric: deploy time, change-failure rate, MTTR · Failure: failed rollback / irreversible migration (+ Learn failure modes: irreversible migration, secret in image, untested rollback) | Lab steps 1-5 `doneWhen`/`checkpoint`; week-level `labBaseline`/`labMetric`/`labFailure` |
 | Run table (1 baseline · 2 change one variable · 3 repeat fixed seed) | Lab 1 (baseline manual deploy stated) + lab 4 (baseline exposure vs canary recorded) + lab 5 (rows completed: canary/auto-rollback on, fixed-seed staging repeat) |
@@ -214,7 +214,7 @@ content task (main agent owns `labs/`).
 | 25 | Jump Game (Medium) | `m7-w25-d2-dsa-jump-game` |
 | 25 | Jump Game II (Medium) | `m7-w25-d3-dsa-jump-game-ii` |
 | 25 | Gas Station (Medium) | `m7-w25-d4-dsa-gas-station` |
-| 25 | Hand of Straights (Medium) | `m7-w25-d5-dsa-hand-of-straights` |
+| 25 | Hand of Straights (Medium) | `m7-w25-d6-dsa-hand-of-straights` |
 | 26 | Merge Triplets to Form Target Triplet (Medium) | `m7-w26-d1-dsa-merge-triplets` |
 | 26 | Partition Labels (Medium) | `m7-w26-d2-dsa-partition-labels` |
 | 26 | Valid Parenthesis String (Medium) | `m7-w26-d3-dsa-valid-parenthesis-string` |
@@ -228,7 +228,7 @@ content task (main agent owns `labs/`).
 | 28 | Spiral Matrix (Medium) | `m7-w28-d1-dsa-spiral-matrix` |
 | 28 | Set Matrix Zeroes (Medium) | `m7-w28-d2-dsa-set-matrix-zeroes` |
 | 28 | Happy Number (Easy) | `m7-w28-d3-dsa-happy-number` |
-| 28 | Plus One (Easy) | `m7-w28-d4-dsa-plus-one` |
+| 28 | Plus One (Easy) | `m7-w28-d2-dsa-plus-one` |
 | 28 | Pow(x, n) (Medium) | `m7-w28-d5-dsa-powx-n-optional` (optional, gate Day 5 outside the 120-min block) |
 
 Two-weeks-earlier re-solves (Day 6 review, or gate task in W28): W25 ← Interleaving String
@@ -272,7 +272,7 @@ Band sheet + writing checklist + speaking criteria (p. 70): applied in every IEL
 | Async queue | W26 (`m7-w26-d5-lab-step5-inject-proof-writeup`) → gate demo |
 | SLOs | W27 (`m7-w27-d4-lab-step4-slo-budget`, `m7-w27-d3-software-alerts-slos`) → gate demo |
 | Eval-gated CI | W27 (`m7-w27-d5-lab-step5-eval-gate-ci-writeup`) → gate demo |
-| Canary/rollback | W28 (`m7-w28-d3-lab-step3-canary`, `m7-w28-d3-lab-step4-rollback`) → gate demo |
+| Canary/rollback | W28 (`m7-w28-d3-lab-step3-canary`, `m7-w28-d4-lab-step4-rollback`) → gate demo |
 | Runbook | W27 (`m7-w27-d5-software-runbook`) + W28 (`m7-w28-d4-lab-step5-runbook-migration-writeup`) → gate demo |
 | Monthly review (demo / record / decide, p. 81) | `m7-w28-d5-gate-month7-review` substeps (clean-checkout demo 30 · evidence+band 20 · pass-or-repair 15 · oral/coding 15 · re-solve+mixed sample 10) |
 
@@ -315,7 +315,7 @@ encode the dependencies; flagged in each week's `assumptions[]`.
 Huyen Ch 9 reading + theory 1.1 + lab step 1) and W28 Day 3 = 160 min (+10; theory + math + two
 labs on the deload two-lab day). Every other focus day's AI/ML sub-block is ≤150 (W25
 170/145/110/80/80 · W26 125/145/80/100/60 · W27 125/110/80/120/60 · W28 125/110/160/100) and every
-day total stays ≤ the 300-min ceiling (W25 290/265/230/200/230 · W26 245/265/200/220/210 · W27
+day total stays ≤ the 300-min ceiling (W25 245/265/230/245/185 · W26 245/265/200/220/210 · W27
 245/230/200/240/210 · W28 245/230/280/280, Day-5 gate block 120 + optional DSA 45). Itemised in
 each `budgetReconciliation[]`.
 

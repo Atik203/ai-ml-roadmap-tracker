@@ -15,7 +15,7 @@
     "theoryMathPlanned": 120,
     "plannedTaskTotal": 1335
   },
-  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 (prescribed set uses buffer 150 - see assumptions). Planned tasks match lab/DSA/software/core/review exactly; reading tasks sum to 165 (PDF rows: Huyen Ch 9: 90 + Domain SLMs Ch 6 Quantization: 45 + vLLM OpenAI-compatible API docs: 30), 15 min OVER the 150 line - the PDF rows govern, flagged, not trimmed; IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Worked day totals: 290/265/230/200/230/120/0 (Day 1 AI/ML sub-block 170, +20 over the 150 sub-block because the 90-min Huyen reading sits whole on Day 1 - flagged; every day total stays at or under the 300 ceiling). Buffer is not a task. Planned total from tasks: 1335.",
+  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 (prescribed set uses buffer 150 - see assumptions). Planned tasks match lab/DSA/software/core/review exactly; reading tasks sum to 165 (PDF rows: Huyen Ch 9: 90 + Domain SLMs Ch 6 Quantization: 45 + vLLM OpenAI-compatible API docs: 30), 15 min OVER the 150 line - the PDF rows govern, flagged, not trimmed; IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Worked day totals: 245/265/230/245/185/165/0 (Day 1 AI/ML sub-block 170, +20 over the 150 sub-block because the 90-min Huyen reading sits whole on Day 1 - flagged; every day total stays at or under the 300 ceiling). Buffer is not a task. Planned total from tasks: 1335.",
   "keyModel": "Capacity is concurrency times tokens per second. Latency is queue time plus prefill plus decode; measure each separately.",
   "workedExample": "1,000 requests per day at 500 input and 300 output tokens is 800k tokens. At 2,000 tokens per second that is 400 seconds of compute; at $2/hour the GPU cost is about $0.22 per day.",
   "checkpointQuestions": [
@@ -248,59 +248,10 @@
       "aiMode": "full-send-verify"
     },
     {
-      "id": "m7-w25-d1-dsa-maximum-subarray",
-      "week": 25,
-      "day": 1,
-      "order": 5,
-      "type": "dsa",
-      "title": "DSA: Maximum Subarray",
-      "details": "Solve 'Maximum Subarray' (Medium) in Python. Pattern: Greedy (Kadane's algorithm). Invariant: running = max(x, running + x) and best = max(best, running) after each element: the best subarray ending at i either starts fresh at i or extends the best ending at i-1. Complexity target: O(n) time, O(1) space. Before coding write the invariant, target complexity and two edge cases (all-negative array; single element).",
-      "plannedMinutes": 45,
-      "subSteps": [
-        {
-          "title": "Restate pattern and invariant; write two edge cases",
-          "plannedMinutes": 5
-        },
-        {
-          "title": "Solve without hints",
-          "plannedMinutes": 30
-        },
-        {
-          "title": "State complexity and edge cases aloud",
-          "plannedMinutes": 5
-        },
-        {
-          "title": "Compare with optimal solution; log failure mode in one line",
-          "plannedMinutes": 5
-        }
-      ],
-      "bookRef": null,
-      "labPath": null,
-      "resources": [
-        {
-          "kind": "leetcode",
-          "label": "LeetCode - Maximum Subarray",
-          "url": "https://leetcode.com/problems/maximum-subarray/",
-          "startSec": null,
-          "endSec": null
-        }
-      ],
-      "doneWhen": [
-        "Maximum Subarray solved or attempted within the timed block with invariant/complexity stated before coding",
-        "Complexity and two edge cases stated aloud; one-line failure mode logged"
-      ],
-      "checkpoint": [
-        "State the invariant (running = max(x, running + x) and best = max(best, running) after each element: the best subarray ending at i either starts fresh at i or extends the best ending at i-1.) and complexity target (O(n) time, O(1) space) without looking at notes."
-      ],
-      "prerequisites": [],
-      "aiMode": "attempt-first",
-      "neetcode150": true
-    },
-    {
       "id": "m7-w25-d1-ielts-writing-t1",
       "week": 25,
       "day": 1,
-      "order": 6,
+      "order": 5,
       "type": "ielts",
       "title": "IELTS Writing T1: table",
       "details": "Complete the timed IELTS t1 task 'table' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
@@ -454,7 +405,7 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 2: Serve with vLLM or an OpenAI-compatible runtime",
-      "details": "Serve the pinned model with vLLM or an OpenAI-compatible runtime behind the container from lab step 1. Confirm the same request through the OpenAI-compatible route returns a well-formed chat completion, and record the runtime's batching/concurrency defaults before touching them - defaults are the baseline's operating point. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
+      "details": "Serve the pinned model with vLLM or an OpenAI-compatible runtime behind the container from lab step 1. Confirm the same request through the OpenAI-compatible route returns a well-formed chat completion, and record the runtime's batching/concurrency defaults before touching them - defaults are the baseline's operating point. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset. Decompress rule: if vLLM serving stalls beyond ~1h, containerize the Week-12 endpoint first and add vLLM as step 2 this week — never block the week on serving setup.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -881,7 +832,7 @@
       "order": 2,
       "type": "lab",
       "title": "Lab step 4: Add a request timeout, a max-token cap and a bounded queue",
-      "details": "Add a request timeout, a max-token cap and a bounded queue to the serving path (server side of the Day 3 software controls). Re-run the 20-user level and record what the bounds change: queue-full rejections and timeouts should replace unbounded latency growth, and the OOM failure mode should be bounded by the token cap. Capstone rule: land this week's artifact in your capstone repo (corpus + primary metric frozen in Week 1) — each month's lab must feed the Tier 1 spine, not a throwaway dataset. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset. Decompress rule: if vLLM serving stalls beyond ~1h, containerize the Week-12 endpoint first and add vLLM as step 2 this week — never block the week on serving setup.",
+      "details": "Add a request timeout, a max-token cap and a bounded queue to the serving path (server side of the Day 3 software controls). Re-run the 20-user level and record what the bounds change: queue-full rejections and timeouts should replace unbounded latency growth, and the OOM failure mode should be bounded by the token cap. Capstone rule: land this week's artifact in your capstone repo (corpus + primary metric frozen in Week 1) — each month's lab must feed the Tier 1 spine, not a throwaway dataset. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset. Decompress rule: see lab step 2 (Day 2).",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -994,10 +945,59 @@
       "neetcode150": true
     },
     {
-      "id": "m7-w25-d4-ielts-writing-t2",
+      "id": "m7-w25-d4-dsa-maximum-subarray",
       "week": 25,
       "day": 4,
       "order": 5,
+      "type": "dsa",
+      "title": "DSA: Maximum Subarray",
+      "details": "Solve 'Maximum Subarray' (Medium) in Python. Pattern: Greedy (Kadane's algorithm). Invariant: running = max(x, running + x) and best = max(best, running) after each element: the best subarray ending at i either starts fresh at i or extends the best ending at i-1. Complexity target: O(n) time, O(1) space. Before coding write the invariant, target complexity and two edge cases (all-negative array; single element).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Maximum Subarray",
+          "url": "https://leetcode.com/problems/maximum-subarray/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Maximum Subarray solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (running = max(x, running + x) and best = max(best, running) after each element: the best subarray ending at i either starts fresh at i or extends the best ending at i-1.) and complexity target (O(n) time, O(1) space) without looking at notes."
+      ],
+      "prerequisites": [],
+      "aiMode": "attempt-first",
+      "neetcode150": true
+    },
+    {
+      "id": "m7-w25-d4-ielts-writing-t2",
+      "week": 25,
+      "day": 4,
+      "order": 6,
       "type": "ielts",
       "title": "IELTS Writing T2: two-part question",
       "details": "Complete the timed IELTS t2 task 'two-part question' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet. Peak-week flex: if ML load spikes this week, hold IELTS at maintenance volume (timed core only, keep speaking) and restore full volume next week — consistency over heroics.",
@@ -1180,59 +1180,10 @@
       "aiMode": "attempt-first"
     },
     {
-      "id": "m7-w25-d5-dsa-hand-of-straights",
-      "week": 25,
-      "day": 5,
-      "order": 5,
-      "type": "dsa",
-      "title": "DSA: Hand of Straights",
-      "details": "Solve 'Hand of Straights' (Medium) in Python. Pattern: Greedy (sorted groups with open-hand counts). Invariant: processing values in ascending order, open = straights already needing this value; a value can only start new groups by the surplus over open, and groups of size W must complete exactly - a negative balance means impossible. Complexity target: O(n log n) time, O(n) space. Before coding write the invariant, target complexity and two edge cases (empty hand; duplicate-heavy hand).",
-      "plannedMinutes": 45,
-      "subSteps": [
-        {
-          "title": "Restate pattern and invariant; write two edge cases",
-          "plannedMinutes": 5
-        },
-        {
-          "title": "Solve without hints",
-          "plannedMinutes": 30
-        },
-        {
-          "title": "State complexity and edge cases aloud",
-          "plannedMinutes": 5
-        },
-        {
-          "title": "Compare with optimal solution; log failure mode in one line",
-          "plannedMinutes": 5
-        }
-      ],
-      "bookRef": null,
-      "labPath": null,
-      "resources": [
-        {
-          "kind": "leetcode",
-          "label": "LeetCode - Hand of Straights",
-          "url": "https://leetcode.com/problems/hand-of-straights/",
-          "startSec": null,
-          "endSec": null
-        }
-      ],
-      "doneWhen": [
-        "Hand of Straights solved or attempted within the timed block with invariant/complexity stated before coding",
-        "Complexity and two edge cases stated aloud; one-line failure mode logged"
-      ],
-      "checkpoint": [
-        "State the invariant (processing values in ascending order, open = straights already needing this value; a value can only start new groups by the surplus over open, and groups of size W must complete exactly - a negative balance means impossible.) and complexity target (O(n log n) time, O(n) space) without looking at notes."
-      ],
-      "prerequisites": [],
-      "aiMode": "attempt-first",
-      "neetcode150": true
-    },
-    {
       "id": "m7-w25-d5-ielts-speaking",
       "week": 25,
       "day": 5,
-      "order": 6,
+      "order": 5,
       "type": "ielts",
       "title": "IELTS Speaking: Full mock",
       "details": "Complete the timed IELTS speaking task 'Full mock' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet. A full speaking mock runs as its timed speaking section (about 12 min) inside the slot, as in Month 4 deload practice; the remaining slot time is review/self-scoring.",
@@ -1391,6 +1342,55 @@
         "m7-w25-d5-lab-step5-cost-saturation-writeup"
       ],
       "aiMode": "full-send-verify"
+    },
+    {
+      "id": "m7-w25-d6-dsa-hand-of-straights",
+      "week": 25,
+      "day": 6,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Hand of Straights",
+      "details": "Solve 'Hand of Straights' (Medium) in Python. Pattern: Greedy (sorted groups with open-hand counts). Invariant: processing values in ascending order, open = straights already needing this value; a value can only start new groups by the surplus over open, and groups of size W must complete exactly - a negative balance means impossible. Complexity target: O(n log n) time, O(n) space. Before coding write the invariant, target complexity and two edge cases (empty hand; duplicate-heavy hand). Catch-up slot (moved from Day 5): if Day 5 lab step 5 overruns, drop this task first — it is the week's designated flex DSA, not an extra problem.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Hand of Straights",
+          "url": "https://leetcode.com/problems/hand-of-straights/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Hand of Straights solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (processing values in ascending order, open = straights already needing this value; a value can only start new groups by the surplus over open, and groups of size W must complete exactly - a negative balance means impossible.) and complexity target (O(n log n) time, O(n) space) without looking at notes."
+      ],
+      "prerequisites": [],
+      "aiMode": "attempt-first",
+      "neetcode150": true
     },
     {
       "id": "m7-w25-d7-rest",

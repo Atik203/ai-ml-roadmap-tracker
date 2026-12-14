@@ -28,6 +28,7 @@ Extra this week: per-dimension means across rounds; prioritized gaps #1-3 (dimen
 - Failure story (BE-01):
 - Conflict/influence story (BE-02/BE-04):
 - Ambiguity story (BE-03):
+- Feedback/growth story (BE-05): 
 
 ## Failure case (what broke, why, fix)
 Roadmap example: a correct answer delivered without structure or trade-offs. Yours (round, moment, why it cost you, the drill that fixes it):
