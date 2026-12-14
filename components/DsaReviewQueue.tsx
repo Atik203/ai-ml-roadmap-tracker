@@ -45,7 +45,7 @@ export default function DsaReviewQueue() {
       </div>
       {entries.length === 0 ? (
         <p className="mt-2 text-sm leading-relaxed text-neutral-600">
-          Mark any DSA task **Done** and a +14-day re-solve lands here automatically —
+          Mark any DSA task Done and a +14-day re-solve lands here automatically —
           interview recall is spaced retrieval, not one-and-done.
         </p>
       ) : (
