@@ -22,12 +22,26 @@ def fix(task):
     if not ref:
         return 0
     slug = ALIASES.get(ref.get("bookSlug"), ref.get("bookSlug"))
-    ch = chapters.get(slug, {}).get(ref.get("chapter"))
-    if not ch:
-        return 0
+    book_chapters = chapters.get(slug, {})
+    raw = ref.get("chapter")
+    # Support combined ranges like "1-2" / "3-4" as well as single chapters (int or "A").
+    if isinstance(raw, str) and "-" in raw and raw[0].isdigit():
+        lo_s, hi_s = raw.split("-", 1)
+        lo = book_chapters.get(int(lo_s))
+        hi = book_chapters.get(int(hi_s))
+        if not lo or not hi:
+            return 0
+        printed = f"pp. {lo['printedPageStart']}–{hi['printedPageEnd']}"
+        pdf = f"pp. {lo['pdfPageStart']}–{hi['pdfPageEnd']}"
+    else:
+        ch = book_chapters.get(raw)
+        if not ch:
+            return 0
+        printed = f"pp. {ch['printedPageStart']}–{ch['printedPageEnd']}"
+        pdf = f"pp. {ch['pdfPageStart']}–{ch['pdfPageEnd']}"
     ref["bookSlug"] = slug
-    ref["pagePrinted"] = f"pp. {ch['printedPageStart']}–{ch['printedPageEnd']}"
-    ref["pagePdf"] = f"pp. {ch['pdfPageStart']}–{ch['pdfPageEnd']}"
+    ref["pagePrinted"] = printed
+    ref["pagePdf"] = pdf
     ref["note"] = (
         f"Verified vs purchased copy ({books[slug]['editionFound']}); "
         f"printed = PDF − {books[slug]['pdfPageOffset']}"

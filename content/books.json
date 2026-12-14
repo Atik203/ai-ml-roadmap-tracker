@@ -2110,6 +2110,414 @@
     ]
   },
   {
+    "slug": "beck",
+    "title": "Tidy First?: A Personal Exercise in Empirical Software Design",
+    "author": "Kent Beck",
+    "editionExpected": "2023",
+    "editionFound": "First edition (Oct 2023; copyright 2024)",
+    "year": 2023,
+    "isbn": "978-1-098-15124-9",
+    "priority": "P1",
+    "buyMonth": 2,
+    "pdfPageOffset": 24,
+    "offsetConfidence": "high",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Guard Clauses",
+        "printedPageStart": 3,
+        "printedPageEnd": 4,
+        "pdfPageStart": 27,
+        "pdfPageEnd": 28,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 2,
+        "title": "Dead Code",
+        "printedPageStart": 5,
+        "printedPageEnd": 6,
+        "pdfPageStart": 29,
+        "pdfPageEnd": 30,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 3,
+        "title": "Normalize Symmetries",
+        "printedPageStart": 7,
+        "printedPageEnd": 8,
+        "pdfPageStart": 31,
+        "pdfPageEnd": 32,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 4,
+        "title": "New Interface, Old Implementation",
+        "printedPageStart": 9,
+        "printedPageEnd": 10,
+        "pdfPageStart": 33,
+        "pdfPageEnd": 34,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 5,
+        "title": "Reading Order",
+        "printedPageStart": 11,
+        "printedPageEnd": 12,
+        "pdfPageStart": 35,
+        "pdfPageEnd": 36,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 6,
+        "title": "Cohesion Order",
+        "printedPageStart": 13,
+        "printedPageEnd": 14,
+        "pdfPageStart": 37,
+        "pdfPageEnd": 38,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 7,
+        "title": "Move Declaration and Initialization Together",
+        "printedPageStart": 15,
+        "printedPageEnd": 16,
+        "pdfPageStart": 39,
+        "pdfPageEnd": 40,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 8,
+        "title": "Explaining Variables",
+        "printedPageStart": 17,
+        "printedPageEnd": 18,
+        "pdfPageStart": 41,
+        "pdfPageEnd": 42,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 9,
+        "title": "Explaining Constants",
+        "printedPageStart": 19,
+        "printedPageEnd": 20,
+        "pdfPageStart": 43,
+        "pdfPageEnd": 44,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 10,
+        "title": "Explicit Parameters",
+        "printedPageStart": 21,
+        "printedPageEnd": 22,
+        "pdfPageStart": 45,
+        "pdfPageEnd": 46,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 11,
+        "title": "Chunk Statements",
+        "printedPageStart": 23,
+        "printedPageEnd": 24,
+        "pdfPageStart": 47,
+        "pdfPageEnd": 48,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 12,
+        "title": "Extract Helper",
+        "printedPageStart": 25,
+        "printedPageEnd": 26,
+        "pdfPageStart": 49,
+        "pdfPageEnd": 50,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 13,
+        "title": "One Pile",
+        "printedPageStart": 27,
+        "printedPageEnd": 28,
+        "pdfPageStart": 51,
+        "pdfPageEnd": 52,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 14,
+        "title": "Explaining Comments",
+        "printedPageStart": 29,
+        "printedPageEnd": 30,
+        "pdfPageStart": 53,
+        "pdfPageEnd": 54,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 15,
+        "title": "Delete Redundant Comments",
+        "printedPageStart": 31,
+        "printedPageEnd": 34,
+        "pdfPageStart": 55,
+        "pdfPageEnd": 58,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 16,
+        "title": "Separate Tidying",
+        "printedPageStart": 35,
+        "printedPageEnd": 38,
+        "pdfPageStart": 59,
+        "pdfPageEnd": 62,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 17,
+        "title": "Chaining",
+        "printedPageStart": 39,
+        "printedPageEnd": 42,
+        "pdfPageStart": 63,
+        "pdfPageEnd": 66,
+        "relevance": "support",
+        "sections": [
+          {
+            "heading": "Conclusion",
+            "printedPageStart": 41,
+            "pdfPageStart": 65
+          }
+        ]
+      },
+      {
+        "number": 18,
+        "title": "Batch Sizes",
+        "printedPageStart": 43,
+        "printedPageEnd": 46,
+        "pdfPageStart": 67,
+        "pdfPageEnd": 70,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 19,
+        "title": "Rhythm",
+        "printedPageStart": 47,
+        "printedPageEnd": 48,
+        "pdfPageStart": 71,
+        "pdfPageEnd": 72,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 20,
+        "title": "Getting Untangled",
+        "printedPageStart": 49,
+        "printedPageEnd": 50,
+        "pdfPageStart": 73,
+        "pdfPageEnd": 74,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 21,
+        "title": "First, After, Later, Never",
+        "printedPageStart": 51,
+        "printedPageEnd": 56,
+        "pdfPageStart": 75,
+        "pdfPageEnd": 80,
+        "relevance": "support",
+        "sections": [
+          {
+            "heading": "Never",
+            "printedPageStart": 51,
+            "pdfPageStart": 75
+          },
+          {
+            "heading": "Later",
+            "printedPageStart": 51,
+            "pdfPageStart": 75
+          },
+          {
+            "heading": "After",
+            "printedPageStart": 53,
+            "pdfPageStart": 77
+          },
+          {
+            "heading": "First",
+            "printedPageStart": 53,
+            "pdfPageStart": 77
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 54,
+            "pdfPageStart": 78
+          }
+        ]
+      },
+      {
+        "number": 22,
+        "title": "Beneficially Relating Elements",
+        "printedPageStart": 57,
+        "printedPageEnd": 60,
+        "pdfPageStart": 81,
+        "pdfPageEnd": 84,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Elements",
+            "printedPageStart": 57,
+            "pdfPageStart": 81
+          },
+          {
+            "heading": "Relating",
+            "printedPageStart": 58,
+            "pdfPageStart": 82
+          },
+          {
+            "heading": "Beneficially",
+            "printedPageStart": 58,
+            "pdfPageStart": 82
+          },
+          {
+            "heading": "Beneficially Relating Elements",
+            "printedPageStart": 58,
+            "pdfPageStart": 82
+          }
+        ]
+      },
+      {
+        "number": 23,
+        "title": "Structure and Behavior",
+        "printedPageStart": 61,
+        "printedPageEnd": 64,
+        "pdfPageStart": 85,
+        "pdfPageEnd": 88,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 24,
+        "title": "Economics: Time Value and Optionality",
+        "printedPageStart": 65,
+        "printedPageEnd": 66,
+        "pdfPageStart": 89,
+        "pdfPageEnd": 90,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 25,
+        "title": "A Dollar Today > A Dollar Tomorrow",
+        "printedPageStart": 67,
+        "printedPageEnd": 68,
+        "pdfPageStart": 91,
+        "pdfPageEnd": 92,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 26,
+        "title": "Options",
+        "printedPageStart": 69,
+        "printedPageEnd": 72,
+        "pdfPageStart": 93,
+        "pdfPageEnd": 96,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 27,
+        "title": "Options Versus Cash Flows",
+        "printedPageStart": 73,
+        "printedPageEnd": 74,
+        "pdfPageStart": 97,
+        "pdfPageEnd": 98,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 28,
+        "title": "Reversible Structure Changes",
+        "printedPageStart": 75,
+        "printedPageEnd": 76,
+        "pdfPageStart": 99,
+        "pdfPageEnd": 100,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 29,
+        "title": "Coupling",
+        "printedPageStart": 77,
+        "printedPageEnd": 80,
+        "pdfPageStart": 101,
+        "pdfPageEnd": 104,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 30,
+        "title": "Constantine’s Equivalence",
+        "printedPageStart": 81,
+        "printedPageEnd": 84,
+        "pdfPageStart": 105,
+        "pdfPageEnd": 108,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 31,
+        "title": "Coupling Versus Decoupling",
+        "printedPageStart": 85,
+        "printedPageEnd": 88,
+        "pdfPageStart": 109,
+        "pdfPageEnd": 112,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 32,
+        "title": "Cohesion",
+        "printedPageStart": 89,
+        "printedPageEnd": 90,
+        "pdfPageStart": 113,
+        "pdfPageEnd": 114,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 33,
+        "title": "Conclusion",
+        "printedPageStart": 91,
+        "printedPageEnd": 92,
+        "pdfPageStart": 115,
+        "pdfPageEnd": 116,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": "A",
+        "title": "Annotated Reading List and References",
+        "printedPageStart": 93,
+        "printedPageEnd": 96,
+        "pdfPageStart": 117,
+        "pdfPageEnd": 120,
+        "relevance": "reference",
+        "sections": []
+      }
+    ]
+  },
+  {
     "slug": "nield",
     "title": "Essential Math for Data Science: Take Control of Your Data with Fundamental Linear Algebra, Probability, and Statistics",
     "author": "Thomas Nield",
@@ -2964,1146 +3372,6 @@
             "heading": "Chapter 7",
             "printedPageStart": 320,
             "pdfPageStart": 336
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "slug": "beck",
-    "title": "Tidy First?: A Personal Exercise in Empirical Software Design",
-    "author": "Kent Beck",
-    "editionExpected": "2023",
-    "editionFound": "First edition (Oct 2023; copyright 2024)",
-    "year": 2023,
-    "isbn": "978-1-098-15124-9",
-    "priority": "P1",
-    "buyMonth": 2,
-    "pdfPageOffset": 24,
-    "offsetConfidence": "high",
-    "chapters": [
-      {
-        "number": 1,
-        "title": "Guard Clauses",
-        "printedPageStart": 3,
-        "printedPageEnd": 4,
-        "pdfPageStart": 27,
-        "pdfPageEnd": 28,
-        "relevance": "support",
-        "sections": []
-      },
-      {
-        "number": 2,
-        "title": "Dead Code",
-        "printedPageStart": 5,
-        "printedPageEnd": 6,
-        "pdfPageStart": 29,
-        "pdfPageEnd": 30,
-        "relevance": "support",
-        "sections": []
-      },
-      {
-        "number": 3,
-        "title": "Normalize Symmetries",
-        "printedPageStart": 7,
-        "printedPageEnd": 8,
-        "pdfPageStart": 31,
-        "pdfPageEnd": 32,
-        "relevance": "support",
-        "sections": []
-      },
-      {
-        "number": 4,
-        "title": "New Interface, Old Implementation",
-        "printedPageStart": 9,
-        "printedPageEnd": 10,
-        "pdfPageStart": 33,
-        "pdfPageEnd": 34,
-        "relevance": "support",
-        "sections": []
-      },
-      {
-        "number": 5,
-        "title": "Reading Order",
-        "printedPageStart": 11,
-        "printedPageEnd": 12,
-        "pdfPageStart": 35,
-        "pdfPageEnd": 36,
-        "relevance": "support",
-        "sections": []
-      },
-      {
-        "number": 6,
-        "title": "Cohesion Order",
-        "printedPageStart": 13,
-        "printedPageEnd": 14,
-        "pdfPageStart": 37,
-        "pdfPageEnd": 38,
-        "relevance": "support",
-        "sections": []
-      },
-      {
-        "number": 7,
-        "title": "Move Declaration and Initialization Together",
-        "printedPageStart": 15,
-        "printedPageEnd": 16,
-        "pdfPageStart": 39,
-        "pdfPageEnd": 40,
-        "relevance": "support",
-        "sections": []
-      },
-      {
-        "number": 8,
-        "title": "Explaining Variables",
-        "printedPageStart": 17,
-        "printedPageEnd": 18,
-        "pdfPageStart": 41,
-        "pdfPageEnd": 42,
-        "relevance": "support",
-        "sections": []
-      },
-      {
-        "number": 9,
-        "title": "Explaining Constants",
-        "printedPageStart": 19,
-        "printedPageEnd": 20,
-        "pdfPageStart": 43,
-        "pdfPageEnd": 44,
-        "relevance": "support",
-        "sections": []
-      },
-      {
-        "number": 10,
-        "title": "Explicit Parameters",
-        "printedPageStart": 21,
-        "printedPageEnd": 22,
-        "pdfPageStart": 45,
-        "pdfPageEnd": 46,
-        "relevance": "support",
-        "sections": []
-      },
-      {
-        "number": 11,
-        "title": "Chunk Statements",
-        "printedPageStart": 23,
-        "printedPageEnd": 24,
-        "pdfPageStart": 47,
-        "pdfPageEnd": 48,
-        "relevance": "support",
-        "sections": []
-      },
-      {
-        "number": 12,
-        "title": "Extract Helper",
-        "printedPageStart": 25,
-        "printedPageEnd": 26,
-        "pdfPageStart": 49,
-        "pdfPageEnd": 50,
-        "relevance": "support",
-        "sections": []
-      },
-      {
-        "number": 13,
-        "title": "One Pile",
-        "printedPageStart": 27,
-        "printedPageEnd": 28,
-        "pdfPageStart": 51,
-        "pdfPageEnd": 52,
-        "relevance": "support",
-        "sections": []
-      },
-      {
-        "number": 14,
-        "title": "Explaining Comments",
-        "printedPageStart": 29,
-        "printedPageEnd": 30,
-        "pdfPageStart": 53,
-        "pdfPageEnd": 54,
-        "relevance": "support",
-        "sections": []
-      },
-      {
-        "number": 15,
-        "title": "Delete Redundant Comments",
-        "printedPageStart": 31,
-        "printedPageEnd": 34,
-        "pdfPageStart": 55,
-        "pdfPageEnd": 58,
-        "relevance": "support",
-        "sections": []
-      },
-      {
-        "number": 16,
-        "title": "Separate Tidying",
-        "printedPageStart": 35,
-        "printedPageEnd": 38,
-        "pdfPageStart": 59,
-        "pdfPageEnd": 62,
-        "relevance": "support",
-        "sections": []
-      },
-      {
-        "number": 17,
-        "title": "Chaining",
-        "printedPageStart": 39,
-        "printedPageEnd": 42,
-        "pdfPageStart": 63,
-        "pdfPageEnd": 66,
-        "relevance": "support",
-        "sections": [
-          {
-            "heading": "Conclusion",
-            "printedPageStart": 41,
-            "pdfPageStart": 65
-          }
-        ]
-      },
-      {
-        "number": 18,
-        "title": "Batch Sizes",
-        "printedPageStart": 43,
-        "printedPageEnd": 46,
-        "pdfPageStart": 67,
-        "pdfPageEnd": 70,
-        "relevance": "support",
-        "sections": []
-      },
-      {
-        "number": 19,
-        "title": "Rhythm",
-        "printedPageStart": 47,
-        "printedPageEnd": 48,
-        "pdfPageStart": 71,
-        "pdfPageEnd": 72,
-        "relevance": "support",
-        "sections": []
-      },
-      {
-        "number": 20,
-        "title": "Getting Untangled",
-        "printedPageStart": 49,
-        "printedPageEnd": 50,
-        "pdfPageStart": 73,
-        "pdfPageEnd": 74,
-        "relevance": "support",
-        "sections": []
-      },
-      {
-        "number": 21,
-        "title": "First, After, Later, Never",
-        "printedPageStart": 51,
-        "printedPageEnd": 56,
-        "pdfPageStart": 75,
-        "pdfPageEnd": 80,
-        "relevance": "support",
-        "sections": [
-          {
-            "heading": "Never",
-            "printedPageStart": 51,
-            "pdfPageStart": 75
-          },
-          {
-            "heading": "Later",
-            "printedPageStart": 51,
-            "pdfPageStart": 75
-          },
-          {
-            "heading": "After",
-            "printedPageStart": 53,
-            "pdfPageStart": 77
-          },
-          {
-            "heading": "First",
-            "printedPageStart": 53,
-            "pdfPageStart": 77
-          },
-          {
-            "heading": "Summary",
-            "printedPageStart": 54,
-            "pdfPageStart": 78
-          }
-        ]
-      },
-      {
-        "number": 22,
-        "title": "Beneficially Relating Elements",
-        "printedPageStart": 57,
-        "printedPageEnd": 60,
-        "pdfPageStart": 81,
-        "pdfPageEnd": 84,
-        "relevance": "reference",
-        "sections": [
-          {
-            "heading": "Elements",
-            "printedPageStart": 57,
-            "pdfPageStart": 81
-          },
-          {
-            "heading": "Relating",
-            "printedPageStart": 58,
-            "pdfPageStart": 82
-          },
-          {
-            "heading": "Beneficially",
-            "printedPageStart": 58,
-            "pdfPageStart": 82
-          },
-          {
-            "heading": "Beneficially Relating Elements",
-            "printedPageStart": 58,
-            "pdfPageStart": 82
-          }
-        ]
-      },
-      {
-        "number": 23,
-        "title": "Structure and Behavior",
-        "printedPageStart": 61,
-        "printedPageEnd": 64,
-        "pdfPageStart": 85,
-        "pdfPageEnd": 88,
-        "relevance": "reference",
-        "sections": []
-      },
-      {
-        "number": 24,
-        "title": "Economics: Time Value and Optionality",
-        "printedPageStart": 65,
-        "printedPageEnd": 66,
-        "pdfPageStart": 89,
-        "pdfPageEnd": 90,
-        "relevance": "reference",
-        "sections": []
-      },
-      {
-        "number": 25,
-        "title": "A Dollar Today > A Dollar Tomorrow",
-        "printedPageStart": 67,
-        "printedPageEnd": 68,
-        "pdfPageStart": 91,
-        "pdfPageEnd": 92,
-        "relevance": "reference",
-        "sections": []
-      },
-      {
-        "number": 26,
-        "title": "Options",
-        "printedPageStart": 69,
-        "printedPageEnd": 72,
-        "pdfPageStart": 93,
-        "pdfPageEnd": 96,
-        "relevance": "reference",
-        "sections": []
-      },
-      {
-        "number": 27,
-        "title": "Options Versus Cash Flows",
-        "printedPageStart": 73,
-        "printedPageEnd": 74,
-        "pdfPageStart": 97,
-        "pdfPageEnd": 98,
-        "relevance": "reference",
-        "sections": []
-      },
-      {
-        "number": 28,
-        "title": "Reversible Structure Changes",
-        "printedPageStart": 75,
-        "printedPageEnd": 76,
-        "pdfPageStart": 99,
-        "pdfPageEnd": 100,
-        "relevance": "reference",
-        "sections": []
-      },
-      {
-        "number": 29,
-        "title": "Coupling",
-        "printedPageStart": 77,
-        "printedPageEnd": 80,
-        "pdfPageStart": 101,
-        "pdfPageEnd": 104,
-        "relevance": "support",
-        "sections": []
-      },
-      {
-        "number": 30,
-        "title": "Constantine’s Equivalence",
-        "printedPageStart": 81,
-        "printedPageEnd": 84,
-        "pdfPageStart": 105,
-        "pdfPageEnd": 108,
-        "relevance": "reference",
-        "sections": []
-      },
-      {
-        "number": 31,
-        "title": "Coupling Versus Decoupling",
-        "printedPageStart": 85,
-        "printedPageEnd": 88,
-        "pdfPageStart": 109,
-        "pdfPageEnd": 112,
-        "relevance": "support",
-        "sections": []
-      },
-      {
-        "number": 32,
-        "title": "Cohesion",
-        "printedPageStart": 89,
-        "printedPageEnd": 90,
-        "pdfPageStart": 113,
-        "pdfPageEnd": 114,
-        "relevance": "reference",
-        "sections": []
-      },
-      {
-        "number": 33,
-        "title": "Conclusion",
-        "printedPageStart": 91,
-        "printedPageEnd": 92,
-        "pdfPageStart": 115,
-        "pdfPageEnd": 116,
-        "relevance": "reference",
-        "sections": []
-      },
-      {
-        "number": "A",
-        "title": "Annotated Reading List and References",
-        "printedPageStart": 93,
-        "printedPageEnd": 96,
-        "pdfPageStart": 117,
-        "pdfPageEnd": 120,
-        "relevance": "reference",
-        "sections": []
-      }
-    ]
-  },
-  {
-    "slug": "raschka",
-    "title": "Build a Large Language Model (From Scratch)",
-    "author": "Sebastian Raschka",
-    "editionExpected": "2024",
-    "editionFound": "First edition (copyright 2025)",
-    "year": 2025,
-    "isbn": "9781633437166",
-    "priority": "P0",
-    "buyMonth": 3,
-    "pdfPageOffset": 22,
-    "offsetConfidence": "high",
-    "chapters": [
-      {
-        "number": 1,
-        "title": "Understanding large language models",
-        "printedPageStart": 1,
-        "printedPageEnd": 16,
-        "pdfPageStart": 23,
-        "pdfPageEnd": 38,
-        "relevance": "required-later",
-        "sections": [
-          {
-            "heading": "1.1 What is an LLM?",
-            "printedPageStart": 2,
-            "pdfPageStart": 24
-          },
-          {
-            "heading": "1.2 Applications of LLMs",
-            "printedPageStart": 4,
-            "pdfPageStart": 26
-          },
-          {
-            "heading": "1.3 Stages of building and using LLMs",
-            "printedPageStart": 5,
-            "pdfPageStart": 27
-          },
-          {
-            "heading": "1.4 Introducing the transformer architecture",
-            "printedPageStart": 7,
-            "pdfPageStart": 29
-          },
-          {
-            "heading": "1.5 Utilizing large datasets",
-            "printedPageStart": 10,
-            "pdfPageStart": 32
-          },
-          {
-            "heading": "1.6 A closer look at the GPT architecture",
-            "printedPageStart": 12,
-            "pdfPageStart": 34
-          },
-          {
-            "heading": "1.7 Building a large language model",
-            "printedPageStart": 14,
-            "pdfPageStart": 36
-          },
-          {
-            "heading": "Summary",
-            "printedPageStart": 15,
-            "pdfPageStart": 37
-          }
-        ]
-      },
-      {
-        "number": 2,
-        "title": "Working with text data",
-        "printedPageStart": 17,
-        "printedPageEnd": 49,
-        "pdfPageStart": 39,
-        "pdfPageEnd": 71,
-        "relevance": "required-later",
-        "sections": [
-          {
-            "heading": "2.1 Understanding word embeddings",
-            "printedPageStart": 18,
-            "pdfPageStart": 40
-          },
-          {
-            "heading": "2.2 Tokenizing text",
-            "printedPageStart": 21,
-            "pdfPageStart": 43
-          },
-          {
-            "heading": "2.3 Converting tokens into token IDs",
-            "printedPageStart": 24,
-            "pdfPageStart": 46
-          },
-          {
-            "heading": "2.4 Adding special context tokens",
-            "printedPageStart": 29,
-            "pdfPageStart": 51
-          },
-          {
-            "heading": "2.5 Byte pair encoding",
-            "printedPageStart": 33,
-            "pdfPageStart": 55
-          },
-          {
-            "heading": "2.6 Data sampling with a sliding window",
-            "printedPageStart": 35,
-            "pdfPageStart": 57
-          },
-          {
-            "heading": "2.7 Creating token embeddings",
-            "printedPageStart": 41,
-            "pdfPageStart": 63
-          },
-          {
-            "heading": "2.8 Encoding word positions",
-            "printedPageStart": 43,
-            "pdfPageStart": 65
-          },
-          {
-            "heading": "Summary",
-            "printedPageStart": 48,
-            "pdfPageStart": 70
-          }
-        ]
-      },
-      {
-        "number": 3,
-        "title": "Coding attention mechanisms",
-        "printedPageStart": 50,
-        "printedPageEnd": 91,
-        "pdfPageStart": 72,
-        "pdfPageEnd": 113,
-        "relevance": "required-later",
-        "sections": [
-          {
-            "heading": "3.1 The problem with modeling long sequences",
-            "printedPageStart": 52,
-            "pdfPageStart": 74
-          },
-          {
-            "heading": "3.2 Capturing data dependencies with attention mechanisms",
-            "printedPageStart": 54,
-            "pdfPageStart": 76
-          },
-          {
-            "heading": "3.3 Attending to different parts of the input with self-attention",
-            "printedPageStart": 55,
-            "pdfPageStart": 77
-          },
-          {
-            "heading": "3.3.1 A simple self-attention mechanism without trainable weights",
-            "printedPageStart": 56,
-            "pdfPageStart": 78
-          },
-          {
-            "heading": "3.3.2 Computing attention weights for all input tokens",
-            "printedPageStart": 61,
-            "pdfPageStart": 83
-          },
-          {
-            "heading": "3.4 Implementing self-attention with trainable weights",
-            "printedPageStart": 64,
-            "pdfPageStart": 86
-          },
-          {
-            "heading": "3.4.1 Computing the attention weights step by step",
-            "printedPageStart": 65,
-            "pdfPageStart": 87
-          },
-          {
-            "heading": "3.4.2 Implementing a compact self-attention Python class",
-            "printedPageStart": 70,
-            "pdfPageStart": 92
-          },
-          {
-            "heading": "3.5 Hiding future words with causal attention",
-            "printedPageStart": 74,
-            "pdfPageStart": 96
-          },
-          {
-            "heading": "3.5.1 Applying a causal attention mask",
-            "printedPageStart": 75,
-            "pdfPageStart": 97
-          },
-          {
-            "heading": "3.5.2 Masking additional attention weights with dropout",
-            "printedPageStart": 78,
-            "pdfPageStart": 100
-          },
-          {
-            "heading": "3.5.3 Implementing a compact causal attention class",
-            "printedPageStart": 80,
-            "pdfPageStart": 102
-          },
-          {
-            "heading": "3.6 Extending single-head attention to multi-head attention",
-            "printedPageStart": 82,
-            "pdfPageStart": 104
-          },
-          {
-            "heading": "3.6.1 Stacking multiple single-head attention layers",
-            "printedPageStart": 82,
-            "pdfPageStart": 104
-          },
-          {
-            "heading": "3.6.2 Implementing multi-head attention with weight splits",
-            "printedPageStart": 86,
-            "pdfPageStart": 108
-          },
-          {
-            "heading": "Summary",
-            "printedPageStart": 91,
-            "pdfPageStart": 113
-          }
-        ]
-      },
-      {
-        "number": 4,
-        "title": "Implementing a GPT model from scratch to generate text",
-        "printedPageStart": 92,
-        "printedPageEnd": 127,
-        "pdfPageStart": 114,
-        "pdfPageEnd": 149,
-        "relevance": "required-later",
-        "sections": [
-          {
-            "heading": "4.1 Coding an LLM architecture",
-            "printedPageStart": 93,
-            "pdfPageStart": 115
-          },
-          {
-            "heading": "4.2 Normalizing activations with layer normalization",
-            "printedPageStart": 99,
-            "pdfPageStart": 121
-          },
-          {
-            "heading": "4.3 Implementing a feed forward network with GELU activations",
-            "printedPageStart": 105,
-            "pdfPageStart": 127
-          },
-          {
-            "heading": "4.4 Adding shortcut connections",
-            "printedPageStart": 109,
-            "pdfPageStart": 131
-          },
-          {
-            "heading": "4.5 Connecting attention and linear layers in a transformer block",
-            "printedPageStart": 113,
-            "pdfPageStart": 135
-          },
-          {
-            "heading": "4.6 Coding the GPT model",
-            "printedPageStart": 117,
-            "pdfPageStart": 139
-          },
-          {
-            "heading": "4.7 Generating text",
-            "printedPageStart": 122,
-            "pdfPageStart": 144
-          },
-          {
-            "heading": "Summary",
-            "printedPageStart": 127,
-            "pdfPageStart": 149
-          }
-        ]
-      },
-      {
-        "number": 5,
-        "title": "Pretraining on unlabeled data",
-        "printedPageStart": 128,
-        "printedPageEnd": 168,
-        "pdfPageStart": 150,
-        "pdfPageEnd": 190,
-        "relevance": "required-later",
-        "sections": [
-          {
-            "heading": "5.1 Evaluating generative text models",
-            "printedPageStart": 129,
-            "pdfPageStart": 151
-          },
-          {
-            "heading": "5.1.1 Using GPT to generate text",
-            "printedPageStart": 130,
-            "pdfPageStart": 152
-          },
-          {
-            "heading": "5.1.2 Calculating the text generation loss",
-            "printedPageStart": 132,
-            "pdfPageStart": 154
-          },
-          {
-            "heading": "5.1.3 Calculating the training and validation set losses",
-            "printedPageStart": 140,
-            "pdfPageStart": 162
-          },
-          {
-            "heading": "5.2 Training an LLM",
-            "printedPageStart": 146,
-            "pdfPageStart": 168
-          },
-          {
-            "heading": "5.3 Decoding strategies to control randomness",
-            "printedPageStart": 151,
-            "pdfPageStart": 173
-          },
-          {
-            "heading": "5.3.1 Temperature scaling",
-            "printedPageStart": 152,
-            "pdfPageStart": 174
-          },
-          {
-            "heading": "5.3.2 Top-k sampling",
-            "printedPageStart": 155,
-            "pdfPageStart": 177
-          },
-          {
-            "heading": "5.3.3 Modifying the text generation function",
-            "printedPageStart": 157,
-            "pdfPageStart": 179
-          },
-          {
-            "heading": "5.4 Loading and saving model weights in PyTorch",
-            "printedPageStart": 159,
-            "pdfPageStart": 181
-          },
-          {
-            "heading": "5.5 Loading pretrained weights from OpenAI",
-            "printedPageStart": 160,
-            "pdfPageStart": 182
-          },
-          {
-            "heading": "Summary",
-            "printedPageStart": 167,
-            "pdfPageStart": 189
-          }
-        ]
-      },
-      {
-        "number": 6,
-        "title": "Fine-tuning for classification",
-        "printedPageStart": 169,
-        "printedPageEnd": 203,
-        "pdfPageStart": 191,
-        "pdfPageEnd": 225,
-        "relevance": "required-later",
-        "sections": [
-          {
-            "heading": "6.1 Different categories of fine-tuning",
-            "printedPageStart": 170,
-            "pdfPageStart": 192
-          },
-          {
-            "heading": "6.2 Preparing the dataset",
-            "printedPageStart": 172,
-            "pdfPageStart": 194
-          },
-          {
-            "heading": "6.3 Creating data loaders",
-            "printedPageStart": 175,
-            "pdfPageStart": 197
-          },
-          {
-            "heading": "6.4 Initializing a model with pretrained weights",
-            "printedPageStart": 181,
-            "pdfPageStart": 203
-          },
-          {
-            "heading": "6.5 Adding a classification head",
-            "printedPageStart": 183,
-            "pdfPageStart": 205
-          },
-          {
-            "heading": "6.6 Calculating the classification loss and accuracy",
-            "printedPageStart": 190,
-            "pdfPageStart": 212
-          },
-          {
-            "heading": "6.7 Fine-tuning the model on supervised data",
-            "printedPageStart": 195,
-            "pdfPageStart": 217
-          },
-          {
-            "heading": "6.8 Using the LLM as a spam classifier",
-            "printedPageStart": 200,
-            "pdfPageStart": 222
-          },
-          {
-            "heading": "Summary",
-            "printedPageStart": 202,
-            "pdfPageStart": 224
-          }
-        ]
-      },
-      {
-        "number": 7,
-        "title": "Fine-tuning to follow instructions",
-        "printedPageStart": 204,
-        "printedPageEnd": 250,
-        "pdfPageStart": 226,
-        "pdfPageEnd": 272,
-        "relevance": "required-later",
-        "sections": [
-          {
-            "heading": "7.1 Introduction to instruction fine-tuning",
-            "printedPageStart": 205,
-            "pdfPageStart": 227
-          },
-          {
-            "heading": "7.2 Preparing a dataset for supervised instruction fine-tuning",
-            "printedPageStart": 207,
-            "pdfPageStart": 229
-          },
-          {
-            "heading": "7.3 Organizing data into training batches",
-            "printedPageStart": 211,
-            "pdfPageStart": 233
-          },
-          {
-            "heading": "7.4 Creating data loaders for an instruction dataset",
-            "printedPageStart": 223,
-            "pdfPageStart": 245
-          },
-          {
-            "heading": "7.5 Loading a pretrained LLM",
-            "printedPageStart": 226,
-            "pdfPageStart": 248
-          },
-          {
-            "heading": "7.6 Fine-tuning the LLM on instruction data",
-            "printedPageStart": 229,
-            "pdfPageStart": 251
-          },
-          {
-            "heading": "7.7 Extracting and saving responses",
-            "printedPageStart": 233,
-            "pdfPageStart": 255
-          },
-          {
-            "heading": "7.8 Evaluating the fine-tuned LLM",
-            "printedPageStart": 238,
-            "pdfPageStart": 260
-          },
-          {
-            "heading": "7.9 Conclusions",
-            "printedPageStart": 247,
-            "pdfPageStart": 269
-          },
-          {
-            "heading": "7.9.1 What’s next?",
-            "printedPageStart": 247,
-            "pdfPageStart": 269
-          },
-          {
-            "heading": "7.9.2 Staying up to date in a fast-moving field",
-            "printedPageStart": 248,
-            "pdfPageStart": 270
-          },
-          {
-            "heading": "7.9.3 Final words",
-            "printedPageStart": 248,
-            "pdfPageStart": 270
-          },
-          {
-            "heading": "Summary",
-            "printedPageStart": 249,
-            "pdfPageStart": 271
-          }
-        ]
-      },
-      {
-        "number": "A",
-        "title": "Introduction to PyTorch",
-        "printedPageStart": 251,
-        "printedPageEnd": 288,
-        "pdfPageStart": 273,
-        "pdfPageEnd": 310,
-        "relevance": "support",
-        "sections": [
-          {
-            "heading": "A.1 What is PyTorch?",
-            "printedPageStart": 251,
-            "pdfPageStart": 273
-          },
-          {
-            "heading": "A.1.1 The three core components of PyTorch",
-            "printedPageStart": 252,
-            "pdfPageStart": 274
-          },
-          {
-            "heading": "A.1.2 Defining deep learning",
-            "printedPageStart": 252,
-            "pdfPageStart": 274
-          },
-          {
-            "heading": "A.1.3 Installing PyTorch",
-            "printedPageStart": 254,
-            "pdfPageStart": 276
-          },
-          {
-            "heading": "A.2 Understanding tensors",
-            "printedPageStart": 258,
-            "pdfPageStart": 280
-          },
-          {
-            "heading": "A.2.1 Scalars, vectors, matrices, and tensors",
-            "printedPageStart": 258,
-            "pdfPageStart": 280
-          },
-          {
-            "heading": "A.2.2 Tensor data types",
-            "printedPageStart": 259,
-            "pdfPageStart": 281
-          },
-          {
-            "heading": "A.2.3 Common PyTorch tensor operations",
-            "printedPageStart": 260,
-            "pdfPageStart": 282
-          },
-          {
-            "heading": "A.3 Seeing models as computation graphs",
-            "printedPageStart": 261,
-            "pdfPageStart": 283
-          },
-          {
-            "heading": "A.4 Automatic differentiation made easy",
-            "printedPageStart": 263,
-            "pdfPageStart": 285
-          },
-          {
-            "heading": "A.5 Implementing multilayer neural networks",
-            "printedPageStart": 265,
-            "pdfPageStart": 287
-          },
-          {
-            "heading": "A.6 Setting up efficient data loaders",
-            "printedPageStart": 270,
-            "pdfPageStart": 292
-          },
-          {
-            "heading": "A.7 A typical training loop",
-            "printedPageStart": 274,
-            "pdfPageStart": 296
-          },
-          {
-            "heading": "A.8 Saving and loading models",
-            "printedPageStart": 278,
-            "pdfPageStart": 300
-          },
-          {
-            "heading": "A.9 Optimizing training performance with GPUs",
-            "printedPageStart": 279,
-            "pdfPageStart": 301
-          },
-          {
-            "heading": "A.9.1 PyTorch computations on GPU devices",
-            "printedPageStart": 279,
-            "pdfPageStart": 301
-          },
-          {
-            "heading": "A.9.2 Single-GPU training",
-            "printedPageStart": 280,
-            "pdfPageStart": 302
-          },
-          {
-            "heading": "A.9.3 Training with multiple GPUs",
-            "printedPageStart": 282,
-            "pdfPageStart": 304
-          },
-          {
-            "heading": "Summary",
-            "printedPageStart": 288,
-            "pdfPageStart": 310
-          }
-        ]
-      },
-      {
-        "number": "B",
-        "title": "References and further reading",
-        "printedPageStart": 289,
-        "printedPageEnd": 299,
-        "pdfPageStart": 311,
-        "pdfPageEnd": 321,
-        "relevance": "reference",
-        "sections": [
-          {
-            "heading": "Chapter 1",
-            "printedPageStart": 289,
-            "pdfPageStart": 311
-          },
-          {
-            "heading": "Chapter 2",
-            "printedPageStart": 290,
-            "pdfPageStart": 312
-          },
-          {
-            "heading": "Chapter 3",
-            "printedPageStart": 291,
-            "pdfPageStart": 313
-          },
-          {
-            "heading": "Chapter 4",
-            "printedPageStart": 292,
-            "pdfPageStart": 314
-          },
-          {
-            "heading": "Chapter 5",
-            "printedPageStart": 293,
-            "pdfPageStart": 315
-          },
-          {
-            "heading": "Chapter 6",
-            "printedPageStart": 295,
-            "pdfPageStart": 317
-          },
-          {
-            "heading": "Chapter 7",
-            "printedPageStart": 296,
-            "pdfPageStart": 318
-          },
-          {
-            "heading": "Appendix A",
-            "printedPageStart": 298,
-            "pdfPageStart": 320
-          }
-        ]
-      },
-      {
-        "number": "C",
-        "title": "Exercise solutions",
-        "printedPageStart": 300,
-        "printedPageEnd": 312,
-        "pdfPageStart": 322,
-        "pdfPageEnd": 334,
-        "relevance": "reference",
-        "sections": [
-          {
-            "heading": "Chapter 2",
-            "printedPageStart": 300,
-            "pdfPageStart": 322
-          },
-          {
-            "heading": "Chapter 3",
-            "printedPageStart": 301,
-            "pdfPageStart": 323
-          },
-          {
-            "heading": "Chapter 4",
-            "printedPageStart": 302,
-            "pdfPageStart": 324
-          },
-          {
-            "heading": "Chapter 5",
-            "printedPageStart": 304,
-            "pdfPageStart": 326
-          },
-          {
-            "heading": "Chapter 6",
-            "printedPageStart": 306,
-            "pdfPageStart": 328
-          },
-          {
-            "heading": "Chapter 7",
-            "printedPageStart": 307,
-            "pdfPageStart": 329
-          },
-          {
-            "heading": "Appendix A",
-            "printedPageStart": 310,
-            "pdfPageStart": 332
-          }
-        ]
-      },
-      {
-        "number": "D",
-        "title": "Adding bells and whistles to the training loop",
-        "printedPageStart": 313,
-        "printedPageEnd": 321,
-        "pdfPageStart": 335,
-        "pdfPageEnd": 343,
-        "relevance": "reference",
-        "sections": [
-          {
-            "heading": "D.1 Learning rate warmup",
-            "printedPageStart": 314,
-            "pdfPageStart": 336
-          },
-          {
-            "heading": "D.2 Cosine decay",
-            "printedPageStart": 316,
-            "pdfPageStart": 338
-          },
-          {
-            "heading": "D.3 Gradient clipping",
-            "printedPageStart": 317,
-            "pdfPageStart": 339
-          },
-          {
-            "heading": "D.4 The modified training function",
-            "printedPageStart": 319,
-            "pdfPageStart": 341
-          }
-        ]
-      },
-      {
-        "number": "E",
-        "title": "Parameter-efficient fine-tuning with LoRA",
-        "printedPageStart": 322,
-        "printedPageEnd": 336,
-        "pdfPageStart": 344,
-        "pdfPageEnd": 358,
-        "relevance": "reference",
-        "sections": [
-          {
-            "heading": "E.1 Introduction to LoRA",
-            "printedPageStart": 322,
-            "pdfPageStart": 344
-          },
-          {
-            "heading": "E.2 Preparing the dataset",
-            "printedPageStart": 324,
-            "pdfPageStart": 346
-          },
-          {
-            "heading": "E.3 Initializing the model",
-            "printedPageStart": 326,
-            "pdfPageStart": 348
-          },
-          {
-            "heading": "E.4 Parameter-efficient fine-tuning with LoRA",
-            "printedPageStart": 328,
-            "pdfPageStart": 350
           }
         ]
       }
@@ -5398,6 +4666,1911 @@
             "pdfPageStart": 344
           }
         ]
+      }
+    ]
+  },
+  {
+    "slug": "raschka",
+    "title": "Build a Large Language Model (From Scratch)",
+    "author": "Sebastian Raschka",
+    "editionExpected": "2024",
+    "editionFound": "First edition (copyright 2025)",
+    "year": 2025,
+    "isbn": "9781633437166",
+    "priority": "P0",
+    "buyMonth": 3,
+    "pdfPageOffset": 22,
+    "offsetConfidence": "high",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Understanding large language models",
+        "printedPageStart": 1,
+        "printedPageEnd": 16,
+        "pdfPageStart": 23,
+        "pdfPageEnd": 38,
+        "relevance": "required-later",
+        "sections": [
+          {
+            "heading": "1.1 What is an LLM?",
+            "printedPageStart": 2,
+            "pdfPageStart": 24
+          },
+          {
+            "heading": "1.2 Applications of LLMs",
+            "printedPageStart": 4,
+            "pdfPageStart": 26
+          },
+          {
+            "heading": "1.3 Stages of building and using LLMs",
+            "printedPageStart": 5,
+            "pdfPageStart": 27
+          },
+          {
+            "heading": "1.4 Introducing the transformer architecture",
+            "printedPageStart": 7,
+            "pdfPageStart": 29
+          },
+          {
+            "heading": "1.5 Utilizing large datasets",
+            "printedPageStart": 10,
+            "pdfPageStart": 32
+          },
+          {
+            "heading": "1.6 A closer look at the GPT architecture",
+            "printedPageStart": 12,
+            "pdfPageStart": 34
+          },
+          {
+            "heading": "1.7 Building a large language model",
+            "printedPageStart": 14,
+            "pdfPageStart": 36
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 15,
+            "pdfPageStart": 37
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "title": "Working with text data",
+        "printedPageStart": 17,
+        "printedPageEnd": 49,
+        "pdfPageStart": 39,
+        "pdfPageEnd": 71,
+        "relevance": "required-later",
+        "sections": [
+          {
+            "heading": "2.1 Understanding word embeddings",
+            "printedPageStart": 18,
+            "pdfPageStart": 40
+          },
+          {
+            "heading": "2.2 Tokenizing text",
+            "printedPageStart": 21,
+            "pdfPageStart": 43
+          },
+          {
+            "heading": "2.3 Converting tokens into token IDs",
+            "printedPageStart": 24,
+            "pdfPageStart": 46
+          },
+          {
+            "heading": "2.4 Adding special context tokens",
+            "printedPageStart": 29,
+            "pdfPageStart": 51
+          },
+          {
+            "heading": "2.5 Byte pair encoding",
+            "printedPageStart": 33,
+            "pdfPageStart": 55
+          },
+          {
+            "heading": "2.6 Data sampling with a sliding window",
+            "printedPageStart": 35,
+            "pdfPageStart": 57
+          },
+          {
+            "heading": "2.7 Creating token embeddings",
+            "printedPageStart": 41,
+            "pdfPageStart": 63
+          },
+          {
+            "heading": "2.8 Encoding word positions",
+            "printedPageStart": 43,
+            "pdfPageStart": 65
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 48,
+            "pdfPageStart": 70
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "title": "Coding attention mechanisms",
+        "printedPageStart": 50,
+        "printedPageEnd": 91,
+        "pdfPageStart": 72,
+        "pdfPageEnd": 113,
+        "relevance": "required-later",
+        "sections": [
+          {
+            "heading": "3.1 The problem with modeling long sequences",
+            "printedPageStart": 52,
+            "pdfPageStart": 74
+          },
+          {
+            "heading": "3.2 Capturing data dependencies with attention mechanisms",
+            "printedPageStart": 54,
+            "pdfPageStart": 76
+          },
+          {
+            "heading": "3.3 Attending to different parts of the input with self-attention",
+            "printedPageStart": 55,
+            "pdfPageStart": 77
+          },
+          {
+            "heading": "3.3.1 A simple self-attention mechanism without trainable weights",
+            "printedPageStart": 56,
+            "pdfPageStart": 78
+          },
+          {
+            "heading": "3.3.2 Computing attention weights for all input tokens",
+            "printedPageStart": 61,
+            "pdfPageStart": 83
+          },
+          {
+            "heading": "3.4 Implementing self-attention with trainable weights",
+            "printedPageStart": 64,
+            "pdfPageStart": 86
+          },
+          {
+            "heading": "3.4.1 Computing the attention weights step by step",
+            "printedPageStart": 65,
+            "pdfPageStart": 87
+          },
+          {
+            "heading": "3.4.2 Implementing a compact self-attention Python class",
+            "printedPageStart": 70,
+            "pdfPageStart": 92
+          },
+          {
+            "heading": "3.5 Hiding future words with causal attention",
+            "printedPageStart": 74,
+            "pdfPageStart": 96
+          },
+          {
+            "heading": "3.5.1 Applying a causal attention mask",
+            "printedPageStart": 75,
+            "pdfPageStart": 97
+          },
+          {
+            "heading": "3.5.2 Masking additional attention weights with dropout",
+            "printedPageStart": 78,
+            "pdfPageStart": 100
+          },
+          {
+            "heading": "3.5.3 Implementing a compact causal attention class",
+            "printedPageStart": 80,
+            "pdfPageStart": 102
+          },
+          {
+            "heading": "3.6 Extending single-head attention to multi-head attention",
+            "printedPageStart": 82,
+            "pdfPageStart": 104
+          },
+          {
+            "heading": "3.6.1 Stacking multiple single-head attention layers",
+            "printedPageStart": 82,
+            "pdfPageStart": 104
+          },
+          {
+            "heading": "3.6.2 Implementing multi-head attention with weight splits",
+            "printedPageStart": 86,
+            "pdfPageStart": 108
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 91,
+            "pdfPageStart": 113
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "title": "Implementing a GPT model from scratch to generate text",
+        "printedPageStart": 92,
+        "printedPageEnd": 127,
+        "pdfPageStart": 114,
+        "pdfPageEnd": 149,
+        "relevance": "required-later",
+        "sections": [
+          {
+            "heading": "4.1 Coding an LLM architecture",
+            "printedPageStart": 93,
+            "pdfPageStart": 115
+          },
+          {
+            "heading": "4.2 Normalizing activations with layer normalization",
+            "printedPageStart": 99,
+            "pdfPageStart": 121
+          },
+          {
+            "heading": "4.3 Implementing a feed forward network with GELU activations",
+            "printedPageStart": 105,
+            "pdfPageStart": 127
+          },
+          {
+            "heading": "4.4 Adding shortcut connections",
+            "printedPageStart": 109,
+            "pdfPageStart": 131
+          },
+          {
+            "heading": "4.5 Connecting attention and linear layers in a transformer block",
+            "printedPageStart": 113,
+            "pdfPageStart": 135
+          },
+          {
+            "heading": "4.6 Coding the GPT model",
+            "printedPageStart": 117,
+            "pdfPageStart": 139
+          },
+          {
+            "heading": "4.7 Generating text",
+            "printedPageStart": 122,
+            "pdfPageStart": 144
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 127,
+            "pdfPageStart": 149
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "title": "Pretraining on unlabeled data",
+        "printedPageStart": 128,
+        "printedPageEnd": 168,
+        "pdfPageStart": 150,
+        "pdfPageEnd": 190,
+        "relevance": "required-later",
+        "sections": [
+          {
+            "heading": "5.1 Evaluating generative text models",
+            "printedPageStart": 129,
+            "pdfPageStart": 151
+          },
+          {
+            "heading": "5.1.1 Using GPT to generate text",
+            "printedPageStart": 130,
+            "pdfPageStart": 152
+          },
+          {
+            "heading": "5.1.2 Calculating the text generation loss",
+            "printedPageStart": 132,
+            "pdfPageStart": 154
+          },
+          {
+            "heading": "5.1.3 Calculating the training and validation set losses",
+            "printedPageStart": 140,
+            "pdfPageStart": 162
+          },
+          {
+            "heading": "5.2 Training an LLM",
+            "printedPageStart": 146,
+            "pdfPageStart": 168
+          },
+          {
+            "heading": "5.3 Decoding strategies to control randomness",
+            "printedPageStart": 151,
+            "pdfPageStart": 173
+          },
+          {
+            "heading": "5.3.1 Temperature scaling",
+            "printedPageStart": 152,
+            "pdfPageStart": 174
+          },
+          {
+            "heading": "5.3.2 Top-k sampling",
+            "printedPageStart": 155,
+            "pdfPageStart": 177
+          },
+          {
+            "heading": "5.3.3 Modifying the text generation function",
+            "printedPageStart": 157,
+            "pdfPageStart": 179
+          },
+          {
+            "heading": "5.4 Loading and saving model weights in PyTorch",
+            "printedPageStart": 159,
+            "pdfPageStart": 181
+          },
+          {
+            "heading": "5.5 Loading pretrained weights from OpenAI",
+            "printedPageStart": 160,
+            "pdfPageStart": 182
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 167,
+            "pdfPageStart": 189
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "title": "Fine-tuning for classification",
+        "printedPageStart": 169,
+        "printedPageEnd": 203,
+        "pdfPageStart": 191,
+        "pdfPageEnd": 225,
+        "relevance": "required-later",
+        "sections": [
+          {
+            "heading": "6.1 Different categories of fine-tuning",
+            "printedPageStart": 170,
+            "pdfPageStart": 192
+          },
+          {
+            "heading": "6.2 Preparing the dataset",
+            "printedPageStart": 172,
+            "pdfPageStart": 194
+          },
+          {
+            "heading": "6.3 Creating data loaders",
+            "printedPageStart": 175,
+            "pdfPageStart": 197
+          },
+          {
+            "heading": "6.4 Initializing a model with pretrained weights",
+            "printedPageStart": 181,
+            "pdfPageStart": 203
+          },
+          {
+            "heading": "6.5 Adding a classification head",
+            "printedPageStart": 183,
+            "pdfPageStart": 205
+          },
+          {
+            "heading": "6.6 Calculating the classification loss and accuracy",
+            "printedPageStart": 190,
+            "pdfPageStart": 212
+          },
+          {
+            "heading": "6.7 Fine-tuning the model on supervised data",
+            "printedPageStart": 195,
+            "pdfPageStart": 217
+          },
+          {
+            "heading": "6.8 Using the LLM as a spam classifier",
+            "printedPageStart": 200,
+            "pdfPageStart": 222
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 202,
+            "pdfPageStart": 224
+          }
+        ]
+      },
+      {
+        "number": 7,
+        "title": "Fine-tuning to follow instructions",
+        "printedPageStart": 204,
+        "printedPageEnd": 250,
+        "pdfPageStart": 226,
+        "pdfPageEnd": 272,
+        "relevance": "required-later",
+        "sections": [
+          {
+            "heading": "7.1 Introduction to instruction fine-tuning",
+            "printedPageStart": 205,
+            "pdfPageStart": 227
+          },
+          {
+            "heading": "7.2 Preparing a dataset for supervised instruction fine-tuning",
+            "printedPageStart": 207,
+            "pdfPageStart": 229
+          },
+          {
+            "heading": "7.3 Organizing data into training batches",
+            "printedPageStart": 211,
+            "pdfPageStart": 233
+          },
+          {
+            "heading": "7.4 Creating data loaders for an instruction dataset",
+            "printedPageStart": 223,
+            "pdfPageStart": 245
+          },
+          {
+            "heading": "7.5 Loading a pretrained LLM",
+            "printedPageStart": 226,
+            "pdfPageStart": 248
+          },
+          {
+            "heading": "7.6 Fine-tuning the LLM on instruction data",
+            "printedPageStart": 229,
+            "pdfPageStart": 251
+          },
+          {
+            "heading": "7.7 Extracting and saving responses",
+            "printedPageStart": 233,
+            "pdfPageStart": 255
+          },
+          {
+            "heading": "7.8 Evaluating the fine-tuned LLM",
+            "printedPageStart": 238,
+            "pdfPageStart": 260
+          },
+          {
+            "heading": "7.9 Conclusions",
+            "printedPageStart": 247,
+            "pdfPageStart": 269
+          },
+          {
+            "heading": "7.9.1 What’s next?",
+            "printedPageStart": 247,
+            "pdfPageStart": 269
+          },
+          {
+            "heading": "7.9.2 Staying up to date in a fast-moving field",
+            "printedPageStart": 248,
+            "pdfPageStart": 270
+          },
+          {
+            "heading": "7.9.3 Final words",
+            "printedPageStart": 248,
+            "pdfPageStart": 270
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 249,
+            "pdfPageStart": 271
+          }
+        ]
+      },
+      {
+        "number": "A",
+        "title": "Introduction to PyTorch",
+        "printedPageStart": 251,
+        "printedPageEnd": 288,
+        "pdfPageStart": 273,
+        "pdfPageEnd": 310,
+        "relevance": "support",
+        "sections": [
+          {
+            "heading": "A.1 What is PyTorch?",
+            "printedPageStart": 251,
+            "pdfPageStart": 273
+          },
+          {
+            "heading": "A.1.1 The three core components of PyTorch",
+            "printedPageStart": 252,
+            "pdfPageStart": 274
+          },
+          {
+            "heading": "A.1.2 Defining deep learning",
+            "printedPageStart": 252,
+            "pdfPageStart": 274
+          },
+          {
+            "heading": "A.1.3 Installing PyTorch",
+            "printedPageStart": 254,
+            "pdfPageStart": 276
+          },
+          {
+            "heading": "A.2 Understanding tensors",
+            "printedPageStart": 258,
+            "pdfPageStart": 280
+          },
+          {
+            "heading": "A.2.1 Scalars, vectors, matrices, and tensors",
+            "printedPageStart": 258,
+            "pdfPageStart": 280
+          },
+          {
+            "heading": "A.2.2 Tensor data types",
+            "printedPageStart": 259,
+            "pdfPageStart": 281
+          },
+          {
+            "heading": "A.2.3 Common PyTorch tensor operations",
+            "printedPageStart": 260,
+            "pdfPageStart": 282
+          },
+          {
+            "heading": "A.3 Seeing models as computation graphs",
+            "printedPageStart": 261,
+            "pdfPageStart": 283
+          },
+          {
+            "heading": "A.4 Automatic differentiation made easy",
+            "printedPageStart": 263,
+            "pdfPageStart": 285
+          },
+          {
+            "heading": "A.5 Implementing multilayer neural networks",
+            "printedPageStart": 265,
+            "pdfPageStart": 287
+          },
+          {
+            "heading": "A.6 Setting up efficient data loaders",
+            "printedPageStart": 270,
+            "pdfPageStart": 292
+          },
+          {
+            "heading": "A.7 A typical training loop",
+            "printedPageStart": 274,
+            "pdfPageStart": 296
+          },
+          {
+            "heading": "A.8 Saving and loading models",
+            "printedPageStart": 278,
+            "pdfPageStart": 300
+          },
+          {
+            "heading": "A.9 Optimizing training performance with GPUs",
+            "printedPageStart": 279,
+            "pdfPageStart": 301
+          },
+          {
+            "heading": "A.9.1 PyTorch computations on GPU devices",
+            "printedPageStart": 279,
+            "pdfPageStart": 301
+          },
+          {
+            "heading": "A.9.2 Single-GPU training",
+            "printedPageStart": 280,
+            "pdfPageStart": 302
+          },
+          {
+            "heading": "A.9.3 Training with multiple GPUs",
+            "printedPageStart": 282,
+            "pdfPageStart": 304
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 288,
+            "pdfPageStart": 310
+          }
+        ]
+      },
+      {
+        "number": "B",
+        "title": "References and further reading",
+        "printedPageStart": 289,
+        "printedPageEnd": 299,
+        "pdfPageStart": 311,
+        "pdfPageEnd": 321,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Chapter 1",
+            "printedPageStart": 289,
+            "pdfPageStart": 311
+          },
+          {
+            "heading": "Chapter 2",
+            "printedPageStart": 290,
+            "pdfPageStart": 312
+          },
+          {
+            "heading": "Chapter 3",
+            "printedPageStart": 291,
+            "pdfPageStart": 313
+          },
+          {
+            "heading": "Chapter 4",
+            "printedPageStart": 292,
+            "pdfPageStart": 314
+          },
+          {
+            "heading": "Chapter 5",
+            "printedPageStart": 293,
+            "pdfPageStart": 315
+          },
+          {
+            "heading": "Chapter 6",
+            "printedPageStart": 295,
+            "pdfPageStart": 317
+          },
+          {
+            "heading": "Chapter 7",
+            "printedPageStart": 296,
+            "pdfPageStart": 318
+          },
+          {
+            "heading": "Appendix A",
+            "printedPageStart": 298,
+            "pdfPageStart": 320
+          }
+        ]
+      },
+      {
+        "number": "C",
+        "title": "Exercise solutions",
+        "printedPageStart": 300,
+        "printedPageEnd": 312,
+        "pdfPageStart": 322,
+        "pdfPageEnd": 334,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Chapter 2",
+            "printedPageStart": 300,
+            "pdfPageStart": 322
+          },
+          {
+            "heading": "Chapter 3",
+            "printedPageStart": 301,
+            "pdfPageStart": 323
+          },
+          {
+            "heading": "Chapter 4",
+            "printedPageStart": 302,
+            "pdfPageStart": 324
+          },
+          {
+            "heading": "Chapter 5",
+            "printedPageStart": 304,
+            "pdfPageStart": 326
+          },
+          {
+            "heading": "Chapter 6",
+            "printedPageStart": 306,
+            "pdfPageStart": 328
+          },
+          {
+            "heading": "Chapter 7",
+            "printedPageStart": 307,
+            "pdfPageStart": 329
+          },
+          {
+            "heading": "Appendix A",
+            "printedPageStart": 310,
+            "pdfPageStart": 332
+          }
+        ]
+      },
+      {
+        "number": "D",
+        "title": "Adding bells and whistles to the training loop",
+        "printedPageStart": 313,
+        "printedPageEnd": 321,
+        "pdfPageStart": 335,
+        "pdfPageEnd": 343,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "D.1 Learning rate warmup",
+            "printedPageStart": 314,
+            "pdfPageStart": 336
+          },
+          {
+            "heading": "D.2 Cosine decay",
+            "printedPageStart": 316,
+            "pdfPageStart": 338
+          },
+          {
+            "heading": "D.3 Gradient clipping",
+            "printedPageStart": 317,
+            "pdfPageStart": 339
+          },
+          {
+            "heading": "D.4 The modified training function",
+            "printedPageStart": 319,
+            "pdfPageStart": 341
+          }
+        ]
+      },
+      {
+        "number": "E",
+        "title": "Parameter-efficient fine-tuning with LoRA",
+        "printedPageStart": 322,
+        "printedPageEnd": 336,
+        "pdfPageStart": 344,
+        "pdfPageEnd": 358,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "E.1 Introduction to LoRA",
+            "printedPageStart": 322,
+            "pdfPageStart": 344
+          },
+          {
+            "heading": "E.2 Preparing the dataset",
+            "printedPageStart": 324,
+            "pdfPageStart": 346
+          },
+          {
+            "heading": "E.3 Initializing the model",
+            "printedPageStart": 326,
+            "pdfPageStart": 348
+          },
+          {
+            "heading": "E.4 Parameter-efficient fine-tuning with LoRA",
+            "printedPageStart": 328,
+            "pdfPageStart": 350
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "ai-engineering",
+    "title": "AI Engineering: Building Applications with Foundation Models",
+    "author": "Chip Huyen",
+    "editionExpected": "December 2024",
+    "editionFound": "First edition (December 2024; copyright 2025)",
+    "year": 2024,
+    "isbn": "978-1-098-16630-4",
+    "priority": "P0",
+    "buyMonth": 4,
+    "pdfPageOffset": 24,
+    "offsetConfidence": "high",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Introduction to Building AI Applications with Foundation Models",
+        "printedPageStart": 1,
+        "printedPageEnd": 48,
+        "pdfPageStart": 25,
+        "pdfPageEnd": 72,
+        "relevance": "required-m4",
+        "sections": [
+          {
+            "heading": "The Rise of AI Engineering",
+            "printedPageStart": 2,
+            "pdfPageStart": 26
+          },
+          {
+            "heading": "From Language Models to Large Language Models",
+            "printedPageStart": 2,
+            "pdfPageStart": 26
+          },
+          {
+            "heading": "From Large Language Models to Foundation Models",
+            "printedPageStart": 8,
+            "pdfPageStart": 32
+          },
+          {
+            "heading": "From Foundation Models to AI Engineering",
+            "printedPageStart": 12,
+            "pdfPageStart": 36
+          },
+          {
+            "heading": "Foundation Model Use Cases",
+            "printedPageStart": 16,
+            "pdfPageStart": 40
+          },
+          {
+            "heading": "Coding",
+            "printedPageStart": 20,
+            "pdfPageStart": 44
+          },
+          {
+            "heading": "Image and Video Production",
+            "printedPageStart": 22,
+            "pdfPageStart": 46
+          },
+          {
+            "heading": "Writing",
+            "printedPageStart": 22,
+            "pdfPageStart": 46
+          },
+          {
+            "heading": "Education",
+            "printedPageStart": 24,
+            "pdfPageStart": 48
+          },
+          {
+            "heading": "Conversational Bots",
+            "printedPageStart": 26,
+            "pdfPageStart": 50
+          },
+          {
+            "heading": "Information Aggregation",
+            "printedPageStart": 26,
+            "pdfPageStart": 50
+          },
+          {
+            "heading": "Data Organization",
+            "printedPageStart": 27,
+            "pdfPageStart": 51
+          },
+          {
+            "heading": "Workflow Automation",
+            "printedPageStart": 28,
+            "pdfPageStart": 52
+          },
+          {
+            "heading": "Planning AI Applications",
+            "printedPageStart": 28,
+            "pdfPageStart": 52
+          },
+          {
+            "heading": "Use Case Evaluation",
+            "printedPageStart": 29,
+            "pdfPageStart": 53
+          },
+          {
+            "heading": "Setting Expectations",
+            "printedPageStart": 32,
+            "pdfPageStart": 56
+          },
+          {
+            "heading": "Milestone Planning",
+            "printedPageStart": 33,
+            "pdfPageStart": 57
+          },
+          {
+            "heading": "Maintenance",
+            "printedPageStart": 34,
+            "pdfPageStart": 58
+          },
+          {
+            "heading": "The AI Engineering Stack",
+            "printedPageStart": 35,
+            "pdfPageStart": 59
+          },
+          {
+            "heading": "Three Layers of the AI Stack",
+            "printedPageStart": 37,
+            "pdfPageStart": 61
+          },
+          {
+            "heading": "AI Engineering Versus ML Engineering",
+            "printedPageStart": 39,
+            "pdfPageStart": 63
+          },
+          {
+            "heading": "AI Engineering Versus Full-Stack Engineering",
+            "printedPageStart": 46,
+            "pdfPageStart": 70
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 47,
+            "pdfPageStart": 71
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "title": "Understanding Foundation Models",
+        "printedPageStart": 49,
+        "printedPageEnd": 112,
+        "pdfPageStart": 73,
+        "pdfPageEnd": 136,
+        "relevance": "required-m4",
+        "sections": [
+          {
+            "heading": "Training Data",
+            "printedPageStart": 50,
+            "pdfPageStart": 74
+          },
+          {
+            "heading": "Multilingual Models",
+            "printedPageStart": 51,
+            "pdfPageStart": 75
+          },
+          {
+            "heading": "Domain-Specific Models",
+            "printedPageStart": 56,
+            "pdfPageStart": 80
+          },
+          {
+            "heading": "Modeling",
+            "printedPageStart": 58,
+            "pdfPageStart": 82
+          },
+          {
+            "heading": "Model Architecture",
+            "printedPageStart": 58,
+            "pdfPageStart": 82
+          },
+          {
+            "heading": "Model Size",
+            "printedPageStart": 67,
+            "pdfPageStart": 91
+          },
+          {
+            "heading": "Post-Training",
+            "printedPageStart": 78,
+            "pdfPageStart": 102
+          },
+          {
+            "heading": "Supervised Finetuning",
+            "printedPageStart": 80,
+            "pdfPageStart": 104
+          },
+          {
+            "heading": "Preference Finetuning",
+            "printedPageStart": 83,
+            "pdfPageStart": 107
+          },
+          {
+            "heading": "Sampling",
+            "printedPageStart": 88,
+            "pdfPageStart": 112
+          },
+          {
+            "heading": "Sampling Fundamentals",
+            "printedPageStart": 88,
+            "pdfPageStart": 112
+          },
+          {
+            "heading": "Sampling Strategies",
+            "printedPageStart": 90,
+            "pdfPageStart": 114
+          },
+          {
+            "heading": "Test Time Compute",
+            "printedPageStart": 96,
+            "pdfPageStart": 120
+          },
+          {
+            "heading": "Structured Outputs",
+            "printedPageStart": 99,
+            "pdfPageStart": 123
+          },
+          {
+            "heading": "The Probabilistic Nature of AI",
+            "printedPageStart": 105,
+            "pdfPageStart": 129
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 111,
+            "pdfPageStart": 135
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "title": "Evaluation Methodology",
+        "printedPageStart": 113,
+        "printedPageEnd": 158,
+        "pdfPageStart": 137,
+        "pdfPageEnd": 182,
+        "relevance": "required-m4",
+        "sections": [
+          {
+            "heading": "Challenges of Evaluating Foundation Models",
+            "printedPageStart": 114,
+            "pdfPageStart": 138
+          },
+          {
+            "heading": "Understanding Language Modeling Metrics",
+            "printedPageStart": 118,
+            "pdfPageStart": 142
+          },
+          {
+            "heading": "Entropy",
+            "printedPageStart": 119,
+            "pdfPageStart": 143
+          },
+          {
+            "heading": "Cross Entropy",
+            "printedPageStart": 120,
+            "pdfPageStart": 144
+          },
+          {
+            "heading": "Bits-per-Character and Bits-per-Byte",
+            "printedPageStart": 121,
+            "pdfPageStart": 145
+          },
+          {
+            "heading": "Perplexity",
+            "printedPageStart": 121,
+            "pdfPageStart": 145
+          },
+          {
+            "heading": "Perplexity Interpretation and Use Cases",
+            "printedPageStart": 122,
+            "pdfPageStart": 146
+          },
+          {
+            "heading": "Exact Evaluation",
+            "printedPageStart": 125,
+            "pdfPageStart": 149
+          },
+          {
+            "heading": "Functional Correctness",
+            "printedPageStart": 126,
+            "pdfPageStart": 150
+          },
+          {
+            "heading": "Similarity Measurements Against Reference Data",
+            "printedPageStart": 127,
+            "pdfPageStart": 151
+          },
+          {
+            "heading": "Introduction to Embedding",
+            "printedPageStart": 134,
+            "pdfPageStart": 158
+          },
+          {
+            "heading": "AI as a Judge",
+            "printedPageStart": 136,
+            "pdfPageStart": 160
+          },
+          {
+            "heading": "Why AI as a Judge?",
+            "printedPageStart": 137,
+            "pdfPageStart": 161
+          },
+          {
+            "heading": "How to Use AI as a Judge",
+            "printedPageStart": 138,
+            "pdfPageStart": 162
+          },
+          {
+            "heading": "Limitations of AI as a Judge",
+            "printedPageStart": 141,
+            "pdfPageStart": 165
+          },
+          {
+            "heading": "What Models Can Act as Judges?",
+            "printedPageStart": 145,
+            "pdfPageStart": 169
+          },
+          {
+            "heading": "Ranking Models with Comparative Evaluation",
+            "printedPageStart": 148,
+            "pdfPageStart": 172
+          },
+          {
+            "heading": "Challenges of Comparative Evaluation",
+            "printedPageStart": 152,
+            "pdfPageStart": 176
+          },
+          {
+            "heading": "The Future of Comparative Evaluation",
+            "printedPageStart": 155,
+            "pdfPageStart": 179
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 156,
+            "pdfPageStart": 180
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "title": "Evaluate AI Systems",
+        "printedPageStart": 159,
+        "printedPageEnd": 210,
+        "pdfPageStart": 183,
+        "pdfPageEnd": 234,
+        "relevance": "required-m4",
+        "sections": [
+          {
+            "heading": "Evaluation Criteria",
+            "printedPageStart": 160,
+            "pdfPageStart": 184
+          },
+          {
+            "heading": "Domain-Specific Capability",
+            "printedPageStart": 161,
+            "pdfPageStart": 185
+          },
+          {
+            "heading": "Generation Capability",
+            "printedPageStart": 163,
+            "pdfPageStart": 187
+          },
+          {
+            "heading": "Instruction-Following Capability",
+            "printedPageStart": 172,
+            "pdfPageStart": 196
+          },
+          {
+            "heading": "Cost and Latency",
+            "printedPageStart": 177,
+            "pdfPageStart": 201
+          },
+          {
+            "heading": "Model Selection",
+            "printedPageStart": 179,
+            "pdfPageStart": 203
+          },
+          {
+            "heading": "Model Selection Workflow",
+            "printedPageStart": 179,
+            "pdfPageStart": 203
+          },
+          {
+            "heading": "Model Build Versus Buy",
+            "printedPageStart": 181,
+            "pdfPageStart": 205
+          },
+          {
+            "heading": "Navigate Public Benchmarks",
+            "printedPageStart": 191,
+            "pdfPageStart": 215
+          },
+          {
+            "heading": "Design Your Evaluation Pipeline",
+            "printedPageStart": 200,
+            "pdfPageStart": 224
+          },
+          {
+            "heading": "Step 1. Evaluate All Components in a System",
+            "printedPageStart": 200,
+            "pdfPageStart": 224
+          },
+          {
+            "heading": "Step 2. Create an Evaluation Guideline",
+            "printedPageStart": 202,
+            "pdfPageStart": 226
+          },
+          {
+            "heading": "Step 3. Define Evaluation Methods and Data",
+            "printedPageStart": 204,
+            "pdfPageStart": 228
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 208,
+            "pdfPageStart": 232
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "title": "Prompt Engineering",
+        "printedPageStart": 211,
+        "printedPageEnd": 252,
+        "pdfPageStart": 235,
+        "pdfPageEnd": 276,
+        "relevance": "required-m4",
+        "sections": [
+          {
+            "heading": "Introduction to Prompting",
+            "printedPageStart": 212,
+            "pdfPageStart": 236
+          },
+          {
+            "heading": "In-Context Learning: Zero-Shot and Few-Shot",
+            "printedPageStart": 213,
+            "pdfPageStart": 237
+          },
+          {
+            "heading": "System Prompt and User Prompt",
+            "printedPageStart": 215,
+            "pdfPageStart": 239
+          },
+          {
+            "heading": "Context Length and Context Efficiency",
+            "printedPageStart": 218,
+            "pdfPageStart": 242
+          },
+          {
+            "heading": "Prompt Engineering Best Practices",
+            "printedPageStart": 220,
+            "pdfPageStart": 244
+          },
+          {
+            "heading": "Write Clear and Explicit Instructions",
+            "printedPageStart": 220,
+            "pdfPageStart": 244
+          },
+          {
+            "heading": "Provide Sufficient Context",
+            "printedPageStart": 223,
+            "pdfPageStart": 247
+          },
+          {
+            "heading": "Break Complex Tasks into Simpler Subtasks",
+            "printedPageStart": 224,
+            "pdfPageStart": 248
+          },
+          {
+            "heading": "Give the Model Time to Think",
+            "printedPageStart": 227,
+            "pdfPageStart": 251
+          },
+          {
+            "heading": "Iterate on Your Prompts",
+            "printedPageStart": 229,
+            "pdfPageStart": 253
+          },
+          {
+            "heading": "Evaluate Prompt Engineering Tools",
+            "printedPageStart": 230,
+            "pdfPageStart": 254
+          },
+          {
+            "heading": "Organize and Version Prompts",
+            "printedPageStart": 233,
+            "pdfPageStart": 257
+          },
+          {
+            "heading": "Defensive Prompt Engineering",
+            "printedPageStart": 235,
+            "pdfPageStart": 259
+          },
+          {
+            "heading": "Proprietary Prompts and Reverse Prompt Engineering",
+            "printedPageStart": 236,
+            "pdfPageStart": 260
+          },
+          {
+            "heading": "Jailbreaking and Prompt Injection",
+            "printedPageStart": 238,
+            "pdfPageStart": 262
+          },
+          {
+            "heading": "Information Extraction",
+            "printedPageStart": 243,
+            "pdfPageStart": 267
+          },
+          {
+            "heading": "Defenses Against Prompt Attacks",
+            "printedPageStart": 248,
+            "pdfPageStart": 272
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 251,
+            "pdfPageStart": 275
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "title": "RAG and Agents",
+        "printedPageStart": 253,
+        "printedPageEnd": 306,
+        "pdfPageStart": 277,
+        "pdfPageEnd": 330,
+        "relevance": "required-m4",
+        "sections": [
+          {
+            "heading": "RAG",
+            "printedPageStart": 253,
+            "pdfPageStart": 277
+          },
+          {
+            "heading": "RAG Architecture",
+            "printedPageStart": 256,
+            "pdfPageStart": 280
+          },
+          {
+            "heading": "Retrieval Algorithms",
+            "printedPageStart": 257,
+            "pdfPageStart": 281
+          },
+          {
+            "heading": "Retrieval Optimization",
+            "printedPageStart": 267,
+            "pdfPageStart": 291
+          },
+          {
+            "heading": "RAG Beyond Texts",
+            "printedPageStart": 273,
+            "pdfPageStart": 297
+          },
+          {
+            "heading": "Agents",
+            "printedPageStart": 275,
+            "pdfPageStart": 299
+          },
+          {
+            "heading": "Agent Overview",
+            "printedPageStart": 276,
+            "pdfPageStart": 300
+          },
+          {
+            "heading": "Tools",
+            "printedPageStart": 278,
+            "pdfPageStart": 302
+          },
+          {
+            "heading": "Planning",
+            "printedPageStart": 281,
+            "pdfPageStart": 305
+          },
+          {
+            "heading": "Agent Failure Modes and Evaluation",
+            "printedPageStart": 298,
+            "pdfPageStart": 322
+          },
+          {
+            "heading": "Memory",
+            "printedPageStart": 300,
+            "pdfPageStart": 324
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 305,
+            "pdfPageStart": 329
+          }
+        ]
+      },
+      {
+        "number": 7,
+        "title": "Finetuning",
+        "printedPageStart": 307,
+        "printedPageEnd": 362,
+        "pdfPageStart": 331,
+        "pdfPageEnd": 386,
+        "relevance": "required-later",
+        "sections": []
+      },
+      {
+        "number": 8,
+        "title": "Dataset Engineering",
+        "printedPageStart": 363,
+        "printedPageEnd": 404,
+        "pdfPageStart": 387,
+        "pdfPageEnd": 428,
+        "relevance": "required-later",
+        "sections": []
+      },
+      {
+        "number": 9,
+        "title": "Inference Optimization",
+        "printedPageStart": 405,
+        "printedPageEnd": 448,
+        "pdfPageStart": 429,
+        "pdfPageEnd": 472,
+        "relevance": "required-later",
+        "sections": []
+      },
+      {
+        "number": 10,
+        "title": "AI Engineering Architecture and User Feedback",
+        "printedPageStart": 449,
+        "printedPageEnd": 494,
+        "pdfPageStart": 473,
+        "pdfPageEnd": 518,
+        "relevance": "required-later",
+        "sections": []
+      }
+    ]
+  },
+  {
+    "slug": "evals-ai-engineers",
+    "title": "Evals for AI Engineers: Systematically Measuring and Improving AI Applications",
+    "author": "Shreya Shankar and Hamel Husain",
+    "editionExpected": "2026",
+    "editionFound": "First edition (October 2026; copyright 2027)",
+    "year": 2026,
+    "isbn": "979-8-341-66072-4",
+    "priority": "P1",
+    "buyMonth": 4,
+    "pdfPageOffset": 0,
+    "offsetConfidence": "high",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Introduction",
+        "printedPageStart": 16,
+        "printedPageEnd": 28,
+        "pdfPageStart": 16,
+        "pdfPageEnd": 28,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 2,
+        "title": "LLMs and Evaluation Basics",
+        "printedPageStart": 29,
+        "printedPageEnd": 51,
+        "pdfPageStart": 29,
+        "pdfPageEnd": 51,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 3,
+        "title": "Error Analysis",
+        "printedPageStart": 52,
+        "printedPageEnd": 68,
+        "pdfPageStart": 52,
+        "pdfPageEnd": 68,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 4,
+        "title": "Collaborative Evaluation Practices",
+        "printedPageStart": 69,
+        "printedPageEnd": 90,
+        "pdfPageStart": 69,
+        "pdfPageEnd": 90,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 5,
+        "title": "Implementing Automated Evaluators",
+        "printedPageStart": 91,
+        "printedPageEnd": 116,
+        "pdfPageStart": 91,
+        "pdfPageEnd": 116,
+        "relevance": "required-m4",
+        "sections": [
+          {
+            "heading": "Defining the Right Metrics (What to Measure)",
+            "printedPageStart": 91,
+            "pdfPageStart": 91
+          },
+          {
+            "heading": "Implementing Metrics (How to Measure)",
+            "printedPageStart": 95,
+            "pdfPageStart": 95
+          },
+          {
+            "heading": "Writing LLM-as-Judge Prompts",
+            "printedPageStart": 96,
+            "pdfPageStart": 96
+          },
+          {
+            "heading": "Data Splits for Designing and Validating LLM-as-Judge",
+            "printedPageStart": 100,
+            "pdfPageStart": 100
+          },
+          {
+            "heading": "Iterative Prompt Refinement for the LLM-as-Judge",
+            "printedPageStart": 101,
+            "pdfPageStart": 101
+          },
+          {
+            "heading": "When to Stop Refining",
+            "printedPageStart": 102,
+            "pdfPageStart": 102
+          },
+          {
+            "heading": "If Alignment Stalls",
+            "printedPageStart": 102,
+            "pdfPageStart": 102
+          },
+          {
+            "heading": "Estimating True Success Rates with Imperfect Judges",
+            "printedPageStart": 103,
+            "pdfPageStart": 103
+          },
+          {
+            "heading": "Step 1: Measure Judge Accuracy",
+            "printedPageStart": 104,
+            "pdfPageStart": 104
+          },
+          {
+            "heading": "Step 2: Observe Raw Success Rate",
+            "printedPageStart": 104,
+            "pdfPageStart": 104
+          },
+          {
+            "heading": "Step 3: Correct the Observed Success Rate",
+            "printedPageStart": 104,
+            "pdfPageStart": 104
+          },
+          {
+            "heading": "Step 4: Quantify Uncertainty with a Bootstrap",
+            "printedPageStart": 105,
+            "pdfPageStart": 105
+          },
+          {
+            "heading": "Python Code for Estimating Success Rates",
+            "printedPageStart": 107,
+            "pdfPageStart": 107
+          },
+          {
+            "heading": "Optional: Group-wise Metrics for Evaluating Multiple Outputs",
+            "printedPageStart": 112,
+            "pdfPageStart": 112
+          },
+          {
+            "heading": "Common Pitfalls",
+            "printedPageStart": 113,
+            "pdfPageStart": 113
+          },
+          {
+            "heading": "Putting It Together",
+            "printedPageStart": 115,
+            "pdfPageStart": 115
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "title": "Evaluating Multi-Turn Conversations",
+        "printedPageStart": 117,
+        "printedPageEnd": 127,
+        "pdfPageStart": 117,
+        "pdfPageEnd": 127,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 7,
+        "title": "Evaluating Retrieval-Augmented Generation",
+        "printedPageStart": 128,
+        "printedPageEnd": 145,
+        "pdfPageStart": 128,
+        "pdfPageEnd": 145,
+        "relevance": "required-m4",
+        "sections": [
+          {
+            "heading": "Overview",
+            "printedPageStart": 129,
+            "pdfPageStart": 129
+          },
+          {
+            "heading": "Synthetically Generating Query-Answer Pairs",
+            "printedPageStart": 131,
+            "pdfPageStart": 131
+          },
+          {
+            "heading": "Creating Harder Synthetic Queries",
+            "printedPageStart": 133,
+            "pdfPageStart": 133
+          },
+          {
+            "heading": "Filtering Synthetic Questions",
+            "printedPageStart": 134,
+            "pdfPageStart": 134
+          },
+          {
+            "heading": "Metrics for Retrieval Quality",
+            "printedPageStart": 135,
+            "pdfPageStart": 135
+          },
+          {
+            "heading": "Precision@k and Recall@k",
+            "printedPageStart": 135,
+            "pdfPageStart": 135
+          },
+          {
+            "heading": "Mean Reciprocal Rank",
+            "printedPageStart": 136,
+            "pdfPageStart": 136
+          },
+          {
+            "heading": "Normalized Discounted Cumulative Gain (NDCG@k)",
+            "printedPageStart": 137,
+            "pdfPageStart": 137
+          },
+          {
+            "heading": "Evaluating and Optimizing Chunking Strategies",
+            "printedPageStart": 139,
+            "pdfPageStart": 139
+          },
+          {
+            "heading": "Tuning Chunk Size and Overlap",
+            "printedPageStart": 140,
+            "pdfPageStart": 140
+          },
+          {
+            "heading": "Other Chunking Approaches",
+            "printedPageStart": 141,
+            "pdfPageStart": 141
+          },
+          {
+            "heading": "Evaluating Generation Quality",
+            "printedPageStart": 142,
+            "pdfPageStart": 142
+          },
+          {
+            "heading": "Common Pitfalls",
+            "printedPageStart": 143,
+            "pdfPageStart": 143
+          },
+          {
+            "heading": "Putting It Together",
+            "printedPageStart": 144,
+            "pdfPageStart": 144
+          }
+        ]
+      },
+      {
+        "number": 8,
+        "title": "Evaluating Tool Use and Complex Agents",
+        "printedPageStart": 146,
+        "printedPageEnd": 163,
+        "pdfPageStart": 146,
+        "pdfPageEnd": 163,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 9,
+        "title": "Continuous Integration and Deployment for LLM Agents",
+        "printedPageStart": 164,
+        "printedPageEnd": 177,
+        "pdfPageStart": 164,
+        "pdfPageEnd": 177,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 10,
+        "title": "Interfaces for Human Review",
+        "printedPageStart": 178,
+        "printedPageEnd": 197,
+        "pdfPageStart": 178,
+        "pdfPageEnd": 197,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 11,
+        "title": "Data Analysis for Traces",
+        "printedPageStart": 198,
+        "printedPageEnd": 204,
+        "pdfPageStart": 198,
+        "pdfPageEnd": 204,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 12,
+        "title": "Improving LLM Agents",
+        "printedPageStart": 205,
+        "printedPageEnd": 223,
+        "pdfPageStart": 205,
+        "pdfPageEnd": 223,
+        "relevance": "reference",
+        "sections": []
+      }
+    ]
+  },
+  {
+    "slug": "hands-on-llms",
+    "title": "Hands-On Large Language Models: Language Understanding and Generation",
+    "author": "Jay Alammar and Maarten Grootendorst",
+    "editionExpected": "2024",
+    "editionFound": "First edition (September 2024)",
+    "year": 2024,
+    "isbn": "978-1-098-15096-9",
+    "priority": "P1",
+    "buyMonth": 4,
+    "pdfPageOffset": 22,
+    "offsetConfidence": "high",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "An Introduction to Large Language Models",
+        "printedPageStart": 3,
+        "printedPageEnd": 36,
+        "pdfPageStart": 25,
+        "pdfPageEnd": 58,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 2,
+        "title": "Tokens and Embeddings",
+        "printedPageStart": 37,
+        "printedPageEnd": 72,
+        "pdfPageStart": 59,
+        "pdfPageEnd": 94,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 3,
+        "title": "Looking Inside Large Language Models",
+        "printedPageStart": 73,
+        "printedPageEnd": 110,
+        "pdfPageStart": 95,
+        "pdfPageEnd": 132,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 4,
+        "title": "Text Classification",
+        "printedPageStart": 111,
+        "printedPageEnd": 136,
+        "pdfPageStart": 133,
+        "pdfPageEnd": 158,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 5,
+        "title": "Text Clustering and Topic Modeling",
+        "printedPageStart": 137,
+        "printedPageEnd": 166,
+        "pdfPageStart": 159,
+        "pdfPageEnd": 188,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 6,
+        "title": "Prompt Engineering",
+        "printedPageStart": 167,
+        "printedPageEnd": 198,
+        "pdfPageStart": 189,
+        "pdfPageEnd": 220,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 7,
+        "title": "Advanced Text Generation Techniques and Tools",
+        "printedPageStart": 199,
+        "printedPageEnd": 224,
+        "pdfPageStart": 221,
+        "pdfPageEnd": 246,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 8,
+        "title": "Semantic Search and Retrieval-Augmented Generation",
+        "printedPageStart": 225,
+        "printedPageEnd": 258,
+        "pdfPageStart": 247,
+        "pdfPageEnd": 280,
+        "relevance": "support-m4",
+        "sections": []
+      },
+      {
+        "number": 9,
+        "title": "Multimodal Large Language Models",
+        "printedPageStart": 259,
+        "printedPageEnd": 288,
+        "pdfPageStart": 281,
+        "pdfPageEnd": 310,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 10,
+        "title": "Creating Text Embedding Models",
+        "printedPageStart": 289,
+        "printedPageEnd": 322,
+        "pdfPageStart": 311,
+        "pdfPageEnd": 344,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 11,
+        "title": "Fine-Tuning Representation Models for Classification",
+        "printedPageStart": 323,
+        "printedPageEnd": 354,
+        "pdfPageStart": 345,
+        "pdfPageEnd": 376,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 12,
+        "title": "Fine-Tuning Generation Models",
+        "printedPageStart": 355,
+        "printedPageEnd": 390,
+        "pdfPageStart": 377,
+        "pdfPageEnd": 412,
+        "relevance": "reference",
+        "sections": []
+      }
+    ]
+  },
+  {
+    "slug": "illustrated-guide-agents",
+    "title": "An Illustrated Guide to AI Agents: Concepts and Code for Building Agents with LLMs, Tools, and Memory",
+    "author": "Maarten Grootendorst and Jay Alammar",
+    "editionExpected": "2026",
+    "editionFound": "First edition (September 2026)",
+    "year": 2026,
+    "isbn": "979-8-341-66269-8",
+    "priority": "P1",
+    "buyMonth": 4,
+    "pdfPageOffset": null,
+    "offsetConfidence": "low",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Introduction",
+        "printedPageStart": null,
+        "printedPageEnd": null,
+        "pdfPageStart": 15,
+        "pdfPageEnd": 49,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 2,
+        "title": "Large Language Models",
+        "printedPageStart": null,
+        "printedPageEnd": null,
+        "pdfPageStart": 50,
+        "pdfPageEnd": 121,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 3,
+        "title": "Reasoning Large Language Models",
+        "printedPageStart": null,
+        "printedPageEnd": null,
+        "pdfPageStart": 122,
+        "pdfPageEnd": 186,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 4,
+        "title": "Memory",
+        "printedPageStart": null,
+        "printedPageEnd": null,
+        "pdfPageStart": 187,
+        "pdfPageEnd": 238,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 5,
+        "title": "Tool Usage, Learning, and Protocols",
+        "printedPageStart": null,
+        "printedPageEnd": null,
+        "pdfPageStart": 239,
+        "pdfPageEnd": 296,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 6,
+        "title": "Planning and Reflection",
+        "printedPageStart": null,
+        "printedPageEnd": null,
+        "pdfPageStart": 297,
+        "pdfPageEnd": 346,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 7,
+        "title": "Evaluating Agents",
+        "printedPageStart": null,
+        "printedPageEnd": null,
+        "pdfPageStart": 347,
+        "pdfPageEnd": 380,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 8,
+        "title": "Multi-Agent Systems",
+        "printedPageStart": null,
+        "printedPageEnd": null,
+        "pdfPageStart": 381,
+        "pdfPageEnd": 425,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 9,
+        "title": "Multi-Modal Understanding",
+        "printedPageStart": null,
+        "printedPageEnd": null,
+        "pdfPageStart": 426,
+        "pdfPageEnd": 500,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 10,
+        "title": "Code Agents and Code LLMs",
+        "printedPageStart": null,
+        "printedPageEnd": null,
+        "pdfPageStart": 501,
+        "pdfPageEnd": 547,
+        "relevance": "reference",
+        "sections": []
       }
     ]
   }

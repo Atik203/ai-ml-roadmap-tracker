@@ -1,0 +1,1343 @@
+{
+  "week": 14,
+  "month": 4,
+  "theme": "Embeddings and retrieval",
+  "goal": "Build embeddings, chunking and an index, then measure whether the right evidence is actually retrieved. Mental model: retrieval = embed query -> search top-k -> optionally rerank -> build context; the embedding model at index time must match query time.",
+  "weekBudgetMinutes": {
+    "read": 150,
+    "lab": 300,
+    "dsa": 225,
+    "ielts": 210,
+    "software": 90,
+    "core": 90,
+    "review": 120,
+    "buffer": 150,
+    "theoryMathPlanned": 120,
+    "plannedTaskTotal": 1275
+  },
+  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 (prescribed set uses buffer 150 - see assumptions). Planned tasks match lab/DSA/software/core/review exactly; reading tasks sum to 105 (PDF rows: AI Engineering Ch 6: 75 + pgvector docs: 30), 45 min under the 150 line - absorbed as flex/buffer, not tasked; IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Buffer is not a task; unfilled focus-block time is flex/buffer. Day 1 AI/ML sub-block is 155 min (+5 over the 150 sub-block); day totals stay at or under the 300-min ceiling (275/250/220/200/210). Planned total therefore approximates the 22h week including buffer.",
+  "keyModel": "Retrieval = embed query -> search top-k -> optionally rerank -> build context. The embedding model used at index time must match query time.",
+  "workedExample": "Three chunks with cosine scores 0.82, 0.71 and 0.40; top-2 selects the first two. If the answer sits across chunks 2 and 3, overlap or larger chunks recover it.",
+  "checkpointQuestions": [
+    "When does BM25 beat dense retrieval?",
+    "How do chunk size and overlap change recall?",
+    "What does an HNSW index trade away?"
+  ],
+  "labSetup": "200-500 documents; pgvector or FAISS; one pinned embedding model; 50 queries with labelled relevant chunks.",
+  "labBaseline": "BM25 over the same chunks.",
+  "labMetric": "Recall@5, MRR and retrieval latency.",
+  "labFailure": "Relevant evidence missing from the top-k, or a query/index embedding mismatch.",
+  "productionNote": "Reindex on document change and store the embedding model version with the index.",
+  "interviewFocus": [
+    {
+      "label": "Explain",
+      "text": "how embeddings support retrieval",
+      "taskIds": [
+        "m4-w14-d2-theory-1-1-embeddings",
+        "m4-w14-d2-lab-step2-embed-pgvector",
+        "m4-w14-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Compare",
+      "text": "BM25 versus dense retrieval",
+      "taskIds": [
+        "m4-w14-d3-theory-1-4-lexical-retrieval",
+        "m4-w14-d4-lab-step4-compare-recall-mrr",
+        "m4-w14-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Debug",
+      "text": "a query that returns the wrong chunk",
+      "taskIds": [
+        "m4-w14-d1-theory-1-2-chunking",
+        "m4-w14-d5-lab-step5-failures-chunking-writeup",
+        "m4-w14-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Measure",
+      "text": "Recall@k and MRR",
+      "taskIds": [
+        "m4-w14-d2-math-cosine-topk",
+        "m4-w14-d4-lab-step4-compare-recall-mrr",
+        "m4-w14-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Design",
+      "text": "a document index",
+      "taskIds": [
+        "m4-w14-d3-theory-1-5-pgvector",
+        "m4-w14-d4-theory-1-3-indexes",
+        "m4-w14-d6-review-mock-checkpoint"
+      ]
+    }
+  ],
+  "artifact": "Semantic-search baseline with a small labelled query set.",
+  "minimumViableWeek": "If the week collapses: keep the lab, one DSA problem, one speaking recording and the artifact. Drop the extra reading, not sleep.",
+  "assumptions": [
+    "Budget-value flag (prescribed set vs PDF): weekBudgetMinutes uses the prescribed set (read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 150), which sums to 1335 min (22.25h) - 15 min over the PDF 22h week line, whose buffer is 135 min (PDF week cards: read 2.5h + lab 5h + DSA 3.75h + IELTS 3.5h + software 1.5h + core 1.5h + review 2h + buffer 2.25h = 22h). Buffer is not tasked; set buffer to 135 for a strict 22h sum (the roadmap rounding noted in Months 1-3).",
+    "Reading shortfall (flagged): the PDF reading rows sum to 105 min (AI Engineering Ch 6: 75 + pgvector docs: 30) against the 150-min read line; the 45-min gap is absorbed as flex/buffer and is not tasked (same treatment as Months 1-3).",
+    "Theory is scheduled by lab dependency rather than numeric order (1.2 Day 1 -> lab step 1 chunking; 1.1 Day 2 -> lab step 2 embedding; 1.5+1.4 Day 3 -> lab step 3 top-k/BM25; 1.3 Day 4 -> lab steps 4-5 index/recall reading); all five theory items are covered. The pgvector docs reading (Day 2) carries the storage mechanics for lab step 2 before theory 1.5 formalises the query shape on Day 3. Day 1 AI/ML sub-block overruns the 150-min sub-block by 5 min (flagged in budgetReconciliation); day totals stay <= 300.",
+    "OPTIONAL support ref: the cosine math task carries hands-on-llms Ch 8 (Semantic Search and Retrieval-Augmented Generation) as support only; the governing readings are AI Engineering Ch 6 and the pgvector docs (URL verified by fetch 2026-12-14: github.com/pgvector/pgvector). All book page fields are null pending TODO_VERIFY_FROM_BOOK_TOC - no pages invented; verified pages from the Month 4 book audit (docs/books/month-04-index.md) are to be merged by the main agent. DSA pattern/invariant/complexity are derived per problem (practice sheet p. 39 gives the week-level pattern 'Heaps & Backtracking' + generic instruction).",
+    "Day 6 re-solve origin: the two-weeks-earlier problem is Serialize and Deserialize Binary Tree from required Week 12 Day 4, because Week 12 Day 5's Implement Trie was an optional gate-day problem (see coverage-checklist.md)."
+  ],
+  "tasks": [
+    {
+      "id": "m4-w14-d1-read-ai-engineering-ch6",
+      "week": 14,
+      "day": 1,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: AI Engineering Ch 6 - RAG and Agents (RAG architecture and retrieval)",
+      "details": "Read AI Engineering chapter 6 selectively for RAG architecture and retrieval (RAG architecture, retrieval algorithms and retrieval optimization), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it. The agents half of the chapter is Month 5 material - skim only what the retrieval sections need.",
+      "plannedMinutes": 75,
+      "subSteps": [
+        {
+          "title": "Read chapter 6 selectively (RAG architecture and retrieval)",
+          "plannedMinutes": 65
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "ai-engineering",
+        "chapter": 6,
+        "sectionLabel": "RAG and Agents",
+        "pagePrinted": "pp. 253–306",
+        "pagePdf": "pp. 277–330",
+        "note": "Verified vs purchased copy (First edition (December 2024; copyright 2025)); printed = PDF − 24"
+      },
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "local-book",
+          "label": "AI Engineering Ch 6 (your copy)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Chapter 6 RAG/retrieval sections read selectively; purpose note written"
+      ],
+      "checkpoint": [
+        "Which retrieval idea from chapter 6 would you test first with the labelled query set?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m4-w14-d1-theory-1-2-chunking",
+      "week": 14,
+      "day": 1,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1.2: Chunking",
+      "details": "Fixed, sentence or semantic chunks with overlap. Chunk size trades context completeness against precision and token cost - a chunk boundary that splits the answer is the failure this theory prevents.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can predict how halving chunk size and adding overlap will move chunk count, precision and token cost before running lab step 1"
+      ],
+      "checkpoint": [
+        "Checkpoint: how do chunk size and overlap change recall in this corpus?"
+      ],
+      "prerequisites": [
+        "m4-w14-d1-read-ai-engineering-ch6"
+      ]
+    },
+    {
+      "id": "m4-w14-d1-lab-step1-chunk-corpus",
+      "week": 14,
+      "day": 1,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 1: Chunk the corpus with two strategies; record chunk counts",
+      "details": "Setup: 200-500 documents; pgvector or FAISS; one pinned embedding model; 50 queries with labelled relevant chunks. Chunk the corpus with two strategies (e.g. fixed-size vs sentence/semantic with overlap) and record chunk counts, average tokens per chunk and any answer split across a boundary you can already see.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Strategy A chunking implemented; counts recorded",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Strategy B chunking (different size/overlap) implemented; counts recorded",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Boundary-split spot checks recorded",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-04/week-14/02-semantic-search.ipynb",
+      "resources": [
+        {
+          "kind": "dataset",
+          "label": "200-500 document corpus with 50 labelled queries (setup)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Two chunking strategies run on the same corpus",
+        "Chunk counts (and tokens/chunk) recorded for both"
+      ],
+      "checkpoint": [
+        "Baseline (saved for step 3): BM25 over the same chunks.",
+        "Checkpoint: how do chunk size and overlap change recall? (first answer from counts, measured in step 4)"
+      ],
+      "prerequisites": [
+        "m4-w14-d1-theory-1-2-chunking"
+      ]
+    },
+    {
+      "id": "m4-w14-d1-software-ingestion-status",
+      "week": 14,
+      "day": 1,
+      "order": 4,
+      "type": "software",
+      "title": "Software: ingestion status contract",
+      "details": "Implement the ingestion-status contract for the small UI: per-document states (queued/chunking/embedding/indexing/ready/failed) the UI polls or receives, so a reindex is visible instead of silent. Failed ingestion must surface as a state, not a missing chunk.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Document lifecycle states defined (incl. failed)",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Status payload + failure surfacing designed",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Ingestion status contract written with all states incl. failed"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    },
+    {
+      "id": "m4-w14-d1-dsa-kth-largest-element-in-a-stream",
+      "week": 14,
+      "day": 1,
+      "order": 5,
+      "type": "dsa",
+      "title": "DSA: Kth Largest Element in a Stream",
+      "details": "Solve 'Kth Largest Element in a Stream' (Easy) in Python. Pattern: Heaps & Backtracking (streaming heap). Invariant: A min-heap of size k holds the k largest values seen so far; its root is the current kth largest and older smaller values never re-enter. Complexity target: O(log k) time per add, O(k) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Kth Largest Element in a Stream",
+          "url": "https://leetcode.com/problems/kth-largest-element-in-a-stream/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Kth Largest Element in a Stream solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (A min-heap of size k holds the k largest values seen so far; its root is the current kth largest and older smaller values never re-enter.) and complexity target (O(log k) time per add, O(k) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m4-w14-d1-ielts-writing-t1",
+      "week": 14,
+      "day": 1,
+      "order": 6,
+      "type": "ielts",
+      "title": "IELTS Writing T1: mixed charts",
+      "details": "Complete the timed IELTS Writing T1 task 'mixed charts' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): mixed charts",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Write & Improve",
+          "url": "https://writeandimprove.com/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T1 task completed: mixed charts",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m4-w14-d2-read-pgvector-docs",
+      "week": 14,
+      "day": 2,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: pgvector docs - search and indexing",
+      "details": "Read the pgvector documentation sections on storing vectors, distance operators and indexing (HNSW/IVF), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it. URL verified by fetch (2026-12-14).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Read pgvector storing/querying/indexing sections",
+          "plannedMinutes": 22
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "docs",
+          "label": "pgvector docs - GitHub README (storing, querying, indexing)",
+          "url": "https://github.com/pgvector/pgvector",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "pgvector docs sections read; purpose note written"
+      ],
+      "checkpoint": [
+        "What does an HNSW index trade away, in pgvector terms?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m4-w14-d2-theory-1-1-embeddings",
+      "week": 14,
+      "day": 2,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1.1: Embeddings",
+      "details": "Dense vectors place related text nearby. Cosine similarity compares direction; normalize vectors when the index uses cosine. The embedding model pinned at index time must be the model used at query time.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can state why cosine needs normalized vectors here and what breaks when query/index embedding models differ"
+      ],
+      "checkpoint": [
+        "Checkpoint link: when does BM25 beat dense retrieval? (see theory 1.4)"
+      ],
+      "prerequisites": [
+        "m4-w14-d1-theory-1-2-chunking",
+        "m4-w14-d2-read-pgvector-docs"
+      ]
+    },
+    {
+      "id": "m4-w14-d2-math-cosine-topk",
+      "week": 14,
+      "day": 2,
+      "order": 3,
+      "type": "math",
+      "title": "Math: cosine scores and top-k selection",
+      "details": "Worked example: three chunks with cosine scores 0.82, 0.71 and 0.40; top-2 selects the first two. If the answer sits across chunks 2 and 3, overlap or larger chunks recover it. Reproduce the ranking by hand, then state the recall consequence when the gold chunk ranks third.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Rank the three cosine scores; apply top-2",
+          "plannedMinutes": 10
+        },
+        {
+          "title": "Gold-in-chunk-3 case: recall loss and the overlap fix stated",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "hands-on-llms",
+        "chapter": 8,
+        "sectionLabel": "Semantic Search and Retrieval-Augmented Generation",
+        "pagePrinted": "pp. 225–258",
+        "pagePdf": "pp. 247–280",
+        "note": "Verified vs purchased copy (First edition (September 2024)); printed = PDF − 22"
+      },
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Top-k selection reproduced by hand from the scores",
+        "Recall consequence of a boundary-split answer stated"
+      ],
+      "checkpoint": [
+        "Checkpoint link: how do chunk size and overlap change recall? (quantified in lab step 4)"
+      ],
+      "prerequisites": [
+        "m4-w14-d2-theory-1-1-embeddings"
+      ]
+    },
+    {
+      "id": "m4-w14-d2-lab-step2-embed-pgvector",
+      "week": 14,
+      "day": 2,
+      "order": 4,
+      "type": "lab",
+      "title": "Lab step 2: Embed and load chunks into pgvector with metadata",
+      "details": "Embed the chunks with the one pinned embedding model and load them into pgvector with metadata (document id, chunk id, tenant/source fields, embedding model version). Store the embedding model version with the index - a query/index model mismatch is a named failure, not a tuning detail.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Pinned embedding model recorded; chunks embedded with it",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Chunks + metadata loaded into pgvector (filterable columns)",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Embedding model version stored with the index; smoke nearest-neighbour query",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-04/week-14/02-semantic-search.ipynb",
+      "resources": [
+        {
+          "kind": "docs",
+          "label": "pgvector docs - GitHub README (storing, querying, indexing)",
+          "url": "https://github.com/pgvector/pgvector",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Chunks embedded and loaded into pgvector with metadata",
+        "Embedding model version stored alongside the index"
+      ],
+      "checkpoint": [
+        "Failure to avoid: query and index using different embedding models.",
+        "Production note: reindex on document change; version stored with the index."
+      ],
+      "prerequisites": [
+        "m4-w14-d1-lab-step1-chunk-corpus",
+        "m4-w14-d2-theory-1-1-embeddings",
+        "m4-w14-d2-math-cosine-topk"
+      ]
+    },
+    {
+      "id": "m4-w14-d2-core-cs-pg-indexes-explain",
+      "week": 14,
+      "day": 2,
+      "order": 5,
+      "type": "core-cs",
+      "title": "Core CS: PostgreSQL indexes and EXPLAIN",
+      "details": "PostgreSQL indexes and EXPLAIN on this lab's table: what an index changes in the plan for a metadata-filtered vector query, and how to read the plan instead of guessing.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "B-tree vs vector index roles in the lab schema",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "EXPLAIN the lab retrieval query; record the plan",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "EXPLAIN output for the lab query read and recorded"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m4-w14-d2-lab-step2-embed-pgvector"
+      ]
+    },
+    {
+      "id": "m4-w14-d2-dsa-task-scheduler",
+      "week": 14,
+      "day": 2,
+      "order": 6,
+      "type": "dsa",
+      "title": "DSA: Task Scheduler",
+      "details": "Solve 'Task Scheduler' (Medium) in Python. Pattern: Heaps & Backtracking (greedy heap). Invariant: A max-heap of remaining counts always runs the most frequent available task; idle slots are only taken when every remaining task is in cooldown. Complexity target: O(n log A) time (A = distinct tasks), O(A) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Task Scheduler",
+          "url": "https://leetcode.com/problems/task-scheduler/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Task Scheduler solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (A max-heap of remaining counts always runs the most frequent available task; idle slots are only taken when every remaining task is in cooldown.) and complexity target (O(n log A) time (A = distinct tasks), O(A) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m4-w14-d2-ielts-listening",
+      "week": 14,
+      "day": 2,
+      "order": 7,
+      "type": "ielts",
+      "title": "IELTS Listening: S4 sentence",
+      "details": "Complete the timed IELTS Listening task 'S4 sentence' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (30 min): S4 sentence",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Review answers; log error types; note band estimate",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Four-skill mocks (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed listening completed: S4 sentence",
+        "Errors logged by type; band estimate recorded"
+      ],
+      "checkpoint": [
+        "Which error types (spelling, missed instruction, distractor) caused lost marks?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m4-w14-d3-theory-1-5-pgvector",
+      "week": 14,
+      "day": 3,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1.5: pgvector",
+      "details": "A vector column plus a distance operator and an index. Filter by metadata first when the query has hard constraints - tenant/source filters belong before the vector search, not after it.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can write the lab query as metadata filter first, then distance-ordered top-k, and say what each part costs"
+      ],
+      "checkpoint": [
+        "Checkpoint link: what does an HNSW index trade away? (see theory 1.3)"
+      ],
+      "prerequisites": [
+        "m4-w14-d2-lab-step2-embed-pgvector",
+        "m4-w14-d2-read-pgvector-docs"
+      ]
+    },
+    {
+      "id": "m4-w14-d3-theory-1-4-lexical-retrieval",
+      "week": 14,
+      "day": 3,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1.4: Lexical retrieval (BM25)",
+      "details": "BM25 matches exact terms and rare entities that dense vectors blur. It is a strong baseline and a useful hybrid partner - which is why this week's baseline is BM25, not an untuned dense index.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can state when BM25 beats dense retrieval (exact terms, rare entities, codes) and when it loses (paraphrase)"
+      ],
+      "checkpoint": [
+        "Checkpoint: when does BM25 beat dense retrieval?"
+      ],
+      "prerequisites": [
+        "m4-w14-d3-theory-1-5-pgvector"
+      ]
+    },
+    {
+      "id": "m4-w14-d3-lab-step3-topk-bm25",
+      "week": 14,
+      "day": 3,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 3: Top-k retrieval and a BM25 baseline",
+      "details": "Implement top-k dense retrieval over the pgvector index and a BM25 baseline over the same chunks (same chunking, same labelled queries). Baseline-vs-changed discipline: BM25 is run 1; dense top-k changes the retriever only.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "BM25 baseline over the same chunks (run 1)",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Dense top-k retrieval implemented (metadata filter first)",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Both retrievers return top-k lists for the 50 labelled queries",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-04/week-14/02-semantic-search.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "BM25 baseline and dense top-k both implemented on the same chunks",
+        "Top-k lists produced for all 50 labelled queries"
+      ],
+      "checkpoint": [
+        "Baseline (week): BM25 over the same chunks.",
+        "Failure to avoid: relevant evidence missing from the top-k."
+      ],
+      "prerequisites": [
+        "m4-w14-d2-lab-step2-embed-pgvector",
+        "m4-w14-d3-theory-1-5-pgvector",
+        "m4-w14-d3-theory-1-4-lexical-retrieval"
+      ]
+    },
+    {
+      "id": "m4-w14-d3-software-search-states",
+      "week": 14,
+      "day": 3,
+      "order": 4,
+      "type": "software",
+      "title": "Software: search states in a small UI",
+      "details": "Implement ingestion status and search states in a small UI: searching/loading, results, empty (no chunk passed the filter), and error states wired to the Day 1 contracts. An empty result must say so - it must not look like a successful search with no evidence.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Search loading/results/empty/error states wired",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Empty-vs-error distinction visible in the UI",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "UI shows distinct loading, results, empty and error search states"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m4-w14-d1-software-ingestion-status",
+        "m4-w14-d3-lab-step3-topk-bm25"
+      ]
+    },
+    {
+      "id": "m4-w14-d3-dsa-design-twitter",
+      "week": 14,
+      "day": 3,
+      "order": 5,
+      "type": "dsa",
+      "title": "DSA: Design Twitter",
+      "details": "Solve 'Design Twitter' (Medium) in Python. Pattern: Heaps & Backtracking (heap merge). Invariant: Each user feed is a newest-first list; getNewsFeed merges the followed users' lists with a max-heap keyed by timestamp and stops after 10, so unfollowed tweets never enter the merge. Complexity target: O(F log U) time for a feed of F tweets from U followed users, O(F) space for the returned feed. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Design Twitter",
+          "url": "https://leetcode.com/problems/design-twitter/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Design Twitter solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Each user feed is a newest-first list; getNewsFeed merges the followed users' lists with a max-heap keyed by timestamp and stops after 10, so unfollowed tweets never enter the merge.) and complexity target (O(F log U) time for a feed of F tweets from U followed users, O(F) space for the returned feed) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m4-w14-d3-ielts-reading",
+      "week": 14,
+      "day": 3,
+      "order": 6,
+      "type": "ielts",
+      "title": "IELTS Reading: P2 headings",
+      "details": "Complete the timed IELTS Reading task 'P2 headings' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): P2 headings",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Review answers; log question types and vocabulary gaps; note band estimate",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Reading practice (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/reading",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed reading completed: P2 headings",
+        "Question-type errors logged; band estimate recorded"
+      ],
+      "checkpoint": [
+        "Which question types took longest, and were they attempted in timed order?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m4-w14-d4-theory-1-3-indexes",
+      "week": 14,
+      "day": 4,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1.3: Indexes",
+      "details": "Flat search is exact but slow; HNSW and IVF trade recall for latency and memory. Measure recall, not only speed - an approximate index that drops the gold chunk has changed your metrics, not just your latency.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can state what HNSW and IVF each trade away (recall vs latency/memory) and how lab step 4 would detect a recall drop"
+      ],
+      "checkpoint": [
+        "Checkpoint: what does an HNSW index trade away?"
+      ],
+      "prerequisites": [
+        "m4-w14-d3-theory-1-4-lexical-retrieval"
+      ]
+    },
+    {
+      "id": "m4-w14-d4-lab-step4-compare-recall-mrr",
+      "week": 14,
+      "day": 4,
+      "order": 2,
+      "type": "lab",
+      "title": "Lab step 4: Compare Recall@5 and MRR for lexical, dense and hybrid",
+      "details": "Compare Recall@5 and MRR for lexical (BM25), dense and hybrid retrieval on the 50 labelled queries, with retrieval latency per retriever. State k alongside every recall number. The hybrid is the one changed variable over the better single retriever.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Recall@5 + MRR computed for BM25 and dense",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Hybrid retrieval scored the same way",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Latency per retriever recorded; winner stated with k",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-04/week-14/02-semantic-search.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Recall@5 and MRR recorded for lexical, dense and hybrid (k stated)",
+        "Retrieval latency recorded per retriever"
+      ],
+      "checkpoint": [
+        "Metric: Recall@5, MRR and retrieval latency (record actuals).",
+        "Checkpoint: when does BM25 beat dense retrieval in these numbers?"
+      ],
+      "prerequisites": [
+        "m4-w14-d3-lab-step3-topk-bm25",
+        "m4-w14-d4-theory-1-3-indexes"
+      ]
+    },
+    {
+      "id": "m4-w14-d4-core-cs-transactions-pooling",
+      "week": 14,
+      "day": 4,
+      "order": 3,
+      "type": "core-cs",
+      "title": "Core CS: transactions and connection-pool basics",
+      "details": "Transactions and connection-pool basics for the retrieval store: a reindex (delete + re-embed + insert) must be atomic or versioned so readers never see a half-built index; a bounded pool is a latency feature, not plumbing.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Atomic/versioned reindex boundary designed",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Pool sizing note tied to lab query latency",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Reindex atomicity + pool note saved"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m4-w14-d2-core-cs-pg-indexes-explain"
+      ]
+    },
+    {
+      "id": "m4-w14-d4-dsa-find-median-from-data-stream",
+      "week": 14,
+      "day": 4,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Find Median from Data Stream",
+      "details": "Solve 'Find Median from Data Stream' (Hard) in Python. Pattern: Heaps & Backtracking (two heaps). Invariant: A max-heap (lower half) and a min-heap (upper half) stay balanced within one element, every lower-half value <= every upper-half value, so the median is always at a heap root. Complexity target: O(log n) time per add, O(1) median, O(n) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Find Median from Data Stream",
+          "url": "https://leetcode.com/problems/find-median-from-data-stream/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Find Median from Data Stream solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (A max-heap (lower half) and a min-heap (upper half) stay balanced within one element, every lower-half value <= every upper-half value, so the median is always at a heap root.) and complexity target (O(log n) time per add, O(1) median, O(n) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m4-w14-d4-ielts-writing-t2",
+      "week": 14,
+      "day": 4,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Writing T2: problem and solution",
+      "details": "Complete the timed IELTS Writing T2 task 'problem and solution' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (40 min): problem and solution",
+          "plannedMinutes": 40
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Assessment criteria (IELTS.org)",
+          "url": "https://ielts.org/cdn/Guides/ielts-writing-key-assessment-criteria.pdf",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T2 task completed: problem and solution",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m4-w14-d5-lab-step5-failures-chunking-writeup",
+      "week": 14,
+      "day": 5,
+      "order": 1,
+      "type": "lab",
+      "title": "Lab step 5: Inspect five failures, change one chunking decision; lab write-up",
+      "details": "Inspect five retrieval failures from step 4 (gold chunk missing, wrong chunk ranked first, boundary split, stale index), classify each, and change exactly one chunking decision (size or overlap). Write the one-page lab write-up and run the fresh-clone/repro check.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Five failures inspected and classified",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "One chunking decision changed; Recall@5/MRR re-measured",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "One-page write-up + fresh-clone/repro check",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-04/week-14/02-semantic-search.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Artifact saved: Semantic-search baseline with a small labelled query set",
+        "Baseline (BM25) and changed metrics recorded; one chunking change re-measured",
+        "One failure explained (missing evidence or embedding mismatch); fresh-clone passes"
+      ],
+      "checkpoint": [
+        "Metric: Recall@5, MRR and retrieval latency (record actuals, before/after the chunking change).",
+        "Failure modes: chunk boundary splits the answer; query/index embedding mismatch; stale index after a document update - which did you hit?"
+      ],
+      "prerequisites": [
+        "m4-w14-d4-lab-step4-compare-recall-mrr",
+        "m4-w14-d4-theory-1-3-indexes"
+      ]
+    },
+    {
+      "id": "m4-w14-d5-software-ingestion-search-smoke",
+      "week": 14,
+      "day": 5,
+      "order": 2,
+      "type": "software",
+      "title": "Software: ingestion + search UI smoke check",
+      "details": "Smoke check of the Week 14 UI thread end to end: ingest a document and watch its status reach ready, run one labelled query through the search states (including the empty state on a filtered-out query), and confirm a failed ingestion would surface as failed.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Document reaches ready through the status flow",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Labelled query + empty-state check through the UI",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Ingestion-to-ready and search states verified in the UI"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m4-w14-d3-software-search-states",
+        "m4-w14-d5-lab-step5-failures-chunking-writeup"
+      ]
+    },
+    {
+      "id": "m4-w14-d5-core-cs-index-choice-applied",
+      "week": 14,
+      "day": 5,
+      "order": 3,
+      "type": "core-cs",
+      "title": "Core CS: index choice for lab metadata (applied)",
+      "details": "Index choice applied: from the lab EXPLAIN plans and step 4 latency/recall, state the index/filter order you would keep for the Week 15 corpus (metadata filter first, vector index second) and what you would re-check at 10x documents.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Filter/index order decision from lab evidence",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "10x re-check list written",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Index/filter order decision recorded with its evidence"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m4-w14-d2-core-cs-pg-indexes-explain",
+        "m4-w14-d4-lab-step4-compare-recall-mrr"
+      ]
+    },
+    {
+      "id": "m4-w14-d5-dsa-subsets",
+      "week": 14,
+      "day": 5,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Subsets",
+      "details": "Solve 'Subsets' (Medium) in Python. Pattern: Heaps & Backtracking (backtracking). Invariant: Backtracking maintains a current path; at each index the include branch adds nums[i] and the exclude branch does not, and every node of the recursion tree is one subset. Complexity target: O(n·2^n) time (output-bound), O(n) recursion space plus output. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Subsets",
+          "url": "https://leetcode.com/problems/subsets/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Subsets solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Backtracking maintains a current path; at each index the include branch adds nums[i] and the exclude branch does not, and every node of the recursion tree is one subset.) and complexity target (O(n·2^n) time (output-bound), O(n) recursion space plus output) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m4-w14-d5-ielts-speaking",
+      "week": 14,
+      "day": 5,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Speaking: Part 2 person",
+      "details": "Complete the timed IELTS Speaking task 'Part 2 person' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (12 min): Part 2 person",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Self-score recording against fluency/coherence, lexical resource, grammatical range/accuracy, pronunciation; include a 2-minute long turn; fix one repeated error",
+          "plannedMinutes": 33
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Speaking mock (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/speaking",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed speaking recorded: Part 2 person",
+        "Recording self-scored against the four criteria; one repeated error identified for fixing"
+      ],
+      "checkpoint": [
+        "Record a 2-minute long turn and name one repeated error to fix next session."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m4-w14-d6-review-dsa-resolve",
+      "week": 14,
+      "day": 6,
+      "order": 1,
+      "type": "review",
+      "title": "Review: DSA re-solve and error log",
+      "details": "Re-solve from memory, timed and explained aloud, one earlier problem: Serialize and Deserialize Binary Tree (two weeks earlier) (origin: Week 12 Day 4; Week 12 Day 5 Implement Trie was an optional gate-day problem).. Then complete the weekly error log tagged by pattern, and fill the DSA log row (hardest problem, failure mode, re-solve).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Re-solve earlier problem from memory, timed, explaining aloud",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "20-minute error log tagged by pattern (not by problem); fill DSA log row",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Earlier problem re-solved from memory within the block",
+        "Error log entries tagged by pattern; DSA log row for this week completed"
+      ],
+      "checkpoint": [
+        "Name the pattern and invariant of the re-solved problem and the failure mode logged."
+      ],
+      "prerequisites": [
+        "m4-w14-d5-lab-step5-failures-chunking-writeup"
+      ]
+    },
+    {
+      "id": "m4-w14-d6-review-writing-speaking",
+      "week": 14,
+      "day": 6,
+      "order": 2,
+      "type": "review",
+      "title": "Review: writing rewrite and speaking fix",
+      "details": "Rewrite one paragraph of this week's Writing Task 2 from feedback/checklist errors, listen back to this week's speaking recording, fix one repeated error, and update the weekly 1-9 band sheet for all skills attempted this week.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Rewrite one Task 2 paragraph (or one Task 1 paragraph if Task 2 feedback is unavailable)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Listen to speaking recording; drill the one repeated error",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Update weekly band sheet and note the one fix per skill",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "One paragraph rewritten",
+        "One speaking error drilled; band sheet updated"
+      ],
+      "checkpoint": [
+        "What is the single fix you will carry into next week's writing and speaking?"
+      ],
+      "prerequisites": [
+        "m4-w14-d5-lab-step5-failures-chunking-writeup"
+      ]
+    },
+    {
+      "id": "m4-w14-d6-review-mock-checkpoint",
+      "week": 14,
+      "day": 6,
+      "order": 3,
+      "type": "review",
+      "title": "Review: checkpoint questions and interview-focus rehearsal",
+      "details": "Answer this week's checkpoint questions aloud without notes, then rehearse a 90-second outline for each interview-focus item (per the week page: three items in full, the other two are stretch - rehearse all five at outline level; say one aloud in full) (rehearse the full set at outline level; say one aloud in full).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Answer this week's checkpoint questions aloud",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "90-second outline rehearsal: Explain how embeddings support retrieval",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Compare BM25 versus dense retrieval",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Debug a query that returns the wrong chunk",
+          "plannedMinutes": 3
+        },
+        {
+          "title": "90-second outline rehearsal: Measure Recall@k and MRR",
+          "plannedMinutes": 3
+        },
+        {
+          "title": "90-second outline rehearsal: Design a document index",
+          "plannedMinutes": 4
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "All checkpoint questions answered in your own words",
+        "A 90-second outline written for every interview-focus item this week"
+      ],
+      "checkpoint": [
+        "When does BM25 beat dense retrieval?",
+        "How do chunk size and overlap change recall?",
+        "What does an HNSW index trade away?"
+      ],
+      "prerequisites": [
+        "m4-w14-d5-lab-step5-failures-chunking-writeup"
+      ]
+    },
+    {
+      "id": "m4-w14-d7-rest",
+      "week": 14,
+      "day": 7,
+      "order": 1,
+      "type": "rest",
+      "title": "Rest day",
+      "details": "No study planned. Rest is the task; do not make up missed hours here.",
+      "plannedMinutes": 0,
+      "subSteps": [
+        {
+          "title": "Rest - no study planned",
+          "plannedMinutes": 0
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Rest day taken with no planned study tasks"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    }
+  ]
+}

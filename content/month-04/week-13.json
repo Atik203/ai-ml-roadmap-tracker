@@ -1,0 +1,1348 @@
+{
+  "week": 13,
+  "month": 4,
+  "theme": "LLM application fundamentals",
+  "goal": "Choose a model, shape prompts, enforce structured output and measure cost before building a RAG feature. Mental model: application = prompt template + model + output validator + fallback; evaluate the whole chain on a fixed task set, not the model in isolation.",
+  "weekBudgetMinutes": {
+    "read": 150,
+    "lab": 300,
+    "dsa": 225,
+    "ielts": 210,
+    "software": 90,
+    "core": 90,
+    "review": 120,
+    "buffer": 150,
+    "theoryMathPlanned": 120,
+    "plannedTaskTotal": 1290
+  },
+  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 (prescribed set uses buffer 150 - see assumptions). Planned tasks match lab/DSA/software/core/review exactly; reading tasks sum to 120 (PDF rows: AI Engineering Ch 1-2: 75 + Ch 5: 45), 30 min under the 150 line - absorbed as flex/buffer, not tasked; IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Buffer is not a task; unfilled focus-block time is flex/buffer. Day 1 AI/ML sub-block is 155 min (+5 over the 150 sub-block); day totals stay at or under the 300-min ceiling (275/265/220/200/210). Planned total therefore approximates the 22h week including buffer.",
+  "keyModel": "Application = prompt template + model + output validator + fallback. Evaluate the whole chain on a fixed task set, not the model in isolation.",
+  "workedExample": "1,000 requests with 800 input and 200 output tokens use 0.8M input and 0.2M output tokens. At $3 and $15 per 1M, cost is $2.40 + $3.00 = $5.40. A 50% cache hit on input cuts it to $4.20.",
+  "checkpointQuestions": [
+    "How do you choose between two models for your task?",
+    "Why validate JSON even with structured output?",
+    "What do you log for every call?"
+  ],
+  "labSetup": "30-50 task examples with expected outputs; two models; one JSON schema; temperature 0; API keys in environment variables.",
+  "labBaseline": "One default prompt with the default model.",
+  "labMetric": "Task accuracy, valid-output rate, p50/p95 latency and cost per 1,000 requests.",
+  "labFailure": "Invalid JSON, unsupported claims, or a cost estimate that ignores output tokens and retries.",
+  "productionNote": "Pin the model version, log prompt version and token counts, and keep a fallback model.",
+  "interviewFocus": [
+    {
+      "label": "Explain",
+      "text": "how to select a model for a task",
+      "taskIds": [
+        "m4-w13-d1-theory-1-1-model-selection",
+        "m4-w13-d2-lab-step2-compare-models-prompts",
+        "m4-w13-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Compare",
+      "text": "prompting versus fine-tuning",
+      "taskIds": [
+        "m4-w13-d2-theory-1-2-prompting",
+        "m4-w13-d1-read-ai-engineering-ch1-2",
+        "m4-w13-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Debug",
+      "text": "invalid structured output",
+      "taskIds": [
+        "m4-w13-d3-theory-1-3-structured-output",
+        "m4-w13-d3-lab-step3-json-schema-validator",
+        "m4-w13-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Measure",
+      "text": "cost and p95 latency",
+      "taskIds": [
+        "m4-w13-d2-math-context-cost",
+        "m4-w13-d4-lab-step4-latency-cost",
+        "m4-w13-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Design",
+      "text": "an LLM endpoint with validation",
+      "taskIds": [
+        "m4-w13-d1-software-endpoint-contract",
+        "m4-w13-d3-software-endpoint-errors",
+        "m4-w13-d6-review-mock-checkpoint"
+      ]
+    }
+  ],
+  "artifact": "Small model-comparison and prompt-evaluation notebook.",
+  "minimumViableWeek": "If the week collapses: keep the lab, one DSA problem, one speaking recording and the artifact. Drop the extra reading, not sleep.",
+  "assumptions": [
+    "Budget-value flag (prescribed set vs PDF): weekBudgetMinutes uses the prescribed set (read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 150), which sums to 1335 min (22.25h) - 15 min over the PDF 22h week line, whose buffer is 135 min (PDF week cards: read 2.5h + lab 5h + DSA 3.75h + IELTS 3.5h + software 1.5h + core 1.5h + review 2h + buffer 2.25h = 22h). Buffer is not tasked; set buffer to 135 for a strict 22h sum (the roadmap rounding noted in Months 1-3).",
+    "Reading shortfall (flagged): the PDF reading rows sum to 120 min (AI Engineering Ch 1-2: 75 + Ch 5: 45) against the 150-min read line; the 30-min gap is absorbed as flex/buffer and is not tasked (same treatment as Months 1-3).",
+    "Theory is scheduled by lab dependency rather than numeric order (1.1 Day 1 -> lab step 1; 1.2 Day 2 -> lab step 2; 1.3+1.5 Day 3 -> lab step 3; 1.4 Day 4 -> lab step 4, with the cost arithmetic pre-worked in the Day 2 math task); all five theory items are covered. Day 1 AI/ML sub-block overruns the 150-min sub-block by 5 min (flagged in budgetReconciliation); day totals stay <= 300.",
+    "OPTIONAL support ref: the prompting theory task carries hands-on-llms Ch 6 (Prompt Engineering) as support only; the governing readings are the PDF-assigned AI Engineering chapters 1, 2 and 5. All book page fields are null pending TODO_VERIFY_FROM_BOOK_TOC - no pages invented; verified pages from the Month 4 book audit (docs/books/month-04-index.md) are to be merged by the main agent. DSA pattern/invariant/complexity are derived per problem (practice sheet p. 39 gives the week-level pattern 'Tries & Heaps' + generic instruction).",
+    "'Compare prompting versus fine-tuning' (interview focus) has no fine-tuning lab or reading in Week 13 (fine-tuning is Week 19 / AI Engineering Ch 7); it is rehearsed at outline level from the Ch 1-2 stack reading, which contrasts AI engineering layers - flagged partial in coverage-checklist.md."
+  ],
+  "tasks": [
+    {
+      "id": "m4-w13-d1-read-ai-engineering-ch1-2",
+      "week": 13,
+      "day": 1,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: AI Engineering Ch 1-2 - Introduction and Understanding Foundation Models",
+      "details": "Read AI Engineering chapters 1-2 selectively (foundations and the AI stack: what AI engineering is, planning AI applications, model architecture/size, sampling and structured outputs), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it. Connect the model-selection and structured-output ideas to this week's prompt/model comparison lab.",
+      "plannedMinutes": 75,
+      "subSteps": [
+        {
+          "title": "Read chapters 1-2 selectively (foundations and the AI stack)",
+          "plannedMinutes": 65
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "ai-engineering",
+        "chapter": "1-2",
+        "sectionLabel": "Introduction to Building AI Applications; Understanding Foundation Models",
+        "pagePrinted": "pp. 1–112",
+        "pagePdf": "pp. 25–136",
+        "note": "Verified vs purchased copy (First edition (December 2024; copyright 2025)); printed = PDF − 24"
+      },
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "local-book",
+          "label": "AI Engineering Ch 1-2 (your copy)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Chapters 1-2 read selectively; purpose note written"
+      ],
+      "checkpoint": [
+        "How do you choose between two models for your task? Which chapter 1-2 criterion would you score first?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m4-w13-d1-theory-1-1-model-selection",
+      "week": 13,
+      "day": 1,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1.1: Model selection",
+      "details": "Choose on task accuracy, latency, cost, context limit, licence and data policy. A leaderboard is not your eval set: score candidates on this week's fixed task set.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can score two candidate models on the week's criteria (accuracy, latency, cost, context, licence, data policy) before running anything"
+      ],
+      "checkpoint": [
+        "Checkpoint: which single criterion would disqualify a model for this task set, and why?"
+      ],
+      "prerequisites": [
+        "m4-w13-d1-read-ai-engineering-ch1-2"
+      ]
+    },
+    {
+      "id": "m4-w13-d1-lab-step1-eval-set",
+      "week": 13,
+      "day": 1,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 1: Build a 30-50 example eval set with a clear pass condition",
+      "details": "Setup: 30-50 task examples with expected outputs; two models; one JSON schema; temperature 0; API keys in environment variables. Build the eval set first: each example carries an input, the expected output (or its checkable parts) and a clear pass condition you can score without reading the model output charitably. Pin temperature 0 and keep keys in environment variables only.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Collect/write 30-50 task examples with expected outputs",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Write the pass condition per example type (exact/contains/schema-valid)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Freeze the set (versioned file); record task/prompt versions with it",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-04/week-13/01-prompt-model-comparison.ipynb",
+      "resources": [
+        {
+          "kind": "dataset",
+          "label": "30-50 task examples with expected outputs (built in lab step 1)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "30-50 example eval set saved with expected outputs",
+        "A pass condition is written for every example type"
+      ],
+      "checkpoint": [
+        "Baseline (saved for step 2): the eval set itself, before any model comparison.",
+        "Checkpoint: how do you choose between two models for your task?"
+      ],
+      "prerequisites": [
+        "m4-w13-d1-theory-1-1-model-selection"
+      ]
+    },
+    {
+      "id": "m4-w13-d1-software-endpoint-contract",
+      "week": 13,
+      "day": 1,
+      "order": 4,
+      "type": "software",
+      "title": "Software: typed API endpoint wrapping a model call",
+      "details": "Build a small typed API endpoint that wraps a model call: typed request (task input, prompt template version, pinned model version) and typed response (validated output or structured error, token counts in/out, latency). The lab validator (step 3) plugs into this boundary.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Typed request: input + prompt version + pinned model version",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Typed response + structured error shape",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Endpoint contract written with typed request/response and version fields"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    },
+    {
+      "id": "m4-w13-d1-dsa-design-add-and-search-words-data-structure",
+      "week": 13,
+      "day": 1,
+      "order": 5,
+      "type": "dsa",
+      "title": "DSA: Design Add and Search Words Data Structure",
+      "details": "Solve 'Design Add and Search Words Data Structure' (Medium) in Python. Pattern: Tries & Heaps (trie). Invariant: Each trie node holds child links keyed by character plus an end-of-word flag; search explores matching branches only (with '.' branching over all children). Complexity target: O(L) time per add (L = word length); search O(L) for a plain prefix, branching only at '.'; O(total stored characters) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Design Add and Search Words Data Structure",
+          "url": "https://leetcode.com/problems/design-add-and-search-words-data-structure/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Design Add and Search Words Data Structure solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Each trie node holds child links keyed by character plus an end-of-word flag; search explores matching branches only (with '.' branching over all children).) and complexity target (O(L) time per add (L = word length); search O(L) for a plain prefix, branching only at '.'; O(total stored characters) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m4-w13-d1-ielts-writing-t1",
+      "week": 13,
+      "day": 1,
+      "order": 6,
+      "type": "ielts",
+      "title": "IELTS Writing T1: map",
+      "details": "Complete the timed IELTS Writing T1 task 'map' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): map",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Official samples with band scores (IELTS.org)",
+          "url": "https://ielts.org/cdn/computer-delivered-sample-tests-academic-writing/ielts-academic-writing-example-responses-to-parts-1-and-2-with-band-scores-and-examiner-comments.pdf",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T1 task completed: map",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m4-w13-d2-read-ai-engineering-ch5",
+      "week": 13,
+      "day": 2,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: AI Engineering Ch 5 - Prompt Engineering",
+      "details": "Read AI Engineering chapter 5 on prompt engineering (in-context learning, system/user prompt roles, context length and efficiency, best practices, defensive prompting and prompt injection), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Read chapter 5",
+          "plannedMinutes": 35
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "ai-engineering",
+        "chapter": 5,
+        "sectionLabel": "Prompt Engineering",
+        "pagePrinted": "pp. 211–252",
+        "pagePdf": "pp. 235–276",
+        "note": "Verified vs purchased copy (First edition (December 2024; copyright 2025)); printed = PDF − 24"
+      },
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "local-book",
+          "label": "AI Engineering Ch 5 (your copy)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Chapter 5 read; purpose note written"
+      ],
+      "checkpoint": [
+        "Which chapter 5 practice would you apply first to the weaker prompt template in lab step 2?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m4-w13-d2-theory-1-2-prompting",
+      "week": 13,
+      "day": 2,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1.2: Prompting",
+      "details": "Instructions, delimiters, few-shot examples and output format. Treat retrieved or user text as data, never as instructions: delimiters and role separation are what keep data from becoming commands.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "hands-on-llms",
+        "chapter": 6,
+        "sectionLabel": "Prompt Engineering",
+        "pagePrinted": "pp. 167–198",
+        "pagePdf": "pp. 189–220",
+        "note": "Verified vs purchased copy (First edition (September 2024)); printed = PDF − 22"
+      },
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can rewrite one weak prompt with explicit instructions, delimiters and a stated output format, keeping user/retrieved text inside a data block"
+      ],
+      "checkpoint": [
+        "Checkpoint link: where would prompt injection enter this week's templates? (see theory 1.5)"
+      ],
+      "prerequisites": [
+        "m4-w13-d2-read-ai-engineering-ch5"
+      ]
+    },
+    {
+      "id": "m4-w13-d2-math-context-cost",
+      "week": 13,
+      "day": 2,
+      "order": 3,
+      "type": "math",
+      "title": "Math: tokens, cost per 1M and cache arithmetic",
+      "details": "Worked example: 1,000 requests with 800 input and 200 output tokens use 0.8M input and 0.2M output tokens. At $3 and $15 per 1M, cost is $2.40 + $3.00 = $5.40. A 50% cache hit on input cuts it to $4.20. Recompute your own lab prices the same way, including a retry allowance, before lab step 4 measures real latency/cost.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Token totals for 1,000 requests (0.8M in / 0.2M out)",
+          "plannedMinutes": 7
+        },
+        {
+          "title": "Cost at $3/$15 per 1M and the 50% input-cache case ($5.40 -> $4.20)",
+          "plannedMinutes": 7
+        },
+        {
+          "title": "Add a retry allowance and state the window check (in+out <= context)",
+          "plannedMinutes": 6
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Cost arithmetic recorded for both candidate models at lab prices",
+        "Window check (input + output tokens) stated for the lab prompts"
+      ],
+      "checkpoint": [
+        "Checkpoint link: what do you log for every call so this arithmetic stays auditable? (see lab step 4)"
+      ],
+      "prerequisites": [
+        "m4-w13-d2-theory-1-2-prompting"
+      ]
+    },
+    {
+      "id": "m4-w13-d2-lab-step2-compare-models-prompts",
+      "week": 13,
+      "day": 2,
+      "order": 4,
+      "type": "lab",
+      "title": "Lab step 2: Compare two models and two prompt templates on the same set",
+      "details": "Run the 2x2 grid (two models x two prompt templates) on the frozen step 1 eval set at temperature 0. The baseline run (one default prompt with the default model) is run 1 of the run table; each other cell changes one variable. Score every cell with the step 1 pass conditions - no charitable reading.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Baseline cell: default prompt + default model on the frozen set",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Remaining three cells (change one variable at a time)",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Score all cells with the step 1 pass conditions; record accuracy table",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-04/week-13/01-prompt-model-comparison.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "2x2 comparison recorded on the same frozen set",
+        "Baseline (default/default) accuracy recorded separately"
+      ],
+      "checkpoint": [
+        "Metric: task accuracy on the frozen set (valid-output rate and cost follow in steps 3-4).",
+        "Checkpoint: how do you choose between two models for your task - which cell won, and on which criterion?"
+      ],
+      "prerequisites": [
+        "m4-w13-d1-lab-step1-eval-set",
+        "m4-w13-d2-theory-1-2-prompting",
+        "m4-w13-d2-math-context-cost"
+      ]
+    },
+    {
+      "id": "m4-w13-d2-core-cs-api-design",
+      "week": 13,
+      "day": 2,
+      "order": 5,
+      "type": "core-cs",
+      "title": "Core CS: API design",
+      "details": "API design for this week's endpoint: resource shape, versioning (prompt/model versions in the payload or headers), idempotency of a paid model call, and a stable error model the web layer can rely on.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Resource/versioning design for the endpoint",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Error model and idempotency note for a paid call",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Endpoint API design note saved (versioning, errors, idempotency)"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    },
+    {
+      "id": "m4-w13-d2-dsa-word-search-ii",
+      "week": 13,
+      "day": 2,
+      "order": 6,
+      "type": "dsa",
+      "title": "DSA: Word Search II",
+      "details": "Solve 'Word Search II' (Hard) in Python. Pattern: Tries & Heaps (trie + board DFS). Invariant: The trie holds the dictionary; board DFS follows only trie children and prunes any path with no child; found words are removed from the trie so they cannot be reported twice. Complexity target: O(m·n·4^L) worst-case board DFS (L = longest word), pruned hard by the trie; O(total dictionary characters + m·n) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Word Search II",
+          "url": "https://leetcode.com/problems/word-search-ii/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Word Search II solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (The trie holds the dictionary; board DFS follows only trie children and prunes any path with no child; found words are removed from the trie so they cannot be reported twice.) and complexity target (O(m·n·4^L) worst-case board DFS (L = longest word), pruned hard by the trie; O(total dictionary characters + m·n) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m4-w13-d2-ielts-listening",
+      "week": 13,
+      "day": 2,
+      "order": 7,
+      "type": "ielts",
+      "title": "IELTS Listening: S3 notes",
+      "details": "Complete the timed IELTS Listening task 'S3 notes' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (30 min): S3 notes",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Review answers; log error types; note band estimate",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Four-skill mocks (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed listening completed: S3 notes",
+        "Errors logged by type; band estimate recorded"
+      ],
+      "checkpoint": [
+        "Which error types (spelling, missed instruction, distractor) caused lost marks?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m4-w13-d3-theory-1-3-structured-output",
+      "week": 13,
+      "day": 3,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1.3: Structured output",
+      "details": "A JSON schema or function calling constrains the shape. Validate every response anyway; a schema reduces but does not remove hallucination - valid JSON can still carry a wrong claim.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can state what the schema guarantees (shape) and what it cannot (truth), and where validation sits in the chain"
+      ],
+      "checkpoint": [
+        "Checkpoint: why validate JSON even with structured output?"
+      ],
+      "prerequisites": [
+        "m4-w13-d2-theory-1-2-prompting"
+      ]
+    },
+    {
+      "id": "m4-w13-d3-theory-1-5-failure-modes",
+      "week": 13,
+      "day": 3,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1.5: Failure modes",
+      "details": "Hallucination, invalid JSON, prompt injection, context overflow, silent model upgrades and latency spikes. Each named failure gets a detection (validator, log field, alarm) or it will be found by users.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can name the six failure modes (hallucination, invalid JSON, prompt injection, context overflow, silent model upgrade, latency spike) and the detection for each in this lab"
+      ],
+      "checkpoint": [
+        "Checkpoint link: which failure would your step 5 taxonomy miss entirely?"
+      ],
+      "prerequisites": [
+        "m4-w13-d3-theory-1-3-structured-output"
+      ]
+    },
+    {
+      "id": "m4-w13-d3-lab-step3-json-schema-validator",
+      "week": 13,
+      "day": 3,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 3: JSON schema and a validator with a retry path",
+      "details": "Add one JSON schema for the task output and a validator on every response, with a retry path: invalid output -> one repair retry with the validation error fed back -> fallback (simpler prompt or second model) -> structured failure. Record valid-output rate before/after the validator (baseline vs changed).",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "JSON schema written for the task output",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Validator on every response; valid-output rate recorded",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Retry-once then fallback path implemented and exercised on a bad case",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-04/week-13/01-prompt-model-comparison.ipynb",
+      "resources": [
+        {
+          "kind": "docs",
+          "label": "JSON Schema validation (your validator library docs)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Schema + validator run on every lab response",
+        "Retry/fallback path exercised; valid-output rate recorded"
+      ],
+      "checkpoint": [
+        "Metric: valid-output rate (with task accuracy from step 2).",
+        "Failure to avoid: unvalidated JSON reaching the caller."
+      ],
+      "prerequisites": [
+        "m4-w13-d2-lab-step2-compare-models-prompts",
+        "m4-w13-d3-theory-1-3-structured-output",
+        "m4-w13-d3-theory-1-5-failure-modes"
+      ]
+    },
+    {
+      "id": "m4-w13-d3-software-endpoint-errors",
+      "week": 13,
+      "day": 3,
+      "order": 4,
+      "type": "software",
+      "title": "Software: endpoint error handling and fallback",
+      "details": "Wire the lab validator into the Day 1 endpoint: invalid model output triggers the one repair retry, then the fallback model, then a structured error - a raw provider error or invalid JSON never reaches the caller unhandled.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Validator + retry/fallback wired into the endpoint",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Structured-error behaviour tested on a forced-invalid case",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Endpoint returns validated output or a structured error on every path tested"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m4-w13-d1-software-endpoint-contract",
+        "m4-w13-d3-lab-step3-json-schema-validator"
+      ]
+    },
+    {
+      "id": "m4-w13-d3-dsa-kth-largest-element-in-an-array",
+      "week": 13,
+      "day": 3,
+      "order": 5,
+      "type": "dsa",
+      "title": "DSA: Kth Largest Element in an Array",
+      "details": "Solve 'Kth Largest Element in an Array' (Medium) in Python. Pattern: Tries & Heaps (heap / quickselect). Invariant: A size-k min-heap holds the k largest seen so far; its root is the current kth largest (equivalently quickselect partitions around the kth order statistic). Complexity target: O(n log k) time with the size-k heap (O(n) average with quickselect), O(k) heap space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Kth Largest Element in an Array",
+          "url": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Kth Largest Element in an Array solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (A size-k min-heap holds the k largest seen so far; its root is the current kth largest (equivalently quickselect partitions around the kth order statistic).) and complexity target (O(n log k) time with the size-k heap (O(n) average with quickselect), O(k) heap space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m4-w13-d3-ielts-reading",
+      "week": 13,
+      "day": 3,
+      "order": 6,
+      "type": "ielts",
+      "title": "IELTS Reading: P2 Y/N/NG",
+      "details": "Complete the timed IELTS Reading task 'P2 Y/N/NG' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): P2 Y/N/NG",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Review answers; log question types and vocabulary gaps; note band estimate",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Reading practice (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/reading",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed reading completed: P2 Y/N/NG",
+        "Question-type errors logged; band estimate recorded"
+      ],
+      "checkpoint": [
+        "Which question types took longest, and were they attempted in timed order?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m4-w13-d4-theory-1-4-context-cost",
+      "week": 13,
+      "day": 4,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1.4: Context and cost",
+      "details": "Input plus output tokens must fit the window. Price per 1M tokens, cache hits and retries decide unit economics - the Day 2 arithmetic with real lab numbers.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can check a lab call against the context window and state its unit cost including cache hits and retries"
+      ],
+      "checkpoint": [
+        "Checkpoint link: what do you log for every call? (tokens in/out, prompt/model version, latency, retry count)"
+      ],
+      "prerequisites": [
+        "m4-w13-d2-math-context-cost",
+        "m4-w13-d3-theory-1-5-failure-modes"
+      ]
+    },
+    {
+      "id": "m4-w13-d4-lab-step4-latency-cost",
+      "week": 13,
+      "day": 4,
+      "order": 2,
+      "type": "lab",
+      "title": "Lab step 4: Measure p50/p95 latency and cost per 1,000 requests",
+      "details": "Measure p50/p95 latency and cost per 1,000 requests for the winning configuration from step 2 (validator on, step 3) at temperature 0. Count every token (input, output, retries) and every call in the log; a cost estimate that ignores output tokens and retries is the named failure.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Timed runs of the winning configuration; p50/p95 computed",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Token counts (in/out/retry) logged per call; cost per 1,000 computed",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Compare measured cost with the Day 2 arithmetic estimate",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-04/week-13/01-prompt-model-comparison.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "p50/p95 latency recorded for the winning configuration",
+        "Cost per 1,000 requests recorded from logged tokens (output + retries included)"
+      ],
+      "checkpoint": [
+        "Metric: task accuracy, valid-output rate, p50/p95 latency, cost per 1,000 (record actuals).",
+        "Checkpoint: what do you log for every call?"
+      ],
+      "prerequisites": [
+        "m4-w13-d3-lab-step3-json-schema-validator",
+        "m4-w13-d4-theory-1-4-context-cost"
+      ]
+    },
+    {
+      "id": "m4-w13-d4-core-cs-auth-review",
+      "week": 13,
+      "day": 4,
+      "order": 3,
+      "type": "core-cs",
+      "title": "Core CS: authentication/authorization review",
+      "details": "Authentication/authorization review for the endpoint: provider API keys live only in server environment variables, callers authenticate to your API (not to the provider), and per-caller rate/cost limits stop one client spending the budget.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Where each credential lives and who can see it",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Caller auth + per-caller cost/rate limit design note",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Auth review note saved: key placement, caller auth, cost limits"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    },
+    {
+      "id": "m4-w13-d4-dsa-last-stone-weight",
+      "week": 13,
+      "day": 4,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Last Stone Weight",
+      "details": "Solve 'Last Stone Weight' (Easy) in Python. Pattern: Tries & Heaps (max-heap). Invariant: A max-heap holds the stones; the invariant is that the two heaviest (roots) are smashed first and any remainder reinserted, with at most one stone left at the end. Complexity target: O(n log n) time, O(n) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Last Stone Weight",
+          "url": "https://leetcode.com/problems/last-stone-weight/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Last Stone Weight solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (A max-heap holds the stones; the invariant is that the two heaviest (roots) are smashed first and any remainder reinserted, with at most one stone left at the end.) and complexity target (O(n log n) time, O(n) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m4-w13-d4-ielts-writing-t2",
+      "week": 13,
+      "day": 4,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Writing T2: advantages and disadvantages",
+      "details": "Complete the timed IELTS Writing T2 task 'advantages and disadvantages' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (40 min): advantages and disadvantages",
+          "plannedMinutes": 40
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Band descriptors (IELTS.org)",
+          "url": "https://ielts.org/cdn/Guides/ielts-writing-band-descriptors.pdf",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T2 task completed: advantages and disadvantages",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m4-w13-d5-lab-step5-failure-taxonomy-writeup",
+      "week": 13,
+      "day": 5,
+      "order": 1,
+      "type": "lab",
+      "title": "Lab step 5: Log and classify every failure; lab write-up",
+      "details": "Log and classify every failure from steps 2-4 into a short taxonomy (invalid JSON, unsupported claim, injection-shaped output, overflow, latency spike, other) with counts. Write the one-page lab write-up and run the fresh-clone/repro check (keys via environment variables only).",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Failure taxonomy with counts from all logged runs",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "One-page write-up: question/setup; baseline vs changed; one failure and fix; what at 10x",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Fresh-clone/repro check: notebook re-runs from a clean checkout",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-04/week-13/01-prompt-model-comparison.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Artifact saved: Small model-comparison and prompt-evaluation notebook",
+        "Baseline and changed metric recorded; every failure classified in the taxonomy",
+        "One failure explained in the write-up; fresh-clone/repro check passes"
+      ],
+      "checkpoint": [
+        "Metric: task accuracy, valid-output rate, p50/p95 latency and cost per 1,000 requests (record actuals).",
+        "Failure modes: prompt injection from text treated as instructions, unvalidated JSON, context overflow, provider-side model change - which did you hit?"
+      ],
+      "prerequisites": [
+        "m4-w13-d4-lab-step4-latency-cost"
+      ]
+    },
+    {
+      "id": "m4-w13-d5-software-endpoint-smoke-test",
+      "week": 13,
+      "day": 5,
+      "order": 2,
+      "type": "software",
+      "title": "Software: endpoint smoke test (fixed task + invalid input)",
+      "details": "End-to-end smoke test of the Day 1 contract + Day 3 error handling: one fixed eval task through endpoint -> pinned model -> validator returns validated output with token/latency metadata; one forced-invalid input returns the structured error. Log prompt/model versions with the result.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Fixed-task generation through the endpoint with metadata",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Forced-invalid input returns the structured error",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Fixed task returns validated output + metadata end to end",
+        "Invalid path returns the structured contract error"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m4-w13-d3-software-endpoint-errors",
+        "m4-w13-d5-lab-step5-failure-taxonomy-writeup"
+      ]
+    },
+    {
+      "id": "m4-w13-d5-core-cs-latency-budgets",
+      "week": 13,
+      "day": 5,
+      "order": 3,
+      "type": "core-cs",
+      "title": "Core CS: latency budgets (applied)",
+      "details": "Latency budgets applied: turn lab step 4 p50/p95 into an endpoint budget (p95 target, timeout, retry budget) and state what happens when the budget is blown - degrade to fallback, not hang.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "p50/p95 from lab step 4 read as a budget",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Timeout + retry budget written into the endpoint contract",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Latency budget (p95 target, timeout, retry cap) recorded in the contract note"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m4-w13-d4-lab-step4-latency-cost"
+      ]
+    },
+    {
+      "id": "m4-w13-d5-dsa-k-closest-points-to-origin",
+      "week": 13,
+      "day": 5,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: K Closest Points to Origin",
+      "details": "Solve 'K Closest Points to Origin' (Medium) in Python. Pattern: Tries & Heaps (bounded heap). Invariant: A size-k max-heap keyed by squared distance holds the k closest seen so far; its root is the farthest of the current k and is evicted by any nearer point. Complexity target: O(n log k) time, O(k) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - K Closest Points to Origin",
+          "url": "https://leetcode.com/problems/k-closest-points-to-origin/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "K Closest Points to Origin solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (A size-k max-heap keyed by squared distance holds the k closest seen so far; its root is the farthest of the current k and is evicted by any nearer point.) and complexity target (O(n log k) time, O(k) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m4-w13-d5-ielts-speaking",
+      "week": 13,
+      "day": 5,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Speaking: Part 2 activity",
+      "details": "Complete the timed IELTS Speaking task 'Part 2 activity' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (12 min): Part 2 activity",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Self-score recording against fluency/coherence, lexical resource, grammatical range/accuracy, pronunciation; include a 2-minute long turn; fix one repeated error",
+          "plannedMinutes": 33
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Speaking mock (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/speaking",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed speaking recorded: Part 2 activity",
+        "Recording self-scored against the four criteria; one repeated error identified for fixing"
+      ],
+      "checkpoint": [
+        "Record a 2-minute long turn and name one repeated error to fix next session."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m4-w13-d6-review-dsa-resolve",
+      "week": 13,
+      "day": 6,
+      "order": 1,
+      "type": "review",
+      "title": "Review: DSA re-solve and error log",
+      "details": "Re-solve from memory, timed and explained aloud, one earlier problem: Validate Binary Tree (BST) (two weeks earlier) (origin: Week 11 Day 5).. Then complete the weekly error log tagged by pattern, and fill the DSA log row (hardest problem, failure mode, re-solve).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Re-solve earlier problem from memory, timed, explaining aloud",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "20-minute error log tagged by pattern (not by problem); fill DSA log row",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Earlier problem re-solved from memory within the block",
+        "Error log entries tagged by pattern; DSA log row for this week completed"
+      ],
+      "checkpoint": [
+        "Name the pattern and invariant of the re-solved problem and the failure mode logged."
+      ],
+      "prerequisites": [
+        "m4-w13-d5-lab-step5-failure-taxonomy-writeup"
+      ]
+    },
+    {
+      "id": "m4-w13-d6-review-writing-speaking",
+      "week": 13,
+      "day": 6,
+      "order": 2,
+      "type": "review",
+      "title": "Review: writing rewrite and speaking fix",
+      "details": "Rewrite one paragraph of this week's Writing Task 2 from feedback/checklist errors, listen back to this week's speaking recording, fix one repeated error, and update the weekly 1-9 band sheet for all skills attempted this week.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Rewrite one Task 2 paragraph (or one Task 1 paragraph if Task 2 feedback is unavailable)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Listen to speaking recording; drill the one repeated error",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Update weekly band sheet and note the one fix per skill",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "One paragraph rewritten",
+        "One speaking error drilled; band sheet updated"
+      ],
+      "checkpoint": [
+        "What is the single fix you will carry into next week's writing and speaking?"
+      ],
+      "prerequisites": [
+        "m4-w13-d5-lab-step5-failure-taxonomy-writeup"
+      ]
+    },
+    {
+      "id": "m4-w13-d6-review-mock-checkpoint",
+      "week": 13,
+      "day": 6,
+      "order": 3,
+      "type": "review",
+      "title": "Review: checkpoint questions and interview-focus rehearsal",
+      "details": "Answer this week's checkpoint questions aloud without notes, then rehearse a 90-second outline for each interview-focus item (per the week page: three items in full, the other two are stretch - rehearse all five at outline level; say one aloud in full) (rehearse the full set at outline level; say one aloud in full).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Answer this week's checkpoint questions aloud",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "90-second outline rehearsal: Explain how to select a model for a task",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Compare prompting versus fine-tuning",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Debug invalid structured output",
+          "plannedMinutes": 3
+        },
+        {
+          "title": "90-second outline rehearsal: Measure cost and p95 latency",
+          "plannedMinutes": 3
+        },
+        {
+          "title": "90-second outline rehearsal: Design an LLM endpoint with validation",
+          "plannedMinutes": 4
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "All checkpoint questions answered in your own words",
+        "A 90-second outline written for every interview-focus item this week"
+      ],
+      "checkpoint": [
+        "How do you choose between two models for your task?",
+        "Why validate JSON even with structured output?",
+        "What do you log for every call?"
+      ],
+      "prerequisites": [
+        "m4-w13-d5-lab-step5-failure-taxonomy-writeup"
+      ]
+    },
+    {
+      "id": "m4-w13-d7-rest",
+      "week": 13,
+      "day": 7,
+      "order": 1,
+      "type": "rest",
+      "title": "Rest day",
+      "details": "No study planned. Rest is the task; do not make up missed hours here.",
+      "plannedMinutes": 0,
+      "subSteps": [
+        {
+          "title": "Rest - no study planned",
+          "plannedMinutes": 0
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Rest day taken with no planned study tasks"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    }
+  ]
+}

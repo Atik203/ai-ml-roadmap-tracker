@@ -34,6 +34,10 @@ const WEEK_SHORT_LABELS: Record<number, string> = {
   10: "Attention",
   11: "Transformer blocks",
   12: "Small GPT & decoding",
+  13: "LLM foundations",
+  14: "Embeddings & retrieval",
+  15: "RAG quality",
+  16: "RAG eval & applications",
 };
 
 function Logo() {
