@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Archivo, Fraunces } from "next/font/google";
 import "./globals.css";
 import { DesktopSidebar, MobileHeader } from "@/components/Sidebar";
-import { getMonth1Weeks } from "@/lib/content";
+import { MONTH_NAMES, getAvailableWeeks } from "@/lib/content";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -23,22 +23,35 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const weeks = getMonth1Weeks().map((w) => ({
-    week: w.week,
-    theme: w.theme,
-    taskIds: w.tasks.map((t) => t.id),
-  }));
+  const allWeeks = getAvailableWeeks();
+  const groups = [...new Set(allWeeks.map((w) => w.month))]
+    .sort((a, b) => a - b)
+    .map((month) => ({
+      month,
+      label: MONTH_NAMES[month] ?? `Month ${month}`,
+      weeks: allWeeks
+        .filter((w) => w.month === month)
+        .map((w) => ({
+          week: w.week,
+          theme: w.theme,
+          taskIds: w.tasks.map((t) => t.id),
+        })),
+    }));
+  const availableMonths = new Set(groups.map((g) => g.month));
+  const futureMonths = [1, 2, 3, 4, 5, 6, 7, 8]
+    .filter((m) => !availableMonths.has(m))
+    .map((m) => ({ month: m, label: MONTH_NAMES[m] ?? `Month ${m}` }));
 
   return (
     <html lang="en" className={`${archivo.variable} ${fraunces.variable}`}>
       <body className="font-sans text-neutral-900 antialiased">
         <div className="flex min-h-screen">
-          <DesktopSidebar weeks={weeks} />
+          <DesktopSidebar groups={groups} futureMonths={futureMonths} />
           <div className="min-w-0 flex-1">
-            <MobileHeader weeks={weeks} />
+            <MobileHeader groups={groups} futureMonths={futureMonths} />
             {children}
-            <footer className="mx-auto w-full max-w-6xl px-4 pb-10 text-xs text-neutral-400 sm:px-6 lg:px-8">
-              AI/ML Roadmap Tracker · Month 1 pilot · Months 2–8 deepened month by month ·
+            <footer className="mx-auto w-full max-w-6xl px-4 pb-10 text-xs text-neutral-500 sm:px-6 lg:px-8">
+              AI/ML Roadmap Tracker · {groups.length} month{groups.length === 1 ? "" : "s"} live ·
               progress syncs to Supabase after GitHub login.
             </footer>
           </div>

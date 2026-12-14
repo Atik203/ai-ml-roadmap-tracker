@@ -1,0 +1,1328 @@
+{
+  "week": 7,
+  "month": 2,
+  "theme": "Training discipline and CNNs",
+  "goal": "Read learning curves, choose regularization, and use a CNN or a pretrained backbone without leaking data - a model that fits the training set is not a model that generalises. Mental model: fix capacity, then data, then regularization; do not tune the test set.",
+  "weekBudgetMinutes": {
+    "read": 150,
+    "lab": 300,
+    "dsa": 225,
+    "ielts": 210,
+    "software": 90,
+    "core": 90,
+    "review": 120,
+    "buffer": 135,
+    "theoryMathPlanned": 120,
+    "plannedTaskTotal": 1275
+  },
+  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135. Planned tasks match lab/DSA/software/core/review exactly; reading tasks sum to 105 (PDF reading rows: Geron Ch 12 75 + PyTorch Transfer learning 30), 45 min under the 150 line - absorbed as flex/buffer, not tasked; IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Buffer is not a task; unfilled focus-block time is flex/buffer. Planned total therefore approximates the 22h week including buffer. Day 1 AI/ML sub-block is 175 min (+25 over the 150 sub-block); the Day 1 block total is 295 min, at or under the 300-min ceiling.",
+  "keyModel": "Generalization gap = train loss - validation loss. Fix capacity, then data, then regularization; do not tune the test set.",
+  "workedExample": "Input 32x32, kernel 3, padding 1, stride 2 gives (32 - 3 + 2)/2 + 1 = 16, so the output is 16x16. A 3x3 conv from 3 to 64 channels has 1,792 parameters.",
+  "checkpointQuestions": [
+    "Read a train/val curve and name the failure.",
+    "Why does BatchNorm behave differently in train and eval?",
+    "When should you freeze a pretrained backbone?"
+  ],
+  "labSetup": "CIFAR-10 or a small custom image set; 70/15/15; seed 42; one GPU if available; fixed augmentation policy.",
+  "labBaseline": "Three-layer CNN or logistic regression on pixels.",
+  "labMetric": "Validation accuracy, macro-F1 and the train-validation gap.",
+  "labFailure": "Overfitting (including overfitting by epoch 5); underfitting; an eval-mode bug in BatchNorm or dropout; normalization fitted before the split; BatchNorm running statistics left in training mode; a learning rate that diverges.",
+  "productionNote": "Record augmentation, normalization and eval mode in the config; they change results more than the optimizer.",
+  "interviewFocus": [
+    {
+      "label": "Explain",
+      "text": "BatchNorm and its train/eval difference",
+      "taskIds": [
+        "m2-w7-d2-theory-1-4-normalization",
+        "m2-w7-d2-lab-step2-sgd-vs-adam",
+        "m2-w7-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Compare",
+      "text": "dropout versus weight decay",
+      "taskIds": [
+        "m2-w7-d3-theory-1-3-regularization",
+        "m2-w7-d3-lab-step3-regularizers",
+        "m2-w7-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Debug",
+      "text": "a model that overfits by epoch 5",
+      "taskIds": [
+        "m2-w7-d1-lab-step1-cnn-curves",
+        "m2-w7-d5-lab-step5-diagnosis-writeup",
+        "m2-w7-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Measure",
+      "text": "the generalization gap",
+      "taskIds": [
+        "m2-w7-d2-math-conv-gap",
+        "m2-w7-d1-lab-step1-cnn-curves",
+        "m2-w7-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Design",
+      "text": "a CNN or transfer-learning experiment",
+      "taskIds": [
+        "m2-w7-d1-lab-step1-cnn-curves",
+        "m2-w7-d4-lab-step4-transfer-finetune",
+        "m2-w7-d6-review-mock-checkpoint"
+      ]
+    }
+  ],
+  "artifact": "Experiment comparing at least two training configurations.",
+  "minimumViableWeek": "If the week collapses: keep the lab, one DSA pattern, one speaking recording and the artifact. Drop the extra reading, not sleep.",
+  "assumptions": [
+    "Reading shortfall (flagged): PDF reading rows sum to 105 min (Geron Ch 12: 75 + PyTorch Transfer learning: 30) against the 150-min read line; the 45-min gap is flex/buffer, not tasked.",
+    "Pattern mismatch (flagged): Reverse Linked List is grouped under Week 7 'Binary Search' in the PDF practice sheet (p. 19), but its standard solution is iterative pointer reversal (O(n)/O(1)), not binary search. It is placed Day 5 in PDF order with the mismatch stated in its details/checkpoint, following the Month 1 Best-Time precedent.",
+    "Day 1 AI/ML sub-block overrun (flagged): Geron 75 + theory 1.1/1.2 40 + lab 1 60 = 175 (+25 over the 150 sub-block); day total 295 min stays under the 300-min ceiling. Theory is scheduled by lab dependency (1.4 Normalization Day 2 before 1.3 Regularization Day 3 and 1.5 CNNs/transfer Day 4); all five items covered. The baseline disjunction (three-layer CNN or logistic-on-pixels) is resolved and recorded at lab step 1.",
+    "All book page fields null pending TODO_VERIFY_FROM_BOOK_TOC - no pages invented. No nield/beck optional refs this week: no theory/software task maps defensibly onto their assigned sections, so bookRefs are null rather than decorative."
+  ],
+  "tasks": [
+    {
+      "id": "m2-w7-d1-read-geron-ch12",
+      "week": 7,
+      "day": 1,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: Geron Ch 12 - Deep Computer Vision Using Convolutional Neural Networks",
+      "details": "Read Geron chapter 12 on deep computer vision with CNNs, then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it. Note the convolution/pooling shapes and the pretrained-model sections lab steps 1 and 4 use.",
+      "plannedMinutes": 75,
+      "subSteps": [
+        {
+          "title": "Read chapter 12",
+          "plannedMinutes": 65
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "geron",
+        "chapter": 12,
+        "sectionLabel": "Deep Computer Vision Using Convolutional Neural Networks",
+        "pagePrinted": "pp. 417–482",
+        "pagePdf": "pp. 447–512",
+        "note": "Verified vs purchased copy (First edition of the PyTorch edition (Oct 2025; copyright 2026)); printed = PDF − 30"
+      },
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "local-book",
+          "label": "Geron Ch 12 - Deep Computer Vision Using Convolutional Neural Networks (O'Reilly)",
+          "url": "https://www.oreilly.com/library/view/hands-on-machine-learning/9798341607972",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Chapter 12 read; purpose note written"
+      ],
+      "checkpoint": [
+        "Which chapter section governs freezing a pretrained backbone, and when does lab step 4 unfreeze it?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w7-d1-theory-1-1-learning-rate",
+      "week": 7,
+      "day": 1,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1-1: Learning rate",
+      "details": "Too high diverges, too low plateaus. Warmup then cosine decay is a strong default; the best rate is found by a sweep, not by habit. Key model: generalization gap = train loss - validation loss; fix capacity, then data, then regularization; do not tune the test set.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can read a diverging vs plateauing curve and name the learning-rate cause; can state the sweep-first rule"
+      ],
+      "checkpoint": [
+        "Checkpoint link: read a train/val curve and name the failure (lab step 1)."
+      ],
+      "prerequisites": [
+        "m2-w7-d1-read-geron-ch12"
+      ]
+    },
+    {
+      "id": "m2-w7-d1-theory-1-2-batch-size",
+      "week": 7,
+      "day": 1,
+      "order": 3,
+      "type": "theory",
+      "title": "Theory 1-2: Batch size",
+      "details": "Larger batches reduce gradient noise and increase memory. Scale the learning rate when you change batch size, then re-check.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can predict noise/memory effects of doubling batch size and the matching LR rescale"
+      ],
+      "checkpoint": [
+        "Checkpoint link: what breaks if batch size doubles but the learning rate does not scale?"
+      ],
+      "prerequisites": [
+        "m2-w7-d1-theory-1-1-learning-rate"
+      ]
+    },
+    {
+      "id": "m2-w7-d1-lab-step1-cnn-curves",
+      "week": 7,
+      "day": 1,
+      "order": 4,
+      "type": "lab",
+      "title": "Lab step 1: Train a small CNN; plot train versus validation loss every epoch",
+      "details": "Train a small CNN and plot train versus validation loss every epoch. Setup: CIFAR-10 or a small custom image set; 70/15/15; seed 42; one GPU if available; fixed augmentation policy recorded in the config. Record the baseline choice (three-layer CNN or logistic regression on pixels - the week baseline) before training.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Baseline: three-layer CNN or logistic-on-pixels, recorded first",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Train small CNN; plot train/val loss every epoch",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Read the curves aloud: name overfit/underfit/data problem",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-02/week-07/03-cnn-transfer.ipynb",
+      "resources": [
+        {
+          "kind": "dataset",
+          "label": "CIFAR-10 or small custom image set (70/15/15, seed 42)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Small CNN trained; train/val loss plotted every epoch",
+        "Baseline (three-layer CNN or logistic on pixels) recorded on the same split"
+      ],
+      "checkpoint": [
+        "Baseline (week): three-layer CNN or logistic regression on pixels.",
+        "Checkpoint: read a train/val curve and name the failure."
+      ],
+      "prerequisites": [
+        "m2-w7-d1-read-geron-ch12",
+        "m2-w7-d1-theory-1-1-learning-rate",
+        "m2-w7-d1-theory-1-2-batch-size"
+      ]
+    },
+    {
+      "id": "m2-w7-d1-software-authn-authz",
+      "week": 7,
+      "day": 1,
+      "order": 5,
+      "type": "software",
+      "title": "Software: authentication versus authorization",
+      "details": "Distinguish authentication (who are you?) from authorization (what may you do?) and locate both checks in one existing codebase/code path.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Authentication versus authorization with one example each",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Locate both checks in existing code",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Authn/authz distinction written with the boundary located in existing code"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w7-d1-dsa-find-minimum-in-rotated-sorted-array",
+      "week": 7,
+      "day": 1,
+      "order": 6,
+      "type": "dsa",
+      "title": "DSA: Find Minimum in Rotated Sorted Array",
+      "details": "Solve 'Find Minimum in Rotated Sorted Array' (Medium) in Python. Pattern: Binary Search. Invariant: Binary search on a rotated sorted array: the minimum lies past any descent (compare mid with the right end). Complexity target: O(log n) time, O(1) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Find Minimum in Rotated Sorted Array",
+          "url": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Find Minimum in Rotated Sorted Array solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Binary search on a rotated sorted array: the minimum lies past any descent (compare mid with the right end)) and complexity target (O(log n) time, O(1) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w7-d1-ielts-writing-t1",
+      "week": 7,
+      "day": 1,
+      "order": 7,
+      "type": "ielts",
+      "title": "IELTS Writing T1: mixed charts",
+      "details": "Complete the timed IELTS Writing T1 task 'mixed charts' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): mixed charts",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Official samples with band scores (IELTS.org)",
+          "url": "https://ielts.org/cdn/computer-delivered-sample-tests-academic-writing/ielts-academic-writing-example-responses-to-parts-1-and-2-with-band-scores-and-examiner-comments.pdf",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T1 task completed: mixed charts",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w7-d2-read-pytorch-transfer",
+      "week": 7,
+      "day": 2,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: PyTorch docs Tutorial - Transfer learning for computer vision",
+      "details": "Read the PyTorch transfer-learning tutorial (fine-tuning the ConvNet versus ConvNet as fixed feature extractor), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Read the transfer learning tutorial",
+          "plannedMinutes": 24
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 6
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "docs",
+          "label": "PyTorch docs - Transfer Learning for Computer Vision Tutorial",
+          "url": "https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Transfer learning tutorial read; purpose note written"
+      ],
+      "checkpoint": [
+        "When should you freeze a pretrained backbone? (preview for theory 1.5 / lab step 4)"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w7-d2-theory-1-4-normalization",
+      "week": 7,
+      "day": 2,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1-4: Normalization",
+      "details": "BatchNorm uses batch statistics in training and running statistics in eval. LayerNorm normalizes per token and suits sequences. Normalization fitted before the split and BatchNorm left in training mode are named failure modes.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can state BatchNorm train/eval statistics and choose BatchNorm vs LayerNorm for images vs sequences"
+      ],
+      "checkpoint": [
+        "Checkpoint: why does BatchNorm behave differently in train and eval?"
+      ],
+      "prerequisites": [
+        "m2-w7-d1-theory-1-2-batch-size"
+      ]
+    },
+    {
+      "id": "m2-w7-d2-math-conv-gap",
+      "week": 7,
+      "day": 2,
+      "order": 3,
+      "type": "math",
+      "title": "Math: convolution output shape, parameter count and generalization gap",
+      "details": "Worked practice: input 32x32, kernel 3, padding 1, stride 2 gives (32 - 3 + 2)/2 + 1 = 16, so the output is 16x16. A 3x3 conv from 3 to 64 channels has 1,792 parameters. Compute train/val gaps from lab step 1 losses: gap = train loss - validation loss per epoch.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Conv output shape: 32x32 -> 16x16 (stride 2)",
+          "plannedMinutes": 7
+        },
+        {
+          "title": "Parameter count: 3x3 conv 3->64 channels = 1,792",
+          "plannedMinutes": 7
+        },
+        {
+          "title": "Generalization gap per epoch from lab step 1 curves",
+          "plannedMinutes": 6
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Output-shape, parameter-count and gap calculations recorded"
+      ],
+      "checkpoint": [
+        "Checkpoint link: measure the generalization gap from your lab step 1 curves."
+      ],
+      "prerequisites": [
+        "m2-w7-d1-theory-1-1-learning-rate"
+      ]
+    },
+    {
+      "id": "m2-w7-d2-lab-step2-sgd-vs-adam",
+      "week": 7,
+      "day": 2,
+      "order": 4,
+      "type": "lab",
+      "title": "Lab step 2: Compare SGD with momentum against Adam at matched epochs",
+      "details": "Compare SGD with momentum against Adam at matched epochs (same data order/seed, LR from theory 1.1 sweep logic, batch-size/LR pairing from theory 1.2). BatchNorm/dropout must be in the same mode during evaluation (theory 1.4).",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "SGD with momentum at matched epochs",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Adam at matched epochs",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Compare val accuracy/curves; record eval-mode settings",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-02/week-07/03-cnn-transfer.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "SGD-momentum and Adam compared at matched epochs on the same split",
+        "Eval-mode (BatchNorm/dropout) settings recorded"
+      ],
+      "checkpoint": [
+        "Failure to avoid: BatchNorm running statistics left in training mode during evaluation.",
+        "Metric (preview): validation accuracy, macro-F1, train-validation gap at lab step 5."
+      ],
+      "prerequisites": [
+        "m2-w7-d1-lab-step1-cnn-curves",
+        "m2-w7-d2-theory-1-4-normalization"
+      ]
+    },
+    {
+      "id": "m2-w7-d2-core-cs-os-scheduling",
+      "week": 7,
+      "day": 2,
+      "order": 5,
+      "type": "core-cs",
+      "title": "Core CS: OS scheduling",
+      "details": "OS scheduling concepts: processes/threads competing for CPU, preemptive scheduling, and why training and DataLoader workers contend (link to the loader bottleneck).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Scheduling: preemption, fairness and throughput",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Apply to training + loader worker contention",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain why loader workers and training compete under one scheduler"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w7-d2-dsa-search-in-rotated-sorted-array",
+      "week": 7,
+      "day": 2,
+      "order": 6,
+      "type": "dsa",
+      "title": "DSA: Search in Rotated Sorted Array",
+      "details": "Solve 'Search in Rotated Sorted Array' (Medium) in Python. Pattern: Binary Search. Invariant: Binary search on a rotated sorted array: one half is always sorted; test membership there, else go the other way. Complexity target: O(log n) time, O(1) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Search in Rotated Sorted Array",
+          "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Search in Rotated Sorted Array solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Binary search on a rotated sorted array: one half is always sorted; test membership there, else go the other way) and complexity target (O(log n) time, O(1) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w7-d2-ielts-listening",
+      "week": 7,
+      "day": 2,
+      "order": 7,
+      "type": "ielts",
+      "title": "IELTS Listening: S1 table",
+      "details": "Complete the timed IELTS Listening task 'S1 table' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (30 min): S1 table",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Review answers; log error types; note band estimate",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Four-skill mocks (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed listening completed: S1 table",
+        "Errors logged by type; band estimate recorded"
+      ],
+      "checkpoint": [
+        "Which error types (spelling, missed instruction, distractor) caused lost marks?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w7-d3-theory-1-3-regularization",
+      "week": 7,
+      "day": 3,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1-3: Regularization",
+      "details": "Weight decay, dropout, early stopping and augmentation trade training fit for validation fit. Add one at a time and measure. Key model: generalization gap = train loss - validation loss; fix capacity, then data, then regularization; do not tune the test set.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can order capacity/data/regularization fixes from a gap reading and add one regularizer at a time"
+      ],
+      "checkpoint": [
+        "Checkpoint link: read a train/val curve and name the failure (before lab step 3)."
+      ],
+      "prerequisites": [
+        "m2-w7-d2-theory-1-4-normalization"
+      ]
+    },
+    {
+      "id": "m2-w7-d3-lab-step3-regularizers",
+      "week": 7,
+      "day": 3,
+      "order": 2,
+      "type": "lab",
+      "title": "Lab step 3: Add augmentation, dropout and weight decay one at a time",
+      "details": "Add augmentation, dropout and weight decay one at a time (fixed augmentation policy in the config; normalization fitted after the split only). Measure validation accuracy after each single change - the changed-variable runs of the run table.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Augmentation only: measure val accuracy/gap change",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Dropout only: measure val accuracy/gap change",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Weight decay only: measure val accuracy/gap change",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-02/week-07/03-cnn-transfer.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Augmentation, dropout and weight decay each added singly and measured",
+        "Config records augmentation/normalization/eval mode per run"
+      ],
+      "checkpoint": [
+        "Failure to avoid: normalization fitted before the split.",
+        "Checkpoint: which single regularizer moved validation most, and by how much?"
+      ],
+      "prerequisites": [
+        "m2-w7-d2-lab-step2-sgd-vs-adam",
+        "m2-w7-d3-theory-1-3-regularization"
+      ]
+    },
+    {
+      "id": "m2-w7-d3-software-secure-sessions",
+      "week": 7,
+      "day": 3,
+      "order": 3,
+      "type": "software",
+      "title": "Software: secure session handling",
+      "details": "Secure session handling: session identifiers, expiry/rotation, cookie flags (HttpOnly/Secure/SameSite conceptually), and server-side invalidation on logout.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Session lifecycle: issue, expiry, rotation, invalidation",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Cookie/transport protections mapped to one example",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Session lifecycle written with protections named"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m2-w7-d1-software-authn-authz"
+      ]
+    },
+    {
+      "id": "m2-w7-d3-dsa-time-based-key-value-store",
+      "week": 7,
+      "day": 3,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Time Based Key-Value Store",
+      "details": "Solve 'Time Based Key-Value Store' (Medium) in Python. Pattern: Binary Search. Invariant: Per-key timestamp-sorted lists; binary search for the latest timestamp <= query time. Complexity target: O(log n) time per get, O(n) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Time Based Key-Value Store",
+          "url": "https://leetcode.com/problems/time-based-key-value-store/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Time Based Key-Value Store solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Per-key timestamp-sorted lists; binary search for the latest timestamp <= query time) and complexity target (O(log n) time per get, O(n) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w7-d3-ielts-reading",
+      "week": 7,
+      "day": 3,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Reading: P1 headings",
+      "details": "Complete the timed IELTS Reading task 'P1 headings' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): P1 headings",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Review answers; log question types and vocabulary gaps; note band estimate",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Reading practice (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/reading",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed reading completed: P1 headings",
+        "Question-type errors logged; band estimate recorded"
+      ],
+      "checkpoint": [
+        "Which question types took longest, and were they attempted in timed order?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w7-d4-theory-1-5-cnn-transfer-theory",
+      "week": 7,
+      "day": 4,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1-5: CNNs and transfer",
+      "details": "Convolution shares weights across space; pooling trades resolution for invariance. Freezing a backbone is regularisation; unfreezing is capacity.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can decide freeze vs unfreeze for a stated dataset size and justify it as regularisation vs capacity"
+      ],
+      "checkpoint": [
+        "Checkpoint: when should you freeze a pretrained backbone?"
+      ],
+      "prerequisites": [
+        "m2-w7-d3-theory-1-3-regularization"
+      ]
+    },
+    {
+      "id": "m2-w7-d4-lab-step4-transfer-finetune",
+      "week": 7,
+      "day": 4,
+      "order": 2,
+      "type": "lab",
+      "title": "Lab step 4: Fine-tune a small pretrained model - backbone frozen, then unfrozen",
+      "details": "Fine-tune a small pretrained model with the backbone frozen, then unfrozen (same split/eval settings). Compare against the lab step 1 baseline and the lab step 3 regularized runs; never tune on test.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Frozen-backbone fine-tune run",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Unfrozen fine-tune run",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Compare frozen vs unfrozen vs baseline on validation",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-02/week-07/03-cnn-transfer.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Frozen and unfrozen transfer runs trained and compared on validation",
+        "No test-set tuning (selection split stated)"
+      ],
+      "checkpoint": [
+        "Failure: eval-mode bug in BatchNorm or dropout during transfer evaluation.",
+        "Checkpoint: freeze (regularisation) versus unfreeze (capacity) - which won here, and why?"
+      ],
+      "prerequisites": [
+        "m2-w7-d3-lab-step3-regularizers",
+        "m2-w7-d4-theory-1-5-cnn-transfer-theory"
+      ]
+    },
+    {
+      "id": "m2-w7-d4-core-cs-virtual-memory",
+      "week": 7,
+      "day": 4,
+      "order": 3,
+      "type": "core-cs",
+      "title": "Core CS: virtual memory",
+      "details": "Virtual memory concepts: address translation, paging, working set, and what happens when the working set exceeds RAM (thrashing) during data loading/training.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Translation, paging and the working set",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Thrashing applied to training/data-loading memory pressure",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain paging/working-set pressure for a training process"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m2-w7-d2-core-cs-os-scheduling"
+      ]
+    },
+    {
+      "id": "m2-w7-d4-dsa-median-of-two-sorted-arrays",
+      "week": 7,
+      "day": 4,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Median of Two Sorted Arrays",
+      "details": "Solve 'Median of Two Sorted Arrays' (Hard) in Python. Pattern: Binary Search. Invariant: Binary-search partition of the smaller array so every left element <= every right element. Complexity target: O(log min(m, n)) time, O(1) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Median of Two Sorted Arrays",
+          "url": "https://leetcode.com/problems/median-of-two-sorted-arrays/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Median of Two Sorted Arrays solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Binary-search partition of the smaller array so every left element <= every right element) and complexity target (O(log min(m, n)) time, O(1) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w7-d4-ielts-writing-t2",
+      "week": 7,
+      "day": 4,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Writing T2: discussion essay",
+      "details": "Complete the timed IELTS Writing T2 task 'discussion essay' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (40 min): discussion essay",
+          "plannedMinutes": 40
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Band descriptors (IELTS.org)",
+          "url": "https://ielts.org/cdn/Guides/ielts-writing-band-descriptors.pdf",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T2 task completed: discussion essay",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w7-d5-lab-step5-diagnosis-writeup",
+      "week": 7,
+      "day": 5,
+      "order": 1,
+      "type": "lab",
+      "title": "Lab step 5: Diagnosis - overfit, underfit, or data problem; lab write-up",
+      "details": "Write the diagnosis from all curves/runs: overfit, underfit, or data problem (evidence: train/val curves, generalization gap, per-step regularizer effects). Complete the one-page write-up (question/setup; baseline versus changed metric; one failure and fix; what at 10x), repeat the chosen configuration with a fixed seed, and run the fresh-clone/repro check.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Diagnosis from curves and gap (overfit/underfit/data)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "One-page write-up with baseline vs changed metrics",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Fixed-seed repeat of chosen configuration",
+          "plannedMinutes": 10
+        },
+        {
+          "title": "Fresh-clone/repro check for the notebook",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-02/week-07/03-cnn-transfer.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Artifact saved: experiment comparing at least two training configurations",
+        "Baseline and changed metric recorded; diagnosis written (overfit/underfit/data)",
+        "One failure explained in the write-up; fixed-seed repeat passes; fresh-clone/repro check passes"
+      ],
+      "checkpoint": [
+        "Metric: validation accuracy, macro-F1 and the train-validation gap (record per configuration).",
+        "Failure: overfitting, underfitting, or an eval-mode bug in BatchNorm/dropout - state yours."
+      ],
+      "prerequisites": [
+        "m2-w7-d4-lab-step4-transfer-finetune"
+      ]
+    },
+    {
+      "id": "m2-w7-d5-software-input-validation",
+      "week": 7,
+      "day": 5,
+      "order": 2,
+      "type": "software",
+      "title": "Software: input validation at the API boundary",
+      "details": "Input validation at the API boundary: schema-check request bodies (types, ranges, required fields) and reject invalid input with a structured error before it reaches session/model code.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Validation rules for one request type",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Invalid-input rejection test",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Invalid input rejected with structured error at the boundary"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m2-w7-d3-software-secure-sessions",
+        "m2-w7-d5-lab-step5-diagnosis-writeup"
+      ]
+    },
+    {
+      "id": "m2-w7-d5-core-cs-scheduling-vm-applied",
+      "week": 7,
+      "day": 5,
+      "order": 3,
+      "type": "core-cs",
+      "title": "Core CS: scheduling and virtual memory (applied)",
+      "details": "Applied consolidation: scheduling plus virtual memory together - a training process with loader workers scheduled under memory pressure; name the symptom (latency spikes, thrashing) and the lever (working-set size, worker count).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Combined scheduling + paging pressure scenario",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Applied note: symptom and lever for the lab setup",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can predict the contention symptom for the lab setup and name one lever"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m2-w7-d2-core-cs-os-scheduling",
+        "m2-w7-d4-core-cs-virtual-memory"
+      ]
+    },
+    {
+      "id": "m2-w7-d5-dsa-reverse-linked-list",
+      "week": 7,
+      "day": 5,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Reverse Linked List",
+      "details": "Solve 'Reverse Linked List' (Easy) in Python. Pattern: Binary Search (source grouping; see assumptions). Invariant: Iterative pointer reversal: prev/current/next relink each node directly (source invariant does not apply - see assumptions). Complexity target: O(n) time, O(1) space. Before coding write the invariant, target complexity and two edge cases. Pattern flag: the PDF groups this under Week 7 'Binary Search', but the standard solution is linked-list pointer reversal, not binary search; placed Day 5 in PDF order with the mismatch stated rather than mislabelled.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Reverse Linked List",
+          "url": "https://leetcode.com/problems/reverse-linked-list/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Reverse Linked List solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Iterative pointer reversal: prev/current/next relink each node directly (source invariant does not apply - see assumptions)) and complexity target (O(n) time, O(1) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w7-d5-ielts-speaking",
+      "week": 7,
+      "day": 5,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Speaking: Part 1 hobbies",
+      "details": "Complete the timed IELTS Speaking task 'Part 1 hobbies' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (12 min): Part 1 hobbies",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Self-score recording against fluency/coherence, lexical resource, grammatical range/accuracy, pronunciation; include a 2-minute long turn; fix one repeated error",
+          "plannedMinutes": 33
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Speaking mock (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/speaking",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed speaking recorded: Part 1 hobbies",
+        "Recording self-scored against the four criteria; one repeated error identified for fixing"
+      ],
+      "checkpoint": [
+        "Record a 2-minute long turn and name one repeated error to fix next session."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w7-d6-review-dsa-resolve",
+      "week": 7,
+      "day": 6,
+      "order": 1,
+      "type": "review",
+      "title": "Review: DSA re-solve and error log",
+      "details": "Re-solve from memory, timed and explained aloud, one earlier problem: Car Fleet (two weeks earlier) (origin: Week 5 Day 5). Then complete the weekly error log tagged by pattern, and fill the DSA log row (hardest problem, failure mode, re-solve).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Re-solve earlier problem from memory, timed, explaining aloud",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "20-minute error log tagged by pattern (not by problem); fill DSA log row",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Earlier problem re-solved from memory within the block",
+        "Error log entries tagged by pattern; DSA log row for this week completed"
+      ],
+      "checkpoint": [
+        "Name the pattern and invariant of the re-solved problem and the failure mode logged."
+      ],
+      "prerequisites": [
+        "m2-w7-d5-lab-step5-diagnosis-writeup"
+      ]
+    },
+    {
+      "id": "m2-w7-d6-review-writing-speaking",
+      "week": 7,
+      "day": 6,
+      "order": 2,
+      "type": "review",
+      "title": "Review: writing rewrite and speaking fix",
+      "details": "Rewrite one paragraph of this week's Writing Task 2 from feedback/checklist errors, listen back to this week's speaking recording, fix one repeated error, and update the weekly 1-9 band sheet for all skills attempted this week.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Rewrite one Task 2 paragraph (or one Task 1 paragraph if Task 2 feedback is unavailable)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Listen to speaking recording; drill the one repeated error",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Update weekly band sheet and note the one fix per skill",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "One paragraph rewritten",
+        "One speaking error drilled; band sheet updated"
+      ],
+      "checkpoint": [
+        "What is the single fix you will carry into next week's writing and speaking?"
+      ],
+      "prerequisites": [
+        "m2-w7-d5-lab-step5-diagnosis-writeup"
+      ]
+    },
+    {
+      "id": "m2-w7-d6-review-mock-checkpoint",
+      "week": 7,
+      "day": 6,
+      "order": 3,
+      "type": "review",
+      "title": "Review: checkpoint questions and interview-focus rehearsal",
+      "details": "Answer this week's checkpoint questions aloud without notes, then rehearse a 90-second outline for each interview-focus item (per the week page: three items in full, the other two are stretch - rehearse all five at outline level; say one aloud in full).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Answer this week's checkpoint questions aloud",
+          "plannedMinutes": 10
+        },
+        {
+          "title": "90-second outline rehearsal: Explain BatchNorm and its train/eval difference",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Compare dropout versus weight decay",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Debug a model that overfits by epoch 5",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Measure the generalization gap",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Design a CNN or transfer-learning experiment",
+          "plannedMinutes": 4
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "All checkpoint questions answered in your own words",
+        "A 90-second outline written for every interview-focus item this week (three in full, two stretch outlines)"
+      ],
+      "checkpoint": [
+        "Read a train/val curve and name the failure.",
+        "Why does BatchNorm behave differently in train and eval?",
+        "When should you freeze a pretrained backbone?"
+      ],
+      "prerequisites": [
+        "m2-w7-d5-lab-step5-diagnosis-writeup"
+      ]
+    },
+    {
+      "id": "m2-w7-d7-rest",
+      "week": 7,
+      "day": 7,
+      "order": 1,
+      "type": "rest",
+      "title": "Rest day",
+      "details": "No study planned. Rest is the task; do not make up missed hours here.",
+      "plannedMinutes": 0,
+      "subSteps": [
+        {
+          "title": "Rest - no study planned",
+          "plannedMinutes": 0
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Rest day taken with no planned study tasks"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    }
+  ]
+}

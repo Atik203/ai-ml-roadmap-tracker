@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 export type SubStep = { title: string; plannedMinutes: number };
@@ -44,7 +44,7 @@ export type WeekFile = {
   labMetric?: string | null;
   labFailure?: string | null;
   productionNote?: string | null;
-  interviewFocus?: { label: string; text: string; taskIds?: string[] }[];
+  interviewFocus?: { label: string; text: string; taskIds?: string[] }[] | string[];
   artifact?: string | null;
   minimumViableWeek?: string | null;
   tasks: Task[];
@@ -58,15 +58,55 @@ export type Book = {
   buyMonth: number;
 };
 
+export const MONTH_NAMES: Record<number, string> = {
+  1: "Foundations",
+  2: "Deep Learning & PyTorch",
+  3: "NLP, Transformers & LLM Internals",
+  4: "LLM Application Engineering",
+  5: "Agentic AI Engineering",
+  6: "Evaluation, Statistics & Reliable ML",
+  7: "Production AI, MLOps & Reliability",
+  8: "Portfolio, Interviews & Consolidation",
+};
+
 const root = process.cwd();
 
+function weekFilePath(week: number): string | null {
+  const file = `week-${String(week).padStart(2, "0")}.json`;
+  for (let month = 1; month <= 8; month++) {
+    const path = join(root, "content", `month-${String(month).padStart(2, "0")}`, file);
+    if (existsSync(path)) return path;
+  }
+  return null;
+}
+
 export function getWeek(week: number): WeekFile {
-  const path = join(root, "content", "month-01", `week-${String(week).padStart(2, "0")}.json`);
+  const path = weekFilePath(week);
+  if (!path) throw new Error(`No content file for week ${week}`);
   return JSON.parse(readFileSync(path, "utf-8")) as WeekFile;
 }
 
+export function getAvailableWeeks(): WeekFile[] {
+  const weeks: WeekFile[] = [];
+  for (let month = 1; month <= 8; month++) {
+    const dir = join(root, "content", `month-${String(month).padStart(2, "0")}`);
+    if (!existsSync(dir)) continue;
+    const files = readdirSync(dir)
+      .filter((f) => /^week-\d+\.json$/.test(f))
+      .sort();
+    for (const file of files) {
+      weeks.push(JSON.parse(readFileSync(join(dir, file), "utf-8")) as WeekFile);
+    }
+  }
+  return weeks.sort((a, b) => a.week - b.week);
+}
+
+export function getAvailableMonths(): number[] {
+  return [...new Set(getAvailableWeeks().map((w) => w.month))].sort((a, b) => a - b);
+}
+
 export function getMonth1Weeks(): WeekFile[] {
-  return [1, 2, 3, 4].map(getWeek);
+  return getAvailableWeeks().filter((w) => w.month === 1);
 }
 
 export function getBooks(): Book[] {

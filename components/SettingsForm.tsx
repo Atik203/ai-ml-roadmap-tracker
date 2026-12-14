@@ -72,7 +72,7 @@ export default function SettingsForm() {
             <CheckCircle2 className="size-4" aria-hidden /> Saved
           </span>
         )}
-        <span className="text-xs text-neutral-400">Syncs to Supabase when logged in.</span>
+        <span className="text-xs text-neutral-500">Syncs to Supabase when logged in.</span>
       </div>
     </form>
   );

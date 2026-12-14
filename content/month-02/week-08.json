@@ -1,0 +1,1278 @@
+{
+  "week": 8,
+  "month": 2,
+  "theme": "Reproducible experiments and testing",
+  "goal": "Make runs, data and tests reproducible - a result you cannot reproduce is not a result. Mental model: reproducibility = code version + data version + config + seed + environment; any missing term makes the result anecdotal. DELOAD WEEK (see assumptions).",
+  "weekBudgetMinutes": {
+    "read": 150,
+    "lab": 300,
+    "dsa": 225,
+    "ielts": 210,
+    "software": 90,
+    "core": 90,
+    "review": 120,
+    "buffer": 135,
+    "theoryMathPlanned": 120,
+    "plannedTaskTotal": 1180
+  },
+  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135. DELOAD REALISATION (flagged tension): the deload cycle (4 focus days x 5h + 2h gate = 22h before buffer) leaves no room for the 135-min buffer line, so planned tasks follow the deload structure: reading tasks sum to 55 (PDF rows: PyTorch Save/load 25 + MLflow Quickstart 30), 95 min under the read line, absorbed as flex; lab/DSA/software/core match their lines; IELTS = T1 45 + Listening 45 + Reading 45 + T2 45 + Speaking 30 (inside the gate block) = 210 exactly; the review line is realised as the 90-min gate task inside the 120-min Day 5 block (speaking 30 completes the block), and DSA problem 5 (45) is optional outside that block. theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Buffer is not a task.",
+  "keyModel": "Reproducibility = code version + data version + config + seed + environment.",
+  "workedExample": "Run the same experiment twice, once unseeded and once seeded. Diff the metrics. Then save, reload and compare logits on a fixed batch; they should match exactly.",
+  "checkpointQuestions": [
+    "Which seeds must be set, and which remain non-deterministic?",
+    "What must a checkpoint contain to resume exactly?",
+    "What is worth testing in ML code?"
+  ],
+  "labSetup": "Small dataset; local MLflow store; DVC with a local remote; pytest; one GPU or CPU; a clean virtual environment.",
+  "labBaseline": "Unseeded run with no tracking.",
+  "labMetric": "Metric variance across three seeds and test coverage of the training path.",
+  "labFailure": "A result that changes between identical runs; a test that depends on network access; non-deterministic cuDNN kernels; shuffled data without a recorded seed; unpinned dependencies; tests that pass only on the author's machine.",
+  "productionNote": "Put git SHA, data hash, run ID and environment in every report and model card.",
+  "interviewFocus": [
+    {
+      "label": "Explain",
+      "text": "what reproducibility requires",
+      "taskIds": [
+        "m2-w8-d1-theory-1-1-seeds",
+        "m2-w8-d5-gate-month2-review"
+      ]
+    },
+    {
+      "label": "Compare",
+      "text": "MLflow versus DVC",
+      "taskIds": [
+        "m2-w8-d3-theory-1-5-tracking-tests",
+        "m2-w8-d3-lab-step3-mlflow-run",
+        "m2-w8-d3-lab-step4-dvc-version",
+        "m2-w8-d5-gate-month2-review"
+      ]
+    },
+    {
+      "label": "Debug",
+      "text": "a flaky training test",
+      "taskIds": [
+        "m2-w8-d1-lab-step1-seeds-twice",
+        "m2-w8-d4-lab-step5-pytest-suite",
+        "m2-w8-d5-gate-month2-review"
+      ]
+    },
+    {
+      "label": "Measure",
+      "text": "seed variance and coverage",
+      "taskIds": [
+        "m2-w8-d2-math-seed-variance",
+        "m2-w8-d1-lab-step1-seeds-twice",
+        "m2-w8-d5-gate-month2-review"
+      ]
+    },
+    {
+      "label": "Design",
+      "text": "a test suite for an ML repository",
+      "taskIds": [
+        "m2-w8-d4-lab-step5-pytest-suite",
+        "m2-w8-d4-software-coverage-ci",
+        "m2-w8-d5-gate-month2-review"
+      ]
+    }
+  ],
+  "artifact": "Reproducible project with an MLflow run, a DVC dataset and a pytest suite.",
+  "minimumViableWeek": "If the week collapses: keep the lab, one DSA pattern, one speaking recording and the artifact. Drop the extra reading, not sleep.",
+  "assumptions": [
+    "DELOAD ASSUMPTION (explicit, PDF p. iv): every fourth week is a deload - four focus days, one 2h gate/review block, two rest days; the monthly gate runs in that block. Week 8 therefore has Days 1-4 focus, Day 5 gate (120 min: gate task 90 + IELTS speaking 30), Days 6-7 rest. There is no Day 6 review day this week; the writing-rewrite/speaking-fix and band-sheet update are compressed into the gate task's evidence substep (flagged partial in coverage-checklist.md).",
+    "Week 8 budget tension in the source (flagged): the week card still budgets 22h including a 2.25h buffer line, while the deload cycle allows 4x5h + 2h = 22h before buffer. Planned tasks follow the deload structure; reading tasks sum to 55 min (PDF rows) against the 150-min read line. Focus-day totals stay at or under the 300-min ceiling (255/250/230/280); no buffer is tasked.",
+    "DSA problem 5 (Add Two Numbers, Medium) sits on gate Day 5 as an OPTIONAL 45-min task outside the 120-min gate block, per brief; Days 1-4 carry problems 1-4. IELTS Speaking (Part 1 town, timed 12 min) sits inside the gate block at 30 min (12 timed + 18 review/self-score), preserving slot order Writing T1 D1 / Listening D2 / Reading D3 / Writing T2 D4 / Speaking D5.",
+    "Practice-sheet cadence 'every fourth week: mixed set of 10 problems from prior patterns' cannot fit a 2h gate alongside the Month 2 gate demo; the gate task samples a mixed Months 1-2 pattern set (10 min) and the full 10-problem set is listed as partially mapped / optional extension in coverage-checklist.md (same treatment as Month 1 Week 4).",
+    "Theory is scheduled by lab dependency (1.3 Checkpoints Day 2 before lab step 2; 1.5 Tracking/tests Day 3 before lab steps 3-5; 1.2/1.4 on Day 4); all five items covered. Lab step 5 (five tests) and the software thread (fixtures/mock/coverage/CI) divide the work: software tasks build the scaffolding, the lab task writes and runs the five tests. OPTIONAL refs: math carries nield Ch 3 (Variance and Standard Deviation), software Day 2 carries beck Ch 31 (Coupling Versus Decoupling, mocked provider); all page fields null pending TODO_VERIFY_FROM_BOOK_TOC."
+  ],
+  "tasks": [
+    {
+      "id": "m2-w8-d1-read-pytorch-saveload",
+      "week": 8,
+      "day": 1,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: PyTorch docs Tutorial - Saving and loading models",
+      "details": "Read the PyTorch Saving and Loading Models tutorial (state_dict, saving/loading for inference, general checkpoints, save/load across devices), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it.",
+      "plannedMinutes": 25,
+      "subSteps": [
+        {
+          "title": "Read the saving/loading tutorial",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "docs",
+          "label": "PyTorch docs - Saving and Loading Models Tutorial",
+          "url": "https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Saving/loading tutorial read; purpose note written"
+      ],
+      "checkpoint": [
+        "What must a checkpoint contain to resume exactly (vs a weight file)?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w8-d1-theory-1-1-seeds",
+      "week": 8,
+      "day": 1,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1-1: Seeds",
+      "details": "Set Python, NumPy, PyTorch and CUDA seeds; enable deterministic algorithms where the cost is acceptable. Record the seed in the run. Key model: reproducibility = code version + data version + config + seed + environment - any missing term makes the result anecdotal.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can list every seed surface (Python/NumPy/PyTorch/CUDA) and name what stays non-deterministic"
+      ],
+      "checkpoint": [
+        "Checkpoint: which seeds must be set, and which remain non-deterministic?"
+      ],
+      "prerequisites": [
+        "m2-w8-d1-read-pytorch-saveload"
+      ]
+    },
+    {
+      "id": "m2-w8-d1-lab-step1-seeds-twice",
+      "week": 8,
+      "day": 1,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 1: Central seed control and deterministic flags; run twice and compare",
+      "details": "Setup: small dataset; local MLflow store; DVC with a local remote; pytest; one GPU or CPU; a clean virtual environment. Add central seed control and deterministic flags; run the same experiment twice (unseeded baseline run 1, seeded run 2) and diff the metrics. This is the run table: baseline / changed / fixed-seed repeat.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Central seed control (Python/NumPy/PyTorch/CUDA) + deterministic flags",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Unseeded baseline run; seeded run; diff metrics",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Record seed of every run in the config/log",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-02/week-08/04-reproducibility.ipynb",
+      "resources": [
+        {
+          "kind": "dataset",
+          "label": "Small dataset for the Week 8 reproducibility lab (local MLflow store, DVC local remote)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Identical seeded reruns agree (or remaining nondeterminism named, e.g. cuDNN kernels)",
+        "Unseeded-vs-seeded metric diff recorded"
+      ],
+      "checkpoint": [
+        "Baseline (week): unseeded run with no tracking.",
+        "Checkpoint: which seeds must be set, and which remain non-deterministic?"
+      ],
+      "prerequisites": [
+        "m2-w8-d1-theory-1-1-seeds"
+      ]
+    },
+    {
+      "id": "m2-w8-d1-software-pytest-fixtures",
+      "week": 8,
+      "day": 1,
+      "order": 4,
+      "type": "software",
+      "title": "Software: pytest fixtures for the training path",
+      "details": "Build the pytest suite scaffolding: fixtures (seeded data/tiny model/config) that make every training-path test hermetic and network-free.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Fixtures: seeded tiny data, model and config",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "One fixture-driven smoke test passing locally",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Hermetic fixtures in place; smoke test passes without network"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w8-d1-core-cs-explain-plans",
+      "week": 8,
+      "day": 1,
+      "order": 5,
+      "type": "core-cs",
+      "title": "Core CS: SQL query plans and EXPLAIN",
+      "details": "SQL plans and EXPLAIN: reading a query plan (scan versus index lookup, row estimates) for the run/dataset lookups this week's tracking store performs.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "EXPLAIN output anatomy: scan/index/cost rows",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Read one real plan for a tracking-store query",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can read EXPLAIN output and name the access path chosen"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w8-d1-dsa-merge-two-sorted-lists",
+      "week": 8,
+      "day": 1,
+      "order": 6,
+      "type": "dsa",
+      "title": "DSA: Merge Two Sorted Lists",
+      "details": "Solve 'Merge Two Sorted Lists' (Easy) in Python. Pattern: Linked List. Invariant: Dummy-head merge: repeatedly attach the smaller current node. Complexity target: O(n) time, O(1) space (plus dummy node). Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Merge Two Sorted Lists",
+          "url": "https://leetcode.com/problems/merge-two-sorted-lists/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Merge Two Sorted Lists solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Dummy-head merge: repeatedly attach the smaller current node) and complexity target (O(n) time, O(1) space (plus dummy node)) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w8-d1-ielts-writing-t1",
+      "week": 8,
+      "day": 1,
+      "order": 7,
+      "type": "ielts",
+      "title": "IELTS Writing T1: bar chart",
+      "details": "Complete the timed IELTS Writing T1 task 'bar chart' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): bar chart",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Write & Improve",
+          "url": "https://writeandimprove.com/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T1 task completed: bar chart",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w8-d2-read-mlflow-quickstart",
+      "week": 8,
+      "day": 2,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: MLflow Quickstart - track runs and artifacts",
+      "details": "Read the MLflow Tracking Quickstart (log params/metrics/model, navigate the UI, load a logged model), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Read the MLflow Tracking Quickstart",
+          "plannedMinutes": 24
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 6
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "docs",
+          "label": "MLflow docs - MLflow Tracking Quickstart",
+          "url": "https://mlflow.org/docs/latest/ml/tracking/quickstart",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "MLflow Quickstart read; purpose note written"
+      ],
+      "checkpoint": [
+        "Which run fields would make a Week 5-7 result reproducible (params, metrics, artifacts, seed, data hash)?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w8-d2-theory-1-3-checkpoints",
+      "week": 8,
+      "day": 2,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1-3: Checkpoints",
+      "details": "Save model state_dict, optimizer and scheduler state, epoch and config. A checkpoint that cannot resume is only a weight file.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can list the exact contents of a resumable checkpoint and state what a weights-only file loses"
+      ],
+      "checkpoint": [
+        "Checkpoint: what must a checkpoint contain to resume exactly?"
+      ],
+      "prerequisites": [
+        "m2-w8-d1-theory-1-1-seeds"
+      ]
+    },
+    {
+      "id": "m2-w8-d2-math-seed-variance",
+      "week": 8,
+      "day": 2,
+      "order": 3,
+      "type": "math",
+      "title": "Math: seed variance across three seeds and logit-match criterion",
+      "details": "Work the week's measurement arithmetic: run the lab step 1 experiment under three seeds and compute mean/variance of the metric (the week metric); state the save/reload criterion - identical logits on a fixed batch, max abs diff exactly 0.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Mean/variance of the metric across three seeds",
+          "plannedMinutes": 10
+        },
+        {
+          "title": "Logit-match criterion for save/reload (max diff = 0)",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "nield",
+        "chapter": 3,
+        "sectionLabel": "Variance and Standard Deviation",
+        "pagePrinted": "pp. 63–108",
+        "pagePdf": "pp. 79–124",
+        "note": "Verified vs purchased copy (First edition (Jun 2022)); printed = PDF − 16"
+      },
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Three-seed mean/variance computed (record actual)",
+        "Logit-match criterion written before lab step 2"
+      ],
+      "checkpoint": [
+        "Checkpoint link: measure seed variance (lab step 1 reruns) - what spread is acceptable?"
+      ],
+      "prerequisites": [
+        "m2-w8-d2-theory-1-3-checkpoints"
+      ]
+    },
+    {
+      "id": "m2-w8-d2-lab-step2-checkpoint-reload",
+      "week": 8,
+      "day": 2,
+      "order": 4,
+      "type": "lab",
+      "title": "Lab step 2: Save and reload a checkpoint; assert identical logits on a fixed batch",
+      "details": "Save a full checkpoint (model state_dict, optimizer and scheduler state, epoch, config), reload it into a fresh model/optimizer, and assert identical logits on a fixed batch. Resume training from the checkpoint and confirm the loss continues.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Save full checkpoint (state_dicts/epoch/config)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Reload into fresh objects; assert identical logits (max diff 0)",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Resume one step; confirm loss continuity",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-02/week-08/04-reproducibility.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Checkpoint saved and reloaded; logits identical on the fixed batch (max diff recorded)",
+        "Training resumes from the checkpoint (loss continuity shown)"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m2-w8-d1-lab-step1-seeds-twice",
+        "m2-w8-d2-theory-1-3-checkpoints",
+        "m2-w8-d2-math-seed-variance"
+      ]
+    },
+    {
+      "id": "m2-w8-d2-software-mocked-provider",
+      "week": 8,
+      "day": 2,
+      "order": 5,
+      "type": "software",
+      "title": "Software: mocked model provider for hermetic tests",
+      "details": "Add a mocked model provider so training-path tests never call a network or external service: the mock returns deterministic outputs and records calls (decoupling the suite from the provider).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Fake provider implementing the real provider interface",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "One training-step test runs against the mock only",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "beck",
+        "chapter": 31,
+        "sectionLabel": "Coupling Versus Decoupling",
+        "pagePrinted": "pp. 85–88",
+        "pagePdf": "pp. 109–112",
+        "note": "Verified vs purchased copy (First edition (Oct 2023; copyright 2024)); printed = PDF − 24"
+      },
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Mocked provider in place; test passes with network disabled conceptually (no external calls)",
+        "Provider call recorded/asserted by the mock"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m2-w8-d1-software-pytest-fixtures"
+      ]
+    },
+    {
+      "id": "m2-w8-d2-dsa-reorder-list",
+      "week": 8,
+      "day": 2,
+      "order": 6,
+      "type": "dsa",
+      "title": "DSA: Reorder List",
+      "details": "Solve 'Reorder List' (Medium) in Python. Pattern: Linked List. Invariant: Find the middle, reverse the second half, then interleave the two halves. Complexity target: O(n) time, O(1) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Reorder List",
+          "url": "https://leetcode.com/problems/reorder-list/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Reorder List solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Find the middle, reverse the second half, then interleave the two halves) and complexity target (O(n) time, O(1) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w8-d2-ielts-listening",
+      "week": 8,
+      "day": 2,
+      "order": 7,
+      "type": "ielts",
+      "title": "IELTS Listening: S2 multiple choice",
+      "details": "Complete the timed IELTS Listening task 'S2 multiple choice' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (30 min): S2 multiple choice",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Review answers; log error types; note band estimate",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Four-skill mocks (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed listening completed: S2 multiple choice",
+        "Errors logged by type; band estimate recorded"
+      ],
+      "checkpoint": [
+        "Which error types (spelling, missed instruction, distractor) caused lost marks?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w8-d3-theory-1-5-tracking-tests",
+      "week": 8,
+      "day": 3,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1-5: Tracking and tests",
+      "details": "MLflow records params, metrics and artifacts; DVC versions data. Unit-test shapes and metrics; integration-test one training step.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can split MLflow (runs) from DVC (data) responsibilities and name one unit plus one integration test"
+      ],
+      "checkpoint": [
+        "Checkpoint: what is worth testing in ML code?"
+      ],
+      "prerequisites": [
+        "m2-w8-d2-theory-1-3-checkpoints"
+      ]
+    },
+    {
+      "id": "m2-w8-d3-lab-step3-mlflow-run",
+      "week": 8,
+      "day": 3,
+      "order": 2,
+      "type": "lab",
+      "title": "Lab step 3: Log one MLflow run with params, metrics and the model artifact",
+      "details": "Log one MLflow run (local store) with params, metrics and the model artifact, including git SHA, data hash placeholder (finalised at lab step 4), run ID and environment per the production note. Load the logged model back for inference.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Start tracked run; log params/metrics/seed",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Log the model artifact and environment",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Reload logged model; confirm inference matches",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-02/week-08/04-reproducibility.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "One MLflow run logged with params, metrics and model artifact",
+        "Logged model reloads and matches local inference"
+      ],
+      "checkpoint": [
+        "Production note: put git SHA, data hash, run ID and environment in every report/model card.",
+        "Compare: MLflow (runs/artifacts) versus DVC (data versions) - boundary stated."
+      ],
+      "prerequisites": [
+        "m2-w8-d2-lab-step2-checkpoint-reload",
+        "m2-w8-d3-theory-1-5-tracking-tests"
+      ]
+    },
+    {
+      "id": "m2-w8-d3-lab-step4-dvc-version",
+      "week": 8,
+      "day": 3,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 4: Version the dataset with DVC; record its hash in the run",
+      "details": "Version the dataset with DVC (local remote), record its hash, and write that hash into the MLflow run from lab step 3 (log an additional param/metric or a new run referencing the hash). Confirm a fresh checkout can fetch the identical dataset.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "DVC init + dataset versioned to local remote",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Record data hash in the MLflow run",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Fresh-checkout fetch reproduces identical data (hash match)",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-02/week-08/04-reproducibility.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "DVC dataset version exists on the local remote with recorded hash",
+        "MLflow run carries the data hash; fresh fetch hash matches"
+      ],
+      "checkpoint": [
+        "Failure to avoid: unpinned dependencies or a dataset with no recorded hash.",
+        "Metric (preview): metric variance across three seeds + training-path coverage at lab step 5."
+      ],
+      "prerequisites": [
+        "m2-w8-d3-lab-step3-mlflow-run"
+      ]
+    },
+    {
+      "id": "m2-w8-d3-dsa-remove-nth-node-from-end-of-list",
+      "week": 8,
+      "day": 3,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Remove Nth Node From End of List",
+      "details": "Solve 'Remove Nth Node From End of List' (Medium) in Python. Pattern: Linked List. Invariant: Dummy head plus two pointers kept n+1 apart (one-pass gap). Complexity target: O(n) time, O(1) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Remove Nth Node From End of List",
+          "url": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Remove Nth Node From End of List solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Dummy head plus two pointers kept n+1 apart (one-pass gap)) and complexity target (O(n) time, O(1) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w8-d3-ielts-reading",
+      "week": 8,
+      "day": 3,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Reading: P1 multiple choice",
+      "details": "Complete the timed IELTS Reading task 'P1 multiple choice' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): P1 multiple choice",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Review answers; log question types and vocabulary gaps; note band estimate",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Reading practice (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/reading",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed reading completed: P1 multiple choice",
+        "Question-type errors logged; band estimate recorded"
+      ],
+      "checkpoint": [
+        "Which question types took longest, and were they attempted in timed order?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w8-d4-theory-1-2-train-eval-mode",
+      "week": 8,
+      "day": 4,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1-2: Train and eval mode",
+      "details": "Dropout and BatchNorm change behaviour. Switch explicitly (model.train()/model.eval()), and wrap evaluation in torch.no_grad() to save memory. Flaky train/eval behaviour is a named test-writing target this week.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can state train/eval switching rules and when torch.no_grad() is required"
+      ],
+      "checkpoint": [
+        "Checkpoint link: what is worth testing in ML code? (eval-mode switch is one answer)"
+      ],
+      "prerequisites": [
+        "m2-w8-d3-theory-1-5-tracking-tests"
+      ]
+    },
+    {
+      "id": "m2-w8-d4-theory-1-4-gpu-memory",
+      "week": 8,
+      "day": 4,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1-4: GPU memory",
+      "details": "Activations dominate at large batch sizes. Use mixed precision, gradient accumulation or a smaller batch before buying a bigger GPU.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can rank mixed precision / gradient accumulation / smaller batch for a stated memory overflow"
+      ],
+      "checkpoint": [
+        "Checkpoint link: which lever would you pull first, and what does it cost?"
+      ],
+      "prerequisites": [
+        "m2-w8-d4-theory-1-2-train-eval-mode"
+      ]
+    },
+    {
+      "id": "m2-w8-d4-lab-step5-pytest-suite",
+      "week": 8,
+      "day": 4,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 5: Five tests including a mocked provider; run in CI; lab write-up",
+      "details": "Write five tests for the training path (shape/dtype/device asserts, one training step integration test, checkpoint logit-match, eval-mode switch, and a test against the mocked model provider), run them in CI, and write the one-page lab write-up (question/setup; baseline versus changed metric; one failure and fix; what at 10x). Include the fresh-clone/repro check.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Five tests: shapes/dtype, one training step, checkpoint logits, eval mode, mocked provider",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Run suite in CI; record training-path coverage",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "One-page write-up + fresh-clone/repro check",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-02/week-08/04-reproducibility.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Artifact saved: reproducible project with an MLflow run, a DVC dataset and a pytest suite",
+        "Five tests written (incl. mocked provider) and run in CI; coverage recorded",
+        "One failure explained in the write-up (e.g. flaky/nondeterministic test); fresh-clone/repro check passes"
+      ],
+      "checkpoint": [
+        "Metric: metric variance across three seeds and test coverage of the training path (record actuals).",
+        "Failure: a result that changes between identical runs, or a test that depends on network access."
+      ],
+      "prerequisites": [
+        "m2-w8-d3-lab-step4-dvc-version",
+        "m2-w8-d2-software-mocked-provider"
+      ]
+    },
+    {
+      "id": "m2-w8-d4-software-coverage-ci",
+      "week": 8,
+      "day": 4,
+      "order": 4,
+      "type": "software",
+      "title": "Software: coverage gate and CI run",
+      "details": "Add the coverage gate for the training path and run the suite in CI (local CI job or hosted CI on the repo): the gate fails the build below the agreed coverage line for training code.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Coverage measurement for the training path",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "CI job running the suite with the coverage gate",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Suite runs in CI with a coverage gate on the training path",
+        "Gate failure mode verified (threshold miss fails the job)"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m2-w8-d2-software-mocked-provider",
+        "m2-w8-d4-lab-step5-pytest-suite"
+      ]
+    },
+    {
+      "id": "m2-w8-d4-core-cs-btree-indexes",
+      "week": 8,
+      "day": 4,
+      "order": 5,
+      "type": "core-cs",
+      "title": "Core CS: B-tree indexes",
+      "details": "B-tree indexes: key-ordered pages, lookup/insert cost, and why they fit disk-resident run/dataset lookups in a tracking store.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "B-tree structure and lookup cost",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Match index choice to lab-step 3/4 lookups",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain B-tree lookup cost and when an index beats a scan"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m2-w8-d1-core-cs-explain-plans"
+      ]
+    },
+    {
+      "id": "m2-w8-d4-core-cs-indexes-in-practice",
+      "week": 8,
+      "day": 4,
+      "order": 6,
+      "type": "core-cs",
+      "title": "Core CS: indexes and plans in practice (applied)",
+      "details": "Applied consolidation: use EXPLAIN (Day 1) to justify (or reject) an index for one tracking-store query path; write the access-path decision with the plan evidence.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Re-read Day 1 plan; decide index yes/no with evidence",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Write the access-path decision note",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Index decision justified from plan evidence (or reasoned no-index call)"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m2-w8-d1-core-cs-explain-plans",
+        "m2-w8-d4-core-cs-btree-indexes"
+      ]
+    },
+    {
+      "id": "m2-w8-d4-dsa-copy-list-with-random-pointer",
+      "week": 8,
+      "day": 4,
+      "order": 7,
+      "type": "dsa",
+      "title": "DSA: Copy List with Random Pointer",
+      "details": "Solve 'Copy List with Random Pointer' (Medium) in Python. Pattern: Linked List. Invariant: Interleave copied nodes beside originals, wire random pointers, then split the lists. Complexity target: O(n) time, O(1) auxiliary space (interleaved copies). Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Copy List with Random Pointer",
+          "url": "https://leetcode.com/problems/copy-list-with-random-pointer/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Copy List with Random Pointer solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Interleave copied nodes beside originals, wire random pointers, then split the lists) and complexity target (O(n) time, O(1) auxiliary space (interleaved copies)) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w8-d4-ielts-writing-t2",
+      "week": 8,
+      "day": 4,
+      "order": 8,
+      "type": "ielts",
+      "title": "IELTS Writing T2: advantages and disadvantages",
+      "details": "Complete the timed IELTS Writing T2 task 'advantages and disadvantages' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (40 min): advantages and disadvantages",
+          "plannedMinutes": 40
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Assessment criteria (IELTS.org)",
+          "url": "https://ielts.org/cdn/Guides/ielts-writing-key-assessment-criteria.pdf",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T2 task completed: advantages and disadvantages",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w8-d5-gate-month2-review",
+      "week": 8,
+      "day": 5,
+      "order": 1,
+      "type": "gate",
+      "title": "Month 2 gate review (deload Day 5, 2h block part 1)",
+      "details": "DELOAD ASSUMPTION: Week 8 Days 1-4 focus, Day 5 = 2h Month-2 gate/review, Days 6-7 rest (PDF p. iv). Run the Month 2 gate (evidence: a PyTorch MLP/CNN experiment with loss curves, a reproducibility note, and an explanation of overfitting; gate tracker: PyTorch + reproducibility): demo Weeks 5-8 artifacts from a clean checkout, update evidence and the 1-9 band sheet (including one rewritten writing paragraph / one speaking fix carried from the week), decide pass-or-repair, rehearse interview-focus outlines, and sample a mixed DSA set from Months 1-2 patterns.",
+      "plannedMinutes": 90,
+      "subSteps": [
+        {
+          "title": "Clean-checkout demo: Weeks 5-8 notebooks/artifacts end to end",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Update evidence + band sheet; note one writing rewrite and one speaking fix",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Pass-or-repair decision on the Month 2 gate; repair list if needed",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "90-second interview-focus outlines (three in full, two stretch)",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Timed mixed-pattern DSA sample across Months 1-2",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Month 2 gate evidence demonstrated from a clean checkout (MLP/CNN loss curves, reproducibility note, overfitting explanation)",
+        "Gate tracker updated: PyTorch + reproducibility = pass or repair list written; band sheet current"
+      ],
+      "checkpoint": [
+        "Reproducibility = code version + data version + config + seed + environment - name any missing term in your evidence.",
+        "Which seeds must be set, and which remain non-deterministic?",
+        "What must a checkpoint contain to resume exactly?"
+      ],
+      "prerequisites": [
+        "m2-w8-d4-lab-step5-pytest-suite",
+        "m2-w8-d4-software-coverage-ci"
+      ]
+    },
+    {
+      "id": "m2-w8-d5-ielts-speaking",
+      "week": 8,
+      "day": 5,
+      "order": 2,
+      "type": "ielts",
+      "title": "IELTS Speaking: Part 1 town",
+      "details": "Complete the timed IELTS Speaking task 'Part 1 town' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Timed task (12 min): Part 1 town",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Self-score recording against fluency/coherence, lexical resource, grammatical range/accuracy, pronunciation; include a 2-minute long turn; fix one repeated error",
+          "plannedMinutes": 18
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Speaking mock (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/speaking",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed speaking recorded: Part 1 town",
+        "Recording self-scored against the four criteria; one repeated error identified for fixing"
+      ],
+      "checkpoint": [
+        "Record a 2-minute long turn and name one repeated error to fix next session."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w8-d5-dsa-add-two-numbers",
+      "week": 8,
+      "day": 5,
+      "order": 3,
+      "type": "dsa",
+      "title": "DSA: Add Two Numbers (optional)",
+      "details": "Solve 'Add Two Numbers' (Medium) in Python. Pattern: Linked List. Invariant: Digit-wise addition with carry over two reversed-order lists. Complexity target: O(n) time, O(1) space (output list excluded). Before coding write the invariant, target complexity and two edge cases. OPTIONAL: this fifth problem sits on gate Day 5 outside the 120-min gate block (see assumptions).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Add Two Numbers",
+          "url": "https://leetcode.com/problems/add-two-numbers/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Add Two Numbers solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Digit-wise addition with carry over two reversed-order lists) and complexity target (O(n) time, O(1) space (output list excluded)) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w8-d6-rest",
+      "week": 8,
+      "day": 6,
+      "order": 1,
+      "type": "rest",
+      "title": "Rest day",
+      "details": "No study planned. Rest is the task; do not make up missed hours here.",
+      "plannedMinutes": 0,
+      "subSteps": [
+        {
+          "title": "Rest - no study planned",
+          "plannedMinutes": 0
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Rest day taken with no planned study tasks"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w8-d7-rest",
+      "week": 8,
+      "day": 7,
+      "order": 1,
+      "type": "rest",
+      "title": "Rest day",
+      "details": "No study planned. Rest is the task; do not make up missed hours here.",
+      "plannedMinutes": 0,
+      "subSteps": [
+        {
+          "title": "Rest - no study planned",
+          "plannedMinutes": 0
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Rest day taken with no planned study tasks"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    }
+  ]
+}

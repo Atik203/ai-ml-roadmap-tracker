@@ -1,0 +1,1340 @@
+{
+  "week": 5,
+  "month": 2,
+  "theme": "PyTorch core",
+  "goal": "Make tensors, devices, autograd and data loading mechanical, so model bugs are model bugs and not shape bugs. Mental model: every tensor carries shape, dtype and device; assert all three at the boundary.",
+  "weekBudgetMinutes": {
+    "read": 150,
+    "lab": 300,
+    "dsa": 225,
+    "ielts": 210,
+    "software": 90,
+    "core": 90,
+    "review": 120,
+    "buffer": 135,
+    "theoryMathPlanned": 120,
+    "plannedTaskTotal": 1260
+  },
+  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135. Planned tasks match lab/DSA/software/core/review exactly; reading tasks sum to 90 (PDF reading rows: Geron Ch 10 45 + PyTorch Basics 45), 60 min under the 150 line - absorbed as flex/buffer, not tasked; IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Buffer is not a task; unfilled focus-block time is flex/buffer. Planned total therefore approximates the 22h week including buffer.",
+  "keyModel": "A training step is forward -> loss -> backward -> optimizer step -> zero_grad. Every tensor carries shape, dtype and device; assert all three at the boundary.",
+  "workedExample": "A batch (32,3,64,64) through 64 filters of 3x3, stride 1, padding 1 gives (32,64,64,64). Parameters: 64 x (3x3x3 + 1) = 1,792. Time one epoch with num_workers 0 versus 4.",
+  "checkpointQuestions": [
+    "Why does x.view() fail after a transpose, and what fixes it?",
+    "What does loss.backward() accumulate, and where do you clear it?",
+    "When does the DataLoader become the bottleneck instead of the GPU?"
+  ],
+  "labSetup": "CIFAR-10 subset or a synthetic (N,3,32,32) tensor; one CPU or GPU; PyTorch 2.x; seed 42; assertions on shape, dtype and device.",
+  "labBaseline": "NumPy or loop implementation of the same operation.",
+  "labMetric": "Maximum absolute error versus the reference, step time, and samples per second.",
+  "labFailure": "Shape mismatch after flatten; missing zero_grad causing gradient accumulation; CPU/GPU device mismatch; worker processes that duplicate random seeds; a shape, dtype or device mismatch at the batch boundary.",
+  "productionNote": "Log device, dtype, batch shape and seed with every run; a tensor bug that cannot be reproduced is expensive.",
+  "interviewFocus": [
+    {
+      "label": "Explain",
+      "text": "autograd and the computational graph",
+      "taskIds": [
+        "m2-w5-d4-theory-1-4-autograd",
+        "m2-w5-d4-lab-step4-linear-autograd",
+        "m2-w5-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Compare",
+      "text": "view versus reshape",
+      "taskIds": [
+        "m2-w5-d1-theory-1-1-tensor-anatomy",
+        "m2-w5-d1-lab-step1-tensor-ops",
+        "m2-w5-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Debug",
+      "text": "a loss that does not decrease",
+      "taskIds": [
+        "m2-w5-d4-theory-1-4-autograd",
+        "m2-w5-d4-lab-step4-linear-autograd",
+        "m2-w5-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Measure",
+      "text": "samples per second and step time",
+      "taskIds": [
+        "m2-w5-d2-lab-step2-matmul-timing",
+        "m2-w5-d5-lab-step5-profile-writeup",
+        "m2-w5-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Design",
+      "text": "a Dataset and DataLoader for a new modality",
+      "taskIds": [
+        "m2-w5-d3-theory-1-5-dataloader",
+        "m2-w5-d3-lab-step3-dataset-dataloader",
+        "m2-w5-d6-review-mock-checkpoint"
+      ]
+    }
+  ],
+  "artifact": "Tensor lab notebook and a small dataset-loading experiment.",
+  "minimumViableWeek": "If the week collapses: keep the lab, one DSA pattern, one speaking recording and the artifact. Drop the extra reading, not sleep.",
+  "assumptions": [
+    "Reading shortfall (flagged): the PDF reading rows sum to 90 min (Geron Ch 10: 45 + PyTorch Basics: 45) against the 150-min read budget line; the 60-min gap is absorbed as flex/buffer and is not tasked (same treatment as Month 1 Week 3).",
+    "Book chapter map (p. ix) also maps Raschka Appendix A (Introduction to PyTorch) to W5, but the Week 5 page does not assign it; the week page governs ('the week page gives the assignment'), so Raschka A is not tasked this week (listed partial in coverage-checklist.md).",
+    "Theory is scheduled by lab dependency rather than numeric order (1.5 DataLoader on Day 3 before 1.4 Autograd on Day 4, because lab step 3 implements the loader); all five theory items are covered. Day totals stay at or under the 300-min block ceiling; AI/ML sub-blocks: Day 1 145, Day 2 145, Day 3 80, Day 4 80, Day 5 60.",
+    "OPTIONAL support ref: the math task carries nield Ch 4 (Matrix Multiplication) for matmul shape checks only; all other theory/math bookRefs are null. All book page fields are null pending TODO_VERIFY_FROM_BOOK_TOC - no pages invented; the main agent merges verified pages from books.json.",
+    "GPU timing in lab step 2 is recorded where the setup provides a GPU (setup allows one CPU or GPU); transfer time is recorded separately wherever both sides exist. DSA pattern/invariant/complexity are derived per problem (practice sheet p. 19 gives the generic 'state the invariant before coding' instruction)."
+  ],
+  "tasks": [
+    {
+      "id": "m2-w5-d1-read-geron-ch10",
+      "week": 5,
+      "day": 1,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: Geron Ch 10 - Building Neural Networks with PyTorch",
+      "details": "Read Geron chapter 10 on building neural networks with PyTorch (tensors, autograd and training), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it. Connect each section to this week's Tensor/DataLoader lab steps.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Read chapter 10",
+          "plannedMinutes": 35
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "geron",
+        "chapter": 10,
+        "sectionLabel": "Building Neural Networks with PyTorch",
+        "pagePrinted": "pp. 317–362",
+        "pagePdf": "pp. 347–392",
+        "note": "Verified vs purchased copy (First edition of the PyTorch edition (Oct 2025; copyright 2026)); printed = PDF − 30"
+      },
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "local-book",
+          "label": "Geron Ch 10 - Building Neural Networks with PyTorch (O'Reilly)",
+          "url": "https://www.oreilly.com/library/view/hands-on-machine-learning/9798341607972",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Chapter 10 read; purpose note written"
+      ],
+      "checkpoint": [
+        "Which chapter idea would you check first if a shape or device mismatch appears at the batch boundary?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w5-d1-theory-1-1-tensor-anatomy",
+      "week": 5,
+      "day": 1,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1-1: Tensor anatomy",
+      "details": "A tensor is storage plus shape, stride, dtype and device. view() needs contiguous memory; reshape() copies when it must. Check every shape explicitly in the lab.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can state when view() fails and choose reshape()/.contiguous() correctly"
+      ],
+      "checkpoint": [
+        "Checkpoint: why does x.view() fail after a transpose, and what fixes it?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w5-d1-theory-1-2-broadcasting",
+      "week": 5,
+      "day": 1,
+      "order": 3,
+      "type": "theory",
+      "title": "Theory 1-2: Broadcasting",
+      "details": "Align shapes from the right; a dimension of size 1 stretches. (32,1,64,64) plus (1,3,1,1) gives (32,3,64,64). Broadcasting errors are silent until shapes are asserted.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can predict the broadcast result shape for given inputs and verify it in code"
+      ],
+      "checkpoint": [
+        "Worked example: (32,1,64,64) plus (1,3,1,1) gives (32,3,64,64). Why does the size-1 dimension stretch?"
+      ],
+      "prerequisites": [
+        "m2-w5-d1-theory-1-1-tensor-anatomy"
+      ]
+    },
+    {
+      "id": "m2-w5-d1-lab-step1-tensor-ops",
+      "week": 5,
+      "day": 1,
+      "order": 4,
+      "type": "lab",
+      "title": "Lab step 1: Tensor operations - broadcasting, matmul, einsum, manual linear layer",
+      "details": "Setup: CIFAR-10 subset or a synthetic (N,3,32,32) tensor; one CPU or GPU; PyTorch 2.x; seed 42; assertions on shape, dtype and device. Build tensor operations: broadcasting, matmul, einsum and a manual linear layer. Run 1 of the run table is the NumPy/loop baseline for the same operation (recorded here).",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Broadcasting, matmul and einsum operations with shape asserts",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Manual linear layer (weights without nn.Linear)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Compare against NumPy/loop baseline; record max abs error",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-02/week-05/01-tensor-dataloader.ipynb",
+      "resources": [
+        {
+          "kind": "dataset",
+          "label": "CIFAR-10 subset or synthetic (N,3,32,32) tensor (seed 42)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Broadcasting/matmul/einsum and manual linear layer implemented with shape/dtype/device asserts",
+        "Baseline (NumPy/loop) comparison recorded: maximum absolute error versus the reference"
+      ],
+      "checkpoint": [
+        "Baseline (week): NumPy or loop implementation of the same operation.",
+        "Compare: view versus reshape - which operation preserves contiguity here?"
+      ],
+      "prerequisites": [
+        "m2-w5-d1-read-geron-ch10",
+        "m2-w5-d1-theory-1-1-tensor-anatomy",
+        "m2-w5-d1-theory-1-2-broadcasting"
+      ]
+    },
+    {
+      "id": "m2-w5-d1-software-product-meaningful-test",
+      "week": 5,
+      "day": 1,
+      "order": 5,
+      "type": "software",
+      "title": "Software: keep the product running - one meaningful test",
+      "details": "Keep the existing product running: add or improve one meaningful test (a test that would fail if the behaviour regressed, not a tautology) and run the surrounding suite.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Choose one behaviour and add/improve its test",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Run the test and the surrounding suite",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "One meaningful test added or improved and passing",
+        "Existing product still runs"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w5-d1-dsa-valid-parentheses",
+      "week": 5,
+      "day": 1,
+      "order": 6,
+      "type": "dsa",
+      "title": "DSA: Valid Parentheses",
+      "details": "Solve 'Valid Parentheses' (Easy) in Python. Pattern: Stack. Invariant: LIFO matching: the stack holds unmatched opening brackets in order. Complexity target: O(n) time, O(n) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Valid Parentheses",
+          "url": "https://leetcode.com/problems/valid-parentheses/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Valid Parentheses solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (LIFO matching: the stack holds unmatched opening brackets in order) and complexity target (O(n) time, O(n) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w5-d1-ielts-writing-t1",
+      "week": 5,
+      "day": 1,
+      "order": 7,
+      "type": "ielts",
+      "title": "IELTS Writing T1: process diagram",
+      "details": "Complete the timed IELTS Writing T1 task 'process diagram' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): process diagram",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Official samples with band scores (IELTS.org)",
+          "url": "https://ielts.org/cdn/computer-delivered-sample-tests-academic-writing/ielts-academic-writing-example-responses-to-parts-1-and-2-with-band-scores-and-examiner-comments.pdf",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T1 task completed: process diagram",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w5-d2-read-pytorch-basics",
+      "week": 5,
+      "day": 2,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: PyTorch docs Basics - Learn the Basics tutorial",
+      "details": "Work through the PyTorch Learn the Basics tutorial (Tensors; Datasets and DataLoaders; Automatic Differentiation), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Read the Learn the Basics tutorial sections for this week",
+          "plannedMinutes": 35
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "docs",
+          "label": "PyTorch docs - Learn the Basics tutorial",
+          "url": "https://docs.pytorch.org/tutorials/beginner/basics/intro.html",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Learn the Basics sections read; purpose note written"
+      ],
+      "checkpoint": [
+        "When does the DataLoader become the bottleneck instead of the compute device?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w5-d2-theory-1-3-devices",
+      "week": 5,
+      "day": 2,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1-3: Devices",
+      "details": "CPU-GPU copies dominate small operations. Keep model and batch on one device; use pin_memory and non_blocking for large transfers.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can place model and batch on one device and justify pin_memory/non_blocking for a large transfer"
+      ],
+      "checkpoint": [
+        "Checkpoint link: what device mismatch would only appear at the batch boundary? (see lab step 2)"
+      ],
+      "prerequisites": [
+        "m2-w5-d1-theory-1-2-broadcasting"
+      ]
+    },
+    {
+      "id": "m2-w5-d2-math-broadcast-conv-shapes",
+      "week": 5,
+      "day": 2,
+      "order": 3,
+      "type": "math",
+      "title": "Math: broadcasting shapes, convolution output shape and parameter count",
+      "details": "Worked practice: broadcast (32,1,64,64) with (1,3,1,1); a batch (32,3,64,64) through 64 filters of 3x3, stride 1, padding 1 gives (32,64,64,64) with 64 x (3x3x3 + 1) = 1,792 parameters; matmul/einsum shape checks for lab step 1.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Broadcast result shapes for lab step 1 tensors",
+          "plannedMinutes": 7
+        },
+        {
+          "title": "Convolution output shape and parameter count (1,792)",
+          "plannedMinutes": 7
+        },
+        {
+          "title": "Matmul/einsum shape check for the manual linear layer",
+          "plannedMinutes": 6
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "nield",
+        "chapter": 4,
+        "sectionLabel": "Matrix Multiplication",
+        "pagePrinted": "pp. 109–146",
+        "pagePdf": "pp. 125–162",
+        "note": "Verified vs purchased copy (First edition (Jun 2022)); printed = PDF − 16"
+      },
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Broadcast, convolution-shape and parameter-count derivations recorded with shapes asserted in code"
+      ],
+      "checkpoint": [
+        "Worked example: why is the parameter count 64 x (3x3x3 + 1) = 1,792?"
+      ],
+      "prerequisites": [
+        "m2-w5-d1-theory-1-2-broadcasting"
+      ]
+    },
+    {
+      "id": "m2-w5-d2-lab-step2-matmul-timing",
+      "week": 5,
+      "day": 2,
+      "order": 4,
+      "type": "lab",
+      "title": "Lab step 2: Time a 1024x1024 matmul on CPU and GPU; record transfer time separately",
+      "details": "Time a 1024x1024 matmul on CPU and GPU (where both are available; the setup allows one CPU or GPU - record what your setup permits and the transfer time separately where measurable). This is the changed-variable run against the lab step 1 baseline.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "1024x1024 matmul timing on CPU (and GPU if available)",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Separate CPU<->GPU transfer timing",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Record step time and samples-per-second note with device/dtype/batch shape",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-02/week-05/01-tensor-dataloader.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "CPU (and GPU if available) matmul step times recorded",
+        "Transfer time recorded separately from compute time"
+      ],
+      "checkpoint": [
+        "Metric: step time and samples per second; transfer time kept separate.",
+        "Failure to avoid: timing that silently includes host<->device copies."
+      ],
+      "prerequisites": [
+        "m2-w5-d1-lab-step1-tensor-ops",
+        "m2-w5-d2-theory-1-3-devices"
+      ]
+    },
+    {
+      "id": "m2-w5-d2-core-cs-cpu-ram-cache",
+      "week": 5,
+      "day": 2,
+      "order": 5,
+      "type": "core-cs",
+      "title": "Core CS: CPU, RAM and cache hierarchy",
+      "details": "Review the CPU/RAM/cache hierarchy (registers, L1/L2/L3 cache, RAM, disk): why contiguous tensor storage and cache-local access speed up the operations in lab steps 1-2.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Hierarchy: latency, locality and why it matters for tensors",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Apply to lab arrays: contiguity and traversal order",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain where lab tensors live in the hierarchy and why contiguity matters"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m2-w5-d1-lab-step1-tensor-ops"
+      ]
+    },
+    {
+      "id": "m2-w5-d2-dsa-min-stack",
+      "week": 5,
+      "day": 2,
+      "order": 6,
+      "type": "dsa",
+      "title": "DSA: Min Stack",
+      "details": "Solve 'Min Stack' (Medium) in Python. Pattern: Stack. Invariant: An auxiliary monotonic min-stack tracks the current minimum beside the main stack. Complexity target: O(1) time per operation, O(n) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Min Stack",
+          "url": "https://leetcode.com/problems/min-stack/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Min Stack solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (An auxiliary monotonic min-stack tracks the current minimum beside the main stack) and complexity target (O(1) time per operation, O(n) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w5-d2-ielts-listening",
+      "week": 5,
+      "day": 2,
+      "order": 7,
+      "type": "ielts",
+      "title": "IELTS Listening: S1 form",
+      "details": "Complete the timed IELTS Listening task 'S1 form' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (30 min): S1 form",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Review answers; log error types; note band estimate",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Four-skill mocks (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed listening completed: S1 form",
+        "Errors logged by type; band estimate recorded"
+      ],
+      "checkpoint": [
+        "Which error types (spelling, missed instruction, distractor) caused lost marks?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w5-d3-theory-1-5-dataloader",
+      "week": 5,
+      "day": 3,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1-5: DataLoader",
+      "details": "Dataset returns one example; collate_fn builds a batch. shuffle, num_workers and worker seeds decide reproducibility and throughput. Duplicate worker seeds are a named failure mode.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can configure shuffle/num_workers/worker seeds for a reproducible loader and state the throughput trade-off"
+      ],
+      "checkpoint": [
+        "Checkpoint: when does the DataLoader become the bottleneck instead of the GPU?"
+      ],
+      "prerequisites": [
+        "m2-w5-d2-theory-1-3-devices"
+      ]
+    },
+    {
+      "id": "m2-w5-d3-lab-step3-dataset-dataloader",
+      "week": 5,
+      "day": 3,
+      "order": 2,
+      "type": "lab",
+      "title": "Lab step 3: Map-style Dataset and DataLoader with a custom collate_fn",
+      "details": "Implement a map-style Dataset and a DataLoader with a custom collate_fn. Assert batch shape, dtype and device at the boundary; set shuffle/worker seeds explicitly so the run is reproducible.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Map-style Dataset returning one example",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "DataLoader with custom collate_fn building the batch",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Seed shuffle/workers; assert batch shape/dtype/device",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-02/week-05/01-tensor-dataloader.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Dataset and DataLoader with custom collate_fn implemented",
+        "Batch boundary asserts pass (shape/dtype/device); worker seeds recorded"
+      ],
+      "checkpoint": [
+        "Failure to avoid: worker processes that duplicate random seeds.",
+        "Checkpoint link: why does the batch boundary expose shape/device mismatches first?"
+      ],
+      "prerequisites": [
+        "m2-w5-d2-lab-step2-matmul-timing",
+        "m2-w5-d3-theory-1-5-dataloader"
+      ]
+    },
+    {
+      "id": "m2-w5-d3-software-api-error-path",
+      "week": 5,
+      "day": 3,
+      "order": 3,
+      "type": "software",
+      "title": "Software: one API error-handling path",
+      "details": "Add or improve one API error-handling path in the existing product: an invalid request returns a structured error (status, code, message) instead of a crash or a silent wrong result.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Pick one invalid-input path and define its structured error",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Implement and test the error path",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Invalid input on the chosen path returns a structured error",
+        "Regression test for the error path passes"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m2-w5-d1-software-product-meaningful-test"
+      ]
+    },
+    {
+      "id": "m2-w5-d3-dsa-evaluate-reverse-polish-notation",
+      "week": 5,
+      "day": 3,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Evaluate Reverse Polish Notation",
+      "details": "Solve 'Evaluate Reverse Polish Notation' (Medium) in Python. Pattern: Stack. Invariant: An operand stack: push numbers, pop two operands and apply the operator. Complexity target: O(n) time, O(n) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Evaluate Reverse Polish Notation",
+          "url": "https://leetcode.com/problems/evaluate-reverse-polish-notation/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Evaluate Reverse Polish Notation solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (An operand stack: push numbers, pop two operands and apply the operator) and complexity target (O(n) time, O(n) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w5-d3-ielts-reading",
+      "week": 5,
+      "day": 3,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Reading: P1 T/F/NG",
+      "details": "Complete the timed IELTS Reading task 'P1 T/F/NG' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): P1 T/F/NG",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Review answers; log question types and vocabulary gaps; note band estimate",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Reading practice (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/reading",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed reading completed: P1 T/F/NG",
+        "Question-type errors logged; band estimate recorded"
+      ],
+      "checkpoint": [
+        "Which question types took longest, and were they attempted in timed order?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w5-d4-theory-1-4-autograd",
+      "week": 5,
+      "day": 4,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1-4: Autograd",
+      "details": "Each op records a grad_fn. backward() accumulates into .grad; call zero_grad() every step, and detach() to cut the graph. Missing zero_grad is a named failure mode (silent gradient accumulation).",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can trace a grad_fn chain and state exactly where .grad is accumulated and cleared"
+      ],
+      "checkpoint": [
+        "Checkpoint: what does loss.backward() accumulate, and where do you clear it?"
+      ],
+      "prerequisites": [
+        "m2-w5-d3-theory-1-5-dataloader"
+      ]
+    },
+    {
+      "id": "m2-w5-d4-lab-step4-linear-autograd",
+      "week": 5,
+      "day": 4,
+      "order": 2,
+      "type": "lab",
+      "title": "Lab step 4: Train one linear layer with autograd; compare against the closed form",
+      "details": "Train one linear layer with autograd (forward -> loss -> backward -> optimizer step -> zero_grad at every step) and compare against the closed-form solution on the same split/data. State the loss-decrease check aloud before running.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Autograd training loop with zero_grad every step",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Closed-form (normal-equation) solution on the same data",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Compare predictions/loss; record max abs error",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-02/week-05/01-tensor-dataloader.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Linear layer trains with autograd; loss decreases (record actual)",
+        "Closed-form comparison recorded on the same data"
+      ],
+      "checkpoint": [
+        "Metric: maximum absolute error versus the reference; loss decreases.",
+        "Failure: missing zero_grad causing gradient accumulation - check .grad norms step to step."
+      ],
+      "prerequisites": [
+        "m2-w5-d3-lab-step3-dataset-dataloader",
+        "m2-w5-d4-theory-1-4-autograd"
+      ]
+    },
+    {
+      "id": "m2-w5-d4-core-cs-gpu-basics",
+      "week": 5,
+      "day": 4,
+      "order": 3,
+      "type": "core-cs",
+      "title": "Core CS: GPU basics",
+      "details": "Review GPU basics: massively parallel cores versus CPU latency-optimised cores, device memory, and why small ops are dominated by host<->device copies (link to theory 1.3 and lab step 2 timings).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "CPU versus GPU execution model and device memory",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Tie transfer cost to the lab step 2 measurements",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain why the lab matmul timing must separate transfer from compute"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m2-w5-d2-core-cs-cpu-ram-cache"
+      ]
+    },
+    {
+      "id": "m2-w5-d4-dsa-daily-temperatures",
+      "week": 5,
+      "day": 4,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Daily Temperatures",
+      "details": "Solve 'Daily Temperatures' (Medium) in Python. Pattern: Stack. Invariant: A monotonic decreasing stack of indices stores unresolved warmer-day candidates. Complexity target: O(n) time, O(n) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Daily Temperatures",
+          "url": "https://leetcode.com/problems/daily-temperatures/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Daily Temperatures solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (A monotonic decreasing stack of indices stores unresolved warmer-day candidates) and complexity target (O(n) time, O(n) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w5-d4-ielts-writing-t2",
+      "week": 5,
+      "day": 4,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Writing T2: two-part question",
+      "details": "Complete the timed IELTS Writing T2 task 'two-part question' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (40 min): two-part question",
+          "plannedMinutes": 40
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Band descriptors (IELTS.org)",
+          "url": "https://ielts.org/cdn/Guides/ielts-writing-band-descriptors.pdf",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T2 task completed: two-part question",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w5-d5-lab-step5-profile-writeup",
+      "week": 5,
+      "day": 5,
+      "order": 1,
+      "type": "lab",
+      "title": "Lab step 5: Profile data loading versus compute; remove the larger cost; lab write-up",
+      "details": "Profile data loading versus compute (time one epoch with num_workers 0 versus 4 where applicable); remove the larger cost. Write the one-page lab write-up. Record the run table (baseline / changed metric / fixed-seed repeat) and run the fresh-clone/repro check.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Profile data loading versus compute (num_workers 0 vs 4)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Remove the larger cost; re-measure step time / samples per second",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "One-page write-up: question/setup; baseline vs changed metric; one failure and fix; what at 10x",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Fresh-clone/repro check: notebook re-runs from a clean checkout",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-02/week-05/01-tensor-dataloader.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Artifact saved: Tensor lab notebook and a small dataset-loading experiment",
+        "Baseline and changed metric recorded; larger cost removed and re-measured",
+        "One failure explained in the write-up (shape/dtype/device mismatch, missing zero_grad, or duplicate worker seeds)",
+        "Fresh-clone/repro check passes"
+      ],
+      "checkpoint": [
+        "Metric: maximum absolute error versus the reference, step time, samples per second (record actuals).",
+        "Failure: a shape, dtype or device mismatch that only appears at the batch boundary - which did you hit?"
+      ],
+      "prerequisites": [
+        "m2-w5-d4-lab-step4-linear-autograd"
+      ]
+    },
+    {
+      "id": "m2-w5-d5-software-product-regression-pass",
+      "week": 5,
+      "day": 5,
+      "order": 2,
+      "type": "software",
+      "title": "Software: regression pass on the product test and error path",
+      "details": "Re-run the meaningful test from Day 1 and the error-path test from Day 3 together with the existing suite subset; confirm the product still runs end to end after this week's changes.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Re-run Day 1 test and Day 3 error-path test",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Confirm existing product runs end to end",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Both new tests pass alongside the existing suite subset",
+        "Product verified running after the changes"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m2-w5-d3-software-api-error-path",
+        "m2-w5-d5-lab-step5-profile-writeup"
+      ]
+    },
+    {
+      "id": "m2-w5-d5-core-cs-process-memory",
+      "week": 5,
+      "day": 5,
+      "order": 3,
+      "type": "core-cs",
+      "title": "Core CS: process memory (applied)",
+      "details": "Process memory applied: where tensors, batches and pinned memory live per process, and why DataLoader worker processes each carry their own memory and random seeds.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Process memory layout for training and worker processes",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Applied note: pinned memory and per-worker seeds in the lab loader",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain per-process memory/seeds for the lab DataLoader workers"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m2-w5-d2-core-cs-cpu-ram-cache",
+        "m2-w5-d4-core-cs-gpu-basics"
+      ]
+    },
+    {
+      "id": "m2-w5-d5-dsa-car-fleet",
+      "week": 5,
+      "day": 5,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Car Fleet",
+      "details": "Solve 'Car Fleet' (Medium) in Python. Pattern: Stack. Invariant: A monotonic stack of fleet arrival times: a car joins the fleet ahead only if it would catch up. Complexity target: O(n log n) time (sort by position), O(n) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Car Fleet",
+          "url": "https://leetcode.com/problems/car-fleet/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Car Fleet solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (A monotonic stack of fleet arrival times: a car joins the fleet ahead only if it would catch up) and complexity target (O(n log n) time (sort by position), O(n) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w5-d5-ielts-speaking",
+      "week": 5,
+      "day": 5,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Speaking: Part 1 home",
+      "details": "Complete the timed IELTS Speaking task 'Part 1 home' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (12 min): Part 1 home",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Self-score recording against fluency/coherence, lexical resource, grammatical range/accuracy, pronunciation; include a 2-minute long turn; fix one repeated error",
+          "plannedMinutes": 33
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Speaking mock (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/speaking",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed speaking recorded: Part 1 home",
+        "Recording self-scored against the four criteria; one repeated error identified for fixing"
+      ],
+      "checkpoint": [
+        "Record a 2-minute long turn and name one repeated error to fix next session."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w5-d6-review-dsa-resolve",
+      "week": 5,
+      "day": 6,
+      "order": 1,
+      "type": "review",
+      "title": "Review: DSA re-solve and error log",
+      "details": "Re-solve from memory, timed and explained aloud, one earlier problem: Trapping Rain Water (two weeks earlier) (origin: Week 3 Day 4). Then complete the weekly error log tagged by pattern, and fill the DSA log row (hardest problem, failure mode, re-solve).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Re-solve earlier problem from memory, timed, explaining aloud",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "20-minute error log tagged by pattern (not by problem); fill DSA log row",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Earlier problem re-solved from memory within the block",
+        "Error log entries tagged by pattern; DSA log row for this week completed"
+      ],
+      "checkpoint": [
+        "Name the pattern and invariant of the re-solved problem and the failure mode logged."
+      ],
+      "prerequisites": [
+        "m2-w5-d5-lab-step5-profile-writeup"
+      ]
+    },
+    {
+      "id": "m2-w5-d6-review-writing-speaking",
+      "week": 5,
+      "day": 6,
+      "order": 2,
+      "type": "review",
+      "title": "Review: writing rewrite and speaking fix",
+      "details": "Rewrite one paragraph of this week's Writing Task 2 from feedback/checklist errors, listen back to this week's speaking recording, fix one repeated error, and update the weekly 1-9 band sheet for all skills attempted this week.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Rewrite one Task 2 paragraph (or one Task 1 paragraph if Task 2 feedback is unavailable)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Listen to speaking recording; drill the one repeated error",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Update weekly band sheet and note the one fix per skill",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "One paragraph rewritten",
+        "One speaking error drilled; band sheet updated"
+      ],
+      "checkpoint": [
+        "What is the single fix you will carry into next week's writing and speaking?"
+      ],
+      "prerequisites": [
+        "m2-w5-d5-lab-step5-profile-writeup"
+      ]
+    },
+    {
+      "id": "m2-w5-d6-review-mock-checkpoint",
+      "week": 5,
+      "day": 6,
+      "order": 3,
+      "type": "review",
+      "title": "Review: checkpoint questions and interview-focus rehearsal",
+      "details": "Answer this week's checkpoint questions aloud without notes, then rehearse a 90-second outline for each interview-focus item (per the week page: three items in full, the other two are stretch - rehearse all five at outline level; say one aloud in full).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Answer this week's checkpoint questions aloud",
+          "plannedMinutes": 10
+        },
+        {
+          "title": "90-second outline rehearsal: Explain autograd and the computational graph",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Compare view versus reshape",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Debug a loss that does not decrease",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Measure samples per second and step time",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Design a Dataset and DataLoader for a new modality",
+          "plannedMinutes": 4
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "All checkpoint questions answered in your own words",
+        "A 90-second outline written for every interview-focus item this week (three in full, two stretch outlines)"
+      ],
+      "checkpoint": [
+        "Why does x.view() fail after a transpose, and what fixes it?",
+        "What does loss.backward() accumulate, and where do you clear it?",
+        "When does the DataLoader become the bottleneck instead of the GPU?"
+      ],
+      "prerequisites": [
+        "m2-w5-d5-lab-step5-profile-writeup"
+      ]
+    },
+    {
+      "id": "m2-w5-d7-rest",
+      "week": 5,
+      "day": 7,
+      "order": 1,
+      "type": "rest",
+      "title": "Rest day",
+      "details": "No study planned. Rest is the task; do not make up missed hours here.",
+      "plannedMinutes": 0,
+      "subSteps": [
+        {
+          "title": "Rest - no study planned",
+          "plannedMinutes": 0
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Rest day taken with no planned study tasks"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    }
+  ]
+}

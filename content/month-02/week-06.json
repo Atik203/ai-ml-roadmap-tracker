@@ -1,0 +1,1336 @@
+{
+  "week": 6,
+  "month": 2,
+  "theme": "Backpropagation and MLPs",
+  "goal": "Derive backpropagation once, then rebuild it in NumPy and PyTorch so the training loop stops being magic - you cannot debug a network you cannot differentiate. Mental model: backprop is a vector-Jacobian product applied from the loss backward, through cached activations.",
+  "weekBudgetMinutes": {
+    "read": 150,
+    "lab": 300,
+    "dsa": 225,
+    "ielts": 210,
+    "software": 90,
+    "core": 90,
+    "review": 120,
+    "buffer": 135,
+    "theoryMathPlanned": 120,
+    "plannedTaskTotal": 1305
+  },
+  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135. Planned tasks match lab/DSA/software/core/review exactly; reading tasks sum to 135 (PDF reading rows: Geron Ch 11 75 + Karpathy makemore 2 60), 15 min under the 150 line - absorbed as flex/buffer, not tasked; IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Buffer is not a task; unfilled focus-block time is flex/buffer. Planned total therefore approximates the 22h week including buffer. Day 1 AI/ML sub-block is 175 min (+25 over the 150 sub-block) and Day 2 is 160 (+10); day totals stay at or under the 300-min ceiling (Day 1 295, Day 2 280).",
+  "keyModel": "z1 = W1x + b1; h = ReLU(z1); z2 = W2h + b2; L = cross_entropy(z2, y). Backprop walks backward through each Jacobian.",
+  "workedExample": "One hidden unit: x=1, w=2, b=0, target y=1, squared loss. Forward gives 2; loss is 1. Gradient dL/dw is 4. With learning rate 0.1 the new weight is 1.6.",
+  "checkpointQuestions": [
+    "Derive dL/dW2 and dL/dW1 for a two-layer network.",
+    "Why does zero initialization fail?",
+    "When would you choose SGD with momentum over Adam?"
+  ],
+  "labSetup": "MNIST or Fashion-MNIST subset; 60/20/20 split; seed 42; CPU is enough; log gradient norms per layer.",
+  "labBaseline": "Logistic regression on flattened pixels.",
+  "labMetric": "Test accuracy, test loss, and per-layer gradient norm.",
+  "labFailure": "NaNs; vanishing or exploding gradients; dead ReLU units; applying softmax twice before cross-entropy; forgetting zero_grad between steps; a model that predicts one class.",
+  "productionNote": "Log gradient norms and initialization; they explain most silent training failures.",
+  "interviewFocus": [
+    {
+      "label": "Explain",
+      "text": "backpropagation as repeated chain rule",
+      "taskIds": [
+        "m2-w6-d1-theory-1-1-chain-rule",
+        "m2-w6-d1-theory-1-2-forward-backward",
+        "m2-w6-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Compare",
+      "text": "SGD with momentum versus Adam",
+      "taskIds": [
+        "m2-w6-d3-theory-1-5-optimizers",
+        "m2-w6-d3-lab-step3-sgd-adam-lrs",
+        "m2-w6-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Debug",
+      "text": "a NaN loss after a few steps",
+      "taskIds": [
+        "m2-w6-d3-lab-step3-sgd-adam-lrs",
+        "m2-w6-d5-lab-step5-failed-config-writeup",
+        "m2-w6-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Measure",
+      "text": "gradient norm and convergence speed",
+      "taskIds": [
+        "m2-w6-d2-lab-step2-autograd-compare",
+        "m2-w6-d3-lab-step3-sgd-adam-lrs",
+        "m2-w6-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Design",
+      "text": "an MLP training loop from scratch",
+      "taskIds": [
+        "m2-w6-d1-lab-step1-numpy-mlp",
+        "m2-w6-d5-lab-step5-failed-config-writeup",
+        "m2-w6-d6-review-mock-checkpoint"
+      ]
+    }
+  ],
+  "artifact": "Independently written MLP training loop with plotted loss curves.",
+  "minimumViableWeek": "If the week collapses: keep the lab, one DSA pattern, one speaking recording and the artifact. Drop the extra reading, not sleep.",
+  "assumptions": [
+    "Reading shortfall (flagged): PDF reading rows sum to 135 min (Geron Ch 11: 75 + Karpathy makemore 2 first 60 min: 60) against the 150-min read line; the 15-min gap is flex/buffer, not tasked.",
+    "Karpathy URL verified by web search/fetch (2026-12-14): 'Building makemore Part 2: MLP' by Andrej Karpathy, https://www.youtube.com/watch?v=TCH_1BHY58I (duration 1:15:39); resource covers 0-3600s exactly as assigned ('first 60 min').",
+    "AI/ML sub-block overruns (flagged): Day 1 = Geron 75 + theory 1.1/1.2 40 + lab 1 60 = 175 (+25 over the 150 sub-block); Day 2 = Karpathy 60 + theory 1.3 20 + math 20 + lab 2 60 = 160 (+10). Day block totals (295/280) stay at or under the 300-min ceiling; theory is scheduled by lab dependency (1.5 Optimizers Day 3 before 1.4 Initialization Day 4, because lab step 3 trains optimizers and lab step 4 swaps activations/initialization).",
+    "OPTIONAL support ref: theory 1.1 carries nield Ch 1 (The Chain Rule) only; the math task's derivations are left without a bookRef (nield Ch 7 backpropagation material is not assigned, per the brief's linear-algebra/calculus/probability scope). All page fields null pending TODO_VERIFY_FROM_BOOK_TOC."
+  ],
+  "tasks": [
+    {
+      "id": "m2-w6-d1-read-geron-ch11",
+      "week": 6,
+      "day": 1,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: Geron Ch 11 - Training Deep Neural Networks",
+      "details": "Read Geron chapter 11 on training deep neural networks, then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it. Note the initializers, activations and optimizers you will exercise in lab steps 3-4.",
+      "plannedMinutes": 75,
+      "subSteps": [
+        {
+          "title": "Read chapter 11",
+          "plannedMinutes": 65
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "geron",
+        "chapter": 11,
+        "sectionLabel": "Training Deep Neural Networks",
+        "pagePrinted": "pp. 363–416",
+        "pagePdf": "pp. 393–446",
+        "note": "Verified vs purchased copy (First edition of the PyTorch edition (Oct 2025; copyright 2026)); printed = PDF − 30"
+      },
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "local-book",
+          "label": "Geron Ch 11 - Training Deep Neural Networks (O'Reilly)",
+          "url": "https://www.oreilly.com/library/view/hands-on-machine-learning/9798341607972",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Chapter 11 read; purpose note written"
+      ],
+      "checkpoint": [
+        "Which initialization would you check first if gradients vanish in lab step 1?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w6-d1-theory-1-1-chain-rule",
+      "week": 6,
+      "day": 1,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1-1: Chain rule",
+      "details": "For a composition, dL/dx = dL/dy times dy/dx. Backprop is a vector-Jacobian product applied from the loss backward.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "nield",
+        "chapter": 1,
+        "sectionLabel": "The Chain Rule",
+        "pagePrinted": "pp. 1–40",
+        "pagePdf": "pp. 17–56",
+        "note": "Verified vs purchased copy (First edition (Jun 2022)); printed = PDF − 16"
+      },
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can write the backward pass for a two-layer graph as successive vector-Jacobian products"
+      ],
+      "checkpoint": [
+        "Checkpoint link: derive dL/dW2 and dL/dW1 for a two-layer network (with math task)."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w6-d1-theory-1-2-forward-backward",
+      "week": 6,
+      "day": 1,
+      "order": 3,
+      "type": "theory",
+      "title": "Theory 1-2: Forward and backward passes",
+      "details": "The forward pass caches activations. The backward pass reuses them; its cost is roughly twice the forward pass. Key model: z1 = W1x + b1; h = ReLU(z1); z2 = W2h + b2; L = cross_entropy(z2, y).",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can list exactly what the forward pass must cache and state each gradient shape"
+      ],
+      "checkpoint": [
+        "Checkpoint: write the shape of each gradient in a two-layer MLP."
+      ],
+      "prerequisites": [
+        "m2-w6-d1-theory-1-1-chain-rule"
+      ]
+    },
+    {
+      "id": "m2-w6-d1-lab-step1-numpy-mlp",
+      "week": 6,
+      "day": 1,
+      "order": 4,
+      "type": "lab",
+      "title": "Lab step 1: Two-layer MLP forward and backward pass in NumPy",
+      "details": "Implement a two-layer MLP forward and backward pass in NumPy. Setup: MNIST or Fashion-MNIST subset; 60/20/20 split; seed 42; CPU is enough; log gradient norms per layer. Run 1 of the run table is the logistic-regression baseline on flattened pixels (recorded at lab step 3).",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Forward pass with cached activations (theory 1.2 list)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Manual backward pass: vectorised dW/db per layer",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Smoke run: finite loss, shapes asserted, gradient norms logged",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-02/week-06/02-mlp-training.ipynb",
+      "resources": [
+        {
+          "kind": "dataset",
+          "label": "MNIST or Fashion-MNIST subset (60/20/20, seed 42)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "NumPy MLP forward/backward implemented",
+        "Smoke run produces finite loss with per-layer gradient norms logged"
+      ],
+      "checkpoint": [
+        "Baseline (week): logistic regression on flattened pixels (compared at lab step 3).",
+        "What should dW shapes be for each layer?"
+      ],
+      "prerequisites": [
+        "m2-w6-d1-read-geron-ch11",
+        "m2-w6-d1-theory-1-1-chain-rule",
+        "m2-w6-d1-theory-1-2-forward-backward"
+      ]
+    },
+    {
+      "id": "m2-w6-d1-software-node-event-loop",
+      "week": 6,
+      "day": 1,
+      "order": 5,
+      "type": "software",
+      "title": "Software: Node.js event loop and promises",
+      "details": "Review the Node.js event loop, promises and async I/O: microtask/macrotask ordering and how promise resolution schedules continuations.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Event loop and promise ordering with a small ordering example",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Async I/O from callbacks to promises",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Ordering example written and its output explained"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w6-d1-dsa-largest-rectangle-in-histogram",
+      "week": 6,
+      "day": 1,
+      "order": 6,
+      "type": "dsa",
+      "title": "DSA: Largest Rectangle in Histogram",
+      "details": "Solve 'Largest Rectangle in Histogram' (Hard) in Python. Pattern: Stack & Binary Search. Invariant: A monotonic increasing stack of histogram bars; when a lower bar arrives, pop and resolve rectangles. Complexity target: O(n) time, O(n) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Largest Rectangle in Histogram",
+          "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Largest Rectangle in Histogram solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (A monotonic increasing stack of histogram bars; when a lower bar arrives, pop and resolve rectangles) and complexity target (O(n) time, O(n) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w6-d1-ielts-writing-t1",
+      "week": 6,
+      "day": 1,
+      "order": 7,
+      "type": "ielts",
+      "title": "IELTS Writing T1: map",
+      "details": "Complete the timed IELTS Writing T1 task 'map' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): map",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Write & Improve",
+          "url": "https://writeandimprove.com/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T1 task completed: map",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w6-d2-read-karpathy-makemore2",
+      "week": 6,
+      "day": 2,
+      "order": 1,
+      "type": "reading",
+      "title": "Watch: Karpathy makemore 2 - MLP and training (first 60 min)",
+      "details": "Watch the first 60 minutes of Karpathy makemore 2 (Building makemore Part 2: MLP, Andrej Karpathy), pausing to hand-trace one training step, then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Watch first 60 min (0:00-1:00), pausing to hand-trace one step",
+          "plannedMinutes": 50
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "youtube",
+          "label": "Karpathy makemore 2: MLP and training (first 60 min) - Building makemore Part 2: MLP (Andrej Karpathy)",
+          "url": "https://www.youtube.com/watch?v=TCH_1BHY58I",
+          "startSec": 0,
+          "endSec": 3600
+        }
+      ],
+      "doneWhen": [
+        "First 60 minutes watched; one training step hand-traced",
+        "Purpose note written"
+      ],
+      "checkpoint": [
+        "How does the makemore training loop differ from your NumPy loop in lab step 1?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w6-d2-theory-1-3-activations",
+      "week": 6,
+      "day": 2,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1-3: Activations",
+      "details": "ReLU is cheap but can die; GELU is smooth; sigmoid and tanh saturate. The choice changes gradient flow (and is swapped deliberately in lab step 4).",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can pick an activation for a stated reason and predict its saturation/death behaviour"
+      ],
+      "checkpoint": [
+        "Checkpoint link: why does zero initialization fail? (theory 1.4, Day 3)"
+      ],
+      "prerequisites": [
+        "m2-w6-d1-theory-1-2-forward-backward"
+      ]
+    },
+    {
+      "id": "m2-w6-d2-math-dl-dw-derivations",
+      "week": 6,
+      "day": 2,
+      "order": 3,
+      "type": "math",
+      "title": "Math: derive dL/dW2 and dL/dW1; one-unit worked example",
+      "details": "Derive dL/dW2 and dL/dW1 for a two-layer network with shapes, then work the one-hidden-unit example by hand: x=1, w=2, b=0, target y=1, squared loss. Forward gives 2; loss is 1. Gradient dL/dw is 4. With learning rate 0.1 the new weight is 1.6.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Derive dL/dW2 and dL/db2 with shapes",
+          "plannedMinutes": 7
+        },
+        {
+          "title": "Derive dL/dW1 and dL/db1 with shapes",
+          "plannedMinutes": 7
+        },
+        {
+          "title": "One-unit numeric step: forward 2, loss 1, dL/dw 4, w -> 1.6 at lr 0.1",
+          "plannedMinutes": 6
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Both gradient derivations written with shapes",
+        "One-unit numeric step recorded"
+      ],
+      "checkpoint": [
+        "Checkpoint: derive dL/dW2 and dL/dW1 for a two-layer network."
+      ],
+      "prerequisites": [
+        "m2-w6-d1-theory-1-1-chain-rule",
+        "m2-w6-d1-theory-1-2-forward-backward"
+      ]
+    },
+    {
+      "id": "m2-w6-d2-lab-step2-autograd-compare",
+      "week": 6,
+      "day": 2,
+      "order": 4,
+      "type": "lab",
+      "title": "Lab step 2: Compare gradients with PyTorch autograd on the same batch",
+      "details": "Compare NumPy gradients from lab step 1 with PyTorch autograd gradients on the identical batch (same seed/data). Investigate any mismatch (orientation, activation derivative, missing bias gradient) before training longer.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Identical batch through NumPy backward and PyTorch autograd",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Per-layer gradient comparison table (max abs diff)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Diagnose and record any mismatch and its fix",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-02/week-06/02-mlp-training.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "NumPy and PyTorch gradients compared on the same batch; max abs diff recorded",
+        "Mismatches diagnosed or ruled out"
+      ],
+      "checkpoint": [
+        "Metric (preview): per-layer gradient norm; test accuracy/loss at lab step 3.",
+        "Failure to avoid: applying softmax twice before cross-entropy."
+      ],
+      "prerequisites": [
+        "m2-w6-d1-lab-step1-numpy-mlp",
+        "m2-w6-d2-math-dl-dw-derivations"
+      ]
+    },
+    {
+      "id": "m2-w6-d2-core-cs-threads-races",
+      "week": 6,
+      "day": 2,
+      "order": 5,
+      "type": "core-cs",
+      "title": "Core CS: threads and race conditions",
+      "details": "Threads versus processes recap, then race conditions: unsynchronised shared-state writes and why they corrupt training/data-loading state nondeterministically.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Threads, shared memory and race conditions",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "One race example tied to shared training state",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain a race on shared state and its nondeterministic symptom"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w6-d2-dsa-generate-parentheses",
+      "week": 6,
+      "day": 2,
+      "order": 6,
+      "type": "dsa",
+      "title": "DSA: Generate Parentheses",
+      "details": "Solve 'Generate Parentheses' (Medium) in Python. Pattern: Stack & Binary Search. Invariant: Backtracking on open/close counts: every prefix stays valid (never more closes than opens). Complexity target: O(4^n / sqrt(n)) time over all valid combinations, O(n) space (recursion depth). Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Generate Parentheses",
+          "url": "https://leetcode.com/problems/generate-parentheses/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Generate Parentheses solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Backtracking on open/close counts: every prefix stays valid (never more closes than opens)) and complexity target (O(4^n / sqrt(n)) time over all valid combinations, O(n) space (recursion depth)) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w6-d2-ielts-listening",
+      "week": 6,
+      "day": 2,
+      "order": 7,
+      "type": "ielts",
+      "title": "IELTS Listening: S2 map",
+      "details": "Complete the timed IELTS Listening task 'S2 map' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (30 min): S2 map",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Review answers; log error types; note band estimate",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Four-skill mocks (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed listening completed: S2 map",
+        "Errors logged by type; band estimate recorded"
+      ],
+      "checkpoint": [
+        "Which error types (spelling, missed instruction, distractor) caused lost marks?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w6-d3-theory-1-5-optimizers",
+      "week": 6,
+      "day": 3,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1-5: Optimizers",
+      "details": "SGD with momentum follows a smoothed gradient; Adam rescales per parameter and applies bias correction on early steps. The choice is measured, not habitual (lab step 3).",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can state when SGD with momentum is chosen over Adam and what bias correction changes early on"
+      ],
+      "checkpoint": [
+        "Checkpoint: when would you choose SGD with momentum over Adam?"
+      ],
+      "prerequisites": [
+        "m2-w6-d2-theory-1-3-activations"
+      ]
+    },
+    {
+      "id": "m2-w6-d3-lab-step3-sgd-adam-lrs",
+      "week": 6,
+      "day": 3,
+      "order": 2,
+      "type": "lab",
+      "title": "Lab step 3: Train with SGD and Adam at three learning rates; plot loss and gradient norm",
+      "details": "Train with SGD and Adam at three learning rates on the 60/20/20 split; plot loss and per-layer gradient norm for each run. Record the logistic-regression baseline on flattened pixels (the week baseline) on the same split. This is the changed-variable block of the run table.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Logistic baseline on flattened pixels (week baseline)",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "SGD and Adam at three learning rates; log loss + gradient norms",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Plot loss/gradient-norm curves; record test accuracy and loss",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-02/week-06/02-mlp-training.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Six optimizer/LR runs trained on the same split with loss and gradient norms logged",
+        "Baseline vs trained test accuracy/loss recorded"
+      ],
+      "checkpoint": [
+        "Metric: test accuracy, test loss, and per-layer gradient norm.",
+        "Failure: NaNs from too-large LR - which run diverged, and at what step?"
+      ],
+      "prerequisites": [
+        "m2-w6-d2-lab-step2-autograd-compare",
+        "m2-w6-d3-theory-1-5-optimizers"
+      ]
+    },
+    {
+      "id": "m2-w6-d3-software-async-error-propagation",
+      "week": 6,
+      "day": 3,
+      "order": 3,
+      "type": "software",
+      "title": "Software: async I/O and error propagation",
+      "details": "Error propagation in async code: rejected promises, try/catch around await, and ensuring async errors are handled exactly once at the boundary.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Rejection paths: propagation versus swallowing",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Boundary handling pattern with one example",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Async error example propagates to one boundary handler (verified)"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m2-w6-d1-software-node-event-loop"
+      ]
+    },
+    {
+      "id": "m2-w6-d3-dsa-binary-search",
+      "week": 6,
+      "day": 3,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Binary Search",
+      "details": "Solve 'Binary Search' (Easy) in Python. Pattern: Stack & Binary Search. Invariant: A shrinking sorted interval [lo, hi] that always contains the target if present. Complexity target: O(log n) time, O(1) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Binary Search",
+          "url": "https://leetcode.com/problems/binary-search/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Binary Search solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (A shrinking sorted interval [lo, hi] that always contains the target if present) and complexity target (O(log n) time, O(1) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w6-d3-ielts-reading",
+      "week": 6,
+      "day": 3,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Reading: P1 sentence",
+      "details": "Complete the timed IELTS Reading task 'P1 sentence' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): P1 sentence",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Review answers; log question types and vocabulary gaps; note band estimate",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Reading practice (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/reading",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed reading completed: P1 sentence",
+        "Question-type errors logged; band estimate recorded"
+      ],
+      "checkpoint": [
+        "Which question types took longest, and were they attempted in timed order?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w6-d4-theory-1-4-initialization",
+      "week": 6,
+      "day": 4,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1-4: Initialization",
+      "details": "Xavier suits tanh, Kaiming suits ReLU. Zero initialization breaks symmetry and every hidden unit learns the same function.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can choose Xavier vs Kaiming for a stated activation and explain the zero-init symmetry failure"
+      ],
+      "checkpoint": [
+        "Checkpoint: why does zero initialization fail?"
+      ],
+      "prerequisites": [
+        "m2-w6-d3-theory-1-5-optimizers"
+      ]
+    },
+    {
+      "id": "m2-w6-d4-lab-step4-activation-swap",
+      "week": 6,
+      "day": 4,
+      "order": 2,
+      "type": "lab",
+      "title": "Lab step 4: Swap ReLU, tanh and GELU; compare convergence and dead units",
+      "details": "Swap ReLU, tanh and GELU at matched settings; compare convergence (loss curves) and count dead ReLU units. Keep initialization matched to the activation (theory 1.4). Apply softmax only inside cross-entropy - never twice.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "ReLU run: convergence curve and dead-unit count",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "tanh and GELU runs at matched settings",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Comparison table: convergence speed, dead units, test loss",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-02/week-06/02-mlp-training.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Three activations compared at matched settings",
+        "Dead-unit counts recorded for ReLU"
+      ],
+      "checkpoint": [
+        "Failure: dead ReLU units; softmax applied twice before cross-entropy.",
+        "Metric: test accuracy/loss and per-layer gradient norm per activation."
+      ],
+      "prerequisites": [
+        "m2-w6-d3-lab-step3-sgd-adam-lrs",
+        "m2-w6-d4-theory-1-4-initialization"
+      ]
+    },
+    {
+      "id": "m2-w6-d4-core-cs-mutex-locks",
+      "week": 6,
+      "day": 4,
+      "order": 3,
+      "type": "core-cs",
+      "title": "Core CS: mutexes and locks",
+      "details": "Mutex/lock concepts: critical sections, lock granularity, and what a lock guarantees (and costs) around shared training state.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Critical sections and mutual exclusion",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Lock granularity trade-offs",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can state what one mutex protects in a training loop and what it does not"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m2-w6-d2-core-cs-threads-races"
+      ]
+    },
+    {
+      "id": "m2-w6-d4-dsa-search-a-2d-matrix",
+      "week": 6,
+      "day": 4,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Search a 2D Matrix",
+      "details": "Solve 'Search a 2D Matrix' (Medium) in Python. Pattern: Stack & Binary Search. Invariant: Binary search over the flattened sorted matrix (virtual index m*n). Complexity target: O(log (m*n)) time, O(1) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Search a 2D Matrix",
+          "url": "https://leetcode.com/problems/search-a-2d-matrix/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Search a 2D Matrix solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Binary search over the flattened sorted matrix (virtual index m*n)) and complexity target (O(log (m*n)) time, O(1) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w6-d4-ielts-writing-t2",
+      "week": 6,
+      "day": 4,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Writing T2: opinion essay",
+      "details": "Complete the timed IELTS Writing T2 task 'opinion essay' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (40 min): opinion essay",
+          "plannedMinutes": 40
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Assessment criteria (IELTS.org)",
+          "url": "https://ielts.org/cdn/Guides/ielts-writing-key-assessment-criteria.pdf",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T2 task completed: opinion essay",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w6-d5-lab-step5-failed-config-writeup",
+      "week": 6,
+      "day": 5,
+      "order": 1,
+      "type": "lab",
+      "title": "Lab step 5: One-page explanation of one failed configuration; lab write-up",
+      "details": "Take one failed configuration from lab steps 3-4 (e.g. NaN loss, vanishing gradients, one-class predictions) and write the one-page explanation: question/setup, baseline versus changed metric, failure and fix, what you would change at 10x. Repeat the changed configuration with a fixed seed (run 3) and run the fresh-clone/repro check.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Reproduce/examine the failed configuration and its gradient norms",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "One-page explanation: failure, root cause, fix",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Fixed-seed repeat of the changed configuration",
+          "plannedMinutes": 10
+        },
+        {
+          "title": "Fresh-clone/repro check for the notebook",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-02/week-06/02-mlp-training.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Artifact saved: independently written MLP training loop with plotted loss curves",
+        "Baseline and changed metric recorded; one failure explained with fix",
+        "Fixed-seed repeat recorded; fresh-clone/repro check passes"
+      ],
+      "checkpoint": [
+        "Metric: test accuracy, test loss, per-layer gradient norm (summarise final config).",
+        "Failure: NaNs, vanishing gradients, or a model that predicts one class - which did you explain?"
+      ],
+      "prerequisites": [
+        "m2-w6-d4-lab-step4-activation-swap"
+      ]
+    },
+    {
+      "id": "m2-w6-d5-software-async-chain-check",
+      "week": 6,
+      "day": 5,
+      "order": 2,
+      "type": "software",
+      "title": "Software: async error-path check in existing code",
+      "details": "Trace one async call chain in existing code end to end (event loop scheduling, promise chain, I/O, error boundary) and verify a rejection reaches the boundary handler exactly once.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Trace one async chain with its error path",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Verify rejection handling; fix or note any gap",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Async chain traced; error path verified (gap fixed or recorded)"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m2-w6-d3-software-async-error-propagation",
+        "m2-w6-d5-lab-step5-failed-config-writeup"
+      ]
+    },
+    {
+      "id": "m2-w6-d5-core-cs-deadlocks",
+      "week": 6,
+      "day": 5,
+      "order": 3,
+      "type": "core-cs",
+      "title": "Core CS: deadlocks (applied)",
+      "details": "Deadlocks: circular wait and the four conditions, applied to lock ordering around shared training/data-loading state (two locks acquired in opposite orders).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Deadlock conditions and prevention by ordering",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Applied lock-ordering note for the lab training loop",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can name the deadlock conditions and the ordering rule that prevents one"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m2-w6-d2-core-cs-threads-races",
+        "m2-w6-d4-core-cs-mutex-locks"
+      ]
+    },
+    {
+      "id": "m2-w6-d5-dsa-koko-eating-bananas",
+      "week": 6,
+      "day": 5,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Koko Eating Bananas",
+      "details": "Solve 'Koko Eating Bananas' (Medium) in Python. Pattern: Stack & Binary Search. Invariant: Binary search on the answer (speed k); feasibility sums ceil(pile/k) hours against h. Complexity target: O(n log maxPile) time, O(1) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Koko Eating Bananas",
+          "url": "https://leetcode.com/problems/koko-eating-bananas/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Koko Eating Bananas solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Binary search on the answer (speed k); feasibility sums ceil(pile/k) hours against h) and complexity target (O(n log maxPile) time, O(1) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w6-d5-ielts-speaking",
+      "week": 6,
+      "day": 5,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Speaking: Part 1 work",
+      "details": "Complete the timed IELTS Speaking task 'Part 1 work' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (12 min): Part 1 work",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Self-score recording against fluency/coherence, lexical resource, grammatical range/accuracy, pronunciation; include a 2-minute long turn; fix one repeated error",
+          "plannedMinutes": 33
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Speaking mock (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/speaking",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed speaking recorded: Part 1 work",
+        "Recording self-scored against the four criteria; one repeated error identified for fixing"
+      ],
+      "checkpoint": [
+        "Record a 2-minute long turn and name one repeated error to fix next session."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m2-w6-d6-review-dsa-resolve",
+      "week": 6,
+      "day": 6,
+      "order": 1,
+      "type": "review",
+      "title": "Review: DSA re-solve and error log",
+      "details": "Re-solve from memory, timed and explained aloud, one earlier problem: Sliding Window Maximum (two weeks earlier) (origin: Week 4 Day 5). Then complete the weekly error log tagged by pattern, and fill the DSA log row (hardest problem, failure mode, re-solve).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Re-solve earlier problem from memory, timed, explaining aloud",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "20-minute error log tagged by pattern (not by problem); fill DSA log row",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Earlier problem re-solved from memory within the block",
+        "Error log entries tagged by pattern; DSA log row for this week completed"
+      ],
+      "checkpoint": [
+        "Name the pattern and invariant of the re-solved problem and the failure mode logged."
+      ],
+      "prerequisites": [
+        "m2-w6-d5-lab-step5-failed-config-writeup"
+      ]
+    },
+    {
+      "id": "m2-w6-d6-review-writing-speaking",
+      "week": 6,
+      "day": 6,
+      "order": 2,
+      "type": "review",
+      "title": "Review: writing rewrite and speaking fix",
+      "details": "Rewrite one paragraph of this week's Writing Task 2 from feedback/checklist errors, listen back to this week's speaking recording, fix one repeated error, and update the weekly 1-9 band sheet for all skills attempted this week.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Rewrite one Task 2 paragraph (or one Task 1 paragraph if Task 2 feedback is unavailable)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Listen to speaking recording; drill the one repeated error",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Update weekly band sheet and note the one fix per skill",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "One paragraph rewritten",
+        "One speaking error drilled; band sheet updated"
+      ],
+      "checkpoint": [
+        "What is the single fix you will carry into next week's writing and speaking?"
+      ],
+      "prerequisites": [
+        "m2-w6-d5-lab-step5-failed-config-writeup"
+      ]
+    },
+    {
+      "id": "m2-w6-d6-review-mock-checkpoint",
+      "week": 6,
+      "day": 6,
+      "order": 3,
+      "type": "review",
+      "title": "Review: checkpoint questions and interview-focus rehearsal",
+      "details": "Answer this week's checkpoint questions aloud without notes, then rehearse a 90-second outline for each interview-focus item (per the week page: three items in full, the other two are stretch - rehearse all five at outline level; say one aloud in full).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Answer this week's checkpoint questions aloud",
+          "plannedMinutes": 10
+        },
+        {
+          "title": "90-second outline rehearsal: Explain backpropagation as repeated chain rule",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Compare SGD with momentum versus Adam",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Debug a NaN loss after a few steps",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Measure gradient norm and convergence speed",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Design an MLP training loop from scratch",
+          "plannedMinutes": 4
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "All checkpoint questions answered in your own words",
+        "A 90-second outline written for every interview-focus item this week (three in full, two stretch outlines)"
+      ],
+      "checkpoint": [
+        "Derive dL/dW2 and dL/dW1 for a two-layer network.",
+        "Why does zero initialization fail?",
+        "When would you choose SGD with momentum over Adam?"
+      ],
+      "prerequisites": [
+        "m2-w6-d5-lab-step5-failed-config-writeup"
+      ]
+    },
+    {
+      "id": "m2-w6-d7-rest",
+      "week": 6,
+      "day": 7,
+      "order": 1,
+      "type": "rest",
+      "title": "Rest day",
+      "details": "No study planned. Rest is the task; do not make up missed hours here.",
+      "plannedMinutes": 0,
+      "subSteps": [
+        {
+          "title": "Rest - no study planned",
+          "plannedMinutes": 0
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Rest day taken with no planned study tasks"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    }
+  ]
+}

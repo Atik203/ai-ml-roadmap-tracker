@@ -48,7 +48,7 @@ export default function TaskCard({ task }: { task: Task }) {
             <Icon className="size-3.5" aria-hidden />
             {style.label}
           </span>
-          <span className="inline-flex items-center gap-1 text-xs font-medium text-neutral-400 tabular-nums">
+          <span className="inline-flex items-center gap-1 text-xs font-medium text-neutral-500 tabular-nums">
             <Clock3 className="size-3.5" aria-hidden /> {task.plannedMinutes}m
           </span>
         </div>
@@ -79,7 +79,7 @@ export default function TaskCard({ task }: { task: Task }) {
                 {i + 1}
               </span>
               <span className="flex-1">{s.title}</span>
-              <span className="shrink-0 text-xs font-medium text-neutral-400">{s.plannedMinutes}m</span>
+              <span className="shrink-0 text-xs font-medium text-neutral-500 tabular-nums">{s.plannedMinutes}m</span>
             </li>
           ))}
         </ol>

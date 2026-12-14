@@ -15,7 +15,7 @@ type SlimWeek = {
 function dayLabel(week: number, cycleDay: number) {
   if (cycleDay === 6) return "Review";
   if (cycleDay === 7) return "Rest";
-  if (week === 4 && cycleDay === 5) return "Month gate";
+  if (week % 4 === 0 && cycleDay === 5) return "Month gate";
   return "Focus day";
 }
 
@@ -70,10 +70,10 @@ export default function TodayCard({ weeks }: { weeks: SlimWeek[] }) {
     return (
       <section className="animate-rise mt-6 rounded-3xl bg-[#0b130f] p-5 text-white sm:p-6">
         <p className="text-[11px] font-bold tracking-[0.18em] text-emerald-300 uppercase">
-          Month 1 complete
+          Available roadmap complete
         </p>
         <h2 className="font-display mt-1 text-xl font-semibold">
-          Foundations done — Month 2 deepens next, one month at a time.
+          You’ve finished the live months — the next month deepens next, one at a time.
         </h2>
       </section>
     );
@@ -90,7 +90,7 @@ export default function TodayCard({ weeks }: { weeks: SlimWeek[] }) {
     <section className="animate-rise mt-6 overflow-hidden rounded-3xl border border-neutral-200/90 bg-white shadow-[0_1px_2px_rgba(16,24,20,0.05)]">
       <div className="flex flex-wrap items-center gap-5 p-5 sm:p-6">
         <div className="text-center">
-          <p className="text-[10px] font-bold tracking-[0.18em] text-neutral-400 uppercase">Today</p>
+          <p className="text-[10px] font-bold tracking-[0.18em] text-neutral-500 uppercase">Today</p>
           <p className="font-display mt-0.5 text-3xl leading-none font-semibold">
             W{week.week}·D{cycleDay}
           </p>
@@ -98,7 +98,7 @@ export default function TodayCard({ weeks }: { weeks: SlimWeek[] }) {
         <div className="min-w-48 flex-1">
           <h2 className="font-display text-lg font-semibold">
             {dayLabel(week.week, cycleDay)}
-            {!isRest && <span className="text-neutral-400"> — {week.theme}</span>}
+            {!isRest && <span className="text-neutral-500"> — {week.theme}</span>}
           </h2>
           {isRest ? (
             <p className="mt-1 flex items-center gap-1.5 text-sm text-neutral-600">

@@ -8,12 +8,19 @@ import {
   Lightbulb,
   PackageCheck,
 } from "lucide-react";
+import DayOverviewCard from "@/components/DayOverviewCard";
+import { DayRing, WeekRing } from "@/components/ProgressRing";
 import TaskCard from "@/components/TaskCard";
 import WeekProgress from "@/components/WeekProgress";
-import { getWeek, tasksByDay } from "@/lib/content";
+import {
+  MONTH_NAMES,
+  getAvailableWeeks,
+  getWeek,
+  tasksByDay,
+} from "@/lib/content";
 
 export function generateStaticParams() {
-  return [{ week: "1" }, { week: "2" }, { week: "3" }, { week: "4" }];
+  return getAvailableWeeks().map((w) => ({ week: String(w.week) }));
 }
 
 export default async function WeekPage({
@@ -23,9 +30,17 @@ export default async function WeekPage({
 }) {
   const { week: weekParam } = await params;
   const week = Number(weekParam);
-  if (!Number.isInteger(week) || week < 1 || week > 4) notFound();
-  const data = getWeek(week);
+  if (!Number.isInteger(week) || week < 1 || week > 32) notFound();
+  let data;
+  try {
+    data = getWeek(week);
+  } catch {
+    notFound();
+  }
   const totalMins = data.tasks.reduce((n, t) => n + t.plannedMinutes, 0);
+  const maxWeek = getAvailableWeeks().at(-1)?.week ?? week;
+  const weekInMonth = ((week - 1) % 4) + 1;
+  const isDeload = week % 4 === 0;
 
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
@@ -37,30 +52,61 @@ export default async function WeekPage({
       </Link>
 
       <header className="animate-rise mt-5">
-        <p className="text-[11px] font-bold tracking-[0.22em] text-emerald-700 uppercase">
-          Month 1 · Week {data.week} of 4
-        </p>
-        <h1 className="font-display mt-2 text-3xl leading-tight font-semibold text-balance sm:text-4xl">
-          {data.theme}
-        </h1>
-        <p className="mt-3 max-w-3xl leading-relaxed text-neutral-600">{data.goal}</p>
-        <div className="mt-5 flex flex-wrap items-center gap-2 text-xs font-medium text-neutral-600">
-          <span className="rounded-full bg-white px-3 py-1.5 ring-1 ring-neutral-200">
-            {data.tasks.length} tasks
-          </span>
-          <span className="rounded-full bg-white px-3 py-1.5 ring-1 ring-neutral-200">
-            {totalMins}m planned
-          </span>
-          {week === 4 && (
-            <span className="rounded-full bg-lime-100 px-3 py-1.5 font-semibold text-lime-900 ring-1 ring-lime-300">
-              Deload week · gate on Day 5
-            </span>
-          )}
+        <div className="flex items-start justify-between gap-6">
+          <div className="min-w-0 flex-1">
+            <p className="text-xs font-medium text-neutral-500">
+              Dashboard <span aria-hidden>/</span> Month {data.month} · {MONTH_NAMES[data.month]}{" "}
+              <span aria-hidden>/</span>{" "}
+              <span className="font-semibold text-neutral-600">Week {weekInMonth}</span>
+            </p>
+            <p className="mt-3 text-[11px] font-bold tracking-[0.22em] text-emerald-700 uppercase">
+              Month {data.month} · Week {weekInMonth} of 4
+            </p>
+            <h1 className="font-display mt-2 text-3xl leading-tight font-semibold text-balance sm:text-4xl">
+              {data.theme}
+            </h1>
+            <p className="mt-3 max-w-3xl leading-relaxed text-neutral-600">{data.goal}</p>
+            <div className="mt-5 flex flex-wrap items-center gap-2 text-xs font-medium text-neutral-600">
+              <span className="rounded-full bg-white px-3 py-1.5 ring-1 ring-neutral-200 tabular-nums">
+                {data.tasks.length} tasks
+              </span>
+              <span className="rounded-full bg-white px-3 py-1.5 ring-1 ring-neutral-200 tabular-nums">
+                {totalMins}m planned
+              </span>
+              {isDeload && (
+                <span className="rounded-full bg-lime-100 px-3 py-1.5 font-semibold text-lime-900 ring-1 ring-lime-300">
+                  Deload week · gate on Day 5
+                </span>
+              )}
+            </div>
+          </div>
+          <div className="hidden shrink-0 pt-1 sm:block">
+            <WeekRing taskIds={data.tasks.map((t) => t.id)} />
+          </div>
         </div>
-        <div className="mt-4 w-full">
+        <div className="mt-5 w-full sm:hidden">
           <WeekProgress taskIds={data.tasks.map((t) => t.id)} />
         </div>
       </header>
+
+      {/* Week at a glance */}
+      <div className="animate-rise mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-7" style={{ animationDelay: "60ms" }}>
+        {[1, 2, 3, 4, 5, 6, 7].map((day) => {
+          const tasks = tasksByDay(data, day);
+          if (tasks.length === 0) return null;
+          const label =
+            day === 6 ? "Review" : day === 7 ? "Rest" : isDeload && day === 5 ? "Month gate" : `Focus day ${day}`;
+          return (
+            <DayOverviewCard
+              key={day}
+              day={day}
+              label={label}
+              minutes={tasks.reduce((n, t) => n + t.plannedMinutes, 0)}
+              taskIds={tasks.map((t) => t.id)}
+            />
+          );
+        })}
+      </div>
 
       <div className="animate-rise mt-8 grid gap-3 md:grid-cols-2" style={{ animationDelay: "80ms" }}>
         {data.keyModel && (
@@ -113,7 +159,7 @@ export default async function WeekPage({
           {[1, 2, 3, 4, 5, 6, 7].map((day) => {
             const tasks = tasksByDay(data, day);
             if (tasks.length === 0) return null;
-            const label = day === 6 ? "Review" : day === 7 ? "Rest" : week === 4 && day === 5 ? "Gate" : `Day ${day}`;
+            const label = day === 6 ? "Review" : day === 7 ? "Rest" : isDeload && day === 5 ? "Gate" : `Day ${day}`;
             return (
               <a
                 key={day}
@@ -132,7 +178,7 @@ export default async function WeekPage({
         if (tasks.length === 0) return null;
         const mins = tasks.reduce((n, t) => n + t.plannedMinutes, 0);
         const label =
-          day === 6 ? "Review" : day === 7 ? "Rest" : week === 4 && day === 5 ? "Month gate" : `Focus day ${day}`;
+          day === 6 ? "Review" : day === 7 ? "Rest" : isDeload && day === 5 ? "Month gate" : `Focus day ${day}`;
         return (
           <section key={day} id={`day-${day}`} className="mt-10 scroll-mt-36">
             <div className="flex gap-4 sm:gap-5">
@@ -149,11 +195,14 @@ export default async function WeekPage({
                 <span className="mt-2 w-px flex-1 bg-neutral-300/70" />
               </div>
               <div className="min-w-0 flex-1">
-                <h2 className="flex flex-wrap items-baseline justify-between gap-2">
+                <h2 className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-display text-xl font-semibold">
-                    Day {day} <span className="text-neutral-400">— {label}</span>
+                    Day {day} <span className="text-neutral-500">— {label}</span>
                   </span>
-                  <span className="text-sm text-neutral-500">{mins}m planned</span>
+                  <span className="flex items-center gap-2.5">
+                    {day !== 7 && <DayRing taskIds={tasks.map((t) => t.id)} />}
+                    <span className="text-sm text-neutral-500 tabular-nums">{mins}m planned</span>
+                  </span>
                 </h2>
                 <div className="mt-4 grid gap-3">
                   {tasks.map((t) => (
@@ -174,7 +223,13 @@ export default async function WeekPage({
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {data.interviewFocus.map((s, i) => (
               <li key={i} className="rounded-2xl bg-white/5 px-4 py-3 text-sm leading-relaxed text-white/80 ring-1 ring-white/10">
-                <span className="font-semibold text-emerald-300">{s.label}:</span> {s.text}
+                {typeof s === "string" ? (
+                  s
+                ) : (
+                  <>
+                    <span className="font-semibold text-emerald-300">{s.label}:</span> {s.text}
+                  </>
+                )}
               </li>
             ))}
           </ul>
@@ -195,7 +250,7 @@ export default async function WeekPage({
         ) : (
           <span />
         )}
-        {week < 4 ? (
+        {week < maxWeek ? (
           <Link
             className="inline-flex items-center gap-1.5 font-semibold text-emerald-700 hover:underline"
             href={`/week/${week + 1}`}
@@ -203,7 +258,9 @@ export default async function WeekPage({
             Week {week + 1} <ArrowRight className="size-4" aria-hidden />
           </Link>
         ) : (
-          <span className="text-neutral-400">Month 2 deepens next →</span>
+          <span className="text-neutral-500">
+            {data.month < 8 ? "Next month deepens next →" : "Roadmap complete"}
+          </span>
         )}
       </nav>
     </main>

@@ -2,22 +2,36 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, CalendarRange, CloudUpload, Trophy } from "lucide-react";
 import TodayCard from "@/components/TodayCard";
 import WeekProgress from "@/components/WeekProgress";
-import { getBooks, getMonth1Weeks } from "@/lib/content";
+import { MONTH_NAMES, getAvailableWeeks, getBooks } from "@/lib/content";
 
 export default function Home() {
-  const weeks = getMonth1Weeks();
+  const weeks = getAvailableWeeks();
   const books = getBooks();
   const totalTasks = weeks.reduce((n, w) => n + w.tasks.length, 0);
   const totalMins = weeks.reduce(
     (n, w) => n + w.tasks.reduce((m, t) => m + t.plannedMinutes, 0),
     0,
   );
+  const dsaCount = weeks.reduce(
+    (n, w) => n + w.tasks.filter((t) => t.type === "dsa").length,
+    0,
+  );
+  const ieltsCount = weeks.reduce(
+    (n, w) => n + w.tasks.filter((t) => t.type === "ielts").length,
+    0,
+  );
+  const grouped = [...new Set(weeks.map((w) => w.month))]
+    .sort((a, b) => a - b)
+    .map((month) => ({
+      month,
+      weeks: weeks.filter((w) => w.month === month),
+    }));
 
   const stats = [
     { value: String(totalTasks), label: "day-level tasks" },
-    { value: "20", label: "DSA problems" },
-    { value: "20", label: "IELTS tasks" },
-    { value: `${Math.round(totalMins / 60)}h`, label: "planned Month 1" },
+    { value: String(dsaCount), label: "DSA problems" },
+    { value: String(ieltsCount), label: "IELTS tasks" },
+    { value: `${Math.round(totalMins / 60)}h`, label: "planned live" },
   ];
 
   return (
@@ -34,7 +48,9 @@ export default function Home() {
         />
         <div className="relative">
           <p className="text-[11px] font-bold tracking-[0.22em] text-emerald-300 uppercase">
-            Month 1 · Foundations
+            {weeks.length > 0
+              ? `Months ${weeks[0].month}–${weeks[weeks.length - 1].month} · Live now`
+              : "Roadmap"}
           </p>
           <h1 className="font-display mt-3 max-w-2xl text-4xl leading-[1.05] font-semibold text-balance sm:text-5xl">
             Know where you stand. Then move, day by day.
@@ -50,10 +66,10 @@ export default function Home() {
           <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/10 ring-1 ring-white/10 sm:grid-cols-4">
             {stats.map((s) => (
               <div key={s.label} className="bg-white/[0.04] px-4 py-4">
-                <dt className="order-2 mt-0.5 block text-[11px] font-medium tracking-wide text-white/50 uppercase">
+                <dt className="mt-0.5 block text-[11px] font-medium tracking-wide text-white/65 uppercase">
                   {s.label}
                 </dt>
-                <dd className="font-display order-1 text-2xl font-semibold tabular-nums">{s.value}</dd>
+                <dd className="font-display text-2xl font-semibold tabular-nums">{s.value}</dd>
               </div>
             ))}
           </dl>
@@ -78,44 +94,63 @@ export default function Home() {
         }))}
       />
 
-      {/* Weeks */}
+      {/* Months & weeks */}
       <section id="weeks" className="mt-12 scroll-mt-24">
         <div className="flex items-baseline justify-between gap-4">
-          <h2 className="font-display text-2xl font-semibold">The four weeks</h2>
+          <h2 className="font-display text-2xl font-semibold">The plan so far</h2>
           <span className="hidden text-sm text-neutral-500 sm:block">Tap a week to open its day plan</span>
         </div>
-        <div className="mt-5 grid gap-4 md:grid-cols-2">
-          {weeks.map((w, i) => {
-            const mins = w.tasks.reduce((n, t) => n + t.plannedMinutes, 0);
-            return (
-              <Link
-                key={w.week}
-                href={`/week/${w.week}`}
-                style={{ animationDelay: `${i * 70}ms` }}
-                className="animate-rise group relative overflow-hidden rounded-3xl border border-neutral-200/90 bg-white p-6 shadow-[0_1px_2px_rgba(16,24,20,0.05)] transition hover:-translate-y-0.5 hover:border-emerald-600/50 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:outline-none"
-              >
-                <span
-                  aria-hidden
-                  className="font-display pointer-events-none absolute top-3 right-5 text-7xl leading-none font-semibold text-neutral-900/5 select-none"
-                >
-                  {w.week}
-                </span>
-                <p className="text-[11px] font-bold tracking-[0.18em] text-emerald-700 uppercase">
-                  Week {w.week} · {w.tasks.length} tasks · {mins}m
-                </p>
-                <h3 className="font-display relative mt-2 text-xl font-semibold">{w.theme}</h3>
-                <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-neutral-600">{w.goal}</p>
-                <div className="mt-5">
-                  <WeekProgress taskIds={w.tasks.map((t) => t.id)} />
-                </div>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700">
-                  Open day plan
-                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
-                </span>
-              </Link>
-            );
-          })}
-        </div>
+
+        {grouped.map(({ month, weeks: monthWeeks }) => (
+          <div key={month} className="mt-10 first:mt-8">
+            <div className="flex flex-wrap items-end justify-between gap-3 border-b border-neutral-200 pb-3">
+              <h3 className="font-display text-xl font-semibold">
+                <span className="text-emerald-700">Month {month}</span>
+                <span className="text-neutral-400"> — {MONTH_NAMES[month]}</span>
+              </h3>
+              <div className="hidden w-56 sm:block">
+                <WeekProgress
+                  taskIds={monthWeeks.flatMap((w) => w.tasks.map((t) => t.id))}
+                  label={`Month ${month} progress`}
+                />
+              </div>
+            </div>
+
+            <div className="mt-5 grid gap-4 md:grid-cols-2">
+              {monthWeeks.map((w, i) => {
+                const mins = w.tasks.reduce((n, t) => n + t.plannedMinutes, 0);
+                const weekInMonth = ((w.week - 1) % 4) + 1;
+                return (
+                  <Link
+                    key={w.week}
+                    href={`/week/${w.week}`}
+                    style={{ animationDelay: `${i * 70}ms` }}
+                    className="animate-rise group relative overflow-hidden rounded-3xl border border-neutral-200/90 bg-white p-6 shadow-[0_1px_2px_rgba(16,24,20,0.05)] transition hover:-translate-y-0.5 hover:border-emerald-600/50 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:outline-none"
+                  >
+                    <span
+                      aria-hidden
+                      className="font-display pointer-events-none absolute top-3 right-5 text-7xl leading-none font-semibold text-neutral-900/5 select-none"
+                    >
+                      {weekInMonth}
+                    </span>
+                    <p className="text-[11px] font-bold tracking-[0.18em] text-emerald-700 uppercase">
+                      Week {w.week} · {w.tasks.length} tasks · {mins}m
+                    </p>
+                    <h4 className="font-display relative mt-2 text-xl font-semibold">{w.theme}</h4>
+                    <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-neutral-600">{w.goal}</p>
+                    <div className="mt-5">
+                      <WeekProgress taskIds={w.tasks.map((t) => t.id)} />
+                    </div>
+                    <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700">
+                      Open day plan
+                      <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        ))}
       </section>
 
       {/* How it works */}
