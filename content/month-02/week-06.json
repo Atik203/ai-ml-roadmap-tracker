@@ -81,7 +81,7 @@
     "Reading shortfall (flagged): PDF reading rows sum to 135 min (Geron Ch 11: 75 + Karpathy makemore 2 first 60 min: 60) against the 150-min read line; the 15-min gap is flex/buffer, not tasked.",
     "Karpathy URL verified by web search/fetch (2026-12-14): 'Building makemore Part 2: MLP' by Andrej Karpathy, https://www.youtube.com/watch?v=TCH_1BHY58I (duration 1:15:39); resource covers 0-3600s exactly as assigned ('first 60 min').",
     "AI/ML sub-block overruns (flagged): Day 1 = Geron 75 + theory 1.1/1.2 40 + lab 1 60 = 175 (+25 over the 150 sub-block); Day 2 = Karpathy 60 + theory 1.3 20 + math 20 + lab 2 60 = 160 (+10). Day block totals (295/280) stay at or under the 300-min ceiling; theory is scheduled by lab dependency (1.5 Optimizers Day 3 before 1.4 Initialization Day 4, because lab step 3 trains optimizers and lab step 4 swaps activations/initialization).",
-    "OPTIONAL support ref: theory 1.1 carries nield Ch 1 (The Chain Rule) only; the math task's derivations are left without a bookRef (nield Ch 7 backpropagation material is not assigned, per the brief's linear-algebra/calculus/probability scope). All page fields null pending TODO_VERIFY_FROM_BOOK_TOC."
+    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Sole exception: Fluent Python Ch.1 pending purchased-copy audit — no pages invented."
   ],
   "tasks": [
     {
@@ -127,7 +127,8 @@
       "checkpoint": [
         "Which initialization would you check first if gradients vanish in lab step 1?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w6-d1-theory-1-1-chain-rule",
@@ -164,7 +165,8 @@
       "checkpoint": [
         "Checkpoint link: derive dL/dW2 and dL/dW1 for a two-layer network (with math task)."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w6-d1-theory-1-2-forward-backward",
@@ -196,7 +198,8 @@
       ],
       "prerequisites": [
         "m2-w6-d1-theory-1-1-chain-rule"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w6-d1-lab-step1-numpy-mlp",
@@ -244,7 +247,8 @@
         "m2-w6-d1-read-geron-ch11",
         "m2-w6-d1-theory-1-1-chain-rule",
         "m2-w6-d1-theory-1-2-forward-backward"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w6-d1-software-node-event-loop",
@@ -272,7 +276,8 @@
         "Ordering example written and its output explained"
       ],
       "checkpoint": [],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m2-w6-d1-dsa-largest-rectangle-in-histogram",
@@ -319,7 +324,8 @@
       "checkpoint": [
         "State the invariant (A monotonic increasing stack of histogram bars; when a lower bar arrives, pop and resolve rectangles) and complexity target (O(n) time, O(n) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w6-d1-ielts-writing-t1",
@@ -358,7 +364,8 @@
       "checkpoint": [
         "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w6-d2-read-karpathy-makemore2",
@@ -384,7 +391,7 @@
       "resources": [
         {
           "kind": "youtube",
-          "label": "Karpathy makemore 2: MLP and training (first 60 min) - Building makemore Part 2: MLP (Andrej Karpathy)",
+          "label": "Karpathy makemore 2: MLP and training (0:00:00–1:00:00) - Building makemore Part 2: MLP (Andrej Karpathy)",
           "url": "https://www.youtube.com/watch?v=TCH_1BHY58I",
           "startSec": 0,
           "endSec": 3600
@@ -397,7 +404,8 @@
       "checkpoint": [
         "How does the makemore training loop differ from your NumPy loop in lab step 1?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w6-d2-theory-1-3-activations",
@@ -429,7 +437,8 @@
       ],
       "prerequisites": [
         "m2-w6-d1-theory-1-2-forward-backward"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w6-d2-math-dl-dw-derivations",
@@ -467,7 +476,8 @@
       "prerequisites": [
         "m2-w6-d1-theory-1-1-chain-rule",
         "m2-w6-d1-theory-1-2-forward-backward"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w6-d2-lab-step2-autograd-compare",
@@ -506,7 +516,8 @@
       "prerequisites": [
         "m2-w6-d1-lab-step1-numpy-mlp",
         "m2-w6-d2-math-dl-dw-derivations"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w6-d2-core-cs-threads-races",
@@ -534,7 +545,8 @@
         "Can explain a race on shared state and its nondeterministic symptom"
       ],
       "checkpoint": [],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w6-d2-dsa-generate-parentheses",
@@ -581,7 +593,8 @@
       "checkpoint": [
         "State the invariant (Backtracking on open/close counts: every prefix stays valid (never more closes than opens)) and complexity target (O(4^n / sqrt(n)) time over all valid combinations, O(n) space (recursion depth)) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w6-d2-ielts-listening",
@@ -620,7 +633,8 @@
       "checkpoint": [
         "Which error types (spelling, missed instruction, distractor) caused lost marks?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w6-d3-theory-1-5-optimizers",
@@ -652,7 +666,8 @@
       ],
       "prerequisites": [
         "m2-w6-d2-theory-1-3-activations"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w6-d3-lab-step3-sgd-adam-lrs",
@@ -691,7 +706,8 @@
       "prerequisites": [
         "m2-w6-d2-lab-step2-autograd-compare",
         "m2-w6-d3-theory-1-5-optimizers"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w6-d3-software-async-error-propagation",
@@ -721,7 +737,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m2-w6-d1-software-node-event-loop"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m2-w6-d3-dsa-binary-search",
@@ -768,7 +785,8 @@
       "checkpoint": [
         "State the invariant (A shrinking sorted interval [lo, hi] that always contains the target if present) and complexity target (O(log n) time, O(1) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w6-d3-ielts-reading",
@@ -807,7 +825,8 @@
       "checkpoint": [
         "Which question types took longest, and were they attempted in timed order?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w6-d4-theory-1-4-initialization",
@@ -839,7 +858,8 @@
       ],
       "prerequisites": [
         "m2-w6-d3-theory-1-5-optimizers"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w6-d4-lab-step4-activation-swap",
@@ -878,7 +898,8 @@
       "prerequisites": [
         "m2-w6-d3-lab-step3-sgd-adam-lrs",
         "m2-w6-d4-theory-1-4-initialization"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w6-d4-core-cs-mutex-locks",
@@ -908,7 +929,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m2-w6-d2-core-cs-threads-races"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w6-d4-dsa-search-a-2d-matrix",
@@ -955,7 +977,8 @@
       "checkpoint": [
         "State the invariant (Binary search over the flattened sorted matrix (virtual index m*n)) and complexity target (O(log (m*n)) time, O(1) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w6-d4-ielts-writing-t2",
@@ -982,7 +1005,14 @@
         {
           "kind": "ielts",
           "label": "Assessment criteria (IELTS.org)",
-          "url": "https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-band-descriptors.pdf",
+          "url": "https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-key-assessment-criteria.pdf",
+          "startSec": null,
+          "endSec": null
+        },
+        {
+          "kind": "docs",
+          "label": "Write & Improve — examiner-style feedback (use on every timed essay)",
+          "url": "https://writeandimprove.com/",
           "startSec": null,
           "endSec": null
         }
@@ -994,7 +1024,8 @@
       "checkpoint": [
         "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w6-d5-lab-step5-failed-config-writeup",
@@ -1003,7 +1034,7 @@
       "order": 1,
       "type": "lab",
       "title": "Lab step 5: One-page explanation of one failed configuration; lab write-up",
-      "details": "Take one failed configuration from lab steps 3-4 (e.g. NaN loss, vanishing gradients, one-class predictions) and write the one-page explanation: question/setup, baseline versus changed metric, failure and fix, what you would change at 10x. Repeat the changed configuration with a fixed seed (run 3) and run the fresh-clone/repro check.",
+      "details": "Take one failed configuration from lab steps 3-4 (e.g. NaN loss, vanishing gradients, one-class predictions) and write the one-page explanation: question/setup, baseline versus changed metric, failure and fix, what you would change at 10x. Repeat the changed configuration with a fixed seed (run 3) and run the fresh-clone/repro check. This is the PyTorch twin of your Week 4 NumPy MLP: port it and compare gradients/accuracy against the NumPy version — do not re-derive the math from scratch.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -1037,7 +1068,8 @@
       ],
       "prerequisites": [
         "m2-w6-d4-lab-step4-activation-swap"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w6-d5-software-async-chain-check",
@@ -1068,7 +1100,8 @@
       "prerequisites": [
         "m2-w6-d3-software-async-error-propagation",
         "m2-w6-d5-lab-step5-failed-config-writeup"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m2-w6-d5-core-cs-deadlocks",
@@ -1099,7 +1132,8 @@
       "prerequisites": [
         "m2-w6-d2-core-cs-threads-races",
         "m2-w6-d4-core-cs-mutex-locks"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w6-d5-dsa-koko-eating-bananas",
@@ -1146,7 +1180,8 @@
       "checkpoint": [
         "State the invariant (Binary search on the answer (speed k); feasibility sums ceil(pile/k) hours against h) and complexity target (O(n log maxPile) time, O(1) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w6-d5-ielts-speaking",
@@ -1185,7 +1220,8 @@
       "checkpoint": [
         "Record a 2-minute long turn and name one repeated error to fix next session."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w6-d6-review-dsa-resolve",
@@ -1218,7 +1254,8 @@
       ],
       "prerequisites": [
         "m2-w6-d5-lab-step5-failed-config-writeup"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m2-w6-d6-review-writing-speaking",
@@ -1255,7 +1292,8 @@
       ],
       "prerequisites": [
         "m2-w6-d5-lab-step5-failed-config-writeup"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m2-w6-d6-review-mock-checkpoint",
@@ -1306,7 +1344,8 @@
       ],
       "prerequisites": [
         "m2-w6-d5-lab-step5-failed-config-writeup"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m2-w6-d7-rest",
@@ -1332,5 +1371,6 @@
       "checkpoint": [],
       "prerequisites": []
     }
-  ]
+  ],
+  "plannedTaskTotal": 1305
 }

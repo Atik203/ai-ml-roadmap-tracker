@@ -24,3 +24,7 @@ Notebook: `01-metrics-calibration.ipynb`
 - [ ] `reports/week-21.md` complete (PR-AUC/Brier/ECE/cost); fresh-clone/repro check passes (identical `SUMMARY_W21`)
 
 **Deliverable:** `reports/week-21.md` (template in this folder). Metric: PR-AUC, Brier score, ECE, expected decision cost (baseline: 0.5 threshold on the uncalibrated model).
+
+## Estimated lab time
+
+~5h of lab work this week per the task-card sub-step budget. Notebooks with TODO skeletons run longer if you implement every TODO yourself — budget accordingly.

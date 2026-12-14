@@ -11,7 +11,7 @@
     "software": 90,
     "core": 90,
     "review": 120,
-    "buffer": 150,
+    "buffer": 135,
     "theoryMathPlanned": 120,
     "plannedTaskTotal": 1340
   },
@@ -82,10 +82,10 @@
     "CONFLICT (flagged): Domain SLMs Ch 2 is assigned here (60 min, PDF p.45) but the buy table (p.v, book #21) classifies Domain-Specific Small Language Models (Iozzia, 2026) as P2 / buy 'After M8'. Included as assigned; do not buy the book for this week alone - Manning excerpt/subscription suffices. It has no slug in books.json and no PDF in Books/Buy, so it is carried as a verified resource only (Manning book page, fetched 2026-12-14), never a bookRef.",
     "Chapter-map note (p.ix): the map lists Raschka Ch 6 (finetuning for classification) and Ch 7 (instruction finetuning) for W19; the week page assigns only Ch 7 (90 min). Followed the week page; Ch 6 is not tasked (optional extension, flagged in coverage-checklist.md).",
     "Theory dependency swap (flagged): 1.2 dataset curation is formalised on Day 2 after lab step 1 freezes the split on Day 1 (the lab records the curation decision + hash mechanically; theory 1.2 then audits quality/masking before training on Day 3 - if the audit invalidates the split, re-freeze and re-hash before lab step 3). Otherwise numeric order is kept (1.1 -> lab 1/2, 1.3+1.4 Day 3 -> lab 3, 1.5 Day 4 -> labs 4-5).",
-    "Optional support refs (pages null, TODO_VERIFY_FROM_BOOK_TOC): ai-engineering Ch 7 on theory 1.3, raschka Appendix E on theory 1.4 (LoRA), building-ml-apps Ch 5 on theory 1.5 (held-out evaluation discipline only; the 2020 text has no LoRA/fine-tuning content and is never cited for adaptation mechanics).",
+    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Sole exception: Fluent Python Ch.1 pending purchased-copy audit — no pages invented.",
     "IELTS Listening 'Full test' does not fit the 45-min slot whole (30 timed + 15 review; remainder flexible) - flagged partial in coverage-checklist.md.",
     "DSA pattern/invariant/complexity are derived per problem (practice sheet p.49 states only the generic instruction: state the invariant before coding, derive complexity from the optimal solution; week pattern only).",
-    "All book page fields are null pending TODO_VERIFY_FROM_BOOK_TOC - no pages invented; verified pages for the main agent's merge are in docs/books/month-05-index.md / content/books-additions-month-05.json (Part A audit, Month 5) and books.json for pre-existing slugs. Day labels are cycle days 1-7, not calendar weekdays.",
+    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Sole exception: Fluent Python Ch.1 pending purchased-copy audit — no pages invented.",
     "Raschka Ch. 6 (chapter map p.ix -> W19) added post-hoc as an optional 20m Day-1 skim (pages merged from books.json); Ch. 7 remains the governing reading."
   ],
   "tasks": [
@@ -132,7 +132,8 @@
       "checkpoint": [
         "When is fine-tuning the wrong choice? (formalised in theory 1.1)"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w19-d1-read-raschka-ch6",
@@ -170,7 +171,8 @@
         "When would you fine-tune a classification head instead of instruction-tune?"
       ],
       "prerequisites": [],
-      "optional": true
+      "optional": true,
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w19-d1-theory-1-1-intervention-order",
@@ -202,7 +204,8 @@
       ],
       "prerequisites": [
         "m5-w19-d1-read-raschka-ch7"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w19-d1-lab-step1-curate-split",
@@ -247,7 +250,8 @@
       ],
       "prerequisites": [
         "m5-w19-d1-theory-1-1-intervention-order"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w19-d1-software-run-manifest",
@@ -277,7 +281,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m5-w19-d1-lab-step1-curate-split"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m5-w19-d1-dsa-word-ladder",
@@ -324,7 +329,8 @@
       "checkpoint": [
         "State the invariant (BFS over words where neighbours differ by one letter: BFS layer equals the number of transformations, so the first time the end word is reached the path is shortest; wildcard-pattern buckets generate each neighbour set once.) and complexity target (O(N x L^2) time (neighbour generation), O(N x L) space (pattern buckets) - N words of length L) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w19-d1-ielts-writing-t1",
@@ -363,7 +369,8 @@
       "checkpoint": [
         "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1), in four paragraphs, with a 3-minute error check?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w19-d2-read-domain-slms-ch2",
@@ -401,7 +408,8 @@
       "checkpoint": [
         "What does domain tuning assume about data that prompting does not? (theory 1.1/1.4)"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w19-d2-theory-1-2-dataset-curation",
@@ -433,7 +441,8 @@
       ],
       "prerequisites": [
         "m5-w19-d1-lab-step1-curate-split"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w19-d2-math-lora-params-split",
@@ -470,7 +479,8 @@
       ],
       "prerequisites": [
         "m5-w19-d2-theory-1-2-dataset-curation"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w19-d2-lab-step2-prompt-baseline",
@@ -508,7 +518,8 @@
       "prerequisites": [
         "m5-w19-d1-lab-step1-curate-split",
         "m5-w19-d2-theory-1-2-dataset-curation"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w19-d2-core-cs-gpu-memory",
@@ -538,7 +549,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m5-w19-d2-lab-step2-prompt-baseline"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w19-d2-dsa-reconstruct-itinerary",
@@ -585,7 +597,8 @@
       "checkpoint": [
         "State the invariant (Hierholzer on the directed ticket multigraph: consume edges in lexicographic order (min-heap per airport), recurse, and append each airport post-order; reversing the post-order uses every ticket and yields the lexicographically smallest itinerary.) and complexity target (O(E log E) time, O(E) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w19-d2-ielts-listening",
@@ -624,7 +637,8 @@
       "checkpoint": [
         "Which error types (spelling, missed instruction, distractor) caused lost marks?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w19-d3-theory-1-3-supervised-fine-tuning",
@@ -663,7 +677,8 @@
       ],
       "prerequisites": [
         "m5-w19-d2-theory-1-2-dataset-curation"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w19-d3-theory-1-4-lora",
@@ -702,7 +717,8 @@
       ],
       "prerequisites": [
         "m5-w19-d3-theory-1-3-supervised-fine-tuning"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w19-d3-lab-step3-train-lora",
@@ -741,7 +757,8 @@
         "m5-w19-d2-theory-1-2-dataset-curation",
         "m5-w19-d3-theory-1-3-supervised-fine-tuning",
         "m5-w19-d3-theory-1-4-lora"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w19-d3-software-adapter-versioning",
@@ -772,7 +789,8 @@
       "prerequisites": [
         "m5-w19-d1-software-run-manifest",
         "m5-w19-d3-lab-step3-train-lora"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m5-w19-d3-dsa-min-cost-to-connect-all-points",
@@ -819,7 +837,8 @@
       "checkpoint": [
         "State the invariant (Minimum spanning tree over all points with Manhattan-distance edge weights: Prim's algorithm repeatedly attaches the cheapest point not yet in the tree, and the accumulated edge costs are minimal because every cut crossing is priced optimally.) and complexity target (O(n^2) time (dense Prim), O(n^2) space with a distance matrix or O(n) with on-the-fly distances) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w19-d3-ielts-reading",
@@ -858,7 +877,8 @@
       "checkpoint": [
         "Which question types took longest, and were they attempted in timed order?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w19-d4-theory-1-5-serving-evaluation",
@@ -897,7 +917,8 @@
       ],
       "prerequisites": [
         "m5-w19-d3-theory-1-4-lora"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w19-d4-lab-step4-evaluate-vs-baseline",
@@ -936,7 +957,8 @@
       "prerequisites": [
         "m5-w19-d3-lab-step3-train-lora",
         "m5-w19-d4-theory-1-5-serving-evaluation"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w19-d4-core-cs-precision-quantization",
@@ -966,7 +988,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m5-w19-d4-lab-step4-evaluate-vs-baseline"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w19-d4-dsa-network-delay-time",
@@ -1013,7 +1036,8 @@
       "checkpoint": [
         "State the invariant (Dijkstra from the source: nodes are finalised in increasing shortest-time order when popped from the priority queue, so the answer is the maximum finalised time - or -1 if any node never finalises.) and complexity target (O(E log V) time, O(V+E) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w19-d4-ielts-writing-t2",
@@ -1043,6 +1067,13 @@
           "url": "https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-band-descriptors.pdf",
           "startSec": null,
           "endSec": null
+        },
+        {
+          "kind": "docs",
+          "label": "Write & Improve — examiner-style feedback (use on every timed essay)",
+          "url": "https://writeandimprove.com/",
+          "startSec": null,
+          "endSec": null
         }
       ],
       "doneWhen": [
@@ -1052,7 +1083,8 @@
       "checkpoint": [
         "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1), in four paragraphs, with a 3-minute error check?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w19-d5-lab-step5-serve-writeup",
@@ -1091,7 +1123,8 @@
       ],
       "prerequisites": [
         "m5-w19-d4-lab-step4-evaluate-vs-baseline"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w19-d5-software-model-card-gate",
@@ -1122,7 +1155,8 @@
       "prerequisites": [
         "m5-w19-d3-software-adapter-versioning",
         "m5-w19-d5-lab-step5-serve-writeup"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m5-w19-d5-core-cs-adapter-versioning-applied",
@@ -1152,7 +1186,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m5-w19-d5-lab-step5-serve-writeup"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w19-d5-dsa-swim-in-rising-water",
@@ -1199,7 +1234,8 @@
       "checkpoint": [
         "State the invariant (Minimax path: track each cell's bottleneck (the maximum elevation along the path to it) and always expand the smallest current bottleneck from a priority queue - the first time the target is popped, its bottleneck is the minimal possible maximum elevation.) and complexity target (O(n^2 log n^2) time over the n x n grid, O(n^2) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w19-d5-ielts-speaking",
@@ -1238,7 +1274,8 @@
       "checkpoint": [
         "Record a 2-minute long turn and name one repeated error to fix next session."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w19-d6-review-dsa-resolve",
@@ -1271,7 +1308,8 @@
       ],
       "prerequisites": [
         "m5-w19-d5-lab-step5-serve-writeup"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m5-w19-d6-review-writing-speaking",
@@ -1308,7 +1346,8 @@
       ],
       "prerequisites": [
         "m5-w19-d5-lab-step5-serve-writeup"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m5-w19-d6-review-mock-checkpoint",
@@ -1359,7 +1398,8 @@
       ],
       "prerequisites": [
         "m5-w19-d5-lab-step5-serve-writeup"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m5-w19-d7-rest",
@@ -1385,5 +1425,6 @@
       "checkpoint": [],
       "prerequisites": []
     }
-  ]
+  ],
+  "plannedTaskTotal": 1340
 }

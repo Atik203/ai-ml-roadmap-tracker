@@ -5,12 +5,27 @@ export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
   const nextParam = searchParams.get("next") ?? "/";
-  const next = nextParam.startsWith("/") ? nextParam : "/";
+  const next =
+    nextParam.startsWith("/") && !nextParam.startsWith("//") ? nextParam : "/";
 
   if (code) {
     const supabase = await createClient();
     const { error, data } = await supabase.auth.exchangeCodeForSession(code);
     if (!error && data.user) {
+      // Owner allowlist (server-side, defence-in-depth): only listed GitHub
+      // logins get a session. RLS alone would give ANY GitHub user a writable
+      // namespace. Override via OWNER_GITHUB_LOGINS (comma-separated).
+      const allowed = (process.env.OWNER_GITHUB_LOGINS ?? "Atik203")
+        .split(",")
+        .map((s) => s.trim().toLowerCase())
+        .filter(Boolean);
+      const ghLogin =
+        (data.user.user_metadata?.user_name as string | undefined)?.toLowerCase() ??
+        null;
+      if (!ghLogin || !allowed.includes(ghLogin)) {
+        await supabase.auth.signOut();
+        return NextResponse.redirect(`${origin}/auth/auth-code-error`);
+      }
       // Ensure the app_users row exists (FK target for progress tables).
       await supabase.from("app_users").upsert(
         {

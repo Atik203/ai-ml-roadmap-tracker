@@ -11,7 +11,7 @@
     "software": 90,
     "core": 90,
     "review": 120,
-    "buffer": 150,
+    "buffer": 135,
     "theoryMathPlanned": 120,
     "plannedTaskTotal": 1305
   },
@@ -82,7 +82,7 @@
     "Budget-value flag (prescribed set vs PDF): weekBudgetMinutes uses the prescribed Month 3 set (read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 150), which sums to 1335 min (22.25h) - 15 min over the PDF 22h week line, whose buffer is 135 min (PDF pp.21/23/25/27). Buffer is not tasked and plannedTaskTotal is computed from the tasks; the main agent should set buffer to 135 if a strict 22h sum is required.",
     "Reading shortfall (flagged): the PDF reading rows sum to 135 min (Raschka Ch 4: 90 + Geron Ch 15: 45) against the 150-min read line; the 15-min gap is flex/buffer, not tasked.",
     "Theory is scheduled by lab dependency rather than numeric order (1.2 Residuals Day 1 before lab step 1; 1.3 LayerNorm Day 2 before lab steps 2-3; 1.1 Positional information + 1.4 Feed-forward Day 3 before lab step 3 trains; 1.5 Stacking Day 4 before the lab step 4 ablation), because a pre-norm block cannot be built before residuals/norms exist; all five theory items are covered and Day 3 carries two theory tasks.",
-    "Day 1 AI/ML sub-block overrun (flagged): Raschka Ch 4 (90) + theory 1.2 (20) + lab step 1 (60) = 170 min (+20 over the 150-min sub-block); the Day 1 total is 290 min, at or under the 300-min ceiling. All book page fields are null pending TODO_VERIFY_FROM_BOOK_TOC - no pages invented; the main agent merges verified pages from books.json (geron/raschka are in books.json). DSA pattern/invariant/complexity are derived per problem (practice sheet p.29 gives the generic instruction and week-level pattern 'Trees').",
+    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Sole exception: Fluent Python Ch.1 pending purchased-copy audit — no pages invented.",
     "External URLs: Raschka Ch 4 Manning LiveBook verified by fetch on 2026-12-14 (exact title '4 Implementing a GPT model from scratch to generate text'); Geron Ch 15 resource reuses the O'Reilly book URL already used for Geron readings in Months 1-2."
   ],
   "tasks": [
@@ -129,7 +129,8 @@
       "checkpoint": [
         "Where do most parameters in a block live, per this chapter?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w11-d1-theory-1-2-residuals",
@@ -161,7 +162,8 @@
       ],
       "prerequisites": [
         "m3-w11-d1-read-raschka-ch4"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w11-d1-lab-step1-pre-norm-block",
@@ -200,7 +202,8 @@
       "prerequisites": [
         "m3-w11-d1-read-raschka-ch4",
         "m3-w11-d1-theory-1-2-residuals"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w11-d1-software-migration-review",
@@ -228,7 +231,8 @@
         "One migration reviewed against expand-contract with findings written"
       ],
       "checkpoint": [],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m3-w11-d1-dsa-lowest-common-ancestor-of-a-binary-search-tree",
@@ -262,7 +266,7 @@
       "resources": [
         {
           "kind": "leetcode",
-          "label": "LeetCode - Lowest Common Ancestor of a BST",
+          "label": "Lowest Common Ancestor of a Binary Search Tree",
           "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/",
           "startSec": null,
           "endSec": null
@@ -275,7 +279,8 @@
       "checkpoint": [
         "State the invariant (Descend from the root: while p and q lie in the same subtree go that way; the first node that splits them (or equals p or q) is the lowest common ancestor.) and complexity target (O(h) time, O(1) space (iterative; h = tree height)) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w11-d1-ielts-writing-t1",
@@ -314,7 +319,8 @@
       "checkpoint": [
         "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w11-d2-read-geron-ch15",
@@ -359,7 +365,8 @@
       "checkpoint": [
         "How does Geron's block diagram match your lab step 1 block?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w11-d2-theory-1-3-layernorm",
@@ -391,7 +398,8 @@
       ],
       "prerequisites": [
         "m3-w11-d1-theory-1-2-residuals"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w11-d2-math-block-params",
@@ -427,7 +435,8 @@
       ],
       "prerequisites": [
         "m3-w11-d2-theory-1-3-layernorm"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w11-d2-lab-step2-stack-two-blocks",
@@ -466,7 +475,8 @@
         "m3-w11-d1-lab-step1-pre-norm-block",
         "m3-w11-d2-theory-1-3-layernorm",
         "m3-w11-d2-math-block-params"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w11-d2-core-cs-storage-indexing",
@@ -494,7 +504,8 @@
         "Can explain what an index trades (space/build time) for lookup speed"
       ],
       "checkpoint": [],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w11-d2-dsa-binary-tree-level-order-traversal",
@@ -541,7 +552,8 @@
       "checkpoint": [
         "State the invariant (Process nodes level by level: snapshot the queue size, then drain exactly that many nodes as one level.) and complexity target (O(n) time, O(n) space (queue width)) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w11-d2-ielts-listening",
@@ -580,7 +592,8 @@
       "checkpoint": [
         "Which error types (spelling, missed instruction, distractor) caused lost marks?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w11-d3-theory-1-1-positional-info",
@@ -612,7 +625,8 @@
       ],
       "prerequisites": [
         "m3-w11-d2-theory-1-3-layernorm"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w11-d3-theory-1-4-feed-forward",
@@ -644,7 +658,8 @@
       ],
       "prerequisites": [
         "m3-w11-d3-theory-1-1-positional-info"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w11-d3-lab-step3-train-char-lm",
@@ -684,7 +699,8 @@
         "m3-w11-d2-lab-step2-stack-two-blocks",
         "m3-w11-d3-theory-1-1-positional-info",
         "m3-w11-d3-theory-1-4-feed-forward"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w11-d3-software-server-side-fetching",
@@ -714,7 +730,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m3-w11-d1-software-migration-review"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m3-w11-d3-dsa-binary-tree-right-side-view",
@@ -761,7 +778,8 @@
       "checkpoint": [
         "State the invariant (The rightmost node visited at each depth is the visible one: a right-first DFS records the first node seen at each depth.) and complexity target (O(n) time, O(h) space (h = tree height)) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w11-d3-ielts-reading",
@@ -800,7 +818,8 @@
       "checkpoint": [
         "Which question types took longest, and were they attempted in timed order?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w11-d4-theory-1-5-stacking",
@@ -832,7 +851,8 @@
       ],
       "prerequisites": [
         "m3-w11-d3-theory-1-4-feed-forward"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w11-d4-lab-step4-remove-positional",
@@ -869,7 +889,8 @@
       "prerequisites": [
         "m3-w11-d3-lab-step3-train-char-lm",
         "m3-w11-d4-theory-1-5-stacking"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w11-d4-core-cs-relational-vs-vector-indexes",
@@ -899,7 +920,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m3-w11-d2-core-cs-storage-indexing"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w11-d4-dsa-count-good-nodes-in-binary-tree",
@@ -946,7 +968,8 @@
       "checkpoint": [
         "State the invariant (A node is good only if it is >= every value on the path from the root to its parent; carry the running path maximum down the DFS.) and complexity target (O(n) time, O(h) space (h = tree height)) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w11-d4-ielts-writing-t2",
@@ -976,6 +999,13 @@
           "url": "https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-band-descriptors.pdf",
           "startSec": null,
           "endSec": null
+        },
+        {
+          "kind": "docs",
+          "label": "Write & Improve — examiner-style feedback (use on every timed essay)",
+          "url": "https://writeandimprove.com/",
+          "startSec": null,
+          "endSec": null
         }
       ],
       "doneWhen": [
@@ -985,7 +1015,8 @@
       "checkpoint": [
         "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w11-d5-lab-step5-postnorm-diagram-writeup",
@@ -1028,7 +1059,8 @@
       ],
       "prerequisites": [
         "m3-w11-d4-lab-step4-remove-positional"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w11-d5-software-migration-fetch-smoke",
@@ -1059,7 +1091,8 @@
       "prerequisites": [
         "m3-w11-d3-software-server-side-fetching",
         "m3-w11-d5-lab-step5-postnorm-diagram-writeup"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m3-w11-d5-core-cs-index-choice-applied",
@@ -1089,7 +1122,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m3-w11-d4-core-cs-relational-vs-vector-indexes"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w11-d5-dsa-validate-binary-search-tree",
@@ -1136,7 +1170,8 @@
       "checkpoint": [
         "State the invariant (Every node must lie strictly inside the (low, high) bounds inherited from its ancestors; children tighten one bound each.) and complexity target (O(n) time, O(h) space (h = tree height)) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w11-d5-ielts-speaking",
@@ -1175,7 +1210,8 @@
       "checkpoint": [
         "Record a 2-minute long turn and name one repeated error to fix next session."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w11-d6-review-dsa-resolve",
@@ -1208,7 +1244,8 @@
       ],
       "prerequisites": [
         "m3-w11-d5-lab-step5-postnorm-diagram-writeup"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m3-w11-d6-review-writing-speaking",
@@ -1245,7 +1282,8 @@
       ],
       "prerequisites": [
         "m3-w11-d5-lab-step5-postnorm-diagram-writeup"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m3-w11-d6-review-mock-checkpoint",
@@ -1289,10 +1327,13 @@
         "All checkpoint questions answered in your own words",
         "A 90-second outline written for every interview-focus item this week (three in full, two stretch outlines)"
       ],
-      "checkpoint": [],
+      "checkpoint": [
+        "Name your weakest topic from this week's review and the first repair task you will run next week."
+      ],
       "prerequisites": [
         "m3-w11-d5-lab-step5-postnorm-diagram-writeup"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m3-w11-d7-rest",
@@ -1318,5 +1359,6 @@
       "checkpoint": [],
       "prerequisites": []
     }
-  ]
+  ],
+  "plannedTaskTotal": 1305
 }

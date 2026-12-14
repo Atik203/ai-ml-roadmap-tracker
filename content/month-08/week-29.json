@@ -85,7 +85,7 @@
     "Evidently drift-docs URL verified by fetch on 2026-12-14 on the official docs.evidentlyai.com domain (Data drift explainer page).",
     "DSA: Weeks 29-30 carry this month's ONLY new problems - the 10 on practice sheet p.79 in sheet order, 1/focus-day (here problems 1-5: Multiply Strings, Detect Squares, Single Number, Number of 1 Bits, Counting Bits). Pattern/invariant/complexity per problem are derived (sheet p.79 states only the generic instruction: state the invariant before coding, derive complexity from the optimal solution; week pattern Math & Bit Manipulation). LeetCode slugs are derived from the PDF problem names (sheet links are the word 'solve').",
     "Full-mock/Full-test tasks exceed their 45-min slots whole; timed runs inside the slot follow the subSteps with any remainder as flexible follow-up - flagged partial in coverage-checklist.md. Speaking 'Full mock' runs as its timed speaking section (12 min) inside the slot, as in prior months.",
-    "All bookRef pagePrinted/pagePdf fields are null with note TODO_VERIFY_FROM_BOOK_TOC per the Month 8 brief - no pages invented in week files; verified merge data is in content/books.json (pre-existing slugs) and in docs/books/month-08-index.md + content/books-additions-month-08.json (Month 8 audit). Day labels are cycle days 1-7, not calendar weekdays."
+    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Sole exception: Fluent Python Ch.1 pending purchased-copy audit — no pages invented."
   ],
   "tasks": [
     {
@@ -113,7 +113,7 @@
         {
           "kind": "local-book",
           "label": "Domain-Specific Small Language Models Ch 4 - Running inference (Manning book page)",
-          "url": "https://www.manning.com/books/domain-specific-small-language-models",
+          "url": "https://manning.com/books/domain-specific-small-language-models",
           "startSec": null,
           "endSec": null
         }
@@ -124,7 +124,8 @@
       "checkpoint": [
         "What problem does it solve, what does it assume, and what would break it?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w29-d1-theory-1.1-load-testing",
@@ -156,7 +157,8 @@
       ],
       "prerequisites": [
         "m8-w29-d1-read-domain-slms-ch4"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w29-d1-lab-step1-load-test-knee",
@@ -195,7 +197,8 @@
       ],
       "prerequisites": [
         "m8-w29-d1-theory-1.1-load-testing"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w29-d1-software-failure-harness",
@@ -226,7 +229,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m8-w29-d1-lab-step1-load-test-knee"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m8-w29-d1-dsa-multiply-strings",
@@ -273,7 +277,8 @@
       "checkpoint": [
         "State the invariant and complexity target without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w29-d1-ielts-writing-t1",
@@ -312,7 +317,8 @@
       "checkpoint": [
         "Does the response answer every part within the word/time limit with all data trends covered, in four paragraphs, with a 3-minute error check?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w29-d2-read-evidently-drift",
@@ -350,7 +356,8 @@
       "checkpoint": [
         "What problem does it solve, what does it assume, and what would break it?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w29-d2-theory-1.2-failure-injection",
@@ -382,7 +389,8 @@
       ],
       "prerequisites": [
         "m8-w29-d1-theory-1.1-load-testing"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w29-d2-math-worked-example-load-cost",
@@ -419,7 +427,8 @@
       ],
       "prerequisites": [
         "m8-w29-d2-theory-1.2-failure-injection"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w29-d2-lab-step2-failure-injection",
@@ -459,7 +468,8 @@
       "prerequisites": [
         "m8-w29-d2-theory-1.2-failure-injection",
         "m8-w29-d1-software-failure-harness"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w29-d2-core-cs-bottleneck-analysis",
@@ -490,7 +500,8 @@
       "prerequisites": [
         "m8-w29-d1-lab-step1-load-test-knee",
         "m8-w29-d2-lab-step2-failure-injection"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w29-d2-dsa-detect-squares",
@@ -537,7 +548,8 @@
       "checkpoint": [
         "State the invariant and complexity target without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w29-d2-ielts-listening",
@@ -576,7 +588,8 @@
       "checkpoint": [
         "Were answers produced under official timing, and is a band estimate plus one fix recorded?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w29-d3-theory-1.3-drift",
@@ -608,7 +621,8 @@
       ],
       "prerequisites": [
         "m8-w29-d2-read-evidently-drift"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w29-d3-lab-step3-drift-ks-psi",
@@ -617,7 +631,7 @@
       "order": 2,
       "type": "lab",
       "title": "Lab step 3: Compute KS or PSI on a shifted input sample",
-      "details": "Compute KS or PSI between the reference window and a shifted input sample (drift dataset from Setup); record the score, which features move most, and set the drift threshold / retraining trigger with the false-alert trade-off stated (a threshold so tight it alerts daily is a named Learn-page failure mode).",
+      "details": "Compute KS or PSI between the reference window and a shifted input sample (drift dataset from Setup); record the score, which features move most, and set the drift threshold / retraining trigger with the false-alert trade-off stated (a threshold so tight it alerts daily is a named Learn-page failure mode). Capstone rule: land this week's artifact in your capstone repo (corpus + primary metric frozen in Week 1) — each month's lab must feed the Tier 1 spine, not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -647,7 +661,8 @@
       ],
       "prerequisites": [
         "m8-w29-d3-theory-1.3-drift"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w29-d3-software-drift-report",
@@ -678,7 +693,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m8-w29-d3-lab-step3-drift-ks-psi"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m8-w29-d3-dsa-single-number",
@@ -725,7 +741,8 @@
       "checkpoint": [
         "State the invariant and complexity target without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w29-d3-ielts-reading",
@@ -764,7 +781,8 @@
       "checkpoint": [
         "Were answers produced under official timing, and is a band estimate plus one fix recorded?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w29-d4-theory-1.5-cost-control",
@@ -796,7 +814,8 @@
       ],
       "prerequisites": [
         "m8-w29-d3-theory-1.3-drift"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w29-d4-lab-step4-cost-breakdown",
@@ -836,7 +855,8 @@
       "prerequisites": [
         "m8-w29-d4-theory-1.5-cost-control",
         "m8-w29-d2-math-worked-example-load-cost"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w29-d4-core-cs-query-plans-caching",
@@ -867,7 +887,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m8-w29-d4-lab-step4-cost-breakdown"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w29-d4-dsa-number-of-1-bits",
@@ -914,7 +935,8 @@
       "checkpoint": [
         "State the invariant and complexity target without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w29-d4-ielts-writing-t2",
@@ -944,6 +966,13 @@
           "url": "https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-band-descriptors.pdf",
           "startSec": null,
           "endSec": null
+        },
+        {
+          "kind": "docs",
+          "label": "Write & Improve — examiner-style feedback (use on every timed essay)",
+          "url": "https://writeandimprove.com/",
+          "startSec": null,
+          "endSec": null
         }
       ],
       "doneWhen": [
@@ -953,7 +982,8 @@
       "checkpoint": [
         "Does the response answer every part within the word/time limit with one clear position, in four paragraphs, with a 3-minute error check?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w29-d5-theory-1.4-model-registry",
@@ -985,7 +1015,8 @@
       ],
       "prerequisites": [
         "m8-w29-d4-theory-1.5-cost-control"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w29-d5-lab-step5-registry-decision",
@@ -1027,7 +1058,8 @@
         "m8-w29-d2-lab-step2-failure-injection",
         "m8-w29-d3-lab-step3-drift-ks-psi",
         "m8-w29-d4-lab-step4-cost-breakdown"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w29-d5-software-rollback-drill",
@@ -1058,7 +1090,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m8-w29-d5-lab-step5-registry-decision"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m8-w29-d5-core-cs-capacity-10x",
@@ -1089,7 +1122,8 @@
       "prerequisites": [
         "m8-w29-d4-lab-step4-cost-breakdown",
         "m8-w29-d4-core-cs-query-plans-caching"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w29-d5-dsa-counting-bits",
@@ -1136,7 +1170,8 @@
       "checkpoint": [
         "State the invariant and complexity target without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w29-d5-ielts-speaking",
@@ -1175,7 +1210,8 @@
       "checkpoint": [
         "Does the recording show fluency/coherence, lexical resource, grammatical range and accuracy, and pronunciation, with one repeated error identified and drilled?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w29-d6-review-dsa-resolve",
@@ -1208,7 +1244,8 @@
       ],
       "prerequisites": [
         "m8-w29-d5-lab-step5-registry-decision"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m8-w29-d6-review-writing-speaking",
@@ -1240,10 +1277,13 @@
         "One writing paragraph rewritten from feedback",
         "Speaking error drilled; weekly band sheet updated"
       ],
-      "checkpoint": [],
+      "checkpoint": [
+        "Name your weakest topic from this week's review and the first repair task you will run next week."
+      ],
       "prerequisites": [
         "m8-w29-d5-ielts-speaking"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m8-w29-d6-review-mock-checkpoint",
@@ -1278,7 +1318,8 @@
       ],
       "prerequisites": [
         "m8-w29-d5-lab-step5-registry-decision"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m8-w29-d7-rest",
@@ -1304,5 +1345,6 @@
       "checkpoint": [],
       "prerequisites": []
     }
-  ]
+  ],
+  "plannedTaskTotal": 1245
 }

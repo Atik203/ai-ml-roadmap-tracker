@@ -79,7 +79,7 @@
     "Best Time to Buy and Sell Stock is grouped under Week 3 'Two Pointers' in the PDF practice sheet, but the standard solution is a running-minimum scan, not a two-pointer pair. Placed Day 5 in PDF order as instructed; the pattern mismatch is flagged here and in the task rather than silently re-teaching it as two pointers.",
     "Theory-to-lab table offsets: 1.2 CV+splits -> 'Step 4 time/group split' is realised by lab step 1's chronological split + audit; 1.1 -> 'Step 1/4 learning curves' is realised in the Day 6/week report discussion via step 3-4 metrics (learning-curve plotting itself is a Week 2 lab skill, revisited in the interview rehearsal). Mapped by content.",
     "roadmap.json Week 3 conflicts with the PDF (sliding-window DSA set, role-evidence track, speaking-only IELTS). PDF governs; roadmap.json-only items listed as unmapped in coverage-checklist.md.",
-    "Reading rows sum to 115 min vs the 120-min read budget line (5-min flex). All book pages null pending TODO_VERIFY_FROM_BOOK_TOC; StatQuest URLs null per brief (no guessed video IDs), titles labelled."
+    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Sole exception: Fluent Python Ch.1 pending purchased-copy audit — no pages invented."
   ],
   "tasks": [
     {
@@ -125,7 +125,8 @@
       "checkpoint": [
         "How does a tree handle a missing value differently from logistic regression (see checkpoint)?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w3-d1-read-statquest-bias-variance",
@@ -163,7 +164,8 @@
       "checkpoint": [
         "Which error component dominates for a deep single tree on this week's data?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w3-d1-theory-1-1-bias-variance",
@@ -193,7 +195,8 @@
       "checkpoint": [
         "Checkpoint link: why is 99% accuracy useless at 1% prevalence? (metric choice, theory 1.5)"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w3-d1-lab-step1-imbalanced-dataset-audit",
@@ -237,7 +240,8 @@
         "Baseline (week): always-negative decision, cost = 5*FN/N (computed at lab step 4).",
         "Which features would leak the target if derived after the outcome?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w3-d1-software-react-state-dataflow",
@@ -265,7 +269,8 @@
         "Data-flow diagram saved; result+uncertainty path identified"
       ],
       "checkpoint": [],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m1-w3-d1-dsa-two-sum-ii-input-array-is-sorted",
@@ -299,7 +304,7 @@
       "resources": [
         {
           "kind": "leetcode",
-          "label": "LeetCode - Two Sum II",
+          "label": "Two Sum II – Input Array Is Sorted",
           "url": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/",
           "startSec": null,
           "endSec": null
@@ -312,7 +317,8 @@
       "checkpoint": [
         "State the invariant (Sorted order and a moving pair) and complexity target (O(n) after sort) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w3-d1-ielts-writing-t1",
@@ -351,7 +357,8 @@
       "checkpoint": [
         "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w3-d2-read-geron-ch6",
@@ -396,7 +403,8 @@
       "checkpoint": [
         "Bagging vs boosting: which assumption about errors does each exploit?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w3-d2-read-statquest-cross-validation",
@@ -434,7 +442,8 @@
       "checkpoint": [
         "Checkpoint link: when does k-fold cross-validation leak?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w3-d2-theory-1-2-cv-splits",
@@ -466,7 +475,8 @@
       ],
       "prerequisites": [
         "m1-w3-d2-read-statquest-cross-validation"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w3-d2-theory-1-3-data-leakage",
@@ -498,7 +508,8 @@
       ],
       "prerequisites": [
         "m1-w3-d1-lab-step1-imbalanced-dataset-audit"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w3-d2-core-cs-processes-threads",
@@ -526,7 +537,8 @@
         "Comparison written with one lab implication per model"
       ],
       "checkpoint": [],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w3-d2-dsa-3sum",
@@ -573,7 +585,8 @@
       "checkpoint": [
         "State the invariant (Sorted order and a moving pair) and complexity target (O(n) after sort) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w3-d2-ielts-listening",
@@ -612,7 +625,8 @@
       "checkpoint": [
         "Which error types (spelling, missed instruction, distractor) caused lost marks?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w3-d3-read-statquest-roc-auc",
@@ -650,7 +664,8 @@
       "checkpoint": [
         "Why can ROC-AUC look healthy while precision is poor at 1% prevalence?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w3-d3-theory-1-4-trees-forests-boosting",
@@ -683,7 +698,8 @@
       "prerequisites": [
         "m1-w3-d1-read-geron-ch5",
         "m1-w3-d2-read-geron-ch6"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w3-d3-math-probability-confusion",
@@ -719,7 +735,8 @@
       ],
       "prerequisites": [
         "m1-w3-d3-theory-1-4-trees-forests-boosting"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w3-d3-lab-step2-train-three-models",
@@ -757,7 +774,8 @@
       "prerequisites": [
         "m1-w3-d3-theory-1-4-trees-forests-boosting",
         "m1-w3-d1-lab-step1-imbalanced-dataset-audit"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w3-d3-software-react-forms-loading-error",
@@ -787,7 +805,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m1-w3-d1-software-react-state-dataflow"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m1-w3-d3-core-cs-stack-heap",
@@ -815,7 +834,8 @@
         "Can place lab objects (arrays, frames, models) on stack/heap correctly"
       ],
       "checkpoint": [],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w3-d3-dsa-container-with-most-water",
@@ -862,7 +882,8 @@
       "checkpoint": [
         "State the invariant (Sorted order and a moving pair) and complexity target (O(n) after sort) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w3-d3-ielts-reading",
@@ -901,7 +922,8 @@
       "checkpoint": [
         "Which question types took longest, and were they attempted in timed order?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w3-d4-theory-1-5-metrics-imbalance",
@@ -933,7 +955,8 @@
       ],
       "prerequisites": [
         "m1-w3-d3-math-probability-confusion"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w3-d4-theory-1-6-calibration-threshold",
@@ -965,7 +988,8 @@
       ],
       "prerequisites": [
         "m1-w3-d2-theory-1-3-data-leakage"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w3-d4-lab-step3-pr-roc-curves",
@@ -1003,7 +1027,8 @@
       ],
       "prerequisites": [
         "m1-w3-d3-lab-step2-train-three-models"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w3-d4-core-cs-http-lifecycle",
@@ -1031,7 +1056,8 @@
         "Lifecycle written end-to-end with error placement"
       ],
       "checkpoint": [],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w3-d4-dsa-trapping-rain-water",
@@ -1078,7 +1104,8 @@
       "checkpoint": [
         "State the invariant (Sorted order and a moving pair) and complexity target (O(n) after sort) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w3-d4-ielts-writing-t2",
@@ -1108,6 +1135,13 @@
           "url": "https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-band-descriptors.pdf",
           "startSec": null,
           "endSec": null
+        },
+        {
+          "kind": "docs",
+          "label": "Write & Improve — examiner-style feedback (use on every timed essay)",
+          "url": "https://writeandimprove.com/",
+          "startSec": null,
+          "endSec": null
         }
       ],
       "doneWhen": [
@@ -1117,7 +1151,8 @@
       "checkpoint": [
         "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w3-d5-lab-step4-threshold-cost",
@@ -1156,7 +1191,8 @@
       "prerequisites": [
         "m1-w3-d4-lab-step3-pr-roc-curves",
         "m1-w3-d4-theory-1-6-calibration-threshold"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w3-d5-lab-step5-calibration-report",
@@ -1165,7 +1201,7 @@
       "order": 2,
       "type": "lab",
       "title": "Lab step 5: Calibration before/after and week report",
-      "details": "Plot the reliability curve before/after calibration (Platt or isotonic, fitted on validation); recompute Brier, ECE and expected cost after calibration. Write reports/week03.md with the cost matrix, calibration plot and leakage audit. Production note: monitor positive prevalence and threshold cost after deployment - prevalence shift changes the optimal threshold.",
+      "details": "Plot the reliability curve before/after calibration (Platt or isotonic, fitted on validation); recompute Brier, ECE and expected cost after calibration. Write reports/week03.md with the cost matrix, calibration plot and leakage audit. Production note: monitor positive prevalence and threshold cost after deployment - prevalence shift changes the optimal threshold. Lite-stats checkpoint (needed before Month 4 eval claims): express your headline metric-vs-baseline delta as a paired-bootstrap 95% CI over per-example scores, and state roughly what sample size detecting a 2-point difference would need.",
       "plannedMinutes": 66,
       "subSteps": [
         {
@@ -1193,7 +1229,8 @@
       ],
       "prerequisites": [
         "m1-w3-d5-lab-step4-threshold-cost"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w3-d5-software-react-boundaries-uncertainty-ui",
@@ -1223,7 +1260,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m1-w3-d3-software-react-forms-loading-error"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m1-w3-d5-dsa-best-time-to-buy-and-sell-stock",
@@ -1270,7 +1308,8 @@
       "checkpoint": [
         "State the invariant (Sorted order and a moving pair (source invariant; this problem is a running-minimum scan)) and complexity target (O(n) after sort (source target; running-minimum is O(n) time, O(1) space)) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w3-d5-ielts-speaking",
@@ -1309,7 +1348,8 @@
       "checkpoint": [
         "Record a 2-minute long turn and name one repeated error to fix next session."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w3-d6-review-dsa-resolve",
@@ -1342,7 +1382,8 @@
       ],
       "prerequisites": [
         "m1-w3-d5-lab-step5-calibration-report"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m1-w3-d6-review-writing-speaking",
@@ -1379,7 +1420,8 @@
       ],
       "prerequisites": [
         "m1-w3-d5-lab-step5-calibration-report"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m1-w3-d6-review-mock-checkpoint",
@@ -1430,7 +1472,8 @@
       ],
       "prerequisites": [
         "m1-w3-d5-lab-step5-calibration-report"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m1-w3-d7-rest",
@@ -1456,5 +1499,6 @@
       "checkpoint": [],
       "prerequisites": []
     }
-  ]
+  ],
+  "plannedTaskTotal": 1335
 }

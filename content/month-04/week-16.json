@@ -10,10 +10,11 @@
     "ielts": 210,
     "software": 90,
     "core": 90,
-    "review": 90,
-    "buffer": 150,
+    "review": 0,
+    "buffer": 135,
     "theoryMathPlanned": 120,
-    "plannedTaskTotal": 1230
+    "plannedTaskTotal": 1230,
+    "gate": 90
   },
   "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 (prescribed set uses buffer 150 - see assumptions). DELOAD REALISATION (flagged tension): the deload cycle (4 focus days x 5h + 2h gate = 22h before buffer) leaves no room for the buffer line, so planned tasks follow the deload structure: reading tasks sum to 105 (PDF rows: AI Engineering Ch 3-4: 60 + Evals Ch 5: 45), 45 min under the read line, absorbed as flex; lab/DSA/software/core match their lines; IELTS = T1 45 + Listening 45 + Reading 45 + T2 45 + Speaking 30 (inside the gate block) = 210 exactly; the review line is realised as the 90-min gate task inside the 120-min Day 5 block (speaking 30 completes the block), and DSA problem 5 (45) is optional outside that block. theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Worked day totals: 260/265/280/260 (AI/ML sub-blocks 140/145/160/80 - Day 3 +10 over the 150 sub-block, flagged). Buffer is not a task.",
   "keyModel": "Evaluate in two layers: retrieval first, then answer quality. A generation fix cannot recover evidence that was never retrieved.",
@@ -85,7 +86,7 @@
     "Practice-sheet cadence 'every fourth week: mixed set of 10 problems from prior patterns' cannot fit a 2h gate alongside the Month 4 gate demo and oral/coding assessment; the gate task samples a mixed Months 1-4 pattern set plus the two-weeks-earlier re-solve (10 min inside the gate task) and the full 10-problem set is listed as partially mapped / optional extension in coverage-checklist.md (same treatment as Months 1-3 deloads).",
     "Theory is scheduled by lab dependency rather than numeric order (1.1 Day 1 -> lab step 1; 1.2 Day 2 -> lab step 2; 1.4+1.5 Day 3 -> lab steps 3-4; 1.3 Day 4 -> lab step 5 error report, with faithfulness already scored in lab step 2); all five theory items are covered. Lab steps 3 and 4 share Day 3 (two 60-min labs, deload pattern from Weeks 8/12). Day 3 AI/ML sub-block overruns the 150-min sub-block by 10 min (flagged in budgetReconciliation); day totals stay <= 300.",
     "Month 4 gate wording tension (flagged): the gate page (p.81) asks for 'an early deployment' while Week 16's software thread says 'leave deployment to Month 7'. The gate task therefore evidences the local endpoint/pipeline demo + eval report + contract tests and logs the first practice applications; full deployment is Month 7 material - listed partial in coverage-checklist.md.",
-    "All book page fields are null pending TODO_VERIFY_FROM_BOOK_TOC - no pages invented; verified pages from the Month 4 book audit (docs/books/month-04-index.md) are to be merged by the main agent. AI Engineering Ch 3-4 is assigned a second time here (Week 15: criteria; Week 16: pipeline) per the PDF week pages. DSA pattern/invariant/complexity are derived per problem (practice sheet p. 39: week-level pattern 'Backtracking & Graphs' + generic instruction)."
+    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Sole exception: Fluent Python Ch.1 pending purchased-copy audit — no pages invented."
   ],
   "tasks": [
     {
@@ -131,7 +132,8 @@
       "checkpoint": [
         "Which chapter 4 pipeline step does your Day 1 harness implement first?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m4-w16-d1-theory-1-1-retrieval-metrics",
@@ -163,7 +165,8 @@
       ],
       "prerequisites": [
         "m4-w16-d1-read-ai-engineering-ch3-4"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m4-w16-d1-lab-step1-eval-harness",
@@ -209,7 +212,8 @@
       ],
       "prerequisites": [
         "m4-w16-d1-theory-1-1-retrieval-metrics"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m4-w16-d1-software-contract-test-design",
@@ -237,7 +241,8 @@
         "Contract test design written (schema/refusal/citation/latency)"
       ],
       "checkpoint": [],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m4-w16-d1-dsa-palindrome-partitioning",
@@ -284,7 +289,8 @@
       "checkpoint": [
         "State the invariant (DFS builds the current partition left to right; a substring is taken only if it is a palindrome (precomputed table), and the path is restored on return.) and complexity target (O(n·2^n) time with precomputed palindromes (output-bound), O(n^2) palindrome table plus O(n) recursion) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m4-w16-d1-ielts-writing-t1",
@@ -323,7 +329,8 @@
       "checkpoint": [
         "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m4-w16-d2-read-evals-ch5",
@@ -368,7 +375,8 @@
       "checkpoint": [
         "When is an LLM judge unsafe for this harness, in chapter 5 terms?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m4-w16-d2-theory-1-2-answer-metrics",
@@ -400,7 +408,8 @@
       ],
       "prerequisites": [
         "m4-w16-d2-read-evals-ch5"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m4-w16-d2-math-failure-split",
@@ -433,7 +442,8 @@
       ],
       "prerequisites": [
         "m4-w16-d1-theory-1-1-retrieval-metrics"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m4-w16-d2-lab-step2-metrics",
@@ -473,7 +483,8 @@
         "m4-w16-d1-lab-step1-eval-harness",
         "m4-w16-d2-theory-1-2-answer-metrics",
         "m4-w16-d2-math-failure-split"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m4-w16-d2-core-cs-requirements-data-model",
@@ -501,7 +512,8 @@
         "System-design note saved (requirements, APIs, data model)"
       ],
       "checkpoint": [],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m4-w16-d2-dsa-letter-combinations-of-a-phone-number",
@@ -548,7 +560,8 @@
       "checkpoint": [
         "State the invariant (DFS walks the digit string; at each digit it branches over that key's letters only, appends one letter, recurses, and restores the path - combinations are emitted only at full depth.) and complexity target (O(4^n · n) time (output-bound, n = digits), O(n) recursion space plus output) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m4-w16-d2-ielts-listening",
@@ -587,7 +600,8 @@
       "checkpoint": [
         "Which error types (spelling, missed instruction, distractor) caused lost marks?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m4-w16-d3-theory-1-4-latency-cost",
@@ -619,7 +633,8 @@
       ],
       "prerequisites": [
         "m4-w16-d2-theory-1-2-answer-metrics"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m4-w16-d3-theory-1-5-contract-tests",
@@ -651,7 +666,8 @@
       ],
       "prerequisites": [
         "m4-w16-d3-theory-1-4-latency-cost"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m4-w16-d3-lab-step3-contract-tests",
@@ -692,7 +708,8 @@
         "m4-w16-d3-theory-1-4-latency-cost",
         "m4-w16-d3-theory-1-5-contract-tests",
         "m4-w16-d1-software-contract-test-design"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m4-w16-d3-lab-step4-ci-regression",
@@ -731,7 +748,8 @@
       "prerequisites": [
         "m4-w16-d3-lab-step3-contract-tests",
         "m4-w16-d3-theory-1-5-contract-tests"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m4-w16-d3-software-ci-eval-job",
@@ -761,7 +779,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m4-w16-d3-lab-step4-ci-regression"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m4-w16-d3-dsa-n-queens",
@@ -808,7 +827,8 @@
       "checkpoint": [
         "State the invariant (DFS places one queen per row; column and both diagonal sets hold the invariant that no placed queen attacks a candidate square, restored on backtrack.) and complexity target (O(n!) search tree pruned by the conflict sets (output-bound in practice), O(n) set/recursion space plus output) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m4-w16-d3-ielts-reading",
@@ -847,7 +867,8 @@
       "checkpoint": [
         "Which question types took longest, and were they attempted in timed order?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m4-w16-d4-theory-1-3-faithfulness",
@@ -879,7 +900,8 @@
       ],
       "prerequisites": [
         "m4-w16-d3-theory-1-5-contract-tests"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m4-w16-d4-lab-step5-error-report-writeup",
@@ -919,7 +941,8 @@
       "prerequisites": [
         "m4-w16-d3-lab-step4-ci-regression",
         "m4-w16-d4-theory-1-3-faithfulness"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m4-w16-d4-software-gate-run",
@@ -950,7 +973,8 @@
       "prerequisites": [
         "m4-w16-d3-software-ci-eval-job",
         "m4-w16-d4-lab-step5-error-report-writeup"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m4-w16-d4-core-cs-bottlenecks",
@@ -980,7 +1004,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m4-w16-d3-lab-step4-ci-regression"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m4-w16-d4-core-cs-failure-modes",
@@ -1010,7 +1035,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m4-w16-d4-core-cs-bottlenecks"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m4-w16-d4-dsa-number-of-islands",
@@ -1057,7 +1083,8 @@
       "checkpoint": [
         "State the invariant (A visited grid enforces the invariant that each land cell is counted in exactly one flood fill; DFS/BFS from an unvisited '1' marks its whole island before the count increments again.) and complexity target (O(m·n) time, O(m·n) visited space worst case) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m4-w16-d4-ielts-writing-t2",
@@ -1084,7 +1111,14 @@
         {
           "kind": "ielts",
           "label": "Assessment criteria (IELTS.org)",
-          "url": "https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-band-descriptors.pdf",
+          "url": "https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-key-assessment-criteria.pdf",
+          "startSec": null,
+          "endSec": null
+        },
+        {
+          "kind": "docs",
+          "label": "Write & Improve — examiner-style feedback (use on every timed essay)",
+          "url": "https://writeandimprove.com/",
           "startSec": null,
           "endSec": null
         }
@@ -1096,7 +1130,8 @@
       "checkpoint": [
         "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m4-w16-d5-gate-month4-review",
@@ -1144,7 +1179,8 @@
       "prerequisites": [
         "m4-w16-d4-lab-step5-error-report-writeup",
         "m4-w16-d4-software-gate-run"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m4-w16-d5-ielts-speaking",
@@ -1183,7 +1219,8 @@
       "checkpoint": [
         "Record a 2-minute long turn and name one repeated error to fix next session."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m4-w16-d5-dsa-clone-graph",
@@ -1231,7 +1268,8 @@
         "State the invariant (A clone map (original -> copy) enforces that each node is cloned exactly once; neighbours are cloned recursively (or BFS) and rewired through the map.) and complexity target (O(V+E) time, O(V) clone-map space) without looking at notes."
       ],
       "prerequisites": [],
-      "optional": true
+      "optional": true,
+      "aiMode": "attempt-first"
     },
     {
       "id": "m4-w16-d6-rest",
@@ -1281,5 +1319,6 @@
       "checkpoint": [],
       "prerequisites": []
     }
-  ]
+  ],
+  "plannedTaskTotal": 1230
 }

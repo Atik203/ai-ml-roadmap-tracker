@@ -22,3 +22,7 @@ Notebook: `04-rag-eval-contract.ipynb (+ `tests/test_contracts.py`)`
 - [ ] `reports/week-16.md` complete (same metrics + error categories + gate verdict); fresh-clone/repro check passes
 
 **Deliverable:** `reports/week-16.md` (template in this folder). Metric: Recall@5, answer accuracy, faithfulness, p95 latency, cost per 1,000 (baseline: manual review of ten answers).
+
+## Estimated lab time
+
+~5h of lab work this week per the task-card sub-step budget. Notebooks with TODO skeletons run longer if you implement every TODO yourself — budget accordingly.

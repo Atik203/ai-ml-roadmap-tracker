@@ -22,3 +22,9 @@ Notebook: `01-bounded-tool-loop.ipynb` (+ `agent_tools.py` helper)
 - [ ] `reports/week-17.md` complete (success/steps/tool-error + one failure explained); fresh-clone/repro check passes
 
 **Deliverable:** `reports/week-17.md` (template in this folder). Metric: task success rate, steps per task, tool-error rate (baseline: single prompt with no tools).
+
+**Colab:** run the bootstrap cell first — it clones this repo and cd's into this folder (helper imports assume this folder is the working directory).
+
+## Estimated lab time
+
+~5h of lab work this week per the task-card sub-step budget. Notebooks with TODO skeletons run longer if you implement every TODO yourself — budget accordingly.

@@ -39,7 +39,7 @@ model AppUser {
 }
 
 model TaskProgress {
-  id            String     @id @default(cuid())
+  id            String     @id @default(dbgenerated("gen_random_uuid()::text"))
   userId        String     @db.Uuid @map("user_id")
   user          AppUser    @relation(fields: [userId], references: [id], onDelete: Cascade)
   taskId        String     @map("task_id") // stable content slug, e.g. m1-w1-d1-read-geron-ch1
@@ -47,7 +47,7 @@ model TaskProgress {
   actualMinutes Int?       @map("actual_minutes")
   note          String?
   completedAt   DateTime?  @map("completed_at")
-  updatedAt     DateTime   @updatedAt @map("updated_at")
+  updatedAt     DateTime   @default(now()) @updatedAt @map("updated_at")
   createdAt     DateTime   @default(now()) @map("created_at")
 
   @@unique([userId, taskId])
@@ -56,20 +56,20 @@ model TaskProgress {
 }
 
 model DailyLog {
-  id        String   @id @default(cuid())
+  id        String   @id @default(dbgenerated("gen_random_uuid()::text"))
   userId    String   @db.Uuid @map("user_id")
   user      AppUser  @relation(fields: [userId], references: [id], onDelete: Cascade)
   date      DateTime @db.Date
   reflection String?
   createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at")
 
   @@unique([userId, date])
   @@map("daily_logs")
 }
 
 model DsaAttempt {
-  id         String   @id @default(cuid())
+  id         String   @id @default(dbgenerated("gen_random_uuid()::text"))
   userId     String   @db.Uuid @map("user_id")
   user       AppUser  @relation(fields: [userId], references: [id], onDelete: Cascade)
   problemSlug String  @map("problem_slug")
@@ -77,7 +77,7 @@ model DsaAttempt {
   confidence Int?
   failureMode String? @map("failure_mode")
   nextReview DateTime? @map("next_review")
-  updatedAt  DateTime @updatedAt @map("updated_at")
+  updatedAt  DateTime @default(now()) @updatedAt @map("updated_at")
   createdAt  DateTime @default(now()) @map("created_at")
 
   @@unique([userId, problemSlug])
@@ -85,7 +85,7 @@ model DsaAttempt {
 }
 
 model IeltsScore {
-  id        String   @id @default(cuid())
+  id        String   @id @default(dbgenerated("gen_random_uuid()::text"))
   userId    String   @db.Uuid @map("user_id")
   user      AppUser  @relation(fields: [userId], references: [id], onDelete: Cascade)
   week      Int
@@ -99,7 +99,7 @@ model IeltsScore {
 }
 
 model LabRun {
-  id        String   @id @default(cuid())
+  id        String   @id @default(dbgenerated("gen_random_uuid()::text"))
   userId    String   @db.Uuid @map("user_id")
   user      AppUser  @relation(fields: [userId], references: [id], onDelete: Cascade)
   taskId    String   @map("task_id")
@@ -113,25 +113,25 @@ model LabRun {
 }
 
 model MonthlyGate {
-  id        String   @id @default(cuid())
+  id        String   @id @default(dbgenerated("gen_random_uuid()::text"))
   userId    String   @db.Uuid @map("user_id")
   user      AppUser  @relation(fields: [userId], references: [id], onDelete: Cascade)
   month     Int
   passed    Boolean?
   repairNote String? @map("repair_note")
-  updatedAt DateTime @updatedAt @map("updated_at")
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at")
 
   @@unique([userId, month])
   @@map("monthly_gates")
 }
 
 model UserSettings {
-  id        String   @id @default(cuid())
+  id        String   @id @default(dbgenerated("gen_random_uuid()::text"))
   userId    String   @unique @db.Uuid @map("user_id")
   user      AppUser  @relation(fields: [userId], references: [id], onDelete: Cascade)
   startDate DateTime? @map("start_date")
   schedule  Json? // per-weekday template overrides (Day1-7 cycle mapping)
-  updatedAt DateTime @updatedAt @map("updated_at")
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at")
 
   @@map("user_settings")
 }

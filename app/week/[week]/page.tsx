@@ -43,7 +43,7 @@ export default async function WeekPage({
   const isDeload = week % 4 === 0;
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+    <main id="main-content" className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
       <Link
         href="/"
         className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-700 hover:underline focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:outline-none"
@@ -153,7 +153,7 @@ export default async function WeekPage({
       {/* Sticky day navigator */}
       <nav
         aria-label="Days of this week"
-        className="sticky top-14 z-30 -mx-4 mt-8 overflow-x-auto border-y border-neutral-200/80 bg-[#f6f4ee]/90 px-4 py-2.5 backdrop-blur [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:top-0"
+        className="sticky top-[69px] z-30 -mx-4 mt-8 overflow-x-auto border-y border-neutral-200/80 bg-[#f6f4ee]/90 px-4 py-2.5 backdrop-blur [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:top-0"
       >
         <div className="flex gap-2">
           {[1, 2, 3, 4, 5, 6, 7].map((day) => {
@@ -242,7 +242,7 @@ export default async function WeekPage({
       <nav className="mt-10 flex items-center justify-between text-sm" aria-label="Week navigation">
         {week > 1 ? (
           <Link
-            className="inline-flex items-center gap-1.5 font-semibold text-emerald-700 hover:underline"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-md px-2 font-semibold text-emerald-700 hover:underline focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:outline-none"
             href={`/week/${week - 1}`}
           >
             <ArrowLeft className="size-4" aria-hidden /> Week {week - 1}
@@ -252,13 +252,13 @@ export default async function WeekPage({
         )}
         {week < maxWeek ? (
           <Link
-            className="inline-flex items-center gap-1.5 font-semibold text-emerald-700 hover:underline"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-md px-2 font-semibold text-emerald-700 hover:underline focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:outline-none"
             href={`/week/${week + 1}`}
           >
             Week {week + 1} <ArrowRight className="size-4" aria-hidden />
           </Link>
         ) : (
-          <span className="text-neutral-500">
+          <span className="text-neutral-600">
             {data.month < 8 ? "Next month deepens next →" : "Roadmap complete"}
           </span>
         )}

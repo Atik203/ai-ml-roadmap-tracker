@@ -24,3 +24,7 @@ Notebook: `02-production-case-study.ipynb` (self-contained; stdlib file/text uti
 - [ ] `reports/week-30.md` complete (evidence-completeness score); fresh-clone/repro check passes (identical `SUMMARY_W30` counts/budgets on re-run)
 
 **Deliverable:** `reports/week-30.md` (template in this folder). Metric: evidence completeness, clarity score, follow-up survival (baseline: a feature list with screenshots).
+
+## Estimated lab time
+
+~5h of lab work this week per the task-card sub-step budget. Notebooks with TODO skeletons run longer if you implement every TODO yourself — budget accordingly.

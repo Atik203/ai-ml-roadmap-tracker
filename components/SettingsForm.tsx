@@ -8,12 +8,14 @@ export default function SettingsForm() {
   const { settings, save } = useSettings();
   const [startDate, setStartDate] = useState("");
   const [weeklyHours, setWeeklyHours] = useState("");
+  const [ieltsTarget, setIeltsTarget] = useState("");
   const [saved, setSaved] = useState(false);
 
   useEffect(() => {
     setStartDate(settings.startDate ?? "");
     setWeeklyHours(settings.weeklyHours != null ? String(settings.weeklyHours) : "");
-  }, [settings.startDate, settings.weeklyHours]);
+    setIeltsTarget(settings.ieltsTarget != null ? String(settings.ieltsTarget) : "");
+  }, [settings.startDate, settings.weeklyHours, settings.ieltsTarget]);
 
   return (
     <form
@@ -23,6 +25,7 @@ export default function SettingsForm() {
         save({
           startDate: startDate || null,
           weeklyHours: weeklyHours ? Number(weeklyHours) : null,
+          ieltsTarget: ieltsTarget ? Number(ieltsTarget) : null,
         });
         setSaved(true);
         window.setTimeout(() => setSaved(false), 2500);
@@ -30,7 +33,7 @@ export default function SettingsForm() {
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="block">
-          <span className="text-sm font-semibold">Month 1 start date</span>
+          <span className="text-sm font-semibold">Start date (Day 1 of Week 1)</span>
           <input
             type="date"
             value={startDate}
@@ -59,16 +62,34 @@ export default function SettingsForm() {
             number — minimum-viable weeks keep the lab + 1 DSA + 1 speaking recording.
           </span>
         </label>
+        <label className="block">
+          <span className="text-sm font-semibold">IELTS target band (overall)</span>
+          <input
+            type="number"
+            min={4}
+            max={9}
+            step={0.5}
+            value={ieltsTarget}
+            onChange={(e) => setIeltsTarget(e.target.value)}
+            placeholder="e.g. 7.0 (set from your Week 1 diagnostic)"
+            className="mt-1.5 min-h-11 w-full rounded-xl border border-neutral-300 bg-white px-3 py-2.5 text-sm focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/30 focus:outline-none lg:min-h-0"
+          />
+          <span className="mt-1 block text-xs text-neutral-500">
+            Writing and Speaking only improve with external feedback (Write &amp; Improve
+            / examiner-style review) — self-scores run ~0.5–1.0 band high. Log per-skill
+            results in your weekly band sheet.
+          </span>
+        </label>
       </div>
       <div className="mt-5 flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3">
         <button
           type="submit"
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-emerald-700 px-4 py-2.5 text-sm font-semibold whitespace-nowrap text-white transition hover:bg-emerald-600 focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:outline-none"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-emerald-700 px-4 py-2.5 text-sm font-semibold whitespace-nowrap text-white transition hover:bg-emerald-800 focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:outline-none"
         >
           <Save className="size-4" aria-hidden /> Save settings
         </button>
         {saved && (
-          <span className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-700">
+          <span role="status" className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-700">
             <CheckCircle2 className="size-4" aria-hidden /> Saved
           </span>
         )}

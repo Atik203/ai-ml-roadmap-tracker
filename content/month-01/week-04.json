@@ -10,10 +10,11 @@
     "ielts": 225,
     "software": 90,
     "core": 90,
-    "review": 90,
+    "review": 0,
     "buffer": 180,
     "theoryMathPlanned": 140,
-    "plannedTaskTotal": 1325
+    "plannedTaskTotal": 1325,
+    "gate": 90
   },
   "budgetReconciliation": "PDF week budget 23h = read 135 + lab 330 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 (gate) + buffer 180. Planned: read/lab/DSA/software/core match lines; IELTS = T1 45 + Listening 45 + Reading 60 (official full set, +15 slot overrun) + T2 45 + Speaking 30 (in gate block) = 225; review/gate line realised as the 90-min gate task inside the 120-min Day 5 block (speaking 30 completes the 120); DSA 5th problem (45) is optional and outside the 120 gate block. Theory+math 140 are AI/ML-block study not itemised in week-budget lines. Buffer is not a task.",
   "keyModel": "z = W a + b; p = softmax(z); L = -sum(y_k log p_k); dL/dz = p - y.",
@@ -83,7 +84,7 @@
     "IELTS Writing T2 (Day 4) and Speaking (Day 5, inside the gate block) preserve the normal slot order Writing T1 D1 / Listening D2 / Reading D3 / Writing T2 D4 / Speaking D5. Reading full 3-passage set is officially 60 min and overruns the 45-min slot by 15 min on Day 3 (flagged in the task).",
     "DSA problem 5 (Sliding Window Maximum, Hard) sits on gate Day 5 as an OPTIONAL 45-min task outside the 120-min gate block, per brief; Days 1-4 carry problems 1-4.",
     "Practice-sheet cadence 'every fourth week: mixed set of 10 problems from prior patterns' cannot fit a 2h gate alongside the Month 1 gate demo; the gate task samples a mixed Month-1-pattern set (10 min) and the full 10-problem set is listed as partially mapped / optional extension in coverage-checklist.md.",
-    "roadmap.json Week 4 conflicts with the PDF (Next.js software thread, DNS/TCP/UDP core, stack DSA set, speaking-only IELTS). PDF governs; roadmap.json-only items listed as unmapped. All book pages null pending TODO_VERIFY_FROM_BOOK_TOC."
+    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Sole exception: Fluent Python Ch.1 pending purchased-copy audit — no pages invented."
   ],
   "tasks": [
     {
@@ -129,7 +130,8 @@
       "checkpoint": [
         "Why is one layer insufficient for XOR? (perceptron limit)"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w4-d1-theory-1-1-perceptron-activations",
@@ -161,7 +163,8 @@
       ],
       "prerequisites": [
         "m1-w4-d1-read-geron-ch9"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w4-d1-lab-step1-forward-ce-backward",
@@ -207,7 +210,8 @@
       ],
       "prerequisites": [
         "m1-w4-d1-theory-1-1-perceptron-activations"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w4-d1-software-api-request-schema",
@@ -235,7 +239,8 @@
         "Request schema written with types/constraints"
       ],
       "checkpoint": [],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m1-w4-d1-core-cs-memory-hierarchy-stack-heap",
@@ -263,7 +268,8 @@
         "Lab arrays/activations placed correctly on stack/heap"
       ],
       "checkpoint": [],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w4-d1-dsa-longest-substring-without-repeating-characters",
@@ -310,7 +316,8 @@
       "checkpoint": [
         "State the invariant (Window validity + monotonic deque) and complexity target (O(n) time) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w4-d1-ielts-writing-t1",
@@ -349,7 +356,8 @@
       "checkpoint": [
         "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w4-d2-theory-1-2-chain-rule",
@@ -381,7 +389,8 @@
       ],
       "prerequisites": [
         "m1-w4-d1-theory-1-1-perceptron-activations"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w4-d2-theory-1-3-backpropagation",
@@ -413,7 +422,8 @@
       ],
       "prerequisites": [
         "m1-w4-d2-theory-1-2-chain-rule"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w4-d2-math-chainrule-jacobian-gradcheck",
@@ -449,7 +459,8 @@
       ],
       "prerequisites": [
         "m1-w4-d2-theory-1-3-backpropagation"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w4-d2-lab-step2-gradient-check",
@@ -487,7 +498,8 @@
       "prerequisites": [
         "m1-w4-d1-lab-step1-forward-ce-backward",
         "m1-w4-d2-math-chainrule-jacobian-gradcheck"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w4-d2-software-api-validation-errors",
@@ -517,7 +529,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m1-w4-d1-software-api-request-schema"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m1-w4-d2-dsa-longest-repeating-character-replacement",
@@ -564,7 +577,8 @@
       "checkpoint": [
         "State the invariant (Window validity + monotonic deque) and complexity target (O(n) time) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w4-d2-ielts-listening",
@@ -603,7 +617,8 @@
       "checkpoint": [
         "Which error types (spelling, missed instruction, distractor) caused lost marks?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w4-d3-read-karpathy-micrograd",
@@ -633,14 +648,14 @@
       "resources": [
         {
           "kind": "youtube",
-          "label": "Karpathy micrograd - Value/graph segment (0:00-0:40)",
+          "label": "Karpathy micrograd - Value/graph segment (0:00:00–0:40:00)",
           "url": "https://www.youtube.com/watch?v=VMj-3S1tku0",
           "startSec": 0,
           "endSec": 2400
         },
         {
           "kind": "youtube",
-          "label": "Karpathy micrograd - MLP segment (1:20-1:59)",
+          "label": "Karpathy micrograd - MLP segment (1:20:00–1:59:00)",
           "url": "https://www.youtube.com/watch?v=VMj-3S1tku0",
           "startSec": 4800,
           "endSec": 7140
@@ -654,7 +669,8 @@
       ],
       "prerequisites": [
         "m1-w4-d2-theory-1-2-chain-rule"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w4-d3-theory-1-4-softmax-ce",
@@ -686,7 +702,8 @@
       ],
       "prerequisites": [
         "m1-w4-d1-lab-step1-forward-ce-backward"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w4-d3-lab-step3-train-mnist-plot",
@@ -724,7 +741,8 @@
       ],
       "prerequisites": [
         "m1-w4-d2-lab-step2-gradient-check"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w4-d3-dsa-permutation-in-string",
@@ -771,7 +789,8 @@
       "checkpoint": [
         "State the invariant (Window validity + monotonic deque) and complexity target (O(n) time) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w4-d3-ielts-reading",
@@ -810,7 +829,8 @@
       "checkpoint": [
         "Which question types took longest, and were they attempted in timed order?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w4-d4-theory-1-5-numpy-mlp",
@@ -842,7 +862,8 @@
       ],
       "prerequisites": [
         "m1-w4-d3-theory-1-4-softmax-ce"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w4-d4-theory-1-6-numerical-stability",
@@ -874,7 +895,8 @@
       ],
       "prerequisites": [
         "m1-w4-d2-lab-step2-gradient-check"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w4-d4-lab-step4-pytorch-reproduction-report",
@@ -913,7 +935,8 @@
       "prerequisites": [
         "m1-w4-d3-lab-step3-train-mnist-plot",
         "m1-w4-d4-theory-1-6-numerical-stability"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w4-d4-software-api-integration-test",
@@ -944,7 +967,8 @@
       "prerequisites": [
         "m1-w4-d2-software-api-validation-errors",
         "m1-w4-d4-lab-step4-pytorch-reproduction-report"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m1-w4-d4-core-cs-cache-locality",
@@ -974,7 +998,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m1-w4-d1-core-cs-memory-hierarchy-stack-heap"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w4-d4-core-cs-array-layout",
@@ -1004,7 +1029,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m1-w4-d4-core-cs-cache-locality"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w4-d4-dsa-minimum-window-substring",
@@ -1051,7 +1077,8 @@
       "checkpoint": [
         "State the invariant (Window validity + monotonic deque) and complexity target (O(n) time) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w4-d4-ielts-writing-t2",
@@ -1078,7 +1105,14 @@
         {
           "kind": "ielts",
           "label": "Assessment criteria (IELTS.org)",
-          "url": "https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-band-descriptors.pdf",
+          "url": "https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-key-assessment-criteria.pdf",
+          "startSec": null,
+          "endSec": null
+        },
+        {
+          "kind": "docs",
+          "label": "Write & Improve — examiner-style feedback (use on every timed essay)",
+          "url": "https://writeandimprove.com/",
           "startSec": null,
           "endSec": null
         }
@@ -1090,7 +1124,8 @@
       "checkpoint": [
         "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w4-d5-gate-month1-review",
@@ -1138,7 +1173,8 @@
       "prerequisites": [
         "m1-w4-d4-lab-step4-pytorch-reproduction-report",
         "m1-w4-d4-software-api-integration-test"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m1-w4-d5-ielts-speaking",
@@ -1177,7 +1213,8 @@
       "checkpoint": [
         "Record a 2-minute long turn and name one repeated error to fix next session."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w4-d5-dsa-sliding-window-maximum",
@@ -1224,7 +1261,9 @@
       "checkpoint": [
         "State the invariant (Window validity + monotonic deque) and complexity target (O(n) time) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first",
+      "optional": true
     },
     {
       "id": "m1-w4-d6-rest",
@@ -1274,5 +1313,6 @@
       "checkpoint": [],
       "prerequisites": []
     }
-  ]
+  ],
+  "plannedTaskTotal": 1325
 }

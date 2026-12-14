@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Archivo, Fraunces } from "next/font/google";
 import "./globals.css";
 import { DesktopSidebar, MobileHeader } from "@/components/Sidebar";
@@ -17,9 +17,29 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "AI/ML Roadmap Tracker",
+  metadataBase: new URL("https://ai-ml-roadmap-tracker.vercel.app"),
+  title: {
+    default: "AI/ML Roadmap Tracker",
+    template: "%s · AI/ML Roadmap Tracker",
+  },
   description:
     "32-week AI/ML Engineer roadmap: day-by-day tasks, labs, DSA, IELTS and book chapter map.",
+  openGraph: {
+    title: "AI/ML Roadmap Tracker",
+    description:
+      "32-week AI/ML Engineer roadmap: day-by-day tasks with exact book pages, labs, DSA and IELTS.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "AI/ML Roadmap Tracker",
+    description:
+      "32-week AI/ML Engineer roadmap: day-by-day tasks with exact book pages, labs, DSA and IELTS.",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0b130f",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -45,6 +65,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${archivo.variable} ${fraunces.variable}`}>
       <body className="font-sans text-neutral-900 antialiased">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[70] focus:rounded-full focus:bg-emerald-700 focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white"
+        >
+          Skip to content
+        </a>
         <div className="flex min-h-screen">
           <DesktopSidebar groups={groups} futureMonths={futureMonths} />
           <div className="min-w-0 flex-1">

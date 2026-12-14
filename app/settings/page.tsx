@@ -3,13 +3,13 @@ import SettingsForm from "@/components/SettingsForm";
 
 export default function SettingsPage() {
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
+    <main id="main-content" className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
       <p className="text-[11px] font-bold tracking-[0.22em] text-emerald-700 uppercase">
         Settings
       </p>
       <h1 className="font-display mt-2 text-3xl font-semibold">Your study rhythm</h1>
       <p className="mt-2 max-w-xl text-neutral-600">
-        Set your Month 1 start date and a realistic weekly-hours target. The dashboard
+        Set your start date and a realistic weekly-hours target. The dashboard
         “Today” card follows your start date automatically.
       </p>
 
@@ -34,10 +34,12 @@ export default function SettingsPage() {
             generation for boilerplate/plumbing, but every output gets run, edge-tested and measured.
           </li>
           <li>
-            Marking a task <span className="font-semibold text-neutral-800">Done</span> reveals the
-            20-second reflection (attempted-before-AI / verified-by) on the task card;{" "}
-            <span className="font-semibold text-neutral-800">Known</span> skips topics a Week 1
-            diagnostic already proved.
+            Start a task (<span className="font-semibold text-neutral-800">In Progress</span>) and log your
+            attempt before touching AI; marking{" "}
+            <span className="font-semibold text-neutral-800">Done</span> then requires the
+            attempt + verified-by reflection — blank is refused.{" "}
+            <span className="font-semibold text-neutral-800">Known</span> skips a topic only with
+            recorded evidence of prior mastery, and is counted separately from Done.
           </li>
         </ul>
       </section>
@@ -45,7 +47,7 @@ export default function SettingsPage() {
       <section className="mt-6 rounded-3xl border border-neutral-200/90 bg-white p-5 shadow-sm sm:p-6">
         <h2 className="text-lg font-semibold">Backup &amp; export</h2>
         <p className="mt-1.5 text-sm leading-relaxed text-neutral-600">
-          Download every task status and your settings as one JSON file. Stored progress
+          Download every task status, your reflection notes (attempt / verified / Known evidence) and your settings as one JSON file. Stored progress
           also lives in Supabase when you’re logged in — this export is your portable backup.
         </p>
         <div className="mt-4">

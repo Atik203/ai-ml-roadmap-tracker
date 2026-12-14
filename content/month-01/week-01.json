@@ -11,7 +11,7 @@
     "software": 90,
     "core": 90,
     "review": 120,
-    "buffer": 150,
+    "buffer": 135,
     "theoryMathPlanned": 120,
     "plannedTaskTotal": 1305
   },
@@ -66,7 +66,7 @@
     "roadmap.json Month 1 blocks conflict with the PDF (e.g. only 3 DSA problems/week, speaking-only IELTS, TrustCal/ScholarFlow research-status and role-evidence tracks). The PDF weeks + Month 1 practice sheets govern this file per the task brief (DSA in PDF order, 5/week); roadmap.json-only items are listed as unmapped in coverage-checklist.md.",
     "weeks_content.py holds Weeks 5-32 only; it contains no Month 1 content to reuse.",
     "Focus-day blocks are ceilings (PDF p.ii): planned task minutes per day are at or under the 5h block structure where the week budget allows; remaining block time is unfilled flex/buffer, not tasked. Day 6 re-solve uses this week's hardest problem because no problem from two weeks earlier exists inside Month 1 yet.",
-    "All book page numbers are null pending TODO_VERIFY_FROM_BOOK_TOC; no pages invented. Day labels are cycle days 1-7, not calendar weekdays."
+    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Sole exception: Fluent Python Ch.1 pending purchased-copy audit — no pages invented."
   ],
   "tasks": [
     {
@@ -112,7 +112,8 @@
       "checkpoint": [
         "What workflow stages does the chapter assume, and where would leakage enter?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w1-d1-theory-1-1-python-numpy-pandas",
@@ -142,7 +143,8 @@
       "checkpoint": [
         "Broadcasting: (2,3)+(3,) -> (2,3); (2,1)+(1,4) -> (2,4). Checkpoint: write the broadcasting rule for shapes (3,1) and (1,4) -> (3,4)."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w1-d1-theory-1-2-splits-leakage",
@@ -174,7 +176,8 @@
       ],
       "prerequisites": [
         "m1-w1-d1-read-geron-ch1"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w1-d1-lab-step1-load-clean-inspect",
@@ -225,7 +228,8 @@
         "Baseline for this week: loop-based distance and a naive split (recorded at lab step 3).",
         "What duplicate-key or dtype problems did inspection reveal?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w1-d1-software-repo-env-layout",
@@ -254,7 +258,8 @@
         "Environment is locked and reproducible from the repo"
       ],
       "checkpoint": [],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m1-w1-d1-dsa-contains-duplicate",
@@ -301,7 +306,8 @@
       "checkpoint": [
         "State the invariant (Hash map/set membership and counts) and complexity target (O(n) time, O(n) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w1-d1-ielts-writing-t1",
@@ -331,6 +337,13 @@
           "url": "https://ielts.org/cdn/computer-delivered-sample-tests-academic-writing/ielts-academic-writing-example-responses-to-parts-1-and-2-with-band-scores-and-examiner-comments.pdf",
           "startSec": null,
           "endSec": null
+        },
+        {
+          "kind": "docs",
+          "label": "Weekly band sheet (template)",
+          "url": "https://github.com/Atik203/ai-ml-roadmap-tracker/blob/main/labs/ielts-band-sheet.md",
+          "startSec": null,
+          "endSec": null
         }
       ],
       "doneWhen": [
@@ -340,7 +353,8 @@
       "checkpoint": [
         "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w1-d2-read-geron-ch2",
@@ -385,7 +399,8 @@
       "checkpoint": [
         "Which pipeline stage would catch leakage earliest?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w1-d2-theory-1-3-linear-algebra",
@@ -415,7 +430,8 @@
       "checkpoint": [
         "Given X (n x d) and w (d,), what shape is Xw, and why?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w1-d2-lab-step2-sqlite-ingest-joins",
@@ -457,7 +473,8 @@
       ],
       "prerequisites": [
         "m1-w1-d1-lab-step1-load-clean-inspect"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w1-d2-core-cs-oop-big-o",
@@ -485,7 +502,8 @@
         "Can state the Big-O of the lab's main operations and justify them"
       ],
       "checkpoint": [],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w1-d2-dsa-valid-anagram",
@@ -532,7 +550,8 @@
       "checkpoint": [
         "State the invariant (Hash map/set membership and counts) and complexity target (O(n) time, O(n) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w1-d2-ielts-listening",
@@ -562,6 +581,13 @@
           "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests",
           "startSec": null,
           "endSec": null
+        },
+        {
+          "kind": "docs",
+          "label": "Weekly band sheet (template)",
+          "url": "https://github.com/Atik203/ai-ml-roadmap-tracker/blob/main/labs/ielts-band-sheet.md",
+          "startSec": null,
+          "endSec": null
         }
       ],
       "doneWhen": [
@@ -571,7 +597,8 @@
       "checkpoint": [
         "Which error types (spelling, missed instruction, distractor) caused lost marks?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w1-d3-theory-1-4-probability",
@@ -601,7 +628,8 @@
       "checkpoint": [
         "When does independence fail in the orders data (e.g. same customer)?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w1-d3-theory-1-5-calculus",
@@ -633,7 +661,8 @@
       ],
       "prerequisites": [
         "m1-w1-d2-theory-1-3-linear-algebra"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w1-d3-lab-step3-split-vectorise",
@@ -668,7 +697,7 @@
         {
           "kind": "docs",
           "label": "scikit-learn train_test_split / model selection",
-          "url": null,
+          "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
           "startSec": null,
           "endSec": null
         }
@@ -685,7 +714,8 @@
       "prerequisites": [
         "m1-w1-d1-theory-1-2-splits-leakage",
         "m1-w1-d2-lab-step2-sqlite-ingest-joins"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w1-d3-software-typescript-structure",
@@ -713,7 +743,8 @@
         "Short written map of structure, boundaries and error handling saved"
       ],
       "checkpoint": [],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m1-w1-d3-dsa-two-sum",
@@ -760,7 +791,8 @@
       "checkpoint": [
         "State the invariant (Hash map/set membership and counts) and complexity target (O(n) time, O(n) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w1-d3-ielts-reading",
@@ -790,6 +822,13 @@
           "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/reading",
           "startSec": null,
           "endSec": null
+        },
+        {
+          "kind": "docs",
+          "label": "Weekly band sheet (template)",
+          "url": "https://github.com/Atik203/ai-ml-roadmap-tracker/blob/main/labs/ielts-band-sheet.md",
+          "startSec": null,
+          "endSec": null
         }
       ],
       "doneWhen": [
@@ -799,7 +838,8 @@
       "checkpoint": [
         "Which question types took longest, and were they attempted in timed order?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w1-d4-read-fluent-python-ch1",
@@ -844,7 +884,8 @@
       "checkpoint": [
         "Which dunder methods would you actually use in this week's code?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w1-d4-math-shapes-gradient",
@@ -880,7 +921,8 @@
       ],
       "prerequisites": [
         "m1-w1-d3-theory-1-5-calculus"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w1-d4-lab-step4-gd-closed-form-bootstrap",
@@ -922,7 +964,8 @@
       "prerequisites": [
         "m1-w1-d3-theory-1-5-calculus",
         "m1-w1-d3-theory-1-4-probability"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w1-d4-core-cs-sql-keys-joins",
@@ -952,7 +995,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m1-w1-d2-lab-step2-sqlite-ingest-joins"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w1-d4-dsa-group-anagrams",
@@ -999,7 +1043,8 @@
       "checkpoint": [
         "State the invariant (Hash map/set membership and counts) and complexity target (O(n) time, O(n) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w1-d4-ielts-writing-t2",
@@ -1029,6 +1074,20 @@
           "url": "https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-band-descriptors.pdf",
           "startSec": null,
           "endSec": null
+        },
+        {
+          "kind": "docs",
+          "label": "Write & Improve — examiner-style feedback (use on every timed essay)",
+          "url": "https://writeandimprove.com/",
+          "startSec": null,
+          "endSec": null
+        },
+        {
+          "kind": "docs",
+          "label": "Weekly band sheet (template)",
+          "url": "https://github.com/Atik203/ai-ml-roadmap-tracker/blob/main/labs/ielts-band-sheet.md",
+          "startSec": null,
+          "endSec": null
         }
       ],
       "doneWhen": [
@@ -1038,7 +1097,8 @@
       "checkpoint": [
         "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w1-d5-lab-step5-capstone-brief-report",
@@ -1047,7 +1107,7 @@
       "order": 1,
       "type": "lab",
       "title": "Lab step 5: Capstone brief, skill gaps and week report",
-      "details": "Choose one scoped capstone or roadmap lab; brief user/problem, data, baseline, metric, scope boundary and one Month 4-8 end-to-end slice; list three skill gaps. Write reports/week01.md recording baseline, metric, failure and next step. Run the notebook and SQLite pipeline from a fresh clone using only the README.",
+      "details": "Choose one scoped capstone or roadmap lab; brief user/problem, data, baseline, metric, scope boundary and one Month 4-8 end-to-end slice; list three skill gaps. Write reports/week01.md recording baseline, metric, failure and next step. Run the notebook and SQLite pipeline from a fresh clone using only the README. Capstone rule: land this week's artifact in your capstone repo (corpus + primary metric frozen in Week 1) — each month's lab must feed the Tier 1 spine, not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -1081,7 +1141,8 @@
       ],
       "prerequisites": [
         "m1-w1-d4-lab-step4-gd-closed-form-bootstrap"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w1-d5-software-readme-first-test-calendar",
@@ -1119,7 +1180,8 @@
       "prerequisites": [
         "m1-w1-d1-software-repo-env-layout",
         "m1-w1-d5-lab-step5-capstone-brief-report"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m1-w1-d5-core-cs-groupby-transactions",
@@ -1149,7 +1211,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m1-w1-d4-core-cs-sql-keys-joins"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w1-d5-dsa-top-k-frequent-elements",
@@ -1196,7 +1259,8 @@
       "checkpoint": [
         "State the invariant (Hash map/set membership and counts) and complexity target (O(n) time, O(n) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w1-d5-ielts-speaking",
@@ -1205,7 +1269,7 @@
       "order": 5,
       "type": "ielts",
       "title": "IELTS Speaking: diagnostic Parts 1-2",
-      "details": "Complete the timed IELTS Speaking task 'diagnostic Parts 1-2' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "details": "Complete the timed IELTS Speaking task 'diagnostic Parts 1-2' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet. Set your overall + per-skill target band in Settings from this diagnostic; Writing/Speaking progress requires external feedback (see resources) — self-scores alone plateau.",
       "plannedMinutes": 45,
       "subSteps": [
         {
@@ -1226,6 +1290,13 @@
           "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/speaking",
           "startSec": null,
           "endSec": null
+        },
+        {
+          "kind": "docs",
+          "label": "Weekly band sheet (template)",
+          "url": "https://github.com/Atik203/ai-ml-roadmap-tracker/blob/main/labs/ielts-band-sheet.md",
+          "startSec": null,
+          "endSec": null
         }
       ],
       "doneWhen": [
@@ -1235,7 +1306,8 @@
       "checkpoint": [
         "Record a 2-minute long turn and name one repeated error to fix next session."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w1-d6-review-dsa-resolve",
@@ -1268,7 +1340,8 @@
       ],
       "prerequisites": [
         "m1-w1-d5-lab-step5-capstone-brief-report"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m1-w1-d6-review-writing-speaking",
@@ -1305,7 +1378,8 @@
       ],
       "prerequisites": [
         "m1-w1-d5-lab-step5-capstone-brief-report"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m1-w1-d6-review-mock-checkpoint",
@@ -1348,7 +1422,8 @@
       ],
       "prerequisites": [
         "m1-w1-d5-lab-step5-capstone-brief-report"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m1-w1-d7-rest",
@@ -1374,5 +1449,6 @@
       "checkpoint": [],
       "prerequisites": []
     }
-  ]
+  ],
+  "plannedTaskTotal": 1305
 }

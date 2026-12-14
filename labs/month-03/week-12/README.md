@@ -22,3 +22,7 @@ Notebook: `04-small-gpt.ipynb`
 - [ ] `reports/week-12.md` complete (val loss/perplexity/tokens-per-sec + rubric + memorization); Month 3 oral/coding assessment noted; fresh-clone/repro check passes
 
 **Deliverable:** `reports/week-12.md` (template in this folder). Metric: val loss/perplexity/tokens-per-sec + quality rubric + memorization check.
+
+## Estimated lab time
+
+~5h of lab work this week per the task-card sub-step budget. Notebooks with TODO skeletons run longer if you implement every TODO yourself — budget accordingly.

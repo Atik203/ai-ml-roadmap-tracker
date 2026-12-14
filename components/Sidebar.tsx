@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -98,7 +98,8 @@ export function SidebarNav({
         <Logo />
       </div>
 
-      <nav aria-label="Primary" className="sidebar-scroll min-h-0 flex-1 overflow-y-auto px-3 pt-3 pb-4">
+      <div className="relative min-h-0 flex-1">
+        <nav aria-label="Primary" className="sidebar-scroll h-full overflow-y-auto px-3 pt-3 pb-4">
         <Link
           href="/"
           aria-current={pathname === "/" ? "page" : undefined}
@@ -163,7 +164,7 @@ export function SidebarNav({
                           {WEEK_SHORT_LABELS[w.week] ?? w.theme}
                         </span>
                         {counts.done === w.taskIds.length && w.taskIds.length > 0 && (
-                          <CheckCircle2 className="size-4 shrink-0 text-emerald-400" aria-label="Week complete" />
+                          <CheckCircle2 className="size-4 shrink-0 text-emerald-400" role="img" aria-label="Week complete" />
                         )}
                       </span>
                       <span className="mt-2 flex items-center gap-2 pl-8.5">
@@ -218,7 +219,12 @@ export function SidebarNav({
             GitHub repo <ExternalLink className="size-3.5" aria-hidden />
           </a>
         </div>
-      </nav>
+        </nav>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#0b130f] to-transparent"
+        />
+      </div>
 
       <div className="shrink-0 border-t border-white/10 px-5 py-4">
         <p className="text-xs font-medium text-white/60">
@@ -227,6 +233,7 @@ export function SidebarNav({
             {overall.done}/{allIds.length} done
           </span>
           {overall.in_progress > 0 && <span className="text-amber-300"> · {overall.in_progress} doing</span>}
+          {overall.skipped > 0 && <span className="text-white/60"> · {overall.skipped} known</span>}
         </p>
         <ProgressBar done={overall.done} total={allIds.length} className="mt-2 bg-white/10" barClassName="bg-emerald-400" label="Overall progress" />
         <div className="mt-4">
@@ -247,6 +254,50 @@ export function DesktopSidebar(props: { groups: NavGroup[]; futureMonths: Future
 
 export function MobileHeader(props: { groups: NavGroup[]; futureMonths: FutureMonth[] }) {
   const [open, setOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  const close = () => {
+    setOpen(false);
+    triggerRef.current?.focus();
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    closeRef.current?.focus();
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        triggerRef.current?.focus();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const panel = panelRef.current;
+      if (!panel) return;
+      const focusables = panel.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled])',
+      );
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [open]);
+
   return (
     <>
       <header className="sticky top-0 z-40 flex items-center justify-between border-b border-white/10 bg-[#0b130f] px-4 py-3 lg:hidden">
@@ -259,9 +310,13 @@ export function MobileHeader(props: { groups: NavGroup[]; futureMonths: FutureMo
         <span className="flex items-center gap-2">
           <AuthButton compact />
           <button
+            ref={triggerRef}
             type="button"
             onClick={() => setOpen(true)}
             aria-label="Open navigation"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-haspopup="dialog"
             className="grid size-11 place-items-center rounded-lg text-white/80 transition hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
           >
             <Menu className="size-5" aria-hidden />
@@ -270,22 +325,31 @@ export function MobileHeader(props: { groups: NavGroup[]; futureMonths: FutureMo
       </header>
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation">
-          <button
-            type="button"
-            aria-label="Close navigation"
-            onClick={() => setOpen(false)}
+          <div
+            aria-hidden="true"
+            onClick={close}
             className="absolute inset-0 bg-black/60 backdrop-blur-[2px]"
           />
-          <div className="absolute inset-y-0 left-0 w-72 max-w-[85vw] bg-[#0b130f] shadow-2xl">
+          <div
+            id="mobile-nav"
+            ref={panelRef}
+            className="absolute inset-y-0 left-0 w-72 max-w-[85vw] bg-[#0b130f] shadow-2xl"
+          >
             <button
+              ref={closeRef}
               type="button"
-              onClick={() => setOpen(false)}
+              onClick={close}
               aria-label="Close navigation"
               className="absolute top-4 right-4 z-10 grid size-11 place-items-center rounded-lg text-white/70 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
             >
               <X className="size-5" aria-hidden />
             </button>
-            <div onClick={() => setOpen(false)}>
+            <div
+              onClick={(e) => {
+                const a = (e.target as HTMLElement).closest("a");
+                if (a && a.getAttribute("href")?.startsWith("/")) close();
+              }}
+            >
               <SidebarNav {...props} />
             </div>
           </div>

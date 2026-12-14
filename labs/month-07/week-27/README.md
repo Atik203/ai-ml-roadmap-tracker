@@ -24,3 +24,9 @@ Notebook: `03-observability-slo.ipynb` (+ `observability.py` helper)
 - [ ] `reports/week-27.md` complete (trace-coverage/p95/error-budget-burn/eval score); fresh-clone/repro check passes (identical `SUMMARY_W27`)
 
 **Deliverable:** `reports/week-27.md` (template in this folder). Metric: trace coverage, p95, error rate, error-budget burn, eval score (baseline: application logs only).
+
+**Colab:** run the bootstrap cell first — it clones this repo and cd's into this folder (helper imports assume this folder is the working directory).
+
+## Estimated lab time
+
+~5h of lab work this week per the task-card sub-step budget. Notebooks with TODO skeletons run longer if you implement every TODO yourself — budget accordingly.

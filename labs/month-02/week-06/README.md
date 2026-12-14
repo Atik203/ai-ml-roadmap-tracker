@@ -21,3 +21,7 @@ Notebook: `02-mlp-training.ipynb`
 - [ ] `reports/week-06.md` complete; fresh-clone/repro check passes
 
 **Deliverable:** `reports/week-06.md` (template in this folder). Metric: test acc/loss + per-layer grad norm.
+
+## Estimated lab time
+
+~5h of lab work this week per the task-card sub-step budget. Notebooks with TODO skeletons run longer if you implement every TODO yourself — budget accordingly.

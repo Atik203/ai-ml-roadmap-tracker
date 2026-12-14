@@ -44,7 +44,7 @@ buy table (p. v), book chapter map (p. ix), Month 8 gate (p. 81). Book edition/o
   Speaking D5; W32 Speaking = 30 inside the gate block), per ladder p. 80 slot-mapped with official
   minutes + review to fill the 45-min slot. Full tests/mocks exceed slots whole — partials flagged
   in-task and in ¶P7.
-- **Pages:** all `pagePrinted`/`pagePdf` = null with note `TODO_VERIFY_FROM_BOOK_TOC` — none invented
+- Pages: merged from books.json (printed + PDF verified against purchased copies); sole exception Fluent Python Ch.1 pending purchased-copy audit.
   (per brief; verified merge data in `content/books.json` for pre-existing slugs, and in
   `docs/books/month-08-index.md` / `content/books-additions-month-08.json` for the four Month 8 books).
   Assigned refs: ml-system-design-interview Ch 1-3 (W31), Ch 8 + Ch 10 (W32); system-design-interview

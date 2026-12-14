@@ -21,6 +21,7 @@ import {
 import { GITHUB_REPO, type Task } from "@/lib/content";
 import StatusToggle from "./StatusToggle";
 import TaskReflection from "./TaskReflection";
+import YoutubeEmbed from "./YoutubeEmbed";
 
 const TYPE_STYLES: Record<string, { label: string; icon: LucideIcon; chip: string; bar: string }> = {
   theory: { label: "Theory", icon: GraduationCap, chip: "bg-sky-50 text-sky-700 ring-sky-200", bar: "bg-sky-500" },
@@ -50,11 +51,32 @@ export default function TaskCard({ task }: { task: Task }) {
             <Icon className="size-3.5" aria-hidden />
             {style.label}
           </span>
+          {task.aiMode === "attempt-first" && (
+            <span
+              className="inline-flex items-center rounded-full bg-rose-50 px-2.5 py-0.5 text-[11px] font-bold text-rose-700 ring-1 ring-rose-200"
+              title="Attempt 20-30 min AI-off before any AI help"
+            >
+              Attempt first
+            </span>
+          )}
+          {task.aiMode === "full-send-verify" && (
+            <span
+              className="inline-flex items-center rounded-full bg-sky-50 px-2.5 py-0.5 text-[11px] font-bold text-sky-700 ring-1 ring-sky-200"
+              title="AI may generate boilerplate; you must run/test/measure the output"
+            >
+              Full-send + verify
+            </span>
+          )}
+          {task.optional && (
+            <span className="inline-flex items-center rounded-full bg-neutral-100 px-2.5 py-0.5 text-[11px] font-bold text-neutral-700 ring-1 ring-neutral-300">
+              Optional
+            </span>
+          )}
           <span className="inline-flex items-center gap-1 text-xs font-medium text-neutral-500 tabular-nums">
             <Clock3 className="size-3.5" aria-hidden /> {task.plannedMinutes}m
           </span>
         </div>
-        <StatusToggle taskId={task.id} />
+        <StatusToggle taskId={task.id} title={task.title} />
       </div>
       <h3 className="mt-2.5 leading-snug font-semibold text-neutral-900">{task.title}</h3>
       <TaskReflection taskId={task.id} taskType={task.type} />
@@ -78,7 +100,7 @@ export default function TaskCard({ task }: { task: Task }) {
         <ol className="mt-3 space-y-1.5">
           {task.subSteps.map((s, i) => (
             <li key={i} className="flex items-center gap-2.5 text-sm text-neutral-700">
-              <span className="grid size-5 shrink-0 place-items-center rounded-full bg-neutral-100 text-[10px] font-bold text-neutral-500">
+              <span className="grid size-5 shrink-0 place-items-center rounded-full bg-neutral-100 text-[10px] font-bold text-neutral-600">
                 {i + 1}
               </span>
               <span className="flex-1">{s.title}</span>
@@ -92,7 +114,7 @@ export default function TaskCard({ task }: { task: Task }) {
         <div className="mt-4 flex flex-wrap items-center gap-2 rounded-xl bg-[#0b130f] px-3.5 py-2.5">
           <NotebookPen className="size-4 text-emerald-400" aria-hidden />
           <a
-            className="inline-flex min-h-11 items-center text-xs font-semibold text-white underline-offset-2 hover:underline sm:min-h-0"
+            className="inline-flex min-h-11 items-center rounded-md text-xs font-semibold text-white underline-offset-2 hover:underline focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none lg:min-h-8"
             href={`${GITHUB_REPO}/blob/main/${task.labPath}`}
             target="_blank"
             rel="noreferrer"
@@ -101,16 +123,16 @@ export default function TaskCard({ task }: { task: Task }) {
           </a>
           <span className="hidden text-[11px] text-white/70 sm:inline">{task.labPath}</span>
           <a
-            className="ml-auto inline-flex min-h-11 items-center gap-1 text-xs font-medium text-emerald-300 hover:text-emerald-200 sm:min-h-0"
+            className="ml-auto inline-flex min-h-11 items-center gap-1 rounded-md text-xs font-medium text-emerald-300 hover:text-emerald-200 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none lg:min-h-8"
             href={`https://colab.research.google.com/github/Atik203/ai-ml-roadmap-tracker/blob/main/${task.labPath}`}
             target="_blank"
             rel="noreferrer"
-            title="Open directly in Colab (uses your connected GitHub account for this private repo)"
+            title="Open directly in Colab (public repo — works without a GitHub login)"
           >
             Open in Colab <ArrowUpRight className="size-3.5" aria-hidden />
           </a>
           <a
-            className="inline-flex min-h-11 items-center gap-1 text-xs font-medium text-white/70 hover:text-emerald-200 sm:min-h-0"
+            className="inline-flex min-h-11 items-center gap-1 rounded-md text-xs font-medium text-white/70 hover:text-emerald-200 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none lg:min-h-8"
             href={`${GITHUB_REPO}/blob/main/${task.labPath}?raw=true`}
             title="Fallback: download the .ipynb and upload it in Colab (File → Upload)"
           >
@@ -122,22 +144,30 @@ export default function TaskCard({ task }: { task: Task }) {
       {task.resources && task.resources.length > 0 && (
         <div className="mt-3 flex flex-wrap gap-2">
           {task.resources.map((r, i) =>
-            r.url ? (
+            r.kind === "youtube" && r.url ? (
+              <YoutubeEmbed
+                key={i}
+                url={r.url}
+                label={r.label}
+                startSec={r.startSec}
+                endSec={r.endSec}
+              />
+            ) : r.url && r.url.startsWith("https://") ? (
               <a
                 key={i}
-                href={r.url}
+                href={`${r.url}${r.startSec && r.startSec > 0 ? `${r.url.includes("?") ? "&" : "?"}t=${r.startSec}s` : ""}`}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-9 items-center gap-1 rounded-full border border-neutral-300 px-3 py-1 text-xs font-medium text-neutral-700 transition hover:border-emerald-600 hover:text-emerald-700 focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:outline-none"
+                className="inline-flex min-h-11 items-center gap-1 rounded-full border border-neutral-300 px-3 py-1 text-xs font-medium text-neutral-700 transition hover:border-emerald-600 hover:text-emerald-700 focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:outline-none"
               >
-                {r.label} <ArrowUpRight className="size-3" aria-hidden />
+                {r.label} <span className="hidden font-normal text-neutral-400 sm:inline">· {new URL(r.url).hostname.replace(/^www\./, "")}</span> <span className="sr-only">(opens in new tab)</span> <ArrowUpRight className="size-3" aria-hidden />
               </a>
             ) : (
               <span
                 key={i}
                 className="inline-flex min-h-9 items-center rounded-full border border-dashed border-neutral-400 px-3 py-1 text-xs font-medium text-neutral-600"
               >
-                {r.label} · link pending
+                {r.label} · {r.kind === "local-book" ? "your copy" : r.kind === "dataset" ? "created in lab" : "link pending"}
               </span>
             ),
           )}

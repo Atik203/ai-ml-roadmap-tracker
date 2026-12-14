@@ -18,7 +18,7 @@ export default function WeekProgress({
         <span className="font-medium text-neutral-600">
           {counts.done}/{taskIds.length} done
           {counts.in_progress > 0 && (
-            <span className="text-amber-600"> · {counts.in_progress} in progress</span>
+            <span className="text-amber-700"> · {counts.in_progress} in progress</span>
           )}
         </span>
         <span className="font-semibold text-emerald-700">

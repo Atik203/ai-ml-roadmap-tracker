@@ -24,3 +24,7 @@ Notebook: `03-rag-citations.ipynb`
 - [ ] `reports/week-15.md` complete (correctness/faithfulness/citation-precision/p95); fresh-clone/repro check passes
 
 **Deliverable:** `reports/week-15.md` (template in this folder). Metric: answer correctness, faithfulness, citation precision, p95 latency (baseline: dense-only, no citations).
+
+## Estimated lab time
+
+~5h of lab work this week per the task-card sub-step budget. Notebooks with TODO skeletons run longer if you implement every TODO yourself — budget accordingly.

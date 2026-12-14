@@ -23,3 +23,7 @@ Notebook: `04-agent-eval-redteam.ipynb`
 - [ ] `reports/week-20.md` complete (task success/pass@3/unsafe rate/steps); fresh-clone/repro check passes
 
 **Deliverable:** `reports/week-20.md` (template in this folder; paste the Step 4 safety report). Metric: task success, pass@3, unsafe-attempt rate, steps per task (baseline: single-run text match, no trajectory logging).
+
+## Estimated lab time
+
+~5h of lab work this week per the task-card sub-step budget. Notebooks with TODO skeletons run longer if you implement every TODO yourself — budget accordingly.

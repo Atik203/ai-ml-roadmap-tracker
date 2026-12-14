@@ -21,3 +21,7 @@ Notebook: `01-tensor-dataloader.ipynb`
 - [ ] `reports/week-05.md` complete; fresh-clone/repro check passes
 
 **Deliverable:** `reports/week-05.md` (template in this folder). Metric: max abs error vs reference, step time, samples/sec.
+
+## Estimated lab time
+
+~5h of lab work this week per the task-card sub-step budget. Notebooks with TODO skeletons run longer if you implement every TODO yourself — budget accordingly.

@@ -6,6 +6,7 @@ import { createClient, isSupabaseConfigured } from "./supabase/client";
 export type RoadmapSettings = {
   startDate: string | null; // yyyy-mm-dd
   weeklyHours: number | null;
+  ieltsTarget: number | null; // overall target band, e.g. 7.0
 };
 
 const KEY = "roadmap-settings-v1";
@@ -17,9 +18,10 @@ function loadLocal(): RoadmapSettings {
     return {
       startDate: (raw.startDate as string | null) ?? null,
       weeklyHours: (raw.weeklyHours as number | null) ?? null,
+      ieltsTarget: (raw.ieltsTarget as number | null) ?? null,
     };
   } catch {
-    return { startDate: null, weeklyHours: null };
+    return { startDate: null, weeklyHours: null, ieltsTarget: null };
   }
 }
 
@@ -27,6 +29,7 @@ export function useSettings() {
   const [settings, setSettings] = useState<RoadmapSettings>({
     startDate: null,
     weeklyHours: null,
+    ieltsTarget: null,
   });
   const userIdRef = useRef<string | null>(null);
 
@@ -50,10 +53,11 @@ export function useSettings() {
           .eq("user_id", userId)
           .maybeSingle();
         if (row) {
+          const sched = row.schedule as { weeklyHours?: number; ieltsTarget?: number } | null;
           const next: RoadmapSettings = {
             startDate: row.start_date ? String(row.start_date).slice(0, 10) : null,
-            weeklyHours:
-              (row.schedule as { weeklyHours?: number } | null)?.weeklyHours ?? null,
+            weeklyHours: sched?.weeklyHours ?? null,
+            ieltsTarget: sched?.ieltsTarget ?? null,
           };
           localStorage.setItem(KEY, JSON.stringify(next));
           setSettings(next);
@@ -79,9 +83,12 @@ export function useSettings() {
         .from("user_settings")
         .upsert(
           {
+            // id/updated_at are NOT NULL — supply them (DB defaults also exist).
+            id: userId,
             user_id: userId,
             start_date: next.startDate ? `${next.startDate}T00:00:00.000Z` : null,
-            schedule: { weeklyHours: next.weeklyHours },
+            schedule: { weeklyHours: next.weeklyHours, ieltsTarget: next.ieltsTarget },
+            updated_at: new Date().toISOString(),
           },
           { onConflict: "user_id" },
         )

@@ -24,3 +24,9 @@ Notebook: `03-mock-interviews.ipynb` (+ `question_bank.py` helper)
 - [ ] `reports/week-31.md` complete (rubric scores per round + improvement); fresh-clone/repro check passes (identical `SUMMARY_W31` bank/sample/demo aggregates on re-run)
 
 **Deliverable:** `reports/week-31.md` (template in this folder). Metric: rubric score per round, improvement between rounds (baseline: first unscored mock).
+
+**Colab:** run the bootstrap cell first — it clones this repo and cd's into this folder (helper imports assume this folder is the working directory).
+
+## Estimated lab time
+
+~5h of lab work this week per the task-card sub-step budget. Notebooks with TODO skeletons run longer if you implement every TODO yourself — budget accordingly.

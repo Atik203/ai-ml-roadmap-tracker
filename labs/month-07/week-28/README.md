@@ -24,3 +24,9 @@ Notebook: `04-canary-release.ipynb` (+ `canary_sim.py` helper, `main.tf.example`
 - [ ] `reports/week-28.md` complete (deploy time/change-failure/MTTR); fresh-clone/repro check passes (identical `SUMMARY_W28` decisions)
 
 **Deliverable:** `reports/week-28.md` (template in this folder). Metric: deploy time, change-failure rate, MTTR (baseline: manual deploy with no canary).
+
+**Colab:** run the bootstrap cell first — it clones this repo and cd's into this folder (helper imports assume this folder is the working directory).
+
+## Estimated lab time
+
+~5h of lab work this week per the task-card sub-step budget. Notebooks with TODO skeletons run longer if you implement every TODO yourself — budget accordingly.

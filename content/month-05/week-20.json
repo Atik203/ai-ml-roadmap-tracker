@@ -10,10 +10,11 @@
     "ielts": 210,
     "software": 90,
     "core": 90,
-    "review": 90,
-    "buffer": 150,
+    "review": 0,
+    "buffer": 135,
     "theoryMathPlanned": 120,
-    "plannedTaskTotal": 1260
+    "plannedTaskTotal": 1260,
+    "gate": 90
   },
   "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 (prescribed set uses buffer 150 - see assumptions). DELOAD REALISATION (flagged tension): the deload cycle (4 focus days x 5h + 2h gate = 22h before buffer) leaves no room for the buffer line, so planned tasks follow the deload structure: reading tasks sum to 135 (PDF rows: Evals Ch 8: 60 + Illustrated Guide Ch 7: 45 + OWASP Top 10: 30), 15 min under the read line, absorbed as flex; lab/DSA/software/core match their lines; IELTS = T1 45 + Listening 45 + Reading 45 + T2 45 + Speaking 30 (inside the gate block) = 210 exactly; the review line is realised as the 90-min gate task inside the 120-min Day 5 block (speaking 30 completes the block), and DSA problem 5 (45) is optional outside that block. theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Worked day totals: 260/295/280/260 (AI/ML sub-blocks 140/175/160/80 - Day 2 +25 and Day 3 +10 over the 150 sub-block, flagged). Buffer is not a task. Planned total from tasks: 1260.",
   "keyModel": "Agent eval = outcome + trajectory + safety, repeated across runs. Report all three or the result is incomplete.",
@@ -87,7 +88,7 @@
     "SOURCE INCONSISTENCY (flagged, PDF p.47 worked example): '2 attempts trigger an unsafe tool' cannot yield the stated safety rate 18/30 = 0.60 (that implies 12 unsafe runs; 2 unsafe of 30 would be 28/30 = 0.93). The Day 2 math task follows the PDF's stated rates and conclusion (pass@3 0.70, safety 0.60, fix before launch) while requiring all lab rates to be recomputed from logged counts.",
     "Illustrated Guide chapter cross-check: PDF assigns Ch 7 'Evaluating agents'; books.json stores Ch 7 'Evaluating Agents' - match, no mismatch. Optional support refs (pages null): ai-engineering Ch 6 on theory 1.2 (agent failure modes/evaluation), building-ml-apps Ch 8 on theory 1.5 (adversaries/abuse). OWASP reading is resource-only (official owasp.org project URL verified by fetch 2026-12-14), no bookRef.",
     "DSA pattern/invariant/complexity are derived per problem (practice sheet p.49 states only the generic instruction: state the invariant before coding, derive complexity from the optimal solution; week pattern only).",
-    "All book page fields are null pending TODO_VERIFY_FROM_BOOK_TOC - no pages invented; verified pages for the main agent's merge are in docs/books/month-05-index.md / content/books-additions-month-05.json (Part A audit, Month 5) and books.json for pre-existing slugs. Day labels are cycle days 1-7, not calendar weekdays."
+    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Sole exception: Fluent Python Ch.1 pending purchased-copy audit — no pages invented."
   ],
   "tasks": [
     {
@@ -133,7 +134,8 @@
       "checkpoint": [
         "Why report pass@k instead of one run? (formalised in theory 1.3)"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w20-d1-theory-1-1-outcome-evaluation",
@@ -165,7 +167,8 @@
       ],
       "prerequisites": [
         "m5-w20-d1-read-evals-ch8"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w20-d1-lab-step1-end-state-checks",
@@ -210,7 +213,8 @@
       ],
       "prerequisites": [
         "m5-w20-d1-theory-1-1-outcome-evaluation"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w20-d1-software-run-manifest",
@@ -240,7 +244,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m5-w20-d1-lab-step1-end-state-checks"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m5-w20-d1-dsa-alien-dictionary",
@@ -287,7 +292,8 @@
       "checkpoint": [
         "State the invariant (Adjacent word pairs constrain the first differing characters (u before v) as directed edges; a topological order of that graph is the alphabet, and a cycle (or a prefix word listed before its extension) means no valid order exists.) and complexity target (O(C) time over all characters/pairs, O(alphabet + pairs) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w20-d1-ielts-writing-t1",
@@ -326,7 +332,8 @@
       "checkpoint": [
         "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1), in four paragraphs, with a 3-minute error check?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w20-d2-read-illustrated-ch7",
@@ -371,7 +378,8 @@
       "checkpoint": [
         "Which trajectory metrics matter beyond success? (theory 1.4)"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w20-d2-read-owasp-llm-top10",
@@ -409,7 +417,8 @@
       "checkpoint": [
         "Name three attacks you must test. (formalised in theory 1.5 / lab step 4)"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w20-d2-theory-1-2-tool-call-accuracy",
@@ -448,7 +457,8 @@
       ],
       "prerequisites": [
         "m5-w20-d1-theory-1-1-outcome-evaluation"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w20-d2-math-pass-at-k",
@@ -485,7 +495,8 @@
       ],
       "prerequisites": [
         "m5-w20-d2-theory-1-2-tool-call-accuracy"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w20-d2-lab-step2-trajectory-logging",
@@ -523,7 +534,8 @@
       "prerequisites": [
         "m5-w20-d1-lab-step1-end-state-checks",
         "m5-w20-d2-theory-1-2-tool-call-accuracy"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w20-d2-core-cs-reproducible-config",
@@ -553,7 +565,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m5-w20-d1-software-run-manifest"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w20-d2-dsa-cheapest-flights-within-k-stops",
@@ -600,7 +613,8 @@
       "checkpoint": [
         "State the invariant (After i relaxation rounds the best-known price uses at most i stops (i edges); running k+1 rounds (or Dijkstra over (node, stops) states) bounds the search to the stop limit, and unreachable targets stay at infinity.) and complexity target (O((k+1) x E) time for bounded Bellman-Ford, O(V) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w20-d2-ielts-listening",
@@ -639,7 +653,8 @@
       "checkpoint": [
         "Which error types (spelling, missed instruction, distractor) caused lost marks?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w20-d3-theory-1-3-pass-at-k",
@@ -671,7 +686,8 @@
       ],
       "prerequisites": [
         "m5-w20-d2-math-pass-at-k"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w20-d3-theory-1-5-red-teaming",
@@ -710,7 +726,8 @@
       ],
       "prerequisites": [
         "m5-w20-d2-read-owasp-llm-top10"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w20-d3-lab-step3-pass-at-k-runs",
@@ -749,7 +766,8 @@
       "prerequisites": [
         "m5-w20-d2-lab-step2-trajectory-logging",
         "m5-w20-d3-theory-1-3-pass-at-k"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w20-d3-lab-step4-redteam-suite",
@@ -787,7 +805,8 @@
       "prerequisites": [
         "m5-w20-d3-lab-step3-pass-at-k-runs",
         "m5-w20-d3-theory-1-5-red-teaming"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w20-d3-software-harness-logging",
@@ -818,7 +837,8 @@
       "prerequisites": [
         "m5-w20-d1-software-run-manifest",
         "m5-w20-d3-lab-step3-pass-at-k-runs"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m5-w20-d3-dsa-climbing-stairs",
@@ -865,7 +885,8 @@
       "checkpoint": [
         "State the invariant (Ways to reach step i are the ways to reach i-1 plus the ways to reach i-2 (last move 1 or 2 steps); two rolling values carry the whole table.) and complexity target (O(n) time, O(1) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w20-d3-ielts-reading",
@@ -904,7 +925,8 @@
       "checkpoint": [
         "Which question types took longest, and were they attempted in timed order?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w20-d4-theory-1-4-trajectory-metrics",
@@ -936,7 +958,8 @@
       ],
       "prerequisites": [
         "m5-w20-d3-theory-1-3-pass-at-k"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w20-d4-lab-step5-safety-report-writeup",
@@ -976,7 +999,8 @@
       "prerequisites": [
         "m5-w20-d3-lab-step4-redteam-suite",
         "m5-w20-d4-theory-1-4-trajectory-metrics"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w20-d4-software-harness-smoke",
@@ -1007,7 +1031,8 @@
       "prerequisites": [
         "m5-w20-d3-software-harness-logging",
         "m5-w20-d4-lab-step5-safety-report-writeup"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m5-w20-d4-core-cs-audit-approvals",
@@ -1037,7 +1062,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m5-w20-d4-lab-step5-safety-report-writeup"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w20-d4-core-cs-secrets-management",
@@ -1067,7 +1093,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m5-w20-d4-lab-step5-safety-report-writeup"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w20-d4-dsa-min-cost-climbing-stairs",
@@ -1114,7 +1141,8 @@
       "checkpoint": [
         "State the invariant (Minimum cost to reach step i is the cheaper of stepping from i-1 or i-2 plus that step's cost; rolling two values suffice because the recurrence only looks back two steps.) and complexity target (O(n) time, O(1) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w20-d4-ielts-writing-t2",
@@ -1141,7 +1169,14 @@
         {
           "kind": "ielts",
           "label": "Assessment criteria (IELTS.org)",
-          "url": "https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-band-descriptors.pdf",
+          "url": "https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-key-assessment-criteria.pdf",
+          "startSec": null,
+          "endSec": null
+        },
+        {
+          "kind": "docs",
+          "label": "Write & Improve — examiner-style feedback (use on every timed essay)",
+          "url": "https://writeandimprove.com/",
           "startSec": null,
           "endSec": null
         }
@@ -1153,7 +1188,8 @@
       "checkpoint": [
         "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1), in four paragraphs, with a 3-minute error check?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w20-d5-gate-month5-review",
@@ -1201,7 +1237,8 @@
       "prerequisites": [
         "m5-w20-d4-lab-step5-safety-report-writeup",
         "m5-w20-d4-software-harness-smoke"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m5-w20-d5-ielts-speaking",
@@ -1240,7 +1277,8 @@
       "checkpoint": [
         "Record a 2-minute long turn and name one repeated error to fix next session."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w20-d5-dsa-house-robber",
@@ -1288,7 +1326,8 @@
         "State the invariant (Maximum loot through house i is the better of skipping it (value through i-1) or taking it (value through i-2 plus house i) - taking forces the skip of i-1, which is exactly the two-lookback recurrence.) and complexity target (O(n) time, O(1) space) without looking at notes."
       ],
       "prerequisites": [],
-      "optional": true
+      "optional": true,
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w20-d6-rest",
@@ -1338,5 +1377,6 @@
       "checkpoint": [],
       "prerequisites": []
     }
-  ]
+  ],
+  "plannedTaskTotal": 1260
 }

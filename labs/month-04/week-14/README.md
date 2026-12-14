@@ -23,3 +23,7 @@ Notebook: `02-semantic-search.ipynb`
 - [ ] `reports/week-14.md` complete (Recall@5/MRR/latency); fresh-clone/repro check passes
 
 **Deliverable:** `reports/week-14.md` (template in this folder). Metric: Recall@5, MRR, retrieval latency (baseline: BM25 over the same chunks).
+
+## Estimated lab time
+
+~5h of lab work this week per the task-card sub-step budget. Notebooks with TODO skeletons run longer if you implement every TODO yourself — budget accordingly.

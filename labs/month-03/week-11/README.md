@@ -22,3 +22,7 @@ Notebook: `03-transformer-block.ipynb`
 - [ ] `reports/week-11.md` complete (val loss/perplexity + param count vs bigram); fresh-clone/repro check passes
 
 **Deliverable:** `reports/week-11.md` (template in this folder). Metric: val loss/perplexity + parameter count vs bigram.
+
+## Estimated lab time
+
+~5h of lab work this week per the task-card sub-step budget. Notebooks with TODO skeletons run longer if you implement every TODO yourself — budget accordingly.

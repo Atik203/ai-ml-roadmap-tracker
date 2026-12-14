@@ -24,3 +24,7 @@ Notebook: `04-ablations-reproducibility.ipynb`
 - [ ] `reports/week-24.md` complete (mean±std primary metric + deltas); fresh-clone/repro check passes (identical `SUMMARY_W24`)
 
 **Deliverable:** `reports/week-24.md` (template in this folder; paste the formatted results table). Metric: mean±std of the primary metric, delta vs full-system baseline, and cost.
+
+## Estimated lab time
+
+~5h of lab work this week per the task-card sub-step budget. Notebooks with TODO skeletons run longer if you implement every TODO yourself — budget accordingly.

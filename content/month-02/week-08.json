@@ -10,10 +10,11 @@
     "ielts": 210,
     "software": 90,
     "core": 90,
-    "review": 90,
+    "review": 0,
     "buffer": 135,
     "theoryMathPlanned": 120,
-    "plannedTaskTotal": 1180
+    "plannedTaskTotal": 1180,
+    "gate": 90
   },
   "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135. DELOAD REALISATION (flagged tension): the deload cycle (4 focus days x 5h + 2h gate = 22h before buffer) leaves no room for the 135-min buffer line, so planned tasks follow the deload structure: reading tasks sum to 55 (PDF rows: PyTorch Save/load 25 + MLflow Quickstart 30), 95 min under the read line, absorbed as flex; lab/DSA/software/core match their lines; IELTS = T1 45 + Listening 45 + Reading 45 + T2 45 + Speaking 30 (inside the gate block) = 210 exactly; the review line is realised as the 90-min gate task inside the 120-min Day 5 block (speaking 30 completes the block), and DSA problem 5 (45) is optional outside that block. theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Buffer is not a task.",
   "keyModel": "Reproducibility = code version + data version + config + seed + environment.",
@@ -82,7 +83,7 @@
     "Week 8 budget tension in the source (flagged): the week card still budgets 22h including a 2.25h buffer line, while the deload cycle allows 4x5h + 2h = 22h before buffer. Planned tasks follow the deload structure; reading tasks sum to 55 min (PDF rows) against the 150-min read line. Focus-day totals stay at or under the 300-min ceiling (255/250/230/280); no buffer is tasked.",
     "DSA problem 5 (Add Two Numbers, Medium) sits on gate Day 5 as an OPTIONAL 45-min task outside the 120-min gate block, per brief; Days 1-4 carry problems 1-4. IELTS Speaking (Part 1 town, timed 12 min) sits inside the gate block at 30 min (12 timed + 18 review/self-score), preserving slot order Writing T1 D1 / Listening D2 / Reading D3 / Writing T2 D4 / Speaking D5.",
     "Practice-sheet cadence 'every fourth week: mixed set of 10 problems from prior patterns' cannot fit a 2h gate alongside the Month 2 gate demo; the gate task samples a mixed Months 1-2 pattern set (10 min) and the full 10-problem set is listed as partially mapped / optional extension in coverage-checklist.md (same treatment as Month 1 Week 4).",
-    "Theory is scheduled by lab dependency (1.3 Checkpoints Day 2 before lab step 2; 1.5 Tracking/tests Day 3 before lab steps 3-5; 1.2/1.4 on Day 4); all five items covered. Lab step 5 (five tests) and the software thread (fixtures/mock/coverage/CI) divide the work: software tasks build the scaffolding, the lab task writes and runs the five tests. OPTIONAL refs: math carries nield Ch 3 (Variance and Standard Deviation), software Day 2 carries beck Ch 31 (Coupling Versus Decoupling, mocked provider); all page fields null pending TODO_VERIFY_FROM_BOOK_TOC."
+    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Sole exception: Fluent Python Ch.1 pending purchased-copy audit — no pages invented."
   ],
   "tasks": [
     {
@@ -121,7 +122,8 @@
       "checkpoint": [
         "What must a checkpoint contain to resume exactly (vs a weight file)?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w8-d1-theory-1-1-seeds",
@@ -153,7 +155,8 @@
       ],
       "prerequisites": [
         "m2-w8-d1-read-pytorch-saveload"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w8-d1-lab-step1-seeds-twice",
@@ -199,7 +202,8 @@
       ],
       "prerequisites": [
         "m2-w8-d1-theory-1-1-seeds"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w8-d1-software-pytest-fixtures",
@@ -227,7 +231,8 @@
         "Hermetic fixtures in place; smoke test passes without network"
       ],
       "checkpoint": [],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m2-w8-d1-core-cs-explain-plans",
@@ -255,7 +260,8 @@
         "Can read EXPLAIN output and name the access path chosen"
       ],
       "checkpoint": [],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w8-d1-dsa-merge-two-sorted-lists",
@@ -302,7 +308,8 @@
       "checkpoint": [
         "State the invariant (Dummy-head merge: repeatedly attach the smaller current node) and complexity target (O(n) time, O(1) space (plus dummy node)) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w8-d1-ielts-writing-t1",
@@ -341,7 +348,8 @@
       "checkpoint": [
         "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w8-d2-read-mlflow-quickstart",
@@ -379,7 +387,8 @@
       "checkpoint": [
         "Which run fields would make a Week 5-7 result reproducible (params, metrics, artifacts, seed, data hash)?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w8-d2-theory-1-3-checkpoints",
@@ -411,7 +420,8 @@
       ],
       "prerequisites": [
         "m2-w8-d1-theory-1-1-seeds"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w8-d2-math-seed-variance",
@@ -451,7 +461,8 @@
       ],
       "prerequisites": [
         "m2-w8-d2-theory-1-3-checkpoints"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w8-d2-lab-step2-checkpoint-reload",
@@ -483,12 +494,15 @@
         "Checkpoint saved and reloaded; logits identical on the fixed batch (max diff recorded)",
         "Training resumes from the checkpoint (loss continuity shown)"
       ],
-      "checkpoint": [],
+      "checkpoint": [
+        "Reloaded artifact reproduces the saved predictions/metrics exactly — state the comparison you ran."
+      ],
       "prerequisites": [
         "m2-w8-d1-lab-step1-seeds-twice",
         "m2-w8-d2-theory-1-3-checkpoints",
         "m2-w8-d2-math-seed-variance"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w8-d2-software-mocked-provider",
@@ -526,7 +540,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m2-w8-d1-software-pytest-fixtures"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m2-w8-d2-dsa-reorder-list",
@@ -573,7 +588,8 @@
       "checkpoint": [
         "State the invariant (Find the middle, reverse the second half, then interleave the two halves) and complexity target (O(n) time, O(1) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w8-d2-ielts-listening",
@@ -612,7 +628,8 @@
       "checkpoint": [
         "Which error types (spelling, missed instruction, distractor) caused lost marks?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w8-d3-theory-1-5-tracking-tests",
@@ -644,7 +661,8 @@
       ],
       "prerequisites": [
         "m2-w8-d2-theory-1-3-checkpoints"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w8-d3-lab-step3-mlflow-run",
@@ -683,7 +701,8 @@
       "prerequisites": [
         "m2-w8-d2-lab-step2-checkpoint-reload",
         "m2-w8-d3-theory-1-5-tracking-tests"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w8-d3-lab-step4-dvc-version",
@@ -721,7 +740,8 @@
       ],
       "prerequisites": [
         "m2-w8-d3-lab-step3-mlflow-run"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w8-d3-dsa-remove-nth-node-from-end-of-list",
@@ -768,7 +788,8 @@
       "checkpoint": [
         "State the invariant (Dummy head plus two pointers kept n+1 apart (one-pass gap)) and complexity target (O(n) time, O(1) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w8-d3-ielts-reading",
@@ -807,7 +828,8 @@
       "checkpoint": [
         "Which question types took longest, and were they attempted in timed order?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w8-d4-theory-1-2-train-eval-mode",
@@ -839,7 +861,8 @@
       ],
       "prerequisites": [
         "m2-w8-d3-theory-1-5-tracking-tests"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w8-d4-theory-1-4-gpu-memory",
@@ -871,7 +894,8 @@
       ],
       "prerequisites": [
         "m2-w8-d4-theory-1-2-train-eval-mode"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w8-d4-lab-step5-pytest-suite",
@@ -911,7 +935,8 @@
       "prerequisites": [
         "m2-w8-d3-lab-step4-dvc-version",
         "m2-w8-d2-software-mocked-provider"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w8-d4-software-coverage-ci",
@@ -943,7 +968,8 @@
       "prerequisites": [
         "m2-w8-d2-software-mocked-provider",
         "m2-w8-d4-lab-step5-pytest-suite"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m2-w8-d4-core-cs-btree-indexes",
@@ -973,7 +999,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m2-w8-d1-core-cs-explain-plans"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w8-d4-core-cs-indexes-in-practice",
@@ -1004,7 +1031,8 @@
       "prerequisites": [
         "m2-w8-d1-core-cs-explain-plans",
         "m2-w8-d4-core-cs-btree-indexes"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w8-d4-dsa-copy-list-with-random-pointer",
@@ -1051,7 +1079,8 @@
       "checkpoint": [
         "State the invariant (Interleave copied nodes beside originals, wire random pointers, then split the lists) and complexity target (O(n) time, O(1) auxiliary space (interleaved copies)) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w8-d4-ielts-writing-t2",
@@ -1078,7 +1107,14 @@
         {
           "kind": "ielts",
           "label": "Assessment criteria (IELTS.org)",
-          "url": "https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-band-descriptors.pdf",
+          "url": "https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-key-assessment-criteria.pdf",
+          "startSec": null,
+          "endSec": null
+        },
+        {
+          "kind": "docs",
+          "label": "Write & Improve — examiner-style feedback (use on every timed essay)",
+          "url": "https://writeandimprove.com/",
           "startSec": null,
           "endSec": null
         }
@@ -1090,7 +1126,8 @@
       "checkpoint": [
         "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w8-d5-gate-month2-review",
@@ -1138,7 +1175,8 @@
       "prerequisites": [
         "m2-w8-d4-lab-step5-pytest-suite",
         "m2-w8-d4-software-coverage-ci"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m2-w8-d5-ielts-speaking",
@@ -1177,7 +1215,8 @@
       "checkpoint": [
         "Record a 2-minute long turn and name one repeated error to fix next session."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w8-d5-dsa-add-two-numbers",
@@ -1224,7 +1263,9 @@
       "checkpoint": [
         "State the invariant (Digit-wise addition with carry over two reversed-order lists) and complexity target (O(n) time, O(1) space (output list excluded)) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first",
+      "optional": true
     },
     {
       "id": "m2-w8-d6-rest",
@@ -1274,5 +1315,6 @@
       "checkpoint": [],
       "prerequisites": []
     }
-  ]
+  ],
+  "plannedTaskTotal": 1180
 }

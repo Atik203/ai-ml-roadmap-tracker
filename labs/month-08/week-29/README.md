@@ -24,3 +24,9 @@ Notebook: `01-load-drift-cost.ipynb` (+ `load_harness.py` helper)
 - [ ] `reports/week-29.md` complete (p95/error-rate/drift/cost-per-1k); fresh-clone/repro check passes (identical `SUMMARY_W29` decisions/counts on re-run)
 
 **Deliverable:** `reports/week-29.md` (template in this folder). Metric: p95 latency, error rate, drift score (KS/PSI), cost per 1,000 requests (baseline: single-node happy path, no cache).
+
+**Colab:** run the bootstrap cell first — it clones this repo and cd's into this folder (helper imports assume this folder is the working directory).
+
+## Estimated lab time
+
+~5h of lab work this week per the task-card sub-step budget. Notebooks with TODO skeletons run longer if you implement every TODO yourself — budget accordingly.

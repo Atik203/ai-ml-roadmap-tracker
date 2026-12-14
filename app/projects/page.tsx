@@ -27,7 +27,7 @@ export default function ProjectsPage() {
   ) as { tier1: Tier1; tier2: Tier2[] };
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+    <main id="main-content" className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
       <p className="text-[11px] font-bold tracking-[0.22em] text-emerald-700 uppercase">
         Tier 1 + Tier 2 Projects
       </p>
@@ -55,7 +55,7 @@ export default function ProjectsPage() {
                 </p>
               </div>
             </div>
-            <StatusToggle taskId={data.tier1.id} />
+            <StatusToggle taskId={data.tier1.id} title={data.tier1.title} />
           </div>
           <ol className="mt-6 grid gap-2.5 sm:grid-cols-2">
             {data.tier1.milestones.map((m) => (
@@ -102,7 +102,7 @@ export default function ProjectsPage() {
                     {p.estimatedHours}
                   </span>
                 </div>
-                <StatusToggle taskId={p.id} />
+                <StatusToggle taskId={p.id} title={p.title} />
               </div>
               <h3 className="font-display mt-3 text-lg font-semibold">{p.title}</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-neutral-600">{p.objective}</p>
@@ -123,7 +123,7 @@ export default function ProjectsPage() {
               </p>
               <Link
                 href={`/week/${(p.month - 1) * 4 + 1}`}
-                className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 hover:underline"
+                className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-md px-1 -ml-1 text-sm font-semibold text-emerald-700 hover:underline focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:outline-none"
               >
                 Open Month {p.month} labs <ArrowRight className="size-4" aria-hidden />
               </Link>

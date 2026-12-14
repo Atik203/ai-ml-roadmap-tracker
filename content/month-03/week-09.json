@@ -11,7 +11,7 @@
     "software": 90,
     "core": 90,
     "review": 120,
-    "buffer": 150,
+    "buffer": 135,
     "theoryMathPlanned": 120,
     "plannedTaskTotal": 1325
   },
@@ -82,7 +82,7 @@
     "Reading shortfall (flagged): the PDF reading rows sum to 135 min (Raschka Ch 2: 90 + HF Ch 1: 45) against the 150-min read line; the 15-min gap is flex/buffer, not tasked (same treatment as Month 2).",
     "Theory is scheduled by lab dependency rather than numeric order (1.3 BPE Day 1 before lab step 1; 1.2 Tokenization Day 2 before lab step 2; 1.1 Cleaning + 1.4 Embeddings Day 3 before lab step 3; 1.5 Context window Day 4 before lab step 4), because each lab step needs that theory the same day; all five theory items are covered and Day 3 carries two theory tasks. The cleaning choice itself is applied in lab step 1 via the Raschka reading and formalised as theory 1.1 on Day 3.",
     "Raschka Ch 1 (Understanding LLMs) is mapped to W9 in the book chapter map (p. ix) but the Week 9 page assigns only Ch 2 + HF Ch 1 and no checkpoint implies Ch 1; the week page governs ('the week page gives the assignment'), so Ch 1 is not tasked this week (listed partial in coverage-checklist.md). Raschka Appendix A (Introduction to PyTorch) is mapped to W5, not Month 3, and is not tasked here.",
-    "Day 1 AI/ML sub-block overrun (flagged): Raschka Ch 2 (90) + theory 1.3 (20) + lab step 1 (60) = 170 min (+20 over the 150-min sub-block); the Day 1 total is 290 min, at or under the 300-min ceiling. All book page fields are null pending TODO_VERIFY_FROM_BOOK_TOC - no pages invented; the main agent merges verified pages from books.json. DSA pattern/invariant/complexity are derived per problem (Month 3 practice sheet p.29 gives only the generic 'state the invariant before coding' instruction and a week-level pattern label).",
+    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Sole exception: Fluent Python Ch.1 pending purchased-copy audit — no pages invented.",
     "External URLs verified by web search/fetch on 2026-12-14: HF LLM Course Ch 1 Introduction page (huggingface.co/learn/llm-course/en/chapter1/1 - 'In this chapter you will learn... About the Transformer architecture'); Raschka Ch 2 Manning LiveBook page (exact title '2 Working with text data').",
     "Raschka Ch. 1 (chapter map p.ix -> W9) added post-hoc as an optional 20m Day-1 orientation skim (pages merged from books.json); Ch. 2 remains the governing reading."
   ],
@@ -130,7 +130,8 @@
       "checkpoint": [
         "Why does BPE beat word tokenization on unseen words?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w9-d1-read-raschka-ch1",
@@ -168,7 +169,8 @@
         "In one sentence: what does an LLM learn during pretraining?"
       ],
       "prerequisites": [],
-      "optional": true
+      "optional": true,
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w9-d1-theory-1-3-bpe",
@@ -200,7 +202,8 @@
       ],
       "prerequisites": [
         "m3-w9-d1-read-raschka-ch2"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w9-d1-lab-step1-bpe-merge-loop",
@@ -247,7 +250,8 @@
       "prerequisites": [
         "m3-w9-d1-read-raschka-ch2",
         "m3-w9-d1-theory-1-3-bpe"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w9-d1-software-upload-contract",
@@ -275,7 +279,8 @@
         "Upload contract written with typed request/response and validation rules"
       ],
       "checkpoint": [],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m3-w9-d1-dsa-linked-list-cycle",
@@ -322,7 +327,8 @@
       "checkpoint": [
         "State the invariant (Slow and fast pointers meet inside the cycle if and only if a cycle exists; the fast pointer gains one node per step.) and complexity target (O(n) time, O(1) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w9-d1-ielts-writing-t1",
@@ -361,7 +367,8 @@
       "checkpoint": [
         "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w9-d2-read-hf-ch1",
@@ -399,7 +406,8 @@
       "checkpoint": [
         "How does the tokenizers view in this chapter relate to this week's word/BPE comparison?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w9-d2-theory-1-2-tokenization",
@@ -431,7 +439,8 @@
       ],
       "prerequisites": [
         "m3-w9-d1-theory-1-3-bpe"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w9-d2-math-vocab-coverage",
@@ -468,7 +477,8 @@
       ],
       "prerequisites": [
         "m3-w9-d2-theory-1-2-tokenization"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w9-d2-lab-step2-tokenize-compare",
@@ -508,7 +518,8 @@
         "m3-w9-d1-lab-step1-bpe-merge-loop",
         "m3-w9-d2-theory-1-2-tokenization",
         "m3-w9-d2-math-vocab-coverage"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w9-d2-core-cs-http-lifecycle-tls",
@@ -536,7 +547,8 @@
         "Can trace one upload request through HTTP/TLS and name what TLS does and does not guarantee"
       ],
       "checkpoint": [],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w9-d2-dsa-find-the-duplicate-number",
@@ -583,7 +595,8 @@
       "checkpoint": [
         "State the invariant (Read nums as a functional graph f(x)=nums[x]: the duplicate is the entrance of the cycle reached from index 0, so fast/slow pointers meet and a restart from the start meets again at the entrance.) and complexity target (O(n) time, O(1) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w9-d2-ielts-listening",
@@ -622,7 +635,8 @@
       "checkpoint": [
         "Which error types (spelling, missed instruction, distractor) caused lost marks?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w9-d3-theory-1-1-cleaning",
@@ -654,7 +668,8 @@
       ],
       "prerequisites": [
         "m3-w9-d2-theory-1-2-tokenization"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w9-d3-theory-1-4-embeddings",
@@ -686,7 +701,8 @@
       ],
       "prerequisites": [
         "m3-w9-d3-theory-1-1-cleaning"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w9-d3-lab-step3-embedding-classifier",
@@ -725,7 +741,8 @@
       "prerequisites": [
         "m3-w9-d2-lab-step2-tokenize-compare",
         "m3-w9-d3-theory-1-4-embeddings"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w9-d3-software-processing-contract",
@@ -755,7 +772,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m3-w9-d1-software-upload-contract"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m3-w9-d3-dsa-lru-cache",
@@ -802,7 +820,8 @@
       "checkpoint": [
         "State the invariant (The map points to list nodes; most-recently-used sits at one end and the least-recently-used node is evicted from the other, so get/put touch both ends in O(1).) and complexity target (O(1) time per get/put, O(capacity) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w9-d3-ielts-reading",
@@ -841,7 +860,8 @@
       "checkpoint": [
         "Which question types took longest, and were they attempted in timed order?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w9-d4-theory-1-5-context-window",
@@ -873,7 +893,8 @@
       ],
       "prerequisites": [
         "m3-w9-d3-theory-1-4-embeddings"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w9-d4-lab-step4-padding-masks",
@@ -911,7 +932,8 @@
       "prerequisites": [
         "m3-w9-d3-lab-step3-embedding-classifier",
         "m3-w9-d4-theory-1-5-context-window"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w9-d4-core-cs-pagination",
@@ -941,7 +963,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m3-w9-d2-core-cs-http-lifecycle-tls"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w9-d4-dsa-merge-k-sorted-lists",
@@ -988,7 +1011,8 @@
       "checkpoint": [
         "State the invariant (The min-heap holds the current head of each list; repeatedly pop the smallest head and push its successor.) and complexity target (O(n log k) time, O(k) space (output list excluded)) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w9-d4-ielts-writing-t2",
@@ -1018,6 +1042,13 @@
           "url": "https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-band-descriptors.pdf",
           "startSec": null,
           "endSec": null
+        },
+        {
+          "kind": "docs",
+          "label": "Write & Improve — examiner-style feedback (use on every timed essay)",
+          "url": "https://writeandimprove.com/",
+          "startSec": null,
+          "endSec": null
         }
       ],
       "doneWhen": [
@@ -1027,7 +1058,8 @@
       "checkpoint": [
         "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w9-d5-lab-step5-tokenizer-card-writeup",
@@ -1036,7 +1068,7 @@
       "order": 1,
       "type": "lab",
       "title": "Lab step 5: Tokenizer card; baseline comparison and lab write-up",
-      "details": "Write the tokenizer card (corpus, vocabulary, special tokens and limits) and version the tokenizer with the model (store its hash). Record baseline (TF-IDF linear) versus changed (embedding classifier) metrics, write the one-page lab write-up, and run the fresh-clone/repro check.",
+      "details": "Write the tokenizer card (corpus, vocabulary, special tokens and limits) and version the tokenizer with the model (store its hash). Record baseline (TF-IDF linear) versus changed (embedding classifier) metrics, write the one-page lab write-up, and run the fresh-clone/repro check. Capstone rule: land this week's artifact in your capstone repo (corpus + primary metric frozen in Week 1) — each month's lab must feed the Tier 1 spine, not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -1070,7 +1102,8 @@
       ],
       "prerequisites": [
         "m3-w9-d4-lab-step4-padding-masks"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w9-d5-software-contract-tests",
@@ -1101,7 +1134,8 @@
       "prerequisites": [
         "m3-w9-d3-software-processing-contract",
         "m3-w9-d5-lab-step5-tokenizer-card-writeup"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m3-w9-d5-core-cs-rate-limiting",
@@ -1131,7 +1165,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m3-w9-d4-core-cs-pagination"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w9-d5-dsa-invert-binary-tree",
@@ -1178,7 +1213,8 @@
       "checkpoint": [
         "State the invariant (Swap the left and right children of every node; recursion visits each node once.) and complexity target (O(n) time, O(h) space for the recursion stack (h = tree height)) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w9-d5-ielts-speaking",
@@ -1217,7 +1253,8 @@
       "checkpoint": [
         "Record a 2-minute long turn and name one repeated error to fix next session."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w9-d6-review-dsa-resolve",
@@ -1250,7 +1287,8 @@
       ],
       "prerequisites": [
         "m3-w9-d5-lab-step5-tokenizer-card-writeup"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m3-w9-d6-review-writing-speaking",
@@ -1287,7 +1325,8 @@
       ],
       "prerequisites": [
         "m3-w9-d5-lab-step5-tokenizer-card-writeup"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m3-w9-d6-review-mock-checkpoint",
@@ -1331,10 +1370,13 @@
         "All checkpoint questions answered in your own words",
         "A 90-second outline written for every interview-focus item this week (three in full, two stretch outlines)"
       ],
-      "checkpoint": [],
+      "checkpoint": [
+        "Name your weakest topic from this week's review and the first repair task you will run next week."
+      ],
       "prerequisites": [
         "m3-w9-d5-lab-step5-tokenizer-card-writeup"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m3-w9-d7-rest",
@@ -1360,5 +1402,6 @@
       "checkpoint": [],
       "prerequisites": []
     }
-  ]
+  ],
+  "plannedTaskTotal": 1325
 }

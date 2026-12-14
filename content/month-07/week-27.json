@@ -11,7 +11,7 @@
     "software": 90,
     "core": 90,
     "review": 120,
-    "buffer": 150,
+    "buffer": 135,
     "theoryMathPlanned": 120,
     "plannedTaskTotal": 1245
   },
@@ -85,7 +85,7 @@
     "OpenTelemetry Python docs URL verified by fetch on 2026-12-14 on the official opentelemetry.io domain. Evals Ch 11 heading cross-checked in books.json ('Data Analysis for Traces') - match.",
     "IELTS Listening 'Full test' and multi-passage Reading tasks exceed their 45-min slots whole; timed runs inside the slot follow the subSteps (Listening 30+15; Reading 40+5) with any remainder as flexible follow-up - flagged partial in coverage-checklist.md. Speaking 'Full mock' runs as its timed speaking section (12 min) inside the slot, as in Month 4 deload practice.",
     "DSA pattern/invariant/complexity are derived per problem (practice sheet p.69 states only the generic instruction: state the invariant before coding, derive complexity from the optimal solution; week pattern only). LeetCode slugs are derived from the PDF problem names (sheet links are the word 'solve').",
-    "All book page fields are null pending TODO_VERIFY_FROM_BOOK_TOC - no pages invented; verified merge data for pre-existing slugs is in content/books.json and for Release It! in docs/books/month-07-index.md / content/books-additions-month-07.json (Part A audit, Month 7). Day labels are cycle days 1-7, not calendar weekdays."
+    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Sole exception: Fluent Python Ch.1 pending purchased-copy audit — no pages invented."
   ],
   "tasks": [
     {
@@ -94,8 +94,8 @@
       "day": 1,
       "order": 1,
       "type": "reading",
-      "title": "Read: Evals Ch 11 - Data Analysis for Traces",
-      "details": "Read chapter 11 on data analysis for traces (turning per-request traces into aggregate quality evidence), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it. Chapter number cross-checked against books.json heading 'Data Analysis for Traces' - match, no mismatch.",
+      "title": "Read: Evals Ch 11 - Data Analysis for Traces (re-read)",
+      "details": "Second pass (first assigned in W22): Read chapter 11 on data analysis for traces (turning per-request traces into aggregate quality evidence), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it. Chapter number cross-checked against books.json heading 'Data Analysis for Traces' - match, no mismatch.",
       "plannedMinutes": 45,
       "subSteps": [
         {
@@ -131,7 +131,8 @@
       "checkpoint": [
         "Checkpoint link: what should every trace contain? (theory 1.1)"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w27-d1-theory-1.1-tracing",
@@ -163,7 +164,8 @@
       ],
       "prerequisites": [
         "m7-w27-d1-read-evals-ch11"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w27-d1-lab-step1-correlation-spans",
@@ -209,7 +211,8 @@
       ],
       "prerequisites": [
         "m7-w27-d1-theory-1.1-tracing"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w27-d1-software-instrumentation",
@@ -239,7 +242,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m7-w27-d1-lab-step1-correlation-spans"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m7-w27-d1-dsa-non-overlapping-intervals",
@@ -286,7 +290,8 @@
       "checkpoint": [
         "State the invariant (sorted by end time, keep an interval iff its start >= last kept end; earliest-finish-first leaves maximum room for everything after, so removals = n - kept.) and complexity target (O(n log n) time, O(1) extra space beyond the sort) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w27-d1-ielts-writing-t1",
@@ -325,7 +330,8 @@
       "checkpoint": [
         "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1), in four paragraphs, with a 3-minute error check?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w27-d2-read-otel-python",
@@ -363,7 +369,8 @@
       "checkpoint": [
         "Checkpoint link: logs, metrics and traces compared (theory 1.2/1.3)"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w27-d2-theory-1.3-logs",
@@ -395,7 +402,8 @@
       ],
       "prerequisites": [
         "m7-w27-d1-theory-1.1-tracing"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w27-d2-lab-step2-structured-logs",
@@ -434,7 +442,8 @@
         "m7-w27-d1-lab-step1-correlation-spans",
         "m7-w27-d2-theory-1.3-logs",
         "m7-w27-d2-read-otel-python"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w27-d2-core-cs-slo-foundations",
@@ -464,7 +473,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m7-w27-d2-lab-step2-structured-logs"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w27-d2-dsa-meeting-rooms",
@@ -511,7 +521,8 @@
       "checkpoint": [
         "State the invariant (sorted by start, a room conflict exists iff some interval starts before the previous one ends - checking only neighbours suffices because any non-adjacent overlap implies an adjacent one under start order.) and complexity target (O(n log n) time, O(1) extra space beyond the sort) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w27-d2-ielts-listening",
@@ -550,7 +561,8 @@
       "checkpoint": [
         "Were answers produced under official timing, and is a band estimate plus one fix recorded?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w27-d3-theory-1.2-metrics",
@@ -582,7 +594,8 @@
       ],
       "prerequisites": [
         "m7-w27-d2-theory-1.3-logs"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w27-d3-lab-step3-dashboards",
@@ -621,7 +634,8 @@
       "prerequisites": [
         "m7-w27-d2-lab-step2-structured-logs",
         "m7-w27-d3-theory-1.2-metrics"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w27-d3-software-alerts-slos",
@@ -652,7 +666,8 @@
       "prerequisites": [
         "m7-w27-d3-lab-step3-dashboards",
         "m7-w27-d2-core-cs-slo-foundations"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m7-w27-d3-dsa-meeting-rooms-ii",
@@ -699,7 +714,8 @@
       "checkpoint": [
         "State the invariant (processing meetings by start, the heap holds end times of meetings in rooms; rooms needed = max heap size after expiring finished meetings - equivalently the peak overlap count.) and complexity target (O(n log n) time, O(n) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w27-d3-ielts-reading",
@@ -738,7 +754,8 @@
       "checkpoint": [
         "Were answers produced under official timing, and is a band estimate plus one fix recorded?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w27-d4-theory-1.4-drift",
@@ -770,7 +787,8 @@
       ],
       "prerequisites": [
         "m7-w27-d3-lab-step3-dashboards"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w27-d4-theory-1.5-slo-eval-ci",
@@ -802,7 +820,8 @@
       ],
       "prerequisites": [
         "m7-w27-d2-core-cs-slo-foundations"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w27-d4-math-worked-example-slo",
@@ -839,7 +858,8 @@
       ],
       "prerequisites": [
         "m7-w27-d4-theory-1.5-slo-eval-ci"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w27-d4-lab-step4-slo-budget",
@@ -878,7 +898,8 @@
         "m7-w27-d3-lab-step3-dashboards",
         "m7-w27-d4-theory-1.5-slo-eval-ci",
         "m7-w27-d4-math-worked-example-slo"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w27-d4-core-cs-alerting-incident",
@@ -909,7 +930,8 @@
       "prerequisites": [
         "m7-w27-d4-lab-step4-slo-budget",
         "m7-w27-d3-software-alerts-slos"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w27-d4-dsa-minimum-interval",
@@ -956,7 +978,8 @@
       "checkpoint": [
         "State the invariant (sort intervals by left and queries ascending; add every interval with left <= query to a min-heap keyed by right, expire heap tops with right < query, and the heap minimum right is the smallest covering interval's right (queries answered -1 when the heap is empty).) and complexity target (O((I+Q) log I) time, O(I+Q) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w27-d4-ielts-writing-t2",
@@ -986,6 +1009,13 @@
           "url": "https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-band-descriptors.pdf",
           "startSec": null,
           "endSec": null
+        },
+        {
+          "kind": "docs",
+          "label": "Write & Improve — examiner-style feedback (use on every timed essay)",
+          "url": "https://writeandimprove.com/",
+          "startSec": null,
+          "endSec": null
         }
       ],
       "doneWhen": [
@@ -995,7 +1025,8 @@
       "checkpoint": [
         "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1), in four paragraphs, with a 3-minute error check?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w27-d5-lab-step5-eval-gate-ci-writeup",
@@ -1036,7 +1067,8 @@
         "m7-w27-d4-lab-step4-slo-budget",
         "m7-w27-d4-theory-1.4-drift",
         "m7-w27-d4-theory-1.5-slo-eval-ci"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w27-d5-software-runbook",
@@ -1068,7 +1100,8 @@
       "prerequisites": [
         "m7-w27-d5-lab-step5-eval-gate-ci-writeup",
         "m7-w27-d4-core-cs-alerting-incident"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m7-w27-d5-core-cs-incident-audit",
@@ -1099,7 +1132,8 @@
       "prerequisites": [
         "m7-w27-d5-lab-step5-eval-gate-ci-writeup",
         "m7-w27-d5-software-runbook"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w27-d5-dsa-rotate-image",
@@ -1146,7 +1180,8 @@
       "checkpoint": [
         "State the invariant (rotating 90 degrees clockwise = transpose across the main diagonal, then reverse each row; after the transpose, element (i,j) sits where the rotation needs it, and reversal completes the mapping in place.) and complexity target (O(n^2) time, O(1) extra space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w27-d5-ielts-speaking",
@@ -1185,7 +1220,8 @@
       "checkpoint": [
         "Does the recording show fluency/coherence, lexical resource, grammatical range and accuracy, and pronunciation, with one repeated error identified and drilled?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w27-d6-review-dsa-resolve",
@@ -1218,7 +1254,8 @@
       ],
       "prerequisites": [
         "m7-w27-d5-lab-step5-eval-gate-ci-writeup"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m7-w27-d6-review-writing-speaking",
@@ -1250,10 +1287,13 @@
         "One writing paragraph rewritten from feedback",
         "Speaking error drilled; weekly band sheet updated"
       ],
-      "checkpoint": [],
+      "checkpoint": [
+        "Name your weakest topic from this week's review and the first repair task you will run next week."
+      ],
       "prerequisites": [
         "m7-w27-d5-ielts-speaking"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m7-w27-d6-review-mock-checkpoint",
@@ -1304,7 +1344,8 @@
       ],
       "prerequisites": [
         "m7-w27-d5-lab-step5-eval-gate-ci-writeup"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m7-w27-d7-rest",
@@ -1330,5 +1371,6 @@
       "checkpoint": [],
       "prerequisites": []
     }
-  ]
+  ],
+  "plannedTaskTotal": 1245
 }

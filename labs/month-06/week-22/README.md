@@ -25,3 +25,7 @@ Notebook: `02-paired-tests-ab.ipynb`
 - [ ] `reports/week-22.md` complete (delta/CI/p/effect size); fresh-clone/repro check passes (identical `SUMMARY_W22`)
 
 **Deliverable:** `reports/week-22.md` (template in this folder; paste the Step 6 decision paragraph). Metric: delta, 95% interval, p-value, standardised effect size (baseline: single accuracy delta with no interval).
+
+## Estimated lab time
+
+~5h of lab work this week per the task-card sub-step budget. Notebooks with TODO skeletons run longer if you implement every TODO yourself — budget accordingly.

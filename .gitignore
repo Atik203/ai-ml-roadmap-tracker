@@ -29,3 +29,7 @@ labs/**/data/*.parquet
 Thumbs.db
 .vscode/
 .idea/
+# Never commit purchased books / keys (public repo)
+*.pdf
+*.pem
+*.key

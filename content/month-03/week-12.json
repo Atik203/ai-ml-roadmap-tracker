@@ -10,10 +10,11 @@
     "ielts": 210,
     "software": 90,
     "core": 90,
-    "review": 90,
-    "buffer": 150,
+    "review": 0,
+    "buffer": 135,
     "theoryMathPlanned": 120,
-    "plannedTaskTotal": 1260
+    "plannedTaskTotal": 1260,
+    "gate": 90
   },
   "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 (prescribed set uses buffer 150 - see assumptions). DELOAD REALISATION (flagged tension): the deload cycle (4 focus days x 5h + 2h gate = 22h before buffer) leaves no room for the buffer line, so planned tasks follow the deload structure: reading tasks sum to 135 (PDF rows: Raschka Ch 5 90 + Reasoning Model Ch 2 45), 15 min under the read line, absorbed as flex; lab/DSA/software/core match their lines; IELTS = T1 45 + Listening 45 + Reading 45 + T2 45 + Speaking 30 (inside the gate block) = 210 exactly; the review line is realised as the 90-min gate task inside the 120-min Day 5 block (speaking 30 completes the block), and DSA problem 5 (45) is optional outside that block. theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Worked day totals: 290/265/280/260 (AI/ML sub-blocks 170/145/160/80 - Day 1 +20 and Day 3 +10 over the 150 sub-block, flagged). Buffer is not a task.",
   "keyModel": "L = -(1/T) sum log p(x_t | x_<t). Generation samples one token at a time and appends it to the context.",
@@ -84,7 +85,7 @@
     "DSA problem 5 (Implement Trie, Medium) sits on gate Day 5 as an OPTIONAL 45-min task outside the 120-min gate block, per brief; Days 1-4 carry problems 1-4. IELTS Speaking (Part 2 event, timed 12 min) sits inside the gate block at 30 min (12 timed + 18 review/self-score), preserving slot order Writing T1 D1 / Listening D2 / Reading D3 / Writing T2 D4 / Speaking D5.",
     "Practice-sheet cadence 'every fourth week: mixed set of 10 problems from prior patterns' cannot fit a 2h gate alongside the Month 3 gate demo and oral/coding assessment; the gate task samples a mixed Months 1-3 pattern set plus the two-weeks-earlier re-solve (10 min inside the gate task) and the full 10-problem set is listed as partially mapped / optional extension in coverage-checklist.md (same treatment as Months 1-2 deloads).",
     "Theory follows numeric order (1.1 Day 1 -> lab step 1; 1.2 Day 2 -> lab step 2; 1.3+1.4 Day 3 -> lab steps 3-4; 1.5 Day 4 -> lab step 5), so no dependency swap was needed. Lab steps 3 and 4 share Day 3 (two 60-min labs, deload pattern from Week 8). Day 1 and Day 3 AI/ML sub-blocks overrun the 150-min sub-block by 20/10 min (flagged in budgetReconciliation); day totals stay <= 300.",
-    "All book page fields are null pending TODO_VERIFY_FROM_BOOK_TOC - no pages invented; the main agent merges verified pages from books.json. Reasoning Model Ch 2 has no slug in books.json (slugs: geron, nield, beck, raschka, bruce), so its bookRef is null and it is carried as a verified resource only: 'Build a Reasoning Model (From Scratch)' Ch 2 'Generating text with a pretrained LLM' by Sebastian Raschka (Manning LiveBook), verified by fetch on 2026-12-14. Raschka Ch 5 Manning URL verified by fetch the same day. DSA pattern/invariant/complexity are derived per problem (practice sheet p.29: week-level pattern 'Trees & Tries' + generic instruction)."
+    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Sole exception: Fluent Python Ch.1 pending purchased-copy audit — no pages invented."
   ],
   "tasks": [
     {
@@ -130,7 +131,8 @@
       "checkpoint": [
         "How does this chapter judge generation quality during pretraining?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w12-d1-theory-1-1-next-token",
@@ -162,7 +164,8 @@
       ],
       "prerequisites": [
         "m3-w12-d1-read-raschka-ch5"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w12-d1-lab-step1-train-small-gpt",
@@ -209,7 +212,8 @@
       "prerequisites": [
         "m3-w12-d1-read-raschka-ch5",
         "m3-w12-d1-theory-1-1-next-token"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w12-d1-software-endpoint-contract",
@@ -237,7 +241,8 @@
         "Endpoint contract written with typed request/response and sampling-parameter fields"
       ],
       "checkpoint": [],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m3-w12-d1-dsa-kth-smallest-element-in-a-bst",
@@ -284,7 +289,8 @@
       "checkpoint": [
         "State the invariant (Inorder traversal of a BST visits values in sorted order; stop as soon as the kth visited node is reached.) and complexity target (O(h + k) time, O(h) space (h = tree height)) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w12-d1-ielts-writing-t1",
@@ -323,7 +329,8 @@
       "checkpoint": [
         "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w12-d2-read-reasoning-ch2",
@@ -361,7 +368,8 @@
       "checkpoint": [
         "What does the KV cache store, and what does it cost? (formalised in theory 1.3)"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w12-d2-theory-1-2-decoding",
@@ -393,7 +401,8 @@
       ],
       "prerequisites": [
         "m3-w12-d1-theory-1-1-next-token"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w12-d2-math-temperature-perplexity",
@@ -426,7 +435,8 @@
       ],
       "prerequisites": [
         "m3-w12-d2-theory-1-2-decoding"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w12-d2-lab-step2-decoding-strategies",
@@ -465,7 +475,8 @@
         "m3-w12-d1-lab-step1-train-small-gpt",
         "m3-w12-d2-theory-1-2-decoding",
         "m3-w12-d2-math-temperature-perplexity"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w12-d2-core-cs-sorting-searching-complexity",
@@ -493,7 +504,8 @@
         "Can justify top-k selection over a full sort for lab step 2 (or state when a sort is fine)"
       ],
       "checkpoint": [],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w12-d2-dsa-construct-binary-tree-from-preorder-and-inorder-traversal",
@@ -540,7 +552,8 @@
       "checkpoint": [
         "State the invariant (preorder[0] is the root; its position in inorder splits the left/right subtrees, and the preorder segment follows the same split sizes recursively.) and complexity target (O(n) time, O(n) space (index map + recursion)) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w12-d2-ielts-listening",
@@ -579,7 +592,8 @@
       "checkpoint": [
         "Which error types (spelling, missed instruction, distractor) caused lost marks?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w12-d3-theory-1-3-kv-cache",
@@ -611,7 +625,8 @@
       ],
       "prerequisites": [
         "m3-w12-d2-theory-1-2-decoding"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w12-d3-theory-1-4-perplexity",
@@ -644,7 +659,8 @@
       "prerequisites": [
         "m3-w12-d3-theory-1-3-kv-cache",
         "m3-w12-d2-math-temperature-perplexity"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w12-d3-lab-step3-kv-cache-speed",
@@ -682,7 +698,8 @@
       "prerequisites": [
         "m3-w12-d2-lab-step2-decoding-strategies",
         "m3-w12-d3-theory-1-3-kv-cache"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w12-d3-lab-step4-temperature-samples",
@@ -720,7 +737,8 @@
       "prerequisites": [
         "m3-w12-d3-lab-step3-kv-cache-speed",
         "m3-w12-d3-theory-1-4-perplexity"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w12-d3-software-web-app-integration",
@@ -750,7 +768,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m3-w12-d1-software-endpoint-contract"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m3-w12-d3-dsa-binary-tree-maximum-path-sum",
@@ -797,7 +816,8 @@
       "checkpoint": [
         "State the invariant (gain(node) = val + max(0, gain(left), gain(right)); the best path through a node is val plus the positive child gains on both sides.) and complexity target (O(n) time, O(h) space (h = tree height)) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w12-d3-ielts-reading",
@@ -836,7 +856,8 @@
       "checkpoint": [
         "Which question types took longest, and were they attempted in timed order?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w12-d4-theory-1-5-evaluation",
@@ -868,7 +889,8 @@
       ],
       "prerequisites": [
         "m3-w12-d3-theory-1-4-perplexity"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w12-d4-lab-step5-memorization-writeup",
@@ -908,7 +930,8 @@
       "prerequisites": [
         "m3-w12-d3-lab-step4-temperature-samples",
         "m3-w12-d4-theory-1-5-evaluation"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w12-d4-software-endpoint-smoke-test",
@@ -940,7 +963,8 @@
       "prerequisites": [
         "m3-w12-d3-software-web-app-integration",
         "m3-w12-d4-lab-step5-memorization-writeup"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m3-w12-d4-core-cs-process-thread-behavior",
@@ -970,7 +994,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m3-w12-d2-core-cs-sorting-searching-complexity"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w12-d4-core-cs-latency-percentiles",
@@ -1000,7 +1025,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m3-w12-d3-lab-step3-kv-cache-speed"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w12-d4-dsa-serialize-and-deserialize-binary-tree",
@@ -1047,7 +1073,8 @@
       "checkpoint": [
         "State the invariant (Encode each node value or a null marker in a fixed traversal order; decoding rebuilds the same shapes in the same order.) and complexity target (O(n) time, O(n) space (encoded string)) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w12-d4-ielts-writing-t2",
@@ -1074,7 +1101,14 @@
         {
           "kind": "ielts",
           "label": "Assessment criteria (IELTS.org)",
-          "url": "https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-band-descriptors.pdf",
+          "url": "https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-key-assessment-criteria.pdf",
+          "startSec": null,
+          "endSec": null
+        },
+        {
+          "kind": "docs",
+          "label": "Write & Improve — examiner-style feedback (use on every timed essay)",
+          "url": "https://writeandimprove.com/",
           "startSec": null,
           "endSec": null
         }
@@ -1086,7 +1120,8 @@
       "checkpoint": [
         "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w12-d5-gate-month3-review",
@@ -1134,7 +1169,8 @@
       "prerequisites": [
         "m3-w12-d4-lab-step5-memorization-writeup",
         "m3-w12-d4-software-endpoint-smoke-test"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m3-w12-d5-ielts-speaking",
@@ -1173,7 +1209,8 @@
       "checkpoint": [
         "Record a 2-minute long turn and name one repeated error to fix next session."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m3-w12-d5-dsa-implement-trie",
@@ -1220,7 +1257,9 @@
       "checkpoint": [
         "State the invariant (Each node holds child links keyed by character plus an end-of-word flag; a word exists only if the path ends at a flagged node.) and complexity target (O(L) time per operation (L = word/prefix length), O(total stored characters) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first",
+      "optional": true
     },
     {
       "id": "m3-w12-d6-rest",
@@ -1270,5 +1309,6 @@
       "checkpoint": [],
       "prerequisites": []
     }
-  ]
+  ],
+  "plannedTaskTotal": 1260
 }

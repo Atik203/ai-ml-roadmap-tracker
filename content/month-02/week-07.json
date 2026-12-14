@@ -81,7 +81,7 @@
     "Reading shortfall (flagged): PDF reading rows sum to 105 min (Geron Ch 12: 75 + PyTorch Transfer learning: 30) against the 150-min read line; the 45-min gap is flex/buffer, not tasked.",
     "Pattern mismatch (flagged): Reverse Linked List is grouped under Week 7 'Binary Search' in the PDF practice sheet (p. 19), but its standard solution is iterative pointer reversal (O(n)/O(1)), not binary search. It is placed Day 5 in PDF order with the mismatch stated in its details/checkpoint, following the Month 1 Best-Time precedent.",
     "Day 1 AI/ML sub-block overrun (flagged): Geron 75 + theory 1.1/1.2 40 + lab 1 60 = 175 (+25 over the 150 sub-block); day total 295 min stays under the 300-min ceiling. Theory is scheduled by lab dependency (1.4 Normalization Day 2 before 1.3 Regularization Day 3 and 1.5 CNNs/transfer Day 4); all five items covered. The baseline disjunction (three-layer CNN or logistic-on-pixels) is resolved and recorded at lab step 1.",
-    "All book page fields null pending TODO_VERIFY_FROM_BOOK_TOC - no pages invented. No nield/beck optional refs this week: no theory/software task maps defensibly onto their assigned sections, so bookRefs are null rather than decorative."
+    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Sole exception: Fluent Python Ch.1 pending purchased-copy audit — no pages invented."
   ],
   "tasks": [
     {
@@ -127,7 +127,8 @@
       "checkpoint": [
         "Which chapter section governs freezing a pretrained backbone, and when does lab step 4 unfreeze it?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w7-d1-theory-1-1-learning-rate",
@@ -159,7 +160,8 @@
       ],
       "prerequisites": [
         "m2-w7-d1-read-geron-ch12"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w7-d1-theory-1-2-batch-size",
@@ -191,7 +193,8 @@
       ],
       "prerequisites": [
         "m2-w7-d1-theory-1-1-learning-rate"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w7-d1-lab-step1-cnn-curves",
@@ -239,7 +242,8 @@
         "m2-w7-d1-read-geron-ch12",
         "m2-w7-d1-theory-1-1-learning-rate",
         "m2-w7-d1-theory-1-2-batch-size"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w7-d1-software-authn-authz",
@@ -267,7 +271,8 @@
         "Authn/authz distinction written with the boundary located in existing code"
       ],
       "checkpoint": [],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m2-w7-d1-dsa-find-minimum-in-rotated-sorted-array",
@@ -314,7 +319,8 @@
       "checkpoint": [
         "State the invariant (Binary search on a rotated sorted array: the minimum lies past any descent (compare mid with the right end)) and complexity target (O(log n) time, O(1) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w7-d1-ielts-writing-t1",
@@ -353,7 +359,8 @@
       "checkpoint": [
         "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w7-d2-read-pytorch-transfer",
@@ -391,7 +398,8 @@
       "checkpoint": [
         "When should you freeze a pretrained backbone? (preview for theory 1.5 / lab step 4)"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w7-d2-theory-1-4-normalization",
@@ -423,7 +431,8 @@
       ],
       "prerequisites": [
         "m2-w7-d1-theory-1-2-batch-size"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w7-d2-math-conv-gap",
@@ -459,7 +468,8 @@
       ],
       "prerequisites": [
         "m2-w7-d1-theory-1-1-learning-rate"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w7-d2-lab-step2-sgd-vs-adam",
@@ -498,7 +508,8 @@
       "prerequisites": [
         "m2-w7-d1-lab-step1-cnn-curves",
         "m2-w7-d2-theory-1-4-normalization"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w7-d2-core-cs-os-scheduling",
@@ -526,7 +537,8 @@
         "Can explain why loader workers and training compete under one scheduler"
       ],
       "checkpoint": [],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w7-d2-dsa-search-in-rotated-sorted-array",
@@ -573,7 +585,8 @@
       "checkpoint": [
         "State the invariant (Binary search on a rotated sorted array: one half is always sorted; test membership there, else go the other way) and complexity target (O(log n) time, O(1) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w7-d2-ielts-listening",
@@ -612,7 +625,8 @@
       "checkpoint": [
         "Which error types (spelling, missed instruction, distractor) caused lost marks?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w7-d3-theory-1-3-regularization",
@@ -644,7 +658,8 @@
       ],
       "prerequisites": [
         "m2-w7-d2-theory-1-4-normalization"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w7-d3-lab-step3-regularizers",
@@ -683,7 +698,8 @@
       "prerequisites": [
         "m2-w7-d2-lab-step2-sgd-vs-adam",
         "m2-w7-d3-theory-1-3-regularization"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w7-d3-software-secure-sessions",
@@ -713,7 +729,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m2-w7-d1-software-authn-authz"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m2-w7-d3-dsa-time-based-key-value-store",
@@ -760,7 +777,8 @@
       "checkpoint": [
         "State the invariant (Per-key timestamp-sorted lists; binary search for the latest timestamp <= query time) and complexity target (O(log n) time per get, O(n) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w7-d3-ielts-reading",
@@ -799,7 +817,8 @@
       "checkpoint": [
         "Which question types took longest, and were they attempted in timed order?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w7-d4-theory-1-5-cnn-transfer-theory",
@@ -831,7 +850,8 @@
       ],
       "prerequisites": [
         "m2-w7-d3-theory-1-3-regularization"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w7-d4-lab-step4-transfer-finetune",
@@ -870,7 +890,8 @@
       "prerequisites": [
         "m2-w7-d3-lab-step3-regularizers",
         "m2-w7-d4-theory-1-5-cnn-transfer-theory"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w7-d4-core-cs-virtual-memory",
@@ -900,7 +921,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m2-w7-d2-core-cs-os-scheduling"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w7-d4-dsa-median-of-two-sorted-arrays",
@@ -947,7 +969,8 @@
       "checkpoint": [
         "State the invariant (Binary-search partition of the smaller array so every left element <= every right element) and complexity target (O(log min(m, n)) time, O(1) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w7-d4-ielts-writing-t2",
@@ -977,6 +1000,13 @@
           "url": "https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-band-descriptors.pdf",
           "startSec": null,
           "endSec": null
+        },
+        {
+          "kind": "docs",
+          "label": "Write & Improve — examiner-style feedback (use on every timed essay)",
+          "url": "https://writeandimprove.com/",
+          "startSec": null,
+          "endSec": null
         }
       ],
       "doneWhen": [
@@ -986,7 +1016,8 @@
       "checkpoint": [
         "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w7-d5-lab-step5-diagnosis-writeup",
@@ -1029,7 +1060,8 @@
       ],
       "prerequisites": [
         "m2-w7-d4-lab-step4-transfer-finetune"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w7-d5-software-input-validation",
@@ -1060,7 +1092,8 @@
       "prerequisites": [
         "m2-w7-d3-software-secure-sessions",
         "m2-w7-d5-lab-step5-diagnosis-writeup"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m2-w7-d5-core-cs-scheduling-vm-applied",
@@ -1091,7 +1124,8 @@
       "prerequisites": [
         "m2-w7-d2-core-cs-os-scheduling",
         "m2-w7-d4-core-cs-virtual-memory"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w7-d5-dsa-reverse-linked-list",
@@ -1138,7 +1172,8 @@
       "checkpoint": [
         "State the invariant (Iterative pointer reversal: prev/current/next relink each node directly (source invariant does not apply - see assumptions)) and complexity target (O(n) time, O(1) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w7-d5-ielts-speaking",
@@ -1177,7 +1212,8 @@
       "checkpoint": [
         "Record a 2-minute long turn and name one repeated error to fix next session."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w7-d6-review-dsa-resolve",
@@ -1210,7 +1246,8 @@
       ],
       "prerequisites": [
         "m2-w7-d5-lab-step5-diagnosis-writeup"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m2-w7-d6-review-writing-speaking",
@@ -1247,7 +1284,8 @@
       ],
       "prerequisites": [
         "m2-w7-d5-lab-step5-diagnosis-writeup"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m2-w7-d6-review-mock-checkpoint",
@@ -1298,7 +1336,8 @@
       ],
       "prerequisites": [
         "m2-w7-d5-lab-step5-diagnosis-writeup"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m2-w7-d7-rest",
@@ -1324,5 +1363,6 @@
       "checkpoint": [],
       "prerequisites": []
     }
-  ]
+  ],
+  "plannedTaskTotal": 1275
 }

@@ -12,3 +12,9 @@
 
 Setup: California housing (iid) + seed-42 synthetic orders (`make_orders.py`, 5,000 orders / 500 customers / 12 months).
 Deliverable: see `reports/week01.md`.
+
+**Colab:** run the bootstrap cell first — it clones this repo and cd's into this folder (helper imports assume this folder is the working directory).
+
+## Estimated lab time
+
+~5h of lab work this week per the task-card sub-step budget. Notebooks with TODO skeletons run longer if you implement every TODO yourself — budget accordingly.

@@ -22,3 +22,7 @@ Notebook: `04-reproducibility.ipynb` + starter suite `tests/test_training.py`
 - [ ] `reports/week-08.md` complete (seed variance + coverage); fresh-clone/repro check passes
 
 **Deliverable:** `reports/week-08.md` (template in this folder). Metric: seed variance + coverage.
+
+## Estimated lab time
+
+~5h of lab work this week per the task-card sub-step budget. Notebooks with TODO skeletons run longer if you implement every TODO yourself — budget accordingly.

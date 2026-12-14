@@ -80,7 +80,7 @@
     "roadmap.json Week 2 conflicts with the PDF (two-pointer DSA set, postings-reading role evidence, speaking-only IELTS). PDF governs; roadmap.json-only items listed as unmapped in coverage-checklist.md.",
     "Lab step 1 text emphasises loss/gradient/mini-batch GD; the theory-to-lab table adds 'closed form' to step 1 - included in lab step 1 substeps.",
     "Core threads are split across three 30-min tasks (normalization/B-tree, ACID/isolation, applied consolidation) to fit the 30-min core block; all source topics are covered.",
-    "Day 6 re-solve uses a Week 1 problem (the only earlier Month 1 problem set available), not a literal two-weeks-earlier problem. All book pages null pending TODO_VERIFY_FROM_BOOK_TOC."
+    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Sole exception: Fluent Python Ch.1 pending purchased-copy audit — no pages invented."
   ],
   "tasks": [
     {
@@ -126,7 +126,8 @@
       "checkpoint": [
         "Why does classification need a probabilistic loss rather than plain squared error?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w2-d1-theory-1-1-loss-functions",
@@ -156,7 +157,8 @@
       "checkpoint": [
         "Worked example: for y=1, p=0.9 gives loss 0.105; p=0.1 gives 2.303. Why does that gap matter?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w2-d1-theory-1-2-linear-regression",
@@ -186,7 +188,8 @@
       "checkpoint": [
         "Derive or state the normal equation and name one assumption it makes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w2-d1-software-ts-generics-narrowing",
@@ -214,7 +217,8 @@
         "Two typed examples written and type-check"
       ],
       "checkpoint": [],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m1-w2-d1-dsa-encode-and-decode-strings",
@@ -261,7 +265,8 @@
       "checkpoint": [
         "State the invariant (Prefix/suffix products, set membership) and complexity target (O(n) time, O(n) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w2-d1-ielts-writing-t1",
@@ -300,7 +305,8 @@
       "checkpoint": [
         "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w2-d2-read-geron-ch4",
@@ -345,7 +351,8 @@
       "checkpoint": [
         "Which chapter idea would you check first if the loss plateaus?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w2-d2-theory-1-3-logistic-regression",
@@ -377,7 +384,8 @@
       ],
       "prerequisites": [
         "m1-w2-d1-theory-1-1-loss-functions"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w2-d2-math-sigmoid-ce-normal",
@@ -413,7 +421,8 @@
       ],
       "prerequisites": [
         "m1-w2-d2-theory-1-3-logistic-regression"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w2-d2-core-cs-normalization-btree",
@@ -441,7 +450,8 @@
         "One schema normalised; B-tree lookup cost explained"
       ],
       "checkpoint": [],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w2-d2-dsa-product-of-array-except-self",
@@ -488,7 +498,8 @@
       "checkpoint": [
         "State the invariant (Prefix/suffix products, set membership) and complexity target (O(n) time, O(n) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w2-d2-ielts-listening",
@@ -527,7 +538,8 @@
       "checkpoint": [
         "Which error types (spelling, missed instruction, distractor) caused lost marks?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w2-d3-theory-1-4-gradient-descent",
@@ -559,7 +571,8 @@
       ],
       "prerequisites": [
         "m1-w2-d1-theory-1-2-linear-regression"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w2-d3-theory-1-5-regularization-preprocessing",
@@ -591,7 +604,8 @@
       ],
       "prerequisites": [
         "m1-w2-d1-theory-1-1-loss-functions"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w2-d3-lab-step1-linear-gd-closedform",
@@ -641,7 +655,8 @@
       ],
       "prerequisites": [
         "m1-w2-d3-theory-1-4-gradient-descent"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w2-d3-software-async-api-validation",
@@ -669,7 +684,8 @@
         "Validation example rejects a malformed payload with a structured error"
       ],
       "checkpoint": [],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m1-w2-d3-dsa-valid-sudoku",
@@ -716,7 +732,8 @@
       "checkpoint": [
         "State the invariant (Prefix/suffix products, set membership) and complexity target (O(n) time, O(n) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w2-d3-ielts-reading",
@@ -755,7 +772,8 @@
       "checkpoint": [
         "Which question types took longest, and were they attempted in timed order?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w2-d4-theory-1-6-pipeline-discipline",
@@ -788,7 +806,8 @@
       ],
       "prerequisites": [
         "m1-w2-d3-theory-1-5-regularization-preprocessing"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w2-d4-lab-step2-logistic-stable-sigmoid",
@@ -831,7 +850,8 @@
       "prerequisites": [
         "m1-w2-d2-theory-1-3-logistic-regression",
         "m1-w2-d3-lab-step1-linear-gd-closedform"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w2-d4-core-cs-acid-isolation",
@@ -859,7 +879,8 @@
         "Can name one anomaly per isolation level and the level that prevents it"
       ],
       "checkpoint": [],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w2-d4-dsa-longest-consecutive-sequence",
@@ -906,7 +927,8 @@
       "checkpoint": [
         "State the invariant (Prefix/suffix products, set membership) and complexity target (O(n) time, O(n) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w2-d4-ielts-writing-t2",
@@ -933,7 +955,14 @@
         {
           "kind": "ielts",
           "label": "Assessment criteria (IELTS.org)",
-          "url": "https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-band-descriptors.pdf",
+          "url": "https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-key-assessment-criteria.pdf",
+          "startSec": null,
+          "endSec": null
+        },
+        {
+          "kind": "docs",
+          "label": "Write & Improve — examiner-style feedback (use on every timed essay)",
+          "url": "https://writeandimprove.com/",
           "startSec": null,
           "endSec": null
         }
@@ -945,7 +974,8 @@
       "checkpoint": [
         "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w2-d5-lab-step3-compare-sklearn-pipeline",
@@ -988,7 +1018,8 @@
       "prerequisites": [
         "m1-w2-d4-theory-1-6-pipeline-discipline",
         "m1-w2-d4-lab-step2-logistic-stable-sigmoid"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w2-d5-lab-step4-learning-curves-failure-report",
@@ -1026,7 +1057,8 @@
       ],
       "prerequisites": [
         "m1-w2-d5-lab-step3-compare-sklearn-pipeline"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w2-d5-software-boundary-error-tests",
@@ -1056,7 +1088,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m1-w2-d3-software-async-api-validation"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m1-w2-d5-core-cs-btrees-in-practice",
@@ -1087,7 +1120,8 @@
       "prerequisites": [
         "m1-w2-d2-core-cs-normalization-btree",
         "m1-w2-d4-core-cs-acid-isolation"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w2-d5-dsa-valid-palindrome",
@@ -1134,7 +1168,8 @@
       "checkpoint": [
         "State the invariant (Prefix/suffix products, set membership) and complexity target (O(n) time, O(n) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w2-d5-ielts-speaking",
@@ -1173,7 +1208,8 @@
       "checkpoint": [
         "Record a 2-minute long turn and name one repeated error to fix next session."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m1-w2-d6-review-dsa-resolve",
@@ -1206,7 +1242,8 @@
       ],
       "prerequisites": [
         "m1-w2-d5-lab-step4-learning-curves-failure-report"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m1-w2-d6-review-writing-speaking",
@@ -1243,7 +1280,8 @@
       ],
       "prerequisites": [
         "m1-w2-d5-lab-step4-learning-curves-failure-report"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m1-w2-d6-review-mock-checkpoint",
@@ -1294,7 +1332,8 @@
       ],
       "prerequisites": [
         "m1-w2-d5-lab-step4-learning-curves-failure-report"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m1-w2-d7-rest",
@@ -1320,5 +1359,6 @@
       "checkpoint": [],
       "prerequisites": []
     }
-  ]
+  ],
+  "plannedTaskTotal": 1340
 }

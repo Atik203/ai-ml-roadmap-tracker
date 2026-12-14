@@ -24,3 +24,9 @@ Notebook: `02-async-pipeline-dlq.ipynb` (+ `queue_worker.py` helper)
 - [ ] `reports/week-26.md` complete (success/retry/p95/duplicates); fresh-clone/repro check passes (identical `SUMMARY_W26`)
 
 **Deliverable:** `reports/week-26.md` (template in this folder). Metric: success rate, retry count, p95 latency, duplicate side effects (baseline: synchronous call with no retry).
+
+**Colab:** run the bootstrap cell first — it clones this repo and cd's into this folder (helper imports assume this folder is the working directory).
+
+## Estimated lab time
+
+~5h of lab work this week per the task-card sub-step budget. Notebooks with TODO skeletons run longer if you implement every TODO yourself — budget accordingly.

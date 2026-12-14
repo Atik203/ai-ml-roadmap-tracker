@@ -11,7 +11,7 @@
     "software": 90,
     "core": 90,
     "review": 120,
-    "buffer": 150,
+    "buffer": 135,
     "theoryMathPlanned": 120,
     "plannedTaskTotal": 1260
   },
@@ -84,7 +84,7 @@
     "Chapter-map note (p.ix): the map lists AI Engineering Ch 6 for 'W14-18, W20'; per the brief it is attached only as optional support in W17/W20, not W18, where the assigned readings are Illustrated Guide Ch 4+6. Optional support attached here: building-ml-apps Ch 10 on theory 1.4 (DAGs/life-cycle management for checkpointed graphs).",
     "IELTS Listening 'Full test' does not fit the 45-min slot whole (30 min timed + 15 review inside the slot; remainder flexible) - flagged partial in coverage-checklist.md.",
     "DSA pattern/invariant/complexity are derived per problem (practice sheet p.49 states only the generic instruction: state the invariant before coding, derive complexity from the optimal solution; week pattern only).",
-    "All book page fields are null pending TODO_VERIFY_FROM_BOOK_TOC - no pages invented; verified pages for the main agent's merge are in docs/books/month-05-index.md / content/books-additions-month-05.json (Part A audit, Month 5) and books.json for pre-existing slugs. Day labels are cycle days 1-7, not calendar weekdays."
+    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Sole exception: Fluent Python Ch.1 pending purchased-copy audit — no pages invented."
   ],
   "tasks": [
     {
@@ -130,7 +130,8 @@
       "checkpoint": [
         "What must be persisted to resume? (formalised in theory 1.4)"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w18-d1-theory-1-1-planner-executor",
@@ -162,7 +163,8 @@
       ],
       "prerequisites": [
         "m5-w18-d1-read-illustrated-ch4"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w18-d1-lab-step1-typed-graph",
@@ -208,7 +210,8 @@
       "prerequisites": [
         "m5-w18-d1-theory-1-1-planner-executor",
         "m5-w18-d1-read-illustrated-ch4"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w18-d1-software-service-contract",
@@ -238,7 +241,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m5-w18-d1-lab-step1-typed-graph"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m5-w18-d1-dsa-course-schedule",
@@ -285,7 +289,8 @@
       "checkpoint": [
         "State the invariant (A course can be taken only after its prerequisites, so the directed graph must be acyclic: Kahn removal of indegree-0 nodes (or DFS cycle detection) succeeds for every node exactly when no cycle exists.) and complexity target (O(V+E) time, O(V+E) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w18-d1-ielts-writing-t1",
@@ -324,7 +329,8 @@
       "checkpoint": [
         "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1), in four paragraphs, with a 3-minute error check?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w18-d2-read-illustrated-ch6",
@@ -369,7 +375,8 @@
       "checkpoint": [
         "Where does reflection fit between planner and executor? (theory 1.1)"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w18-d2-theory-1-2-state-machines",
@@ -401,7 +408,8 @@
       ],
       "prerequisites": [
         "m5-w18-d1-theory-1-1-planner-executor"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w18-d2-theory-1-4-checkpoints",
@@ -440,7 +448,8 @@
       ],
       "prerequisites": [
         "m5-w18-d2-theory-1-2-state-machines"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w18-d2-math-resume-duplicates",
@@ -477,7 +486,8 @@
       ],
       "prerequisites": [
         "m5-w18-d2-theory-1-4-checkpoints"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w18-d2-lab-step2-checkpoint-resume",
@@ -517,7 +527,8 @@
         "m5-w18-d1-lab-step1-typed-graph",
         "m5-w18-d2-theory-1-2-state-machines",
         "m5-w18-d2-theory-1-4-checkpoints"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w18-d2-core-cs-state-transitions",
@@ -547,7 +558,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m5-w18-d1-lab-step1-typed-graph"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w18-d2-dsa-course-schedule-ii",
@@ -594,7 +606,8 @@
       "checkpoint": [
         "State the invariant (Kahn topological order: repeatedly take an indegree-0 course, append it to the order and decrement its successors; the appended order is a valid taking sequence, and fewer than V emitted courses means a cycle (empty result).) and complexity target (O(V+E) time, O(V+E) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w18-d2-ielts-listening",
@@ -633,7 +646,8 @@
       "checkpoint": [
         "Which error types (spelling, missed instruction, distractor) caused lost marks?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w18-d3-theory-1-3-idempotency",
@@ -665,7 +679,8 @@
       ],
       "prerequisites": [
         "m5-w18-d2-theory-1-4-checkpoints"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w18-d3-lab-step3-idempotency-key",
@@ -703,7 +718,8 @@
       "prerequisites": [
         "m5-w18-d2-lab-step2-checkpoint-resume",
         "m5-w18-d3-theory-1-3-idempotency"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w18-d3-software-checkpoint-approval-store",
@@ -733,7 +749,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m5-w18-d2-lab-step2-checkpoint-resume"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m5-w18-d3-dsa-redundant-connection",
@@ -780,7 +797,8 @@
       "checkpoint": [
         "State the invariant (Union-Find maintains each tree component as one set; the first edge whose endpoints already share a set closes a cycle and is the redundant connection to remove.) and complexity target (O(V alpha(V)) time, O(V) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w18-d3-ielts-reading",
@@ -819,7 +837,8 @@
       "checkpoint": [
         "Which question types took longest, and were they attempted in timed order?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w18-d4-theory-1-5-human-approval",
@@ -851,7 +870,8 @@
       ],
       "prerequisites": [
         "m5-w18-d3-theory-1-3-idempotency"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w18-d4-lab-step4-approval-gate",
@@ -889,7 +909,8 @@
       "prerequisites": [
         "m5-w18-d3-lab-step3-idempotency-key",
         "m5-w18-d4-theory-1-5-human-approval"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w18-d4-core-cs-structured-logs-failures",
@@ -919,7 +940,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m5-w18-d4-lab-step4-approval-gate"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w18-d4-dsa-number-of-connected-components-in-an-undirected-graph",
@@ -966,7 +988,8 @@
       "checkpoint": [
         "State the invariant (Each successful union merges two components into one, so components = node count minus successful unions over all edges; isolated nodes count as their own components.) and complexity target (O(V+E alpha(V)) time, O(V) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w18-d4-ielts-writing-t2",
@@ -993,7 +1016,14 @@
         {
           "kind": "ielts",
           "label": "Assessment criteria (IELTS.org)",
-          "url": "https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-band-descriptors.pdf",
+          "url": "https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-key-assessment-criteria.pdf",
+          "startSec": null,
+          "endSec": null
+        },
+        {
+          "kind": "docs",
+          "label": "Write & Improve — examiner-style feedback (use on every timed essay)",
+          "url": "https://writeandimprove.com/",
           "startSec": null,
           "endSec": null
         }
@@ -1005,7 +1035,8 @@
       "checkpoint": [
         "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1), in four paragraphs, with a 3-minute error check?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w18-d5-lab-step5-duplicate-proof-writeup",
@@ -1044,7 +1075,8 @@
       ],
       "prerequisites": [
         "m5-w18-d4-lab-step4-approval-gate"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w18-d5-software-resume-smoke",
@@ -1075,7 +1107,8 @@
       "prerequisites": [
         "m5-w18-d3-software-checkpoint-approval-store",
         "m5-w18-d5-lab-step5-duplicate-proof-writeup"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m5-w18-d5-core-cs-idempotency-applied",
@@ -1105,7 +1138,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m5-w18-d5-lab-step5-duplicate-proof-writeup"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w18-d5-dsa-graph-valid-tree",
@@ -1152,7 +1186,8 @@
       "checkpoint": [
         "State the invariant (A tree is connected and acyclic: BFS/DFS must visit every node, and edges must equal nodes-1 (any extra edge creates a cycle, any missing edge disconnects).) and complexity target (O(V+E) time, O(V) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w18-d5-ielts-speaking",
@@ -1191,7 +1226,8 @@
       "checkpoint": [
         "Record a 2-minute long turn and name one repeated error to fix next session."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w18-d6-review-dsa-resolve",
@@ -1224,7 +1260,8 @@
       ],
       "prerequisites": [
         "m5-w18-d5-lab-step5-duplicate-proof-writeup"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m5-w18-d6-review-writing-speaking",
@@ -1261,7 +1298,8 @@
       ],
       "prerequisites": [
         "m5-w18-d5-lab-step5-duplicate-proof-writeup"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m5-w18-d6-review-mock-checkpoint",
@@ -1312,7 +1350,8 @@
       ],
       "prerequisites": [
         "m5-w18-d5-lab-step5-duplicate-proof-writeup"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m5-w18-d7-rest",
@@ -1338,5 +1377,6 @@
       "checkpoint": [],
       "prerequisites": []
     }
-  ]
+  ],
+  "plannedTaskTotal": 1260
 }

@@ -35,7 +35,7 @@ export default function Home() {
   ];
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+    <main id="main-content" className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
       {/* Hero */}
       <section className="animate-rise relative overflow-hidden rounded-[28px] bg-[#0b130f] px-6 py-10 text-[#f3efe4] sm:px-10 sm:py-12">
         <div
@@ -200,7 +200,7 @@ export default function Home() {
           if (group.length === 0) return null;
           return (
             <div key={category} className="mt-6">
-              <h3 className="text-[11px] font-bold tracking-[0.18em] text-neutral-500 uppercase">
+              <h3 className="text-[11px] font-bold tracking-[0.18em] text-neutral-600 uppercase">
                 {heading} · {group.length}
               </h3>
               <ul className="mt-3 divide-y divide-neutral-100 overflow-hidden rounded-3xl border border-neutral-200/90 bg-white shadow-[0_1px_2px_rgba(16,24,20,0.05)]">
@@ -209,7 +209,7 @@ export default function Home() {
                     <span className="min-w-0">
                       <span className="font-medium">{b.title}</span>
                       <span
-                        className="block text-sm text-neutral-500 line-clamp-2"
+                        className="block text-sm text-neutral-600 line-clamp-2"
                         title={`${b.author} · ${b.editionFound}`}
                       >
                         {b.author} · {b.editionFound}
@@ -221,7 +221,7 @@ export default function Home() {
                           {b.priority}
                         </span>
                         <span className="rounded-full bg-neutral-100 px-2.5 py-1 text-[11px] font-medium text-neutral-600">
-                          Buy Month {b.buyMonth}
+                          {b.buyMonth >= 9 ? "After Month 8" : `Buy Month ${b.buyMonth}`}
                         </span>
                       </span>
                     )}

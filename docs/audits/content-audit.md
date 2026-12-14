@@ -344,3 +344,20 @@ Typical week composition (actual minutes by type, non-deload Weeks 5–31
 pattern): reading varies (see §3), theory 100, math 20, lab 300, software 90,
 core-cs 90, dsa 225, ielts 225, review 120, rest 0. Deload weeks: gate 90
 replaces review, ielts 210, reading as listed in §3.
+
+
+---
+
+## Errata (2026-12-14 deep audit)
+
+This audit's headline counts (1,059 tasks / DSA 159 / IELTS 160 / 77-of-78 bookRefs PDF-filled)
+still hold. The following sub-claims are superseded:
+
+- Books: 40 entries = 17 indexed (chapters>0, all referenced by tasks) + 23 catalogue stubs
+  (never referenced). Slug validity is now 78/78 (Fluent Python stub added).
+- Week-4 labPath P1-1 is fixed (`01-numpy-mlp.ipynb`).
+- `plannedTaskTotal` mismatches (W05/W09/W19) are fixed; own-file budget deviations are now
+  only the 8 deload review/gate lines.
+- Stale `TODO_VERIFY_FROM_BOOK_TOC` assumption strings have been scrubbed from all 32 week
+  files and coverage-checklist headers (Fluent Python exception retained).
+- Full findings: `docs/audits/deep-audit-2026-12-14.md`.

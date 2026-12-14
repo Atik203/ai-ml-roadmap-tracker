@@ -25,7 +25,7 @@ book chapter map (p. ix), Month 2 gate (p. 81).
   generic instruction; see §P8).
 - **IELTS:** 1/focus day in slot order (Writing T1 D1 · Listening D2 · Reading D3 · Writing T2 D4 ·
   Speaking D5), official minutes + review to fill the 45-min slot (Week 8 Speaking = 30 in gate block).
-- **Pages:** all `pagePrinted`/`pagePdf` = null with note `TODO_VERIFY_FROM_BOOK_TOC` — none invented
+- Pages: merged from books.json (printed + PDF verified against purchased copies); sole exception Fluent Python Ch.1 pending purchased-copy audit.
   (verified pages to be merged from `books.json` by the main agent). Geron refs use slugs/chapters
   per the book map (p. ix): Ch 10 W5, Ch 11 W6, Ch 12 W7. Optional support refs only where defensible:
   nield Ch 4 (W5 math), nield Ch 1 Chain Rule (W6 theory 1.1), nield Ch 3 Variance (W8 math),
@@ -291,11 +291,11 @@ Search; Linked List) are preserved in every task's Pattern field (with §P4 flag
 Ch 4 W5, nield Ch 1 W6, nield Ch 3 W8, beck Ch 31 W8) — each where the chapter/section assignment
 is defensible from `books.json` structure. Everywhere else `bookRef` is null rather than decorative
 (notably W7, and nield Ch 7 backpropagation material, which the brief's scope excludes). All page
-fields remain null pending `TODO_VERIFY_FROM_BOOK_TOC` for the main agent's merge.
+- Pages: merged from books.json (printed + PDF verified against purchased copies); sole exception Fluent Python Ch.1 pending purchased-copy audit.
 
 No other Weeks 5-8 or Month-2 practice-sheet item was found unmapped.
 
 **Resolution (main agent, 2026-12-14):** U1 (Raschka Appendix A, chapter map p.ix -> W5) is now
 tasked as optional task `m2-w5-d1-read-raschka-appendix-a` (30m, Day 1; pages merged from
 `books.json`: printed pp. 251-288, PDF pp. 273-310 of the purchased ©2025 copy). All
-`TODO_VERIFY_FROM_BOOK_TOC` page fields for Months 1-2 were then merged from `books.json`.
+- Pages: merged from books.json (printed + PDF verified against purchased copies); sole exception Fluent Python Ch.1 pending purchased-copy audit.

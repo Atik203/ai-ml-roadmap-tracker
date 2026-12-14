@@ -10,10 +10,11 @@
     "ielts": 210,
     "software": 90,
     "core": 90,
-    "review": 90,
-    "buffer": 150,
+    "review": 0,
+    "buffer": 135,
     "theoryMathPlanned": 120,
-    "plannedTaskTotal": 1200
+    "plannedTaskTotal": 1200,
+    "gate": 90
   },
   "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 (prescribed set uses buffer 150 - see assumptions). DELOAD REALISATION (flagged tension): the deload cycle (4 focus days x 5h + 2h gate = 22h before buffer) leaves no room for the buffer line, so planned tasks follow the deload structure: reading tasks sum to 75 (PDF rows: Huyen Ch 10: 45 + Terraform tutorials: 30), 75 min under the read line, absorbed as flex; lab/DSA/software/core match their lines; IELTS = T1 45 + Listening 45 + Reading 45 + T2 45 + Speaking 30 (inside the gate block) = 210 exactly; the review line is realised as the 90-min gate task inside the 120-min Day 5 block (speaking 30 completes the block), and DSA problem 5 (45) is optional outside that block. theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Worked day totals: 245/230/280/280/165 (Day 3 carries two labs, deload pattern; AI/ML sub-block 160 that day, +10 over the 150 sub-block, flagged; Day 5 gate block 120 + optional DSA 45). Buffer is not a task. Planned total from tasks: 1200.",
   "keyModel": "Release = artifact + config + migration + canary + rollback, all automated. Manual steps are unverified steps.",
@@ -89,7 +90,7 @@
     "Terraform tutorials URL verified by fetch on 2026-12-14 on the official developer.hashicorp.com domain. No Release It! ref is attached in Week 28 (per the Month 7 brief, release-it support is W26-only; its Ch 11 Security and Ch 13 Deployment headings were examined for this week and deliberately not attached). ECS/Kubernetes remains a stretch decision note per the PDF core line, not a built task.",
     "IELTS Listening 'Full test' and multi-passage Reading tasks exceed their 45-min slots whole; timed runs inside the slot follow the subSteps (Listening 30+15; Reading 40+5) with any remainder as flexible follow-up - flagged partial in coverage-checklist.md. Speaking 'Full mock' runs as its timed speaking section (12 min) inside the slot, as in Month 4 deload practice.",
     "DSA pattern/invariant/complexity are derived per problem (practice sheet p.69 states only the generic instruction: state the invariant before coding, derive complexity from the optimal solution; week pattern only). LeetCode slugs are derived from the PDF problem names (sheet links are the word 'solve').",
-    "All book page fields are null pending TODO_VERIFY_FROM_BOOK_TOC - no pages invented; verified merge data for pre-existing slugs is in content/books.json and for Release It! in docs/books/month-07-index.md / content/books-additions-month-07.json (Part A audit, Month 7). Day labels are cycle days 1-7, not calendar weekdays."
+    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Sole exception: Fluent Python Ch.1 pending purchased-copy audit — no pages invented."
   ],
   "tasks": [
     {
@@ -135,7 +136,8 @@
       "checkpoint": [
         "Checkpoint link: why canary instead of a full deploy? (theory 1.2)"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w28-d1-theory-1.1-cicd",
@@ -167,7 +169,8 @@
       ],
       "prerequisites": [
         "m7-w28-d1-read-huyen-ch10"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w28-d1-lab-step1-build-scan",
@@ -213,7 +216,8 @@
       ],
       "prerequisites": [
         "m7-w28-d1-theory-1.1-cicd"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w28-d1-software-pipeline",
@@ -243,7 +247,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m7-w28-d1-lab-step1-build-scan"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m7-w28-d1-dsa-spiral-matrix",
@@ -290,7 +295,8 @@
       "checkpoint": [
         "State the invariant (left/right/top/bottom boundaries shrink inward layer by layer; each step emits one full side in the current bounds, and the loop ends when a boundary crosses the opposite one.) and complexity target (O(m*n) time, O(1) extra space (output excluded)) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w28-d1-ielts-writing-t1",
@@ -329,7 +335,8 @@
       "checkpoint": [
         "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1), in four paragraphs, with a 3-minute error check?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w28-d2-read-terraform-tutorials",
@@ -367,7 +374,8 @@
       "checkpoint": [
         "Checkpoint link: detect drift instead of editing the cloud by hand (theory 1.3)"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w28-d2-theory-1.3-iac",
@@ -399,7 +407,8 @@
       ],
       "prerequisites": [
         "m7-w28-d2-read-terraform-tutorials"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w28-d2-lab-step2-staging-smoke",
@@ -438,7 +447,8 @@
         "m7-w28-d1-lab-step1-build-scan",
         "m7-w28-d2-theory-1.3-iac",
         "m7-w28-d2-read-terraform-tutorials"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w28-d2-core-cs-iam-networking",
@@ -468,7 +478,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m7-w28-d2-lab-step2-staging-smoke"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w28-d2-dsa-set-matrix-zeroes",
@@ -515,7 +526,8 @@
       "checkpoint": [
         "State the invariant (first row/column act as zero markers for the interior (with two booleans for the first row/column themselves - the classic self-reference trap); markers are applied only after the scan completes, so newly written zeroes never cascade.) and complexity target (O(m*n) time, O(1) extra space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w28-d2-ielts-listening",
@@ -554,7 +566,8 @@
       "checkpoint": [
         "Were answers produced under official timing, and is a band estimate plus one fix recorded?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w28-d3-theory-1.2-canary",
@@ -586,7 +599,8 @@
       ],
       "prerequisites": [
         "m7-w28-d1-theory-1.1-cicd"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w28-d3-math-worked-example-canary",
@@ -623,7 +637,8 @@
       ],
       "prerequisites": [
         "m7-w28-d3-theory-1.2-canary"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w28-d3-lab-step3-canary",
@@ -663,7 +678,8 @@
         "m7-w28-d2-lab-step2-staging-smoke",
         "m7-w28-d3-theory-1.2-canary",
         "m7-w28-d3-math-worked-example-canary"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w28-d3-lab-step4-rollback",
@@ -702,7 +718,8 @@
       "prerequisites": [
         "m7-w28-d3-lab-step3-canary",
         "m7-w28-d2-lab-step2-staging-smoke"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w28-d3-software-canary-rollback",
@@ -733,7 +750,8 @@
       "prerequisites": [
         "m7-w28-d3-lab-step3-canary",
         "m7-w28-d3-lab-step4-rollback"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m7-w28-d3-dsa-happy-number",
@@ -780,7 +798,8 @@
       "checkpoint": [
         "State the invariant (iterate sum of squared digits; Floyd's tortoise/hare (or a visited set) detects the unhappy cycle - reaching 1 means happy, meeting in a cycle that is not 1 means unhappy.) and complexity target (O(number of iterations) time, O(1) space with Floyd detection) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w28-d3-ielts-reading",
@@ -819,7 +838,8 @@
       "checkpoint": [
         "Were answers produced under official timing, and is a band estimate plus one fix recorded?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w28-d4-theory-1.4-migrations",
@@ -851,7 +871,8 @@
       ],
       "prerequisites": [
         "m7-w28-d2-theory-1.3-iac"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w28-d4-theory-1.5-security",
@@ -883,7 +904,8 @@
       ],
       "prerequisites": [
         "m7-w28-d1-lab-step1-build-scan"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w28-d4-lab-step5-runbook-migration-writeup",
@@ -924,7 +946,8 @@
         "m7-w28-d3-lab-step4-rollback",
         "m7-w28-d4-theory-1.4-migrations",
         "m7-w28-d4-theory-1.5-security"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w28-d4-software-secrets-iam-drill",
@@ -961,7 +984,8 @@
         "m7-w28-d4-lab-step5-runbook-migration-writeup",
         "m7-w28-d2-core-cs-iam-networking",
         "m7-w28-d4-theory-1.5-security"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m7-w28-d4-core-cs-backups-cost",
@@ -992,7 +1016,8 @@
       "prerequisites": [
         "m7-w28-d2-lab-step2-staging-smoke",
         "m7-w28-d4-lab-step5-runbook-migration-writeup"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w28-d4-core-cs-release-audit",
@@ -1023,7 +1048,8 @@
       "prerequisites": [
         "m7-w28-d4-lab-step5-runbook-migration-writeup",
         "m7-w28-d4-software-secrets-iam-drill"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w28-d4-dsa-plus-one",
@@ -1070,7 +1096,8 @@
       "checkpoint": [
         "State the invariant (add one from the least significant digit; carry propagates while a digit is 9 (turning to 0), and an all-9s input grows a leading 1 - the carry chain is the whole algorithm.) and complexity target (O(n) time, O(1) extra space beyond the output) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w28-d4-ielts-writing-t2",
@@ -1097,7 +1124,14 @@
         {
           "kind": "ielts",
           "label": "Assessment criteria (IELTS.org)",
-          "url": "https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-band-descriptors.pdf",
+          "url": "https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-key-assessment-criteria.pdf",
+          "startSec": null,
+          "endSec": null
+        },
+        {
+          "kind": "docs",
+          "label": "Write & Improve — examiner-style feedback (use on every timed essay)",
+          "url": "https://writeandimprove.com/",
           "startSec": null,
           "endSec": null
         }
@@ -1109,7 +1143,8 @@
       "checkpoint": [
         "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1), in four paragraphs, with a 3-minute error check?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w28-d5-gate-month7-review",
@@ -1155,7 +1190,8 @@
       ],
       "prerequisites": [
         "m7-w28-d4-lab-step5-runbook-migration-writeup"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m7-w28-d5-ielts-speaking",
@@ -1194,7 +1230,8 @@
       "checkpoint": [
         "Does the recording show fluency/coherence, lexical resource, grammatical range and accuracy, and pronunciation, with one repeated error identified and drilled?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m7-w28-d5-dsa-powx-n-optional",
@@ -1228,7 +1265,7 @@
       "resources": [
         {
           "kind": "leetcode",
-          "label": "LeetCode - Pow(x, n)",
+          "label": "Pow(x, n)",
           "url": "https://leetcode.com/problems/powx-n/",
           "startSec": null,
           "endSec": null
@@ -1241,7 +1278,9 @@
       "checkpoint": [
         "State the invariant (repeated squaring: square the base each bit while multiplying the result by the base only for set bits; negative n reciprocates first (watch overflow at x=0 / n=INT_MIN).) and complexity target (O(log n) time, O(1) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first",
+      "optional": true
     },
     {
       "id": "m7-w28-d6-rest",
@@ -1291,5 +1330,6 @@
       "checkpoint": [],
       "prerequisites": []
     }
-  ]
+  ],
+  "plannedTaskTotal": 1200
 }

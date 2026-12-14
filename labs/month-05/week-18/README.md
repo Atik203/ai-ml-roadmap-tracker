@@ -22,3 +22,9 @@ Notebook: `02-orchestration-checkpoints.ipynb` (+ `orch_state.py` helper)
 - [ ] `reports/week-18.md` complete (completion/duplicates/resume/approval latency); fresh-clone/repro check passes
 
 **Deliverable:** `reports/week-18.md` (template in this folder). Metric: completion rate, duplicate actions, resume success, approval latency (baseline: linear script with no persistence).
+
+**Colab:** run the bootstrap cell first — it clones this repo and cd's into this folder (helper imports assume this folder is the working directory).
+
+## Estimated lab time
+
+~5h of lab work this week per the task-card sub-step budget. Notebooks with TODO skeletons run longer if you implement every TODO yourself — budget accordingly.

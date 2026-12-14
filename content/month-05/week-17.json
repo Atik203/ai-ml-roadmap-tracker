@@ -11,7 +11,7 @@
     "software": 90,
     "core": 90,
     "review": 120,
-    "buffer": 150,
+    "buffer": 135,
     "theoryMathPlanned": 120,
     "plannedTaskTotal": 1275
   },
@@ -81,10 +81,10 @@
     "Budget-value flag (prescribed set vs PDF): weekBudgetMinutes uses the prescribed set (read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 150), which sums to 1335 min (22.25h) - 15 min over the PDF 22h week line, whose buffer is 135 min (PDF week cards: read 2.5h + lab 5h + DSA 3.75h + IELTS 3.5h + software 1.5h + core 1.5h + review 2h + buffer 2.25h = 22h). Buffer is not tasked; set buffer to 135 for a strict 22h sum (the roadmap rounding noted in Months 1-4).",
     "Theory is scheduled by lab dependency rather than strictly numeric order (1.1 Day 1 -> lab step 1; 1.2 Day 2 -> lab step 2; 1.4+1.3 Day 3 -> lab step 3 allowlist/sandbox; 1.5 Day 4 -> lab step 4 retries during the 20-task runs); all five theory items are covered and prerequisites encode the dependencies.",
     "Illustrated Guide chapter cross-check: the PDF week page assigns Ch 5 'Tool usage and protocols'; books.json stores Ch 5 as 'Tool Usage, Learning, and Protocols' (PDF pp. 239-296, printed null). Number, topic and week assignment agree - no flagged mismatch; the stored heading is used in the bookRef.",
-    "Optional support refs (pages null, TODO_VERIFY_FROM_BOOK_TOC): ai-engineering Ch 6 on theory 1.1 (Tools/Agents sections) and building-ml-apps Ch 10 on theory 1.4 (safeguards: input/output checks, failure fallbacks). building-ml-apps is pre-LLM (2020) and is used only for boundary/safeguard discipline, never for agent-loop mechanics.",
+    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Sole exception: Fluent Python Ch.1 pending purchased-copy audit — no pages invented.",
     "IELTS Listening is assigned 'Full test' by the practice sheet; a full listening test does not fit the 45-min slot whole, so the timed sections run inside the slot (30 min timed + 15 review, as in Month 4 deload practice) and the remainder is flexible follow-up - flagged partial in coverage-checklist.md.",
     "DSA pattern/invariant/complexity are derived per problem (practice sheet p.49 states only the generic instruction: state the invariant before coding, derive complexity from the optimal solution; week pattern only).",
-    "All book page fields are null pending TODO_VERIFY_FROM_BOOK_TOC - no pages invented; verified pages for the main agent's merge are in docs/books/month-05-index.md / content/books-additions-month-05.json (Part A audit, Month 5) and books.json for pre-existing slugs. Day labels are cycle days 1-7, not calendar weekdays."
+    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Sole exception: Fluent Python Ch.1 pending purchased-copy audit — no pages invented."
   ],
   "tasks": [
     {
@@ -130,7 +130,8 @@
       "checkpoint": [
         "Why do agents loop, and how do you stop them? (formalised in theory 1.2)"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w17-d1-theory-1-1-tool-contracts",
@@ -169,7 +170,8 @@
       ],
       "prerequisites": [
         "m5-w17-d1-read-illustrated-ch5"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w17-d1-lab-step1-tool-schemas",
@@ -219,7 +221,8 @@
       ],
       "prerequisites": [
         "m5-w17-d1-theory-1-1-tool-contracts"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w17-d1-software-tool-boundary",
@@ -249,7 +252,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m5-w17-d1-lab-step1-tool-schemas"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m5-w17-d1-dsa-max-area-of-island",
@@ -296,7 +300,8 @@
       "checkpoint": [
         "State the invariant (Flood fill from each unvisited land cell marks the whole connected component visited and counts its cells; the answer is the maximum count over all components.) and complexity target (O(mn) time, O(mn) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w17-d1-ielts-writing-t1",
@@ -335,7 +340,8 @@
       "checkpoint": [
         "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1), in four paragraphs, with a 3-minute error check?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w17-d2-read-hf-agents-unit1",
@@ -373,7 +379,8 @@
       "checkpoint": [
         "How does the course's agent picture differ from a fixed workflow? (theory 1.2)"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w17-d2-theory-1-2-agent-loop",
@@ -405,7 +412,8 @@
       ],
       "prerequisites": [
         "m5-w17-d1-theory-1-1-tool-contracts"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w17-d2-math-step-budget",
@@ -442,7 +450,8 @@
       ],
       "prerequisites": [
         "m5-w17-d2-theory-1-2-agent-loop"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w17-d2-lab-step2-bounded-loop",
@@ -481,7 +490,8 @@
         "m5-w17-d1-theory-1-1-tool-contracts",
         "m5-w17-d2-theory-1-2-agent-loop",
         "m5-w17-d2-read-hf-agents-unit1"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w17-d2-core-cs-input-validation",
@@ -509,7 +519,8 @@
         "Validation check placed; tool-output-as-data rule recorded"
       ],
       "checkpoint": [],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w17-d2-dsa-pacific-atlantic-water-flow",
@@ -556,7 +567,8 @@
       "checkpoint": [
         "State the invariant (Reverse search from both ocean borders over neighbours of equal-or-greater height marks every cell that can reach that ocean; cells reachable from both are the answer (forward flow is often blocked, reverse reachability is not).) and complexity target (O(mn) time, O(mn) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w17-d2-ielts-listening",
@@ -595,7 +607,8 @@
       "checkpoint": [
         "Which error types (spelling, missed instruction, distractor) caused lost marks?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w17-d3-theory-1-4-permissions",
@@ -634,7 +647,8 @@
       ],
       "prerequisites": [
         "m5-w17-d1-theory-1-1-tool-contracts"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w17-d3-theory-1-3-state",
@@ -666,7 +680,8 @@
       ],
       "prerequisites": [
         "m5-w17-d2-theory-1-2-agent-loop"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w17-d3-lab-step3-allowlist-sandbox",
@@ -708,7 +723,8 @@
       "prerequisites": [
         "m5-w17-d2-lab-step2-bounded-loop",
         "m5-w17-d3-theory-1-4-permissions"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w17-d3-software-output-validation-secrets",
@@ -740,7 +756,8 @@
       "prerequisites": [
         "m5-w17-d1-software-tool-boundary",
         "m5-w17-d1-lab-step1-tool-schemas"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m5-w17-d3-dsa-surrounded-regions",
@@ -787,7 +804,8 @@
       "checkpoint": [
         "State the invariant (Only regions connected to the border through O cells are safe; flood fill from every border O marks them, every unmarked O is surrounded and flips to X.) and complexity target (O(mn) time, O(mn) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w17-d3-ielts-reading",
@@ -826,7 +844,8 @@
       "checkpoint": [
         "Which question types took longest, and were they attempted in timed order?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w17-d4-theory-1-5-retries",
@@ -858,7 +877,8 @@
       ],
       "prerequisites": [
         "m5-w17-d3-theory-1-4-permissions"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w17-d4-lab-step4-run-20-tasks",
@@ -897,7 +917,8 @@
         "m5-w17-d3-lab-step3-allowlist-sandbox",
         "m5-w17-d3-theory-1-3-state",
         "m5-w17-d4-theory-1-5-retries"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w17-d4-core-cs-timeouts-retries",
@@ -927,7 +948,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m5-w17-d4-theory-1-5-retries"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w17-d4-dsa-rotting-oranges",
@@ -974,7 +996,8 @@
       "checkpoint": [
         "State the invariant (Multi-source BFS seeded with every rotten orange at time 0: after k BFS levels exactly the oranges within k minutes of a rotten neighbour have rotted; any fresh orange left at the end is unreachable.) and complexity target (O(mn) time, O(mn) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w17-d4-ielts-writing-t2",
@@ -1004,6 +1027,13 @@
           "url": "https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-band-descriptors.pdf",
           "startSec": null,
           "endSec": null
+        },
+        {
+          "kind": "docs",
+          "label": "Write & Improve — examiner-style feedback (use on every timed essay)",
+          "url": "https://writeandimprove.com/",
+          "startSec": null,
+          "endSec": null
         }
       ],
       "doneWhen": [
@@ -1013,7 +1043,8 @@
       "checkpoint": [
         "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1), in four paragraphs, with a 3-minute error check?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w17-d5-lab-step5-failure-classification-writeup",
@@ -1022,7 +1053,7 @@
       "order": 1,
       "type": "lab",
       "title": "Lab step 5: Classify failures; lab write-up",
-      "details": "Classify every failed run-2 task into selection, argument, state or permission errors with counts from the trace log (infinite-loop and injection-shaped failures included). Apply the worked-example fixes: remove one redundant search, narrow any file-read scope broader than the task. Write the one-page lab write-up (question/setup; baseline vs changed; one failure and its fix; what at 10x) and run the fresh-clone/repro check.",
+      "details": "Classify every failed run-2 task into selection, argument, state or permission errors with counts from the trace log (infinite-loop and injection-shaped failures included). Apply the worked-example fixes: remove one redundant search, narrow any file-read scope broader than the task. Write the one-page lab write-up (question/setup; baseline vs changed; one failure and its fix; what at 10x) and run the fresh-clone/repro check. Capstone rule: land this week's artifact in your capstone repo (corpus + primary metric frozen in Week 1) — each month's lab must feed the Tier 1 spine, not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -1052,7 +1083,8 @@
       ],
       "prerequisites": [
         "m5-w17-d4-lab-step4-run-20-tasks"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w17-d5-software-boundary-smoke",
@@ -1083,7 +1115,8 @@
       "prerequisites": [
         "m5-w17-d3-software-output-validation-secrets",
         "m5-w17-d5-lab-step5-failure-classification-writeup"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m5-w17-d5-core-cs-tool-authz-review",
@@ -1113,7 +1146,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m5-w17-d5-lab-step5-failure-classification-writeup"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w17-d5-dsa-walls-and-gates",
@@ -1160,7 +1194,8 @@
       "checkpoint": [
         "State the invariant (Multi-source BFS from all gates at distance 0 simultaneously over empty rooms: the first visit to a cell arrives by a shortest path, so its recorded distance is final.) and complexity target (O(mn) time, O(mn) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w17-d5-ielts-speaking",
@@ -1199,7 +1234,8 @@
       "checkpoint": [
         "Record a 2-minute long turn and name one repeated error to fix next session."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m5-w17-d6-review-dsa-resolve",
@@ -1232,7 +1268,8 @@
       ],
       "prerequisites": [
         "m5-w17-d5-lab-step5-failure-classification-writeup"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m5-w17-d6-review-writing-speaking",
@@ -1269,7 +1306,8 @@
       ],
       "prerequisites": [
         "m5-w17-d5-lab-step5-failure-classification-writeup"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m5-w17-d6-review-mock-checkpoint",
@@ -1320,7 +1358,8 @@
       ],
       "prerequisites": [
         "m5-w17-d5-lab-step5-failure-classification-writeup"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m5-w17-d7-rest",
@@ -1346,5 +1385,6 @@
       "checkpoint": [],
       "prerequisites": []
     }
-  ]
+  ],
+  "plannedTaskTotal": 1275
 }

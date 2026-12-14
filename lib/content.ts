@@ -11,7 +11,7 @@ export type ResourceLink = {
 };
 export type BookRef = {
   bookSlug: string;
-  chapter: number;
+  chapter: number | string;
   sectionLabel: string | null;
   pagePrinted: string | null;
   pagePdf: string | null;
@@ -34,6 +34,7 @@ export type Task = {
   checkpoint?: string[];
   prerequisites?: string[];
   optional?: boolean;
+  aiMode?: "attempt-first" | "full-send-verify";
 };
 export type WeekFile = {
   week: number;
@@ -49,6 +50,12 @@ export type WeekFile = {
   interviewFocus?: { label: string; text: string; taskIds?: string[] }[] | string[];
   artifact?: string | null;
   minimumViableWeek?: string | null;
+  weekBudgetMinutes?: Record<string, number>;
+  budgetReconciliation?: string;
+  workedExample?: string;
+  checkpointQuestions?: string[];
+  assumptions?: string[];
+  plannedTaskTotal?: number;
   tasks: Task[];
 };
 export type Book = {
@@ -59,6 +66,9 @@ export type Book = {
   priority: string;
   buyMonth: number;
   category?: string; // "tech" (default) | "ielts" | "reference"
+  isbn?: string | null;
+  year?: number | null;
+  chapters?: { chapter: number; title?: string; pagePrinted?: string | null; pagePdf?: string | null }[] | null;
 };
 
 export const MONTH_NAMES: Record<number, string> = {

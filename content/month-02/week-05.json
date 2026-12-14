@@ -81,7 +81,7 @@
     "Reading shortfall (flagged): the PDF reading rows sum to 90 min (Geron Ch 10: 45 + PyTorch Basics: 45) against the 150-min read budget line; the 60-min gap is absorbed as flex/buffer and is not tasked (same treatment as Month 1 Week 3).",
     "Book chapter map (p. ix) also maps Raschka Appendix A (Introduction to PyTorch) to W5, but the Week 5 page does not assign it; the week page governs ('the week page gives the assignment'), so Raschka A is not tasked this week (listed partial in coverage-checklist.md).",
     "Theory is scheduled by lab dependency rather than numeric order (1.5 DataLoader on Day 3 before 1.4 Autograd on Day 4, because lab step 3 implements the loader); all five theory items are covered. Day totals stay at or under the 300-min block ceiling; AI/ML sub-blocks: Day 1 145, Day 2 145, Day 3 80, Day 4 80, Day 5 60.",
-    "OPTIONAL support ref: the math task carries nield Ch 4 (Matrix Multiplication) for matmul shape checks only; all other theory/math bookRefs are null. All book page fields are null pending TODO_VERIFY_FROM_BOOK_TOC - no pages invented; the main agent merges verified pages from books.json.",
+    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Sole exception: Fluent Python Ch.1 pending purchased-copy audit — no pages invented.",
     "GPU timing in lab step 2 is recorded where the setup provides a GPU (setup allows one CPU or GPU); transfer time is recorded separately wherever both sides exist. DSA pattern/invariant/complexity are derived per problem (practice sheet p. 19 gives the generic 'state the invariant before coding' instruction).",
     "Raschka Appendix A (chapter map p.ix -> W5) added post-hoc as an optional 30m Day-1 support reading (pages merged from books.json); Géron Ch. 10 remains the governing reading."
   ],
@@ -129,7 +129,8 @@
       "checkpoint": [
         "Which chapter idea would you check first if a shape or device mismatch appears at the batch boundary?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w5-d1-read-raschka-appendix-a",
@@ -175,7 +176,8 @@
         "Which Appendix A sections back this week's tensor/DataLoader lab?"
       ],
       "prerequisites": [],
-      "optional": true
+      "optional": true,
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w5-d1-theory-1-1-tensor-anatomy",
@@ -205,7 +207,8 @@
       "checkpoint": [
         "Checkpoint: why does x.view() fail after a transpose, and what fixes it?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w5-d1-theory-1-2-broadcasting",
@@ -237,7 +240,8 @@
       ],
       "prerequisites": [
         "m2-w5-d1-theory-1-1-tensor-anatomy"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w5-d1-lab-step1-tensor-ops",
@@ -285,7 +289,8 @@
         "m2-w5-d1-read-geron-ch10",
         "m2-w5-d1-theory-1-1-tensor-anatomy",
         "m2-w5-d1-theory-1-2-broadcasting"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w5-d1-software-product-meaningful-test",
@@ -314,7 +319,8 @@
         "Existing product still runs"
       ],
       "checkpoint": [],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m2-w5-d1-dsa-valid-parentheses",
@@ -361,7 +367,8 @@
       "checkpoint": [
         "State the invariant (LIFO matching: the stack holds unmatched opening brackets in order) and complexity target (O(n) time, O(n) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w5-d1-ielts-writing-t1",
@@ -400,7 +407,8 @@
       "checkpoint": [
         "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w5-d2-read-pytorch-basics",
@@ -438,7 +446,8 @@
       "checkpoint": [
         "When does the DataLoader become the bottleneck instead of the compute device?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w5-d2-theory-1-3-devices",
@@ -470,7 +479,8 @@
       ],
       "prerequisites": [
         "m2-w5-d1-theory-1-2-broadcasting"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w5-d2-math-broadcast-conv-shapes",
@@ -513,7 +523,8 @@
       ],
       "prerequisites": [
         "m2-w5-d1-theory-1-2-broadcasting"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w5-d2-lab-step2-matmul-timing",
@@ -552,7 +563,8 @@
       "prerequisites": [
         "m2-w5-d1-lab-step1-tensor-ops",
         "m2-w5-d2-theory-1-3-devices"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w5-d2-core-cs-cpu-ram-cache",
@@ -582,7 +594,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m2-w5-d1-lab-step1-tensor-ops"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w5-d2-dsa-min-stack",
@@ -629,7 +642,8 @@
       "checkpoint": [
         "State the invariant (An auxiliary monotonic min-stack tracks the current minimum beside the main stack) and complexity target (O(1) time per operation, O(n) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w5-d2-ielts-listening",
@@ -668,7 +682,8 @@
       "checkpoint": [
         "Which error types (spelling, missed instruction, distractor) caused lost marks?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w5-d3-theory-1-5-dataloader",
@@ -700,7 +715,8 @@
       ],
       "prerequisites": [
         "m2-w5-d2-theory-1-3-devices"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w5-d3-lab-step3-dataset-dataloader",
@@ -739,7 +755,8 @@
       "prerequisites": [
         "m2-w5-d2-lab-step2-matmul-timing",
         "m2-w5-d3-theory-1-5-dataloader"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w5-d3-software-api-error-path",
@@ -770,7 +787,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m2-w5-d1-software-product-meaningful-test"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m2-w5-d3-dsa-evaluate-reverse-polish-notation",
@@ -817,7 +835,8 @@
       "checkpoint": [
         "State the invariant (An operand stack: push numbers, pop two operands and apply the operator) and complexity target (O(n) time, O(n) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w5-d3-ielts-reading",
@@ -856,7 +875,8 @@
       "checkpoint": [
         "Which question types took longest, and were they attempted in timed order?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w5-d4-theory-1-4-autograd",
@@ -888,7 +908,8 @@
       ],
       "prerequisites": [
         "m2-w5-d3-theory-1-5-dataloader"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w5-d4-lab-step4-linear-autograd",
@@ -927,7 +948,8 @@
       "prerequisites": [
         "m2-w5-d3-lab-step3-dataset-dataloader",
         "m2-w5-d4-theory-1-4-autograd"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w5-d4-core-cs-gpu-basics",
@@ -957,7 +979,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m2-w5-d2-core-cs-cpu-ram-cache"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w5-d4-dsa-daily-temperatures",
@@ -1004,7 +1027,8 @@
       "checkpoint": [
         "State the invariant (A monotonic decreasing stack of indices stores unresolved warmer-day candidates) and complexity target (O(n) time, O(n) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w5-d4-ielts-writing-t2",
@@ -1034,6 +1058,13 @@
           "url": "https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-band-descriptors.pdf",
           "startSec": null,
           "endSec": null
+        },
+        {
+          "kind": "docs",
+          "label": "Write & Improve — examiner-style feedback (use on every timed essay)",
+          "url": "https://writeandimprove.com/",
+          "startSec": null,
+          "endSec": null
         }
       ],
       "doneWhen": [
@@ -1043,7 +1074,8 @@
       "checkpoint": [
         "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w5-d5-lab-step5-profile-writeup",
@@ -1052,7 +1084,7 @@
       "order": 1,
       "type": "lab",
       "title": "Lab step 5: Profile data loading versus compute; remove the larger cost; lab write-up",
-      "details": "Profile data loading versus compute (time one epoch with num_workers 0 versus 4 where applicable); remove the larger cost. Write the one-page lab write-up. Record the run table (baseline / changed metric / fixed-seed repeat) and run the fresh-clone/repro check.",
+      "details": "Profile data loading versus compute (time one epoch with num_workers 0 versus 4 where applicable); remove the larger cost. Write the one-page lab write-up. Record the run table (baseline / changed metric / fixed-seed repeat) and run the fresh-clone/repro check. Capstone rule: land this week's artifact in your capstone repo (corpus + primary metric frozen in Week 1) — each month's lab must feed the Tier 1 spine, not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -1087,7 +1119,8 @@
       ],
       "prerequisites": [
         "m2-w5-d4-lab-step4-linear-autograd"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w5-d5-software-product-regression-pass",
@@ -1119,7 +1152,8 @@
       "prerequisites": [
         "m2-w5-d3-software-api-error-path",
         "m2-w5-d5-lab-step5-profile-writeup"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m2-w5-d5-core-cs-process-memory",
@@ -1150,7 +1184,8 @@
       "prerequisites": [
         "m2-w5-d2-core-cs-cpu-ram-cache",
         "m2-w5-d4-core-cs-gpu-basics"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w5-d5-dsa-car-fleet",
@@ -1197,7 +1232,8 @@
       "checkpoint": [
         "State the invariant (A monotonic stack of fleet arrival times: a car joins the fleet ahead only if it would catch up) and complexity target (O(n log n) time (sort by position), O(n) space) without looking at notes."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w5-d5-ielts-speaking",
@@ -1236,7 +1272,8 @@
       "checkpoint": [
         "Record a 2-minute long turn and name one repeated error to fix next session."
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m2-w5-d6-review-dsa-resolve",
@@ -1269,7 +1306,8 @@
       ],
       "prerequisites": [
         "m2-w5-d5-lab-step5-profile-writeup"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m2-w5-d6-review-writing-speaking",
@@ -1306,7 +1344,8 @@
       ],
       "prerequisites": [
         "m2-w5-d5-lab-step5-profile-writeup"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m2-w5-d6-review-mock-checkpoint",
@@ -1357,7 +1396,8 @@
       ],
       "prerequisites": [
         "m2-w5-d5-lab-step5-profile-writeup"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m2-w5-d7-rest",
@@ -1383,5 +1423,6 @@
       "checkpoint": [],
       "prerequisites": []
     }
-  ]
+  ],
+  "plannedTaskTotal": 1290
 }

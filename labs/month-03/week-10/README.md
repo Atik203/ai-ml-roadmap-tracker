@@ -24,3 +24,7 @@ Notebook: `02-attention.ipynb`
 - [ ] `reports/week-10.md` complete; fresh-clone/repro check passes
 
 **Deliverable:** `reports/week-10.md` (template in this folder). Metric: copy-task loss + memory vs sequence length.
+
+## Estimated lab time
+
+~5h of lab work this week per the task-card sub-step budget. Notebooks with TODO skeletons run longer if you implement every TODO yourself — budget accordingly.

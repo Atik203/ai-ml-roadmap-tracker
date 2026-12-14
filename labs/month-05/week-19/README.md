@@ -24,3 +24,7 @@ Notebook: `03-lora-baseline.ipynb`
 - [ ] `reports/week-19.md` complete; fresh-clone/repro check passes
 
 **Deliverable:** `reports/week-19.md` (template in this folder) + model card from Step 6. Metric: win rate vs prompt-only, latency, cost per 1,000 requests (baseline: prompt-only with the same base model).
+
+## Estimated lab time
+
+~5h of lab work this week per the task-card sub-step budget. Notebooks with TODO skeletons run longer if you implement every TODO yourself — budget accordingly.

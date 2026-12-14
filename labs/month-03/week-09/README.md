@@ -22,3 +22,7 @@ Notebook: `01-tokenizer-dataprep.ipynb`
 - [ ] `reports/week-09.md` complete (coverage + tokens/seq vs TF-IDF); fresh-clone/repro check passes
 
 **Deliverable:** `reports/week-09.md` (template in this folder). Metric: coverage + tokens/seq vs the TF-IDF baseline.
+
+## Estimated lab time
+
+~5h of lab work this week per the task-card sub-step budget. Notebooks with TODO skeletons run longer if you implement every TODO yourself — budget accordingly.

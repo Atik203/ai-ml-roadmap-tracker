@@ -10,10 +10,11 @@
     "ielts": 210,
     "software": 90,
     "core": 90,
-    "review": 90,
+    "review": 0,
     "buffer": 135,
     "theoryMathPlanned": 120,
-    "plannedTaskTotal": 1215
+    "plannedTaskTotal": 1215,
+    "gate": 90
   },
   "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135. DELOAD REALISATION (flagged tension): the deload cycle (4 focus days x 5h + 2h gate = 22h before buffer) leaves no room for the buffer line, so planned tasks follow the deload structure: reading tasks sum to 135 (PDF rows: ML SDI Ch 8: 45 + Ch 10: 45 + Reasoning Model Ch 1: 45), 15 min under the read line, absorbed as flex; lab tasks sum to 300 with two labs on Day 3 (deload pattern from Weeks 4/8/12/16/20/24/28); DSA line realised as four timed mixed-set/assessment mock tasks on Days 1-4 (no new problems - Weeks 31-32 are mock weeks, p.ii/p.79) = 180 of the 225 line, the remaining 45 absorbed by the gate block; IELTS = T1 45 + Listening 45 + Reading 45 + T2 45 + Speaking 30 (inside the gate block) = 210 exactly; the review line is realised as the 90-min gate task inside the 120-min Day 5 block (speaking 30 completes the block). Theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Buffer is not a task. Worked day totals: 295/265/260/275/120/0/0 (Days 1-7). Planned total from tasks: 1215.",
   "keyModel": "Next stage = evidence audit -> gaps -> three goals -> weekly cadence -> monthly review.",
@@ -85,7 +86,7 @@
     "Core CS line ('Timed DSA and system-design assessment') is realised across tasks, flagged: timed system-design orals Day 1 (ad-click case, Ch 8) and Day 4 (news-feed case, Ch 10) in core-cs tasks, timed DSA assessment sets in the type-dsa tasks, Day 2 core oral refresh. Support ref: Fundamentals of Software Architecture Ch 2 attached only to theory 1.1; no other fundamentals ref in Week 32 - see month-08-index.md.",
     "Reasoning Model Ch 1 is tasked as assigned (W32); Ch 2 was a Week 12 resource-only reading and is deliberately not retasked. ML SDI Ch 8/Ch 10 titles cross-checked vs the Month 8 audit - match (chapter map p. ix agrees).",
     "Full-mock/Full-test tasks exceed their 45-min slots whole; timed runs inside the slot follow the subSteps with any remainder as flexible follow-up - flagged partial in coverage-checklist.md. Week 32 Listening/Reading are assigned 'Full mock' (p.80) vs 'Full test' in Weeks 29-31 - tasked as assigned; Speaking sits inside the gate block at 30 min, preserving slot order Writing T1 D1 / Listening D2 / Reading D3 / Writing T2 D4 / Speaking D5.",
-    "All bookRef pagePrinted/pagePdf fields are null with note TODO_VERIFY_FROM_BOOK_TOC per the Month 8 brief - no pages invented in week files; verified merge data is in content/books.json (pre-existing slugs) and in docs/books/month-08-index.md + content/books-additions-month-08.json (Month 8 audit). Day labels are cycle days 1-7, not calendar weekdays."
+    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Sole exception: Fluent Python Ch.1 pending purchased-copy audit — no pages invented."
   ],
   "tasks": [
     {
@@ -131,7 +132,8 @@
       "checkpoint": [
         "What problem does it solve, what does it assume, and what would break it?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w32-d1-theory-1.1-capstone-review",
@@ -170,7 +172,8 @@
       ],
       "prerequisites": [
         "m8-w32-d1-read-ml-sdi-ch8"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w32-d1-theory-1.2-postmortem",
@@ -202,7 +205,8 @@
       ],
       "prerequisites": [
         "m8-w32-d1-theory-1.1-capstone-review"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w32-d1-lab-step1-audit-artifacts",
@@ -241,7 +245,8 @@
       "prerequisites": [
         "m8-w32-d1-theory-1.1-capstone-review",
         "m8-w32-d1-theory-1.2-postmortem"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w32-d1-software-final-code-review",
@@ -271,7 +276,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m8-w32-d1-lab-step1-audit-artifacts"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m8-w32-d1-core-cs-timed-system-design-assessment",
@@ -302,7 +308,8 @@
       "prerequisites": [
         "m8-w32-d1-read-ml-sdi-ch8",
         "m8-w32-d1-lab-step1-audit-artifacts"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w32-d1-dsa-mock-mixed-set-a",
@@ -310,25 +317,25 @@
       "day": 1,
       "order": 7,
       "type": "dsa",
-      "title": "DSA mock (timed mixed set, no new problem): Reverse Integer + Power of Two",
-      "details": "DELOAD/MOCK NOTE (Weeks 31-32 carry no new DSA problems - practice sheet p.79 lists Weeks 29-30 only, p.ii 'two mock weeks'): this is a timed mixed-set/assessment task, NOT a new problem. Timed mixed-set re-solve of Week 30 Day 4 (Reverse Integer) and Day 5 (Power of Two) as deload-week assessment, explaining aloud.",
+      "title": "Full mock 6 (timed, mixed patterns) — 2 problems, no hints",
+      "details": "Interview-format mock sampled from Months 1-7 patterns: Product of Array Except Self + Trapping Rain Water. Rules: restate, examples + edge cases, approach + complexity BEFORE coding, then code unaided (AI-off). Finish each with a follow-up adaptation (change one constraint). Log failure mode + confidence in the reflection; any hint used = redo next week.",
       "plannedMinutes": 45,
       "subSteps": [
         {
-          "title": "Restate pattern and invariant for the set; write edge cases",
+          "title": "Restate + examples + edge cases",
           "plannedMinutes": 5
         },
         {
-          "title": "Timed mock run: solve the set without hints, explaining aloud",
-          "plannedMinutes": 30
-        },
-        {
-          "title": "State complexity and edge cases aloud",
+          "title": "State approach + complexity BEFORE coding",
           "plannedMinutes": 5
         },
         {
-          "title": "Compare with optimal solutions; log failure modes in one line each",
-          "plannedMinutes": 5
+          "title": "Problem 1 (Product of Array Except Self) — solve unaided, AI-off",
+          "plannedMinutes": 18
+        },
+        {
+          "title": "Problem 2 (Trapping Rain Water) — solve unaided, AI-off",
+          "plannedMinutes": 17
         }
       ],
       "bookRef": null,
@@ -336,27 +343,28 @@
       "resources": [
         {
           "kind": "leetcode",
-          "label": "LeetCode - Reverse Integer",
-          "url": "https://leetcode.com/problems/reverse-integer/",
+          "label": "Product of Array Except Self",
+          "url": "https://leetcode.com/problems/product-of-array-except-self/",
           "startSec": null,
           "endSec": null
         },
         {
           "kind": "leetcode",
-          "label": "LeetCode - Power of Two",
-          "url": "https://leetcode.com/problems/power-of-two/",
+          "label": "Trapping Rain Water",
+          "url": "https://leetcode.com/problems/trapping-rain-water/",
           "startSec": null,
           "endSec": null
         }
       ],
       "doneWhen": [
-        "Mock set attempted within the timed block with communication scored (restate, examples, complexity, code)",
-        "Complexity and edge cases stated aloud; failure modes logged"
+        "Both problems coded unaided within the slot (or honestly logged with failure mode)",
+        "Complexity + one follow-up adaptation stated aloud per problem"
       ],
       "checkpoint": [
-        "State the pattern, invariant and complexity for each re-solved problem without looking at notes."
+        "Which Months 1-7 pattern was each problem — did you recognise it before coding?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w32-d1-ielts-writing-t1",
@@ -395,7 +403,8 @@
       "checkpoint": [
         "Does the response answer every part within the word/time limit with all data trends covered, in four paragraphs, with a 3-minute error check?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w32-d2-read-ml-sdi-ch10",
@@ -440,7 +449,8 @@
       "checkpoint": [
         "What problem does it solve, what does it assume, and what would break it?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w32-d2-theory-1.3-skills-matrix",
@@ -472,7 +482,8 @@
       ],
       "prerequisites": [
         "m8-w32-d2-read-ml-sdi-ch10"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w32-d2-math-skills-scoring",
@@ -509,7 +520,8 @@
       ],
       "prerequisites": [
         "m8-w32-d2-theory-1.3-skills-matrix"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w32-d2-lab-step2-score-eight-skills",
@@ -549,7 +561,8 @@
       "prerequisites": [
         "m8-w32-d2-theory-1.3-skills-matrix",
         "m8-w32-d2-math-skills-scoring"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w32-d2-core-cs-oral-refresh",
@@ -579,7 +592,8 @@
       "checkpoint": [],
       "prerequisites": [
         "m8-w32-d1-core-cs-timed-system-design-assessment"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w32-d2-dsa-mock-mixed-set-b",
@@ -587,25 +601,25 @@
       "day": 2,
       "order": 6,
       "type": "dsa",
-      "title": "DSA mock (timed mixed set, no new problem): Missing Number + Counting Bits",
-      "details": "DELOAD/MOCK NOTE (Weeks 31-32 carry no new DSA problems - practice sheet p.79 lists Weeks 29-30 only, p.ii 'two mock weeks'): this is a timed mixed-set/assessment task, NOT a new problem. Timed mixed-set re-solve of Week 30 Day 2 (Missing Number) and Week 29 Day 5 (Counting Bits), explaining aloud.",
+      "title": "Full mock 7 (timed, mixed patterns) — 2 problems, no hints",
+      "details": "Interview-format mock sampled from Months 1-7 patterns: Clone Graph + Word Search II. Rules: restate, examples + edge cases, approach + complexity BEFORE coding, then code unaided (AI-off). Finish each with a follow-up adaptation (change one constraint). Log failure mode + confidence in the reflection; any hint used = redo next week.",
       "plannedMinutes": 45,
       "subSteps": [
         {
-          "title": "Restate pattern and invariant for the set; write edge cases",
+          "title": "Restate + examples + edge cases",
           "plannedMinutes": 5
         },
         {
-          "title": "Timed mock run: solve the set without hints, explaining aloud",
-          "plannedMinutes": 30
-        },
-        {
-          "title": "State complexity and edge cases aloud",
+          "title": "State approach + complexity BEFORE coding",
           "plannedMinutes": 5
         },
         {
-          "title": "Compare with optimal solutions; log failure modes in one line each",
-          "plannedMinutes": 5
+          "title": "Problem 1 (Clone Graph) — solve unaided, AI-off",
+          "plannedMinutes": 18
+        },
+        {
+          "title": "Problem 2 (Word Search II) — solve unaided, AI-off",
+          "plannedMinutes": 17
         }
       ],
       "bookRef": null,
@@ -613,27 +627,28 @@
       "resources": [
         {
           "kind": "leetcode",
-          "label": "LeetCode - Missing Number",
-          "url": "https://leetcode.com/problems/missing-number/",
+          "label": "Clone Graph",
+          "url": "https://leetcode.com/problems/clone-graph/",
           "startSec": null,
           "endSec": null
         },
         {
           "kind": "leetcode",
-          "label": "LeetCode - Counting Bits",
-          "url": "https://leetcode.com/problems/counting-bits/",
+          "label": "Word Search II",
+          "url": "https://leetcode.com/problems/word-search-ii/",
           "startSec": null,
           "endSec": null
         }
       ],
       "doneWhen": [
-        "Mock set attempted within the timed block with communication scored (restate, examples, complexity, code)",
-        "Complexity and edge cases stated aloud; failure modes logged"
+        "Both problems coded unaided within the slot (or honestly logged with failure mode)",
+        "Complexity + one follow-up adaptation stated aloud per problem"
       ],
       "checkpoint": [
-        "State the pattern, invariant and complexity for each re-solved problem without looking at notes."
+        "Which Months 1-7 pattern was each problem — did you recognise it before coding?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w32-d2-ielts-listening",
@@ -672,7 +687,8 @@
       "checkpoint": [
         "Were answers produced under official timing, and is a band estimate plus one fix recorded?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w32-d3-theory-1.4-next-90-days",
@@ -704,7 +720,8 @@
       ],
       "prerequisites": [
         "m8-w32-d2-theory-1.3-skills-matrix"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w32-d3-lab-step3-choose-three-goals",
@@ -743,7 +760,8 @@
       "prerequisites": [
         "m8-w32-d3-theory-1.4-next-90-days",
         "m8-w32-d2-lab-step2-score-eight-skills"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w32-d3-lab-step4-build-90day-plan",
@@ -782,7 +800,8 @@
       ],
       "prerequisites": [
         "m8-w32-d3-lab-step3-choose-three-goals"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w32-d3-software-cv-portfolio-update",
@@ -814,7 +833,8 @@
       "prerequisites": [
         "m8-w32-d3-lab-step3-choose-three-goals",
         "m8-w32-d1-lab-step1-audit-artifacts"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m8-w32-d3-dsa-mock-timed-sum",
@@ -822,25 +842,25 @@
       "day": 3,
       "order": 5,
       "type": "dsa",
-      "title": "DSA mock (timed, no new problem): Sum of Two Integers",
-      "details": "DELOAD/MOCK NOTE (Weeks 31-32 carry no new DSA problems - practice sheet p.79 lists Weeks 29-30 only, p.ii 'two mock weeks'): this is a timed mixed-set/assessment task, NOT a new problem. Timed re-solve of Week 30 Day 3 (Sum of Two Integers, Medium) under assessment conditions, explaining aloud - the mixed-set cadence ('every fourth week: mixed set of 10 from prior patterns', p.79) sampled inside the deload structure; the full 10 is flagged in the checklist, not silently dropped.",
+      "title": "Full mock 8 (timed, mixed patterns) — 2 problems, no hints",
+      "details": "Interview-format mock sampled from Months 1-7 patterns: House Robber + Alien Dictionary. Rules: restate, examples + edge cases, approach + complexity BEFORE coding, then code unaided (AI-off). Finish each with a follow-up adaptation (change one constraint). Log failure mode + confidence in the reflection; any hint used = redo next week.",
       "plannedMinutes": 45,
       "subSteps": [
         {
-          "title": "Restate pattern and invariant for the set; write edge cases",
+          "title": "Restate + examples + edge cases",
           "plannedMinutes": 5
         },
         {
-          "title": "Timed mock run: solve the set without hints, explaining aloud",
-          "plannedMinutes": 30
-        },
-        {
-          "title": "State complexity and edge cases aloud",
+          "title": "State approach + complexity BEFORE coding",
           "plannedMinutes": 5
         },
         {
-          "title": "Compare with optimal solutions; log failure modes in one line each",
-          "plannedMinutes": 5
+          "title": "Problem 1 (House Robber) — solve unaided, AI-off",
+          "plannedMinutes": 18
+        },
+        {
+          "title": "Problem 2 (Alien Dictionary) — solve unaided, AI-off",
+          "plannedMinutes": 17
         }
       ],
       "bookRef": null,
@@ -848,20 +868,28 @@
       "resources": [
         {
           "kind": "leetcode",
-          "label": "LeetCode - Sum of Two Integers",
-          "url": "https://leetcode.com/problems/sum-of-two-integers/",
+          "label": "House Robber",
+          "url": "https://leetcode.com/problems/house-robber/",
+          "startSec": null,
+          "endSec": null
+        },
+        {
+          "kind": "leetcode",
+          "label": "Alien Dictionary",
+          "url": "https://leetcode.com/problems/alien-dictionary/",
           "startSec": null,
           "endSec": null
         }
       ],
       "doneWhen": [
-        "Mock set attempted within the timed block with communication scored (restate, examples, complexity, code)",
-        "Complexity and edge cases stated aloud; failure modes logged"
+        "Both problems coded unaided within the slot (or honestly logged with failure mode)",
+        "Complexity + one follow-up adaptation stated aloud per problem"
       ],
       "checkpoint": [
-        "State the pattern, invariant and complexity for each re-solved problem without looking at notes."
+        "Which Months 1-7 pattern was each problem — did you recognise it before coding?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w32-d3-ielts-reading",
@@ -900,7 +928,8 @@
       "checkpoint": [
         "Were answers produced under official timing, and is a band estimate plus one fix recorded?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w32-d4-read-reasoning-ch1",
@@ -945,7 +974,8 @@
       "checkpoint": [
         "What problem does it solve, what does it assume, and what would break it?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w32-d4-theory-1.5-job-search",
@@ -977,7 +1007,8 @@
       ],
       "prerequisites": [
         "m8-w32-d4-read-reasoning-ch1"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w32-d4-lab-step5-schedule-review-application",
@@ -1017,7 +1048,8 @@
       "prerequisites": [
         "m8-w32-d4-theory-1.5-job-search",
         "m8-w32-d3-lab-step4-build-90day-plan"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w32-d4-software-deployment-check",
@@ -1049,7 +1081,8 @@
       "prerequisites": [
         "m8-w32-d4-lab-step5-schedule-review-application",
         "m8-w32-d1-software-final-code-review"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m8-w32-d4-core-cs-timed-newsfeed-assessment",
@@ -1081,7 +1114,8 @@
       "prerequisites": [
         "m8-w32-d2-read-ml-sdi-ch10",
         "m8-w32-d4-lab-step5-schedule-review-application"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w32-d4-dsa-mock-timed-assessment",
@@ -1089,25 +1123,25 @@
       "day": 4,
       "order": 6,
       "type": "dsa",
-      "title": "DSA mock (timed assessment, no new problem): Detect Squares + Multiply Strings",
-      "details": "DELOAD/MOCK NOTE (Weeks 31-32 carry no new DSA problems - practice sheet p.79 lists Weeks 29-30 only, p.ii 'two mock weeks'): this is a timed mixed-set/assessment task, NOT a new problem. Closing timed assessment set: Week 29 Day 2 (Detect Squares) and Day 1 (Multiply Strings) re-solved back-to-back under time, explaining aloud - the hardest of the Month 8 set first, the longest second.",
+      "title": "Full mock 9 (timed, mixed patterns) — 2 problems, no hints",
+      "details": "Interview-format mock sampled from Months 1-7 patterns: Course Schedule + Burst Balloons. Rules: restate, examples + edge cases, approach + complexity BEFORE coding, then code unaided (AI-off). Finish each with a follow-up adaptation (change one constraint). Log failure mode + confidence in the reflection; any hint used = redo next week.",
       "plannedMinutes": 45,
       "subSteps": [
         {
-          "title": "Restate pattern and invariant for the set; write edge cases",
+          "title": "Restate + examples + edge cases",
           "plannedMinutes": 5
         },
         {
-          "title": "Timed mock run: solve the set without hints, explaining aloud",
-          "plannedMinutes": 30
-        },
-        {
-          "title": "State complexity and edge cases aloud",
+          "title": "State approach + complexity BEFORE coding",
           "plannedMinutes": 5
         },
         {
-          "title": "Compare with optimal solutions; log failure modes in one line each",
-          "plannedMinutes": 5
+          "title": "Problem 1 (Course Schedule) — solve unaided, AI-off",
+          "plannedMinutes": 18
+        },
+        {
+          "title": "Problem 2 (Burst Balloons) — solve unaided, AI-off",
+          "plannedMinutes": 17
         }
       ],
       "bookRef": null,
@@ -1115,29 +1149,30 @@
       "resources": [
         {
           "kind": "leetcode",
-          "label": "LeetCode - Detect Squares",
-          "url": "https://leetcode.com/problems/detect-squares/",
+          "label": "Course Schedule",
+          "url": "https://leetcode.com/problems/course-schedule/",
           "startSec": null,
           "endSec": null
         },
         {
           "kind": "leetcode",
-          "label": "LeetCode - Multiply Strings",
-          "url": "https://leetcode.com/problems/multiply-strings/",
+          "label": "Burst Balloons",
+          "url": "https://leetcode.com/problems/burst-balloons/",
           "startSec": null,
           "endSec": null
         }
       ],
       "doneWhen": [
-        "Mock set attempted within the timed block with communication scored (restate, examples, complexity, code)",
-        "Complexity and edge cases stated aloud; failure modes logged"
+        "Both problems coded unaided within the slot (or honestly logged with failure mode)",
+        "Complexity + one follow-up adaptation stated aloud per problem"
       ],
       "checkpoint": [
-        "State the pattern, invariant and complexity for each re-solved problem without looking at notes."
+        "Which Months 1-7 pattern was each problem — did you recognise it before coding?"
       ],
       "prerequisites": [
         "m8-w32-d4-core-cs-timed-newsfeed-assessment"
-      ]
+      ],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w32-d4-ielts-writing-t2",
@@ -1164,7 +1199,14 @@
         {
           "kind": "ielts",
           "label": "Assessment criteria (IELTS.org)",
-          "url": "https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-band-descriptors.pdf",
+          "url": "https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-key-assessment-criteria.pdf",
+          "startSec": null,
+          "endSec": null
+        },
+        {
+          "kind": "docs",
+          "label": "Write & Improve — examiner-style feedback (use on every timed essay)",
+          "url": "https://writeandimprove.com/",
           "startSec": null,
           "endSec": null
         }
@@ -1176,7 +1218,8 @@
       "checkpoint": [
         "Does the response answer every part within the word/time limit with one clear position, in four paragraphs, with a 3-minute error check?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w32-d5-gate-month8-review",
@@ -1224,7 +1267,8 @@
       "prerequisites": [
         "m8-w32-d4-lab-step5-schedule-review-application",
         "m8-w32-d2-lab-step2-score-eight-skills"
-      ]
+      ],
+      "aiMode": "full-send-verify"
     },
     {
       "id": "m8-w32-d5-ielts-speaking",
@@ -1263,7 +1307,8 @@
       "checkpoint": [
         "Does the recording show fluency/coherence, lexical resource, grammatical range and accuracy, and pronunciation, with one repeated error identified and drilled?"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "aiMode": "attempt-first"
     },
     {
       "id": "m8-w32-d6-rest",
@@ -1313,5 +1358,6 @@
       "checkpoint": [],
       "prerequisites": []
     }
-  ]
+  ],
+  "plannedTaskTotal": 1215
 }

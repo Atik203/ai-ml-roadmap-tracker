@@ -23,3 +23,9 @@ Notebook: `01-containerized-serving.ipynb` (+ `app_stub.py` helper, `Dockerfile`
 - [ ] `reports/week-25.md` complete (p50/p95/throughput/error/cost); fresh-clone/repro check passes (identical counts/cost in `SUMMARY_W25`; latencies re-measured)
 
 **Deliverable:** `reports/week-25.md` (template in this folder). Metric: p50/p95 latency, throughput, error rate, cost per 1,000 requests (baseline: single request, no batching).
+
+**Colab:** run the bootstrap cell first — it clones this repo and cd's into this folder (helper imports assume this folder is the working directory).
+
+## Estimated lab time
+
+~5h of lab work this week per the task-card sub-step budget. Notebooks with TODO skeletons run longer if you implement every TODO yourself — budget accordingly.

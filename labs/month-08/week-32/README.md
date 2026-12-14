@@ -25,3 +25,7 @@ Notebook: `04-final-review.ipynb` (self-contained; stdlib only)
 - [ ] `reports/week-32.md` complete (skills scores/artefacts/applications); fresh-clone/repro check passes (identical `SUMMARY_W32` gaps/dates/counts on re-run)
 
 **Deliverable:** `reports/week-32.md` (template in this folder). Metric: skills score, artefacts completed, applications submitted (baseline: current CV and portfolio).
+
+## Estimated lab time
+
+~5h of lab work this week per the task-card sub-step budget. Notebooks with TODO skeletons run longer if you implement every TODO yourself — budget accordingly.

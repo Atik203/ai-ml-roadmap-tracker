@@ -17,9 +17,10 @@ A complete, day-by-day execution system for the 32-week **AI/ML Engineer Roadmap
   (book *metadata only* is stored here; PDFs are never committed — see `content/books.json`)
 - **Tier 1/2 projects** (`/projects`) — a production capstone spine plus one
   senior-signal build brief per month
-- **AI-native learning protocol** — attempt-first reminders and verification reflections
-  on completion, a **Known** status to skip mastered topics, and `Todo / In Progress /
-  Done` progress synced across devices after GitHub login
+- **AI-native learning protocol** — per-task Attempt-first / Full-send+verify tags,
+  attempt logged before AI help and reflections required on Done, an evidence-gated
+  **Known** status (reported separately from Done), embedded YouTube previews with
+  segment timestamps, and progress synced across devices after GitHub login
 - **Dashboard** with start-date-driven “Today” plan, per-week/day progress rings,
   settings + JSON progress export
 
@@ -32,7 +33,7 @@ A complete, day-by-day execution system for the 32-week **AI/ML Engineer Roadmap
 | Auth | Supabase Auth (GitHub OAuth, owner-allowlisted in production) |
 | Content | Versioned JSON in `content/` (today: 32 week files, 40 books, projects), seeded metadata in Postgres |
 
-Lighthouse on the live site: **Accessibility 100 · Best Practices 100 · SEO 100**.
+Deep-audited 2026-12-14 (UI/UX, content, pedagogy, resources, code/security, labs) — findings and fixes in `docs/audits/deep-audit-2026-12-14.md`.
 
 ## Repository structure
 
@@ -84,8 +85,8 @@ regenerable from the included scripts.
 
 ## Status
 
-Complete: all 32 weeks live, final audits (UI/UX, content, resources) applied,
-Lighthouse 100/100/100. Months deepen in place — new content ships as additional
+Complete: all 32 weeks live; deep audit (7 tracks) applied 2026-12-14 — see
+`docs/audits/deep-audit-2026-12-14.md` for findings, fixes, and honest remaining items. Months deepen in place — new content ships as additional
 `content/month-XX/week-*.json` files picked up automatically by the dynamic routes.
 
 ## License

@@ -23,3 +23,7 @@ Notebook: `01-prompt-model-comparison.ipynb`
 - [ ] `reports/week-13.md` complete (accuracy/valid-rate/p50-p95/cost); fresh-clone/repro check passes
 
 **Deliverable:** `reports/week-13.md` (template in this folder). Metric: task accuracy, valid-output rate, p50/p95 latency, cost per 1,000 requests.
+
+## Estimated lab time
+
+~5h of lab work this week per the task-card sub-step budget. Notebooks with TODO skeletons run longer if you implement every TODO yourself — budget accordingly.

@@ -23,3 +23,7 @@ Notebook: `03-error-analysis.ipynb`
 - [ ] `reports/week-23.md` complete (worst-slice/kappa/OOD drop); fresh-clone/repro check passes (identical `SUMMARY_W23`)
 
 **Deliverable:** `reports/week-23.md` (template in this folder). Metric: worst-slice accuracy, kappa, OOD performance drop (baseline: overall accuracy on the random test set).
+
+## Estimated lab time
+
+~5h of lab work this week per the task-card sub-step budget. Notebooks with TODO skeletons run longer if you implement every TODO yourself — budget accordingly.
