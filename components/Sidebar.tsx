@@ -64,7 +64,7 @@ export function SidebarNav({ weeks }: { weeks: WeekNavItem[] }) {
         <Logo />
       </div>
 
-      <nav aria-label="Primary" className="sidebar-scroll flex-1 overflow-y-auto px-3 pt-3 pb-4">
+      <nav aria-label="Primary" className="sidebar-scroll min-h-0 flex-1 overflow-y-auto px-3 pt-3 pb-4">
         <Link
           href="/"
           aria-current={pathname === "/" ? "page" : undefined}
