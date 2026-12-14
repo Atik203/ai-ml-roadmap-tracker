@@ -42,6 +42,10 @@ const WEEK_SHORT_LABELS: Record<number, string> = {
   18: "Orchestration & memory",
   19: "LoRA adaptation",
   20: "Agent eval & safety",
+  21: "Metrics & calibration",
+  22: "Statistical tests",
+  23: "Error analysis",
+  24: "Ablations & reproducibility",
 };
 
 function Logo() {

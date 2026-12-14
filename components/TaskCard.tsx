@@ -4,6 +4,7 @@ import {
   CheckCircle2,
   Clock3,
   Code,
+  Download,
   Cpu,
   Flag,
   FlaskConical,
@@ -99,11 +100,19 @@ export default function TaskCard({ task }: { task: Task }) {
           <span className="hidden text-[11px] text-white/40 sm:inline">{task.labPath}</span>
           <a
             className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-emerald-300 hover:text-emerald-200"
-            href={`https://colab.research.google.com/github/Atik203/ai-ml-roadmap-tracker/blob/main/${task.labPath}`}
+            href={`${GITHUB_REPO}/blob/main/${task.labPath}?raw=true`}
+            title="Download the .ipynb, then upload it in Colab (File → Upload). One-click Colab needs a public repo."
+          >
+            <Download className="size-3.5" aria-hidden /> Download .ipynb
+          </a>
+          <a
+            className="inline-flex items-center gap-1 text-xs font-medium text-emerald-300 hover:text-emerald-200"
+            href="https://colab.research.google.com/"
             target="_blank"
             rel="noreferrer"
+            title="Open Colab, then File → Upload the downloaded notebook"
           >
-            Open in Colab <ArrowUpRight className="size-3.5" aria-hidden />
+            Colab <ArrowUpRight className="size-3.5" aria-hidden />
           </a>
         </div>
       )}

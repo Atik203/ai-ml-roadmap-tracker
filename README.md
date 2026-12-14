@@ -15,6 +15,21 @@ Personal study/execution site for the 32-week AI/ML Engineer roadmap
 
 > Purchased book PDFs are never committed to this repo — only section/page metadata.
 
+## Opening notebooks
+
+This repo is **private**, so Colab's one-click `colab.research.google.com/github/…`
+links fail (Colab fetches the GitHub contents API unauthenticated → 404). Working flow:
+
+1. Open **Notebook on GitHub** in the tracker (works while logged into GitHub), or
+   use **Download .ipynb** on the task card.
+2. In Colab: **File → Upload** → select the downloaded `.ipynb`.
+3. Run week notebooks from their week folder (relative helper imports like
+   `make_orders.py` / `agent_tools.py` sit beside the notebook — upload those too
+   if the notebook imports them).
+
+If the repo is ever made public, one-click Colab GitHub links work again with no
+code change needed beyond restoring the direct Colab URL pattern.
+
 ## Status
 
 - [x] Architecture approved (see `docs/ARCHITECTURE.md`)
