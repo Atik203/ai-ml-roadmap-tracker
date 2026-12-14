@@ -46,6 +46,10 @@ const WEEK_SHORT_LABELS: Record<number, string> = {
   22: "Statistical tests",
   23: "Error analysis",
   24: "Ablations & reproducibility",
+  25: "Deploy LLM service",
+  26: "Async reliability",
+  27: "Observability & SLOs",
+  28: "Release & canary",
 };
 
 function Logo() {

@@ -18,7 +18,9 @@ Personal study/execution site for the 32-week AI/ML Engineer roadmap
 ## Opening notebooks
 
 This repo is **private**, so Colab's one-click `colab.research.google.com/github/…`
-links fail (Colab fetches the GitHub contents API unauthenticated → 404). Working flow:
+links only work when Colab is connected to your GitHub account (anonymous fetch → 404).
+With GitHub connected in Colab, **Open in Colab** on each task card opens the notebook
+directly. Fallbacks that always work:
 
 1. Open **Notebook on GitHub** in the tracker (works while logged into GitHub), or
    use **Download .ipynb** on the task card.
