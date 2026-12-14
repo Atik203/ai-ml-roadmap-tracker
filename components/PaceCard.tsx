@@ -116,39 +116,38 @@ export default function PaceCard({
           </>
         )}
 
-        <dl className="mt-4 space-y-2.5 text-sm">
+        <div className="mt-4 space-y-2.5 text-sm">
           <div className="flex items-start gap-2">
             <Hourglass className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
             <div>
-              <dt className="sr-only">Weekly target</dt>
-              <dd className="text-ink-2">
+              <p className="sr-only">Weekly target</p>
+              <p className="text-ink-2">
                 <span className="font-semibold tabular-nums">{model.targetHours} h/week</span>{" "}
                 <span className="text-ink-4">
                   {model.isDefaultTarget ? "roadmap default — set your own in Settings" : "your weekly target"}
                 </span>
-              </dd>
+              </p>
             </div>
           </div>
           {model.weeksLeft > 0 && (
             <div className="flex items-start gap-2">
               <CalendarClock className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
               <div>
-                <dt className="sr-only">Projected finish</dt>
-                <dd className="text-ink-2">
+                <p className="text-ink-2">
                   Projected finish{" "}
                   <span className="font-semibold">{formatPrettyDate(model.finishDate)}</span>
-                </dd>
-                <dd className="mt-0.5 text-xs leading-relaxed text-ink-4">
+                </p>
+                <p className="mt-0.5 text-xs leading-relaxed text-ink-4">
                   A pace estimate from today, not a deadline. Change your weekly target in{" "}
                   <a href="/settings" className="font-medium text-accent underline-offset-2 hover:underline">
                     Settings
                   </a>
                   .
-                </dd>
+                </p>
               </div>
             </div>
           )}
-        </dl>
+        </div>
       </div>
 
       <div className="mt-4 rounded-2xl bg-surface-2 px-3.5 py-3">

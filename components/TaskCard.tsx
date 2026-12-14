@@ -223,7 +223,7 @@ export default function TaskCard({ task }: { task: Task }) {
       )}
 
       {task.type === "ielts" && (
-        <LocalIeltsTaskChip title={task.title} details={task.details} />
+        <LocalIeltsTaskChip taskId={task.id} title={task.title} />
       )}
 
       <TaskReflection

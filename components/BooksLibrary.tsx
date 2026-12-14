@@ -98,7 +98,7 @@ export default function BooksLibrary({ books }: { books: BookView[] }) {
                   }`}
                 >
                   {f.label}
-                  <span className={`tabular-nums ${active ? "text-white/70" : "text-ink-4"}`}>{counts[f.key]}</span>
+                  <span className={`tabular-nums ${active ? "text-white" : "text-ink-4"}`}>{counts[f.key]}</span>
                 </button>
               );
             })}

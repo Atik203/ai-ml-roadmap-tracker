@@ -41,6 +41,102 @@ export const IELTS_LOCAL_MODULES: Record<
   pronunciation: { label: "Pronunciation Course", relPath: "7. IELTS Pronunciation Course VIP 2.0" },
 };
 
+/**
+ * Curated task-level shortcuts into the private course. Only these 22 anchor
+ * tasks show a local chip when enabled; the Settings card exposes the rest.
+ * Paths are relative to the local course root and are metadata only.
+ */
+export const IELTS_LOCAL_TASK_MAP: Record<string, { title: string; relPath: string }> = {
+  "m1-w1-d4-ielts-writing-t2": {
+    title: "Task 2 — Module 3: How to Think Like an Examiner",
+    relPath: "11. IELTS Writing Academy VIP 2.0 PLUS\\02- Task 2\\05- Task 2- Module 3- How to Think Like an Examiner.ts",
+  },
+  "m1-w1-d1-ielts-writing-t1": {
+    title: "Task 1 Academic — Module 2: Question Types and Marking Criteria",
+    relPath: "11. IELTS Writing Academy VIP 2.0 PLUS\\03- Task 1 Academic\\01- Task 1 AC- Module 2- Question Types and Marking Criteria.ts",
+  },
+  "m1-w1-d5-ielts-speaking": {
+    title: "Speaking — Module 2: How to Think Like an Examiner",
+    relPath: "9. IELTS Speaking Academy VIP 2.0\\03- Marking Criteria\\01- Module 2- How to Think Like an Examiner.ts",
+  },
+  "m2-w5-d1-ielts-writing-t1": {
+    title: "Task 1 Academic — Module 11: Process Questions",
+    relPath: "11. IELTS Writing Academy VIP 2.0 PLUS\\03- Task 1 Academic\\19- Task 1 AC- Module 11- Process Questions.ts",
+  },
+  "m2-w6-d1-ielts-writing-t1": {
+    title: "Task 1 Academic — Module 12: Maps Questions",
+    relPath: "11. IELTS Writing Academy VIP 2.0 PLUS\\03- Task 1 Academic\\21- Task 1 AC- Module 12- Maps Questions.ts",
+  },
+  "m2-w5-d4-ielts-writing-t2": {
+    title: "Task 2 — Module 2: Understand and Analyse ANY Task 2 Question",
+    relPath: "11. IELTS Writing Academy VIP 2.0 PLUS\\02- Task 2\\03- Task 2- Module 2- Understand and Analyse ANY Task 2 Question.ts",
+  },
+  "m3-w9-d5-ielts-speaking": {
+    title: "Speaking — Module 4: My Unique Part 2 Strategy",
+    relPath: "9. IELTS Speaking Academy VIP 2.0\\04. Parts 1, 2 and 3\\03- Module 4- My Unique Part 2 Strategy.ts",
+  },
+  "m3-w9-d4-ielts-writing-t2": {
+    title: "Task 2 — Module 10: Problems/Causes and Solutions",
+    relPath: "11. IELTS Writing Academy VIP 2.0 PLUS\\02- Task 2\\19- Task 2- Module 10- ProblemsCauses and Solutions UPDATED.ts",
+  },
+  "m4-w14-d1-ielts-writing-t1": {
+    title: "Task 1 Academic — Module 9: Multiple Graphs",
+    relPath: "11. IELTS Writing Academy VIP 2.0 PLUS\\03- Task 1 Academic\\15- Task 1 AC- Module 9- Multiple Graphs.ts",
+  },
+  "m4-w16-d2-ielts-listening": {
+    title: "Listening — Practice Test A",
+    relPath: "6. IELTS Listening Academy VIP 2.0\\04. VIP Bonuses\\03. IELTS Advantage Practice Listening Tests\\Listening_Test_A_1_.pdf",
+  },
+  "m4-w16-d5-ielts-speaking": {
+    title: "Speaking — Mock Test, Session 1",
+    relPath: "9. IELTS Speaking Academy VIP 2.0\\08. Mock Speaking Tests\\01- Session 1.ts",
+  },
+  "m5-w17-d5-ielts-speaking": {
+    title: "Speaking — Module 5: Everything About Part 3",
+    relPath: "9. IELTS Speaking Academy VIP 2.0\\04. Parts 1, 2 and 3\\05- Module 5- Everything You Need to Know About Part 3.ts",
+  },
+  "m5-w17-d4-ielts-writing-t2": {
+    title: "Task 2 — Module 6: Main Body Paragraphs",
+    relPath: "11. IELTS Writing Academy VIP 2.0 PLUS\\02- Task 2\\11- Task 2- Module 6- Main Body Paragraphs UPDATED.ts",
+  },
+  "m5-w18-d3-ielts-reading": {
+    title: "Reading — Matching Headings",
+    relPath: "8. IELTS Reading Academy VIP 2.0\\02- The Question Types\\04- Matching Headings.ts",
+  },
+  "m6-w21-d4-ielts-writing-t2": {
+    title: "Grammar — Marking Criteria, Common Errors & Proofreading",
+    relPath: "5. IELTS Grammar Course VIP 2.0\\01. Grammar for IELTS\\01- Marking Criteria, Common Errors and Proofreading.ts",
+  },
+  "m6-w23-d5-ielts-speaking": {
+    title: "Vocabulary — Live Lesson: Technology",
+    relPath: "10. IELTS Vocabulary Course VIP 2.0\\05. More Topic-Specific Vocabulary Lessons\\Live Vocabulary Lesson - July 19th 2021 - Technology.docx",
+  },
+  "m6-w24-d1-ielts-writing-t1": {
+    title: "Task 1 Academic — Module 8: Pie Charts and Tables",
+    relPath: "11. IELTS Writing Academy VIP 2.0 PLUS\\03- Task 1 Academic\\13- Task 1 AC- Module 8- Pie Charts and Tables.ts",
+  },
+  "m7-w25-d4-ielts-writing-t2": {
+    title: "Writing — 52 Task 2 Practice Questions (PDF)",
+    relPath: "11. IELTS Writing Academy VIP 2.0 PLUS\\05- VIP Bonuses\\02. IELTS Advantage Practice Writing Tests\\IELTS_Advantage_Task_2_Practice_Questions.pdf",
+  },
+  "m7-w28-d1-ielts-writing-t1": {
+    title: "Task 1 Academic — Module 4: Planning, Structure & Key Features",
+    relPath: "11. IELTS Writing Academy VIP 2.0 PLUS\\03- Task 1 Academic\\05-  Task 1 AC- Module 4- Planning, Structure and Identifying Key Features.ts",
+  },
+  "m7-w27-d5-ielts-speaking": {
+    title: "Pronunciation — Sentences and Pronunciation Features",
+    relPath: "7. IELTS Pronunciation Course VIP 2.0\\02. The Fundamentals\\06- Sentences and Pronunciation Features.ts",
+  },
+  "m8-w31-d5-ielts-speaking": {
+    title: "Speaking — Module 10: Practice and Final Test Day",
+    relPath: "9. IELTS Speaking Academy VIP 2.0\\06. Final Thoughts\\01- Module 10- Practice and Final Test Day.ts",
+  },
+  "m8-w32-d3-ielts-reading": {
+    title: "Reading — Practice Reading Test 1 (with key)",
+    relPath: "8. IELTS Reading Academy VIP 2.0\\03- Bonus\\01- IELTS Advantage Practice Reading Tests\\Reading_Test_1.pdf",
+  },
+};
+
 function defaultSettings(): LocalIeltsSettings {
   return { enabled: false, root: DEFAULT_LOCAL_IELTS_ROOT };
 }

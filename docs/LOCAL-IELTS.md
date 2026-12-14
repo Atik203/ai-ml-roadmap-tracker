@@ -31,9 +31,10 @@ contains only:
    the **Copy path** buttons are the reliable route. The index itself is a local file, so its
    links work normally.
 
-4. IELTS task cards now show a compact **IELTS Advantage · local** chip in their resource
-   row. It opens module/index shortcuts for that skill (Writing T1/T2, Speaking, Listening,
-   Reading, Grammar, Vocabulary, Pronunciation). Off by default, so other users see nothing.
+4. IELTS task cards with a curated course lesson (22 anchor tasks across the roadmap) now
+   show a compact **IELTS Advantage · local** chip in their resource row. It opens that exact
+   lesson with Copy path, Open, and `.url` shortcut actions. Off by default, so other users see
+   nothing.
 
 ## Notes
 

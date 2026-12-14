@@ -1,47 +1,49 @@
 "use client";
 
 import { useId, useState } from "react";
-import { ArrowUpRight, Copy, FolderOpen, HardDrive, Link2, X } from "lucide-react";
+import { ArrowUpRight, Copy, FolderOpen, HardDrive, Link2, Play, X } from "lucide-react";
 import Modal from "./Modal";
 import {
-  IELTS_LOCAL_MODULES,
+  IELTS_LOCAL_TASK_MAP,
   LOCAL_IELTS_INDEX_FILE,
   buildUrlShortcut,
   copyLocalPath,
   downloadTextFile,
   localCourseFileUrl,
   localCoursePath,
-  skillFromIeltsTask,
   useLocalIeltsSettings,
 } from "@/lib/local-ielts";
 
 /**
- * Optional owner-only local-course chip for IELTS tasks. Hidden unless the
- * learner explicitly enabled their local IELTS Advantage library in Settings;
- * other users never see local file paths. The local files are never uploaded.
+ * Optional owner-only shortcut for the 22 curated IELTS anchor tasks. Hidden
+ * unless the learner explicitly enabled their local IELTS Advantage library in
+ * Settings; other users never see local file paths. Nothing is uploaded.
  */
 export default function LocalIeltsTaskChip({
+  taskId,
   title,
-  details,
 }: {
+  taskId: string;
   title: string;
-  details?: string;
 }) {
   const { settings, ready } = useLocalIeltsSettings();
   const [open, setOpen] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const titleId = useId();
 
-  if (!ready || !settings.enabled) return null;
+  const entry = IELTS_LOCAL_TASK_MAP[taskId];
+  if (!ready || !settings.enabled || !entry) return null;
 
-  const skill = skillFromIeltsTask(title, details);
-  const moduleInfo = skill === "general" ? null : IELTS_LOCAL_MODULES[skill];
   const root = settings.root;
   const indexPath = localCoursePath(root, LOCAL_IELTS_INDEX_FILE);
   const indexUrl = localCourseFileUrl(root, LOCAL_IELTS_INDEX_FILE);
-  const modulePath = moduleInfo ? localCoursePath(root, moduleInfo.relPath) : root;
-  const moduleUrl = moduleInfo ? localCourseFileUrl(root, moduleInfo.relPath) : localCourseFileUrl(root);
-  const label = moduleInfo?.label ?? "IELTS Advantage course";
+  const lessonPath = localCoursePath(root, entry.relPath);
+  const lessonUrl = localCourseFileUrl(root, entry.relPath);
+  const folderRel = entry.relPath.split("\\").slice(0, -1).join("\\");
+  const folderPath = localCoursePath(root, folderRel);
+  const folderUrl = localCourseFileUrl(root, folderRel);
+  const ext = (entry.relPath.split(".").pop() ?? "").toLowerCase();
+  const format = ext === "pdf" ? "PDF" : ext === "docx" ? "DOCX" : ext === "ts" ? "TS video" : "video";
 
   const downloadShortcut = (targetUrl: string, filename: string) => {
     downloadTextFile(
@@ -58,7 +60,7 @@ export default function LocalIeltsTaskChip({
         type="button"
         onClick={() => setOpen(true)}
         className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-full border border-dashed border-accent/50 bg-accent-soft px-3 text-xs font-semibold text-accent transition hover:border-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
-        title="Open your local IELTS Advantage course (owner-only files; never uploaded)"
+        title="Open your local IELTS Advantage lesson (owner-only; never uploaded)"
       >
         <HardDrive className="size-3.5" aria-hidden /> IELTS Advantage · local
       </button>
@@ -75,10 +77,10 @@ export default function LocalIeltsTaskChip({
           <div className="flex items-start justify-between gap-3">
             <div>
               <p className="flex items-center gap-1.5 text-[11px] font-bold tracking-wide text-accent uppercase">
-                <HardDrive className="size-3.5" aria-hidden /> Local course · owner-only
+                <HardDrive className="size-3.5" aria-hidden /> Local lesson · owner-only
               </p>
               <h3 id={titleId} className="mt-1 text-base font-semibold text-ink">
-                IELTS Advantage — {label}
+                {entry.title}
               </h3>
             </div>
             <button
@@ -94,23 +96,53 @@ export default function LocalIeltsTaskChip({
             </button>
           </div>
           <p className="mt-2 text-sm leading-relaxed text-ink-3">
-            These files exist only on this device; nothing is uploaded or included in the
-            public repo. Other learners keep the normal web resources.
+            This file exists only on this device; nothing is uploaded or included in the
+            public repo. The roadmap task is <span className="font-medium text-ink-2">{title}</span>.
           </p>
 
           <div className="mt-4 rounded-2xl border border-line bg-surface-2 p-3.5">
-            <p className="text-xs font-semibold text-ink-2">{label}</p>
-            <p className="mt-1 break-all text-[11px] leading-relaxed text-ink-4">{modulePath}</p>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="chip chip-neutral">{format}</span>
+              <span className="text-xs font-semibold text-ink-2">{entry.title}</span>
+            </div>
+            <p className="mt-1.5 break-all text-[11px] leading-relaxed text-ink-4">{lessonPath}</p>
           </div>
 
           <div className="mt-4 grid gap-2 sm:grid-cols-2">
             <a
-              href={moduleUrl}
+              href={lessonUrl}
               target="_blank"
               rel="noreferrer"
               className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-emerald-700 px-4 text-sm font-semibold text-white transition hover:bg-emerald-800 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
             >
-              <FolderOpen className="size-4" aria-hidden /> Open module
+              <Play className="size-4" aria-hidden /> Open lesson
+            </a>
+            <button
+              type="button"
+              onClick={() =>
+                downloadShortcut(lessonUrl, `IELTS-Advantage-${taskId}.url`)
+              }
+              className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-line-2 bg-surface px-4 text-sm font-semibold text-ink-2 transition hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+            >
+              Lesson shortcut (.url)
+            </button>
+            <button
+              type="button"
+              onClick={async () => {
+                const ok = await copyLocalPath(lessonPath);
+                setMsg(ok ? "Lesson path copied ✓" : "Copy failed — select the path above.");
+              }}
+              className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-line-2 bg-surface px-4 text-sm font-semibold text-ink-2 transition hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+            >
+              <Copy className="size-4" aria-hidden /> Copy lesson path
+            </button>
+            <a
+              href={folderUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-line-2 bg-surface px-4 text-sm font-semibold text-ink-2 transition hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+            >
+              <FolderOpen className="size-4" aria-hidden /> Open module folder
             </a>
             <a
               href={indexUrl}
@@ -118,17 +150,8 @@ export default function LocalIeltsTaskChip({
               rel="noreferrer"
               className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-line-2 bg-surface px-4 text-sm font-semibold text-ink-2 transition hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
             >
-              <Link2 className="size-4" aria-hidden /> Open course index
+              <Link2 className="size-4" aria-hidden /> Full course index
             </a>
-            <button
-              type="button"
-              onClick={() =>
-                downloadShortcut(moduleUrl, "IELTS-Advantage-module.url")
-              }
-              className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-line-2 bg-surface px-4 text-sm font-semibold text-ink-2 transition hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
-            >
-              Module shortcut (.url)
-            </button>
             <button
               type="button"
               onClick={() =>
@@ -138,19 +161,9 @@ export default function LocalIeltsTaskChip({
             >
               Index shortcut (.url)
             </button>
-            <button
-              type="button"
-              onClick={async () => {
-                const ok = await copyLocalPath(modulePath);
-                setMsg(ok ? "Module path copied ✓" : "Copy failed — select the path above.");
-              }}
-              className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-line-2 bg-surface px-4 text-sm font-semibold text-ink-2 transition hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
-            >
-              <Copy className="size-4" aria-hidden /> Copy module path
-            </button>
             <a
               href="/settings#ielts-local"
-              className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-line-2 bg-surface px-4 text-sm font-semibold text-ink-2 transition hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+              className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-line-2 bg-surface px-4 text-sm font-semibold text-ink-2 transition hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none sm:col-span-2"
             >
               Manage local course <ArrowUpRight className="size-3.5" aria-hidden />
             </a>
@@ -159,7 +172,7 @@ export default function LocalIeltsTaskChip({
           <p className="mt-3 text-[11px] leading-relaxed text-ink-4">
             Browsers often block <code>file://</code> links from a website. If “Open” does
             nothing, double-click the downloaded <strong>.url</strong> shortcut or paste the
-            copied path into Explorer. The generated <code>{LOCAL_IELTS_INDEX_FILE}</code> lists
+            copied path into Explorer/VLC. The generated <code>{LOCAL_IELTS_INDEX_FILE}</code> lists
             every lesson and PDF with a search box.
           </p>
           {msg && (
@@ -167,7 +180,9 @@ export default function LocalIeltsTaskChip({
               {msg}
             </p>
           )}
-          <p className="mt-2 break-all text-[10px] text-ink-4">Index: {indexPath}</p>
+          <p className="mt-2 break-all text-[10px] text-ink-4">
+            Module: {folderPath} · Index: {indexPath}
+          </p>
         </Modal>
       )}
     </>
