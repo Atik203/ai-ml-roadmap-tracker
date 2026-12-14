@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, CalendarRange, CloudUpload, Trophy } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, CalendarRange, CloudUpload, Trophy } from "lucide-react";
 import TodayCard from "@/components/TodayCard";
 import WeekProgress from "@/components/WeekProgress";
 import { MONTH_NAMES, getAvailableWeeks, getBooks } from "@/lib/content";
@@ -207,7 +207,20 @@ export default function Home() {
                 {group.map((b) => (
                   <li key={b.slug} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-4">
                     <span className="min-w-0">
-                      <span className="font-medium">{b.title}</span>
+                      {b.url ? (
+                        <a
+                          href={b.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex min-h-8 items-center gap-1 rounded-md font-medium text-neutral-900 underline-offset-2 transition hover:text-emerald-700 hover:underline focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:outline-none"
+                        >
+                          {b.title}
+                          <ArrowUpRight className="size-3.5 shrink-0 text-emerald-600" aria-hidden />
+                          <span className="sr-only">(opens in new tab)</span>
+                        </a>
+                      ) : (
+                        <span className="font-medium">{b.title}</span>
+                      )}
                       <span
                         className="block text-sm text-neutral-600 line-clamp-2"
                         title={`${b.author} · ${b.editionFound}`}

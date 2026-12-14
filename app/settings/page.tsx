@@ -1,5 +1,6 @@
 import ExportProgress from "@/components/ExportProgress";
 import SettingsForm from "@/components/SettingsForm";
+import IeltsScores from "@/components/IeltsScores";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = { title: "Settings & backup" };
@@ -18,6 +19,10 @@ export default function SettingsPage() {
 
       <div className="mt-6">
         <SettingsForm />
+      </div>
+
+      <div className="mt-6">
+        <IeltsScores />
       </div>
 
       <section className="mt-6 rounded-3xl border border-neutral-200/90 bg-white p-5 shadow-sm sm:p-6">

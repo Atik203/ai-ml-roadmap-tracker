@@ -2108,7 +2108,8 @@
         ]
       }
     ],
-    "category": "tech"
+    "category": "tech",
+    "url": "https://www.oreilly.com/library/view/hands-on-machine-learning/9798341607972"
   },
   {
     "slug": "beck",
@@ -2517,7 +2518,8 @@
         "sections": []
       }
     ],
-    "category": "tech"
+    "category": "tech",
+    "url": null
   },
   {
     "slug": "nield",
@@ -3378,7 +3380,8 @@
         ]
       }
     ],
-    "category": "tech"
+    "category": "tech",
+    "url": null
   },
   {
     "slug": "bruce",
@@ -4671,7 +4674,8 @@
         ]
       }
     ],
-    "category": "tech"
+    "category": "tech",
+    "url": null
   },
   {
     "slug": "raschka",
@@ -5404,7 +5408,8 @@
         ]
       }
     ],
-    "category": "tech"
+    "category": "tech",
+    "url": "https://livebook.manning.com/book/build-a-large-language-model-from-scratch"
   },
   {
     "slug": "ai-engineering",
@@ -6041,7 +6046,8 @@
         "sections": []
       }
     ],
-    "category": "tech"
+    "category": "tech",
+    "url": null
   },
   {
     "slug": "evals-ai-engineers",
@@ -6329,7 +6335,8 @@
         "sections": []
       }
     ],
-    "category": "tech"
+    "category": "tech",
+    "url": null
   },
   {
     "slug": "hands-on-llms",
@@ -6465,7 +6472,8 @@
         "sections": []
       }
     ],
-    "category": "tech"
+    "category": "tech",
+    "url": null
   },
   {
     "slug": "illustrated-guide-agents",
@@ -6581,7 +6589,8 @@
         "sections": []
       }
     ],
-    "category": "tech"
+    "category": "tech",
+    "url": null
   },
   {
     "slug": "building-ml-apps",
@@ -7388,7 +7397,8 @@
         ]
       }
     ],
-    "category": "tech"
+    "category": "tech",
+    "url": null
   },
   {
     "slug": "ddia",
@@ -8638,7 +8648,8 @@
         ]
       }
     ],
-    "category": "tech"
+    "category": "tech",
+    "url": null
   },
   {
     "slug": "release-it",
@@ -9405,7 +9416,8 @@
         ]
       }
     ],
-    "category": "tech"
+    "category": "tech",
+    "url": null
   },
   {
     "slug": "fundamentals-software-architecture",
@@ -9956,7 +9968,8 @@
         "sections": []
       }
     ],
-    "category": "tech"
+    "category": "tech",
+    "url": null
   },
   {
     "slug": "ml-system-design-interview",
@@ -10367,7 +10380,8 @@
         "sections": []
       }
     ],
-    "category": "tech"
+    "category": "tech",
+    "url": null
   },
   {
     "slug": "system-design-interview",
@@ -10706,7 +10720,8 @@
         "sections": []
       }
     ],
-    "category": "tech"
+    "category": "tech",
+    "url": null
   },
   {
     "slug": "building-reasoning-model",
@@ -10884,7 +10899,8 @@
         "sections": []
       }
     ],
-    "category": "tech"
+    "category": "tech",
+    "url": "https://livebook.manning.com/book/build-a-reasoning-model-from-scratch"
   },
   {
     "slug": "designing-machine-learning-systems",
@@ -10899,7 +10915,8 @@
     "category": "tech",
     "pdfPageOffset": null,
     "offsetConfidence": "low",
-    "chapters": []
+    "chapters": [],
+    "url": null
   },
   {
     "slug": "staff-engineers-path",
@@ -10914,7 +10931,8 @@
     "category": "tech",
     "pdfPageOffset": null,
     "offsetConfidence": "low",
-    "chapters": []
+    "chapters": [],
+    "url": null
   },
   {
     "slug": "fluent-python-2e-ramalho",
@@ -10940,7 +10958,8 @@
         "relevance": "required-later",
         "sections": []
       }
-    ]
+    ],
+    "url": "https://www.oreilly.com/library/view/fluent-python-2nd/9781492056348/"
   },
   {
     "slug": "database-internals",
@@ -10955,7 +10974,8 @@
     "category": "tech",
     "pdfPageOffset": null,
     "offsetConfidence": "low",
-    "chapters": []
+    "chapters": [],
+    "url": "https://www.oreilly.com/library/view/database-internals/9781492040330/"
   },
   {
     "slug": "domain-specific-slms",
@@ -10970,7 +10990,8 @@
     "category": "tech",
     "pdfPageOffset": null,
     "offsetConfidence": "low",
-    "chapters": []
+    "chapters": [],
+    "url": "https://manning.com/books/domain-specific-small-language-models"
   },
   {
     "slug": "cambridge-ielts-21-academic",
@@ -10985,7 +11006,8 @@
     "category": "ielts",
     "pdfPageOffset": null,
     "offsetConfidence": "low",
-    "chapters": []
+    "chapters": [],
+    "url": null
   },
   {
     "slug": "official-cambridge-guide-to-ielts",
@@ -11000,7 +11022,8 @@
     "category": "ielts",
     "pdfPageOffset": null,
     "offsetConfidence": "low",
-    "chapters": []
+    "chapters": [],
+    "url": null
   },
   {
     "slug": "ielts-advantage-writing-skills",
@@ -11015,7 +11038,8 @@
     "category": "ielts",
     "pdfPageOffset": null,
     "offsetConfidence": "low",
-    "chapters": []
+    "chapters": [],
+    "url": null
   },
   {
     "slug": "ielts-advantage-speaking-listening",
@@ -11030,7 +11054,8 @@
     "category": "ielts",
     "pdfPageOffset": null,
     "offsetConfidence": "low",
-    "chapters": []
+    "chapters": [],
+    "url": null
   },
   {
     "slug": "mathematics-for-machine-learning",
@@ -11045,7 +11070,8 @@
     "category": "reference",
     "pdfPageOffset": null,
     "offsetConfidence": "low",
-    "chapters": []
+    "chapters": [],
+    "url": "https://mml-book.github.io/"
   },
   {
     "slug": "operating-systems-three-easy-pieces",
@@ -11060,7 +11086,8 @@
     "category": "reference",
     "pdfPageOffset": null,
     "offsetConfidence": "low",
-    "chapters": []
+    "chapters": [],
+    "url": "https://www.ostep.org/"
   },
   {
     "slug": "dive-into-deep-learning",
@@ -11075,7 +11102,8 @@
     "category": "reference",
     "pdfPageOffset": null,
     "offsetConfidence": "low",
-    "chapters": []
+    "chapters": [],
+    "url": "https://www.d2l.ai/"
   },
   {
     "slug": "understanding-deep-learning",
@@ -11090,7 +11118,8 @@
     "category": "reference",
     "pdfPageOffset": null,
     "offsetConfidence": "low",
-    "chapters": []
+    "chapters": [],
+    "url": null
   },
   {
     "slug": "software-engineering-at-google",
@@ -11105,7 +11134,8 @@
     "category": "reference",
     "pdfPageOffset": null,
     "offsetConfidence": "low",
-    "chapters": []
+    "chapters": [],
+    "url": "https://abseil.io/resources/swe-book/html/ch11.html"
   },
   {
     "slug": "think-stats",
@@ -11120,7 +11150,8 @@
     "category": "reference",
     "pdfPageOffset": null,
     "offsetConfidence": "low",
-    "chapters": []
+    "chapters": [],
+    "url": null
   },
   {
     "slug": "statistical-learning-python",
@@ -11135,7 +11166,8 @@
     "category": "reference",
     "pdfPageOffset": null,
     "offsetConfidence": "low",
-    "chapters": []
+    "chapters": [],
+    "url": "https://www.statlearning.com/"
   },
   {
     "slug": "speech-and-language-processing",
@@ -11150,7 +11182,8 @@
     "category": "reference",
     "pdfPageOffset": null,
     "offsetConfidence": "low",
-    "chapters": []
+    "chapters": [],
+    "url": "https://web.stanford.edu/~jurafsky/slp3/"
   },
   {
     "slug": "architecture-patterns-python",
@@ -11165,7 +11198,8 @@
     "category": "reference",
     "pdfPageOffset": null,
     "offsetConfidence": "low",
-    "chapters": []
+    "chapters": [],
+    "url": null
   },
   {
     "slug": "llm-engineers-handbook",
@@ -11180,7 +11214,8 @@
     "category": "reference",
     "pdfPageOffset": null,
     "offsetConfidence": "low",
-    "chapters": []
+    "chapters": [],
+    "url": null
   },
   {
     "slug": "site-reliability-engineering",
@@ -11195,7 +11230,8 @@
     "category": "reference",
     "pdfPageOffset": null,
     "offsetConfidence": "low",
-    "chapters": []
+    "chapters": [],
+    "url": null
   },
   {
     "slug": "observability-engineering",
@@ -11210,7 +11246,8 @@
     "category": "reference",
     "pdfPageOffset": null,
     "offsetConfidence": "low",
-    "chapters": []
+    "chapters": [],
+    "url": null
   },
   {
     "slug": "cuda-for-llms",
@@ -11225,7 +11262,8 @@
     "category": "reference",
     "pdfPageOffset": null,
     "offsetConfidence": "low",
-    "chapters": []
+    "chapters": [],
+    "url": null
   },
   {
     "slug": "ai-systems-performance-engineering",
@@ -11240,7 +11278,8 @@
     "category": "reference",
     "pdfPageOffset": null,
     "offsetConfidence": "low",
-    "chapters": []
+    "chapters": [],
+    "url": null
   },
   {
     "slug": "acing-system-design-interview",
@@ -11255,6 +11294,7 @@
     "category": "reference",
     "pdfPageOffset": null,
     "offsetConfidence": "low",
-    "chapters": []
+    "chapters": [],
+    "url": null
   }
 ]

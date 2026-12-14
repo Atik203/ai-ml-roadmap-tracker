@@ -3,9 +3,19 @@
 import { useEffect, useState } from "react";
 import { LogIn, LogOut } from "lucide-react";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
+import { clearLocalProgress } from "@/lib/progress";
+import { clearLocalSettings } from "@/lib/settings";
 
 export default function AuthButton({ compact = false }: { compact?: boolean }) {
   const [email, setEmail] = useState<string | null>(null);
+
+  // Sign out clears device-local progress/settings so a shared browser does
+  // not leak the previous account's state into the next session.
+  const handleSignOut = async () => {
+    await createClient().auth.signOut();
+    clearLocalProgress();
+    clearLocalSettings();
+  };
 
   useEffect(() => {
     if (!isSupabaseConfigured) return;
@@ -39,7 +49,7 @@ export default function AuthButton({ compact = false }: { compact?: boolean }) {
           type="button"
           title={`Signed in as ${email} — sign out`}
           aria-label={`Signed in as ${email}. Sign out`}
-          onClick={() => void createClient().auth.signOut()}
+          onClick={() => void handleSignOut()}
           className="grid size-11 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
         >
           <LogOut className="size-4" aria-hidden />
@@ -80,7 +90,7 @@ export default function AuthButton({ compact = false }: { compact?: boolean }) {
         </span>
         <button
           type="button"
-          onClick={() => void createClient().auth.signOut()}
+          onClick={() => void handleSignOut()}
           className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
         >
           <LogOut className="size-3.5" aria-hidden /> Sign out

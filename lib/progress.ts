@@ -17,6 +17,21 @@ const NOTES_KEY = "roadmap-notes-v1";
 const META_KEY = "roadmap-progress-meta-v1"; // taskId -> last local edit ISO timestamp (for LWW merge)
 export const PROGRESS_EVENT = "roadmap:progress";
 
+/**
+ * Clear device-local progress (called on sign-out so the next user on a shared
+ * browser starts clean). Server rows are unaffected and return on that
+ * account's next login sync.
+ */
+export function clearLocalProgress() {
+  try {
+    localStorage.removeItem(PROGRESS_KEY);
+    localStorage.removeItem(NOTES_KEY);
+    localStorage.removeItem(META_KEY);
+  } catch {
+    /* storage unavailable */
+  }
+}
+
 const VALID_STATUSES: TaskStatus[] = ["todo", "in_progress", "done", "skipped"];
 
 function loadProgress(): Record<string, TaskStatus> {
@@ -98,12 +113,21 @@ export function useTaskProgress() {
         }
         if (!rows.length && !Object.keys(loadProgress()).length) return;
 
+        // Owner guard: if this browser's stored progress belongs to a different
+        // account (shared device, sign-out never tapped), discard it before merge.
+        let meta = loadMeta();
+        const storedOwner = meta["__owner"];
+        if (storedOwner && storedOwner !== userId) {
+          localStorage.removeItem(PROGRESS_KEY);
+          localStorage.removeItem(NOTES_KEY);
+          meta = {};
+        }
         const localMap = loadProgress();
         const localNotes = loadNotes();
-        const meta = loadMeta();
         const mergedMap = { ...localMap };
         const mergedNotes = { ...localNotes };
         const nextMeta = { ...meta };
+        nextMeta["__owner"] = userId;
         const remoteById = new Map(rows.map((r) => [r.task_id, r]));
 
         for (const r of rows) {
@@ -168,6 +192,7 @@ export function useTaskProgress() {
       if (changedId) {
         const meta = loadMeta();
         meta[changedId] = new Date().toISOString();
+        if (userIdRef.current) meta["__owner"] = userIdRef.current;
         localStorage.setItem(META_KEY, JSON.stringify(meta));
       }
       setMap(nextMap);

@@ -67,6 +67,7 @@ export type Book = {
   buyMonth: number;
   category?: string; // "tech" (default) | "ielts" | "reference"
   isbn?: string | null;
+  url?: string | null;
   year?: number | null;
   chapters?: { chapter: number; title?: string; pagePrinted?: string | null; pagePdf?: string | null }[] | null;
 };

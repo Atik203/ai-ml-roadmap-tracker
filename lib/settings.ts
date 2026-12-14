@@ -12,6 +12,15 @@ export type RoadmapSettings = {
 const KEY = "roadmap-settings-v1";
 export const SETTINGS_EVENT = "roadmap:settings";
 
+/** Clear device-local settings (called on sign-out; server row unaffected). */
+export function clearLocalSettings() {
+  try {
+    localStorage.removeItem(KEY);
+  } catch {
+    /* storage unavailable */
+  }
+}
+
 function loadLocal(): RoadmapSettings {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) ?? "{}");
