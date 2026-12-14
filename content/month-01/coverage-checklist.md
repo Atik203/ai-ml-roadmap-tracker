@@ -31,7 +31,7 @@ buy list (p. v), book chapter map (p. ix), Month 1 gate (p. 81).
   vs 210 line (+15); `theory`+`math` (~120–140/wk) are AI/ML-block study not itemised in the budget
   lines. Buffer is never a task. Per-week arithmetic is in each file's `budgetReconciliation`.
 
-Task counts: W1 34 · W2 33 · W3 37 · W4 32 = **136 tasks**. Types overall: theory 23 · reading 12 ·
+Task counts: W1 35 · W2 33 · W3 37 · W4 32 = **137 tasks**. Types overall: theory 24 · reading 12 ·
 lab 18 · math 4 · software 12 · core-cs 12 · dsa 20 · ielts 20 · review 9 · gate 1 · rest 5.
 
 ---

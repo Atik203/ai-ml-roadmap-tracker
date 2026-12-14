@@ -48,8 +48,8 @@ book chapter map (p. ix), buy table (p. v), Month 4 gate (p. 81). Book edition/o
   study not itemised in the budget lines. Buffer is never a task. Per-week arithmetic is in each file's
   `budgetReconciliation`. Planned totals (from tasks): W13 1290 · W14 1275 · W15 1275 · W16 1230.
 
-Task counts: W13 33 · W14 33 · W15 33 · W16 32 = **131 tasks**. Types overall: theory 20 · reading 8 ·
-lab 20 · math 4 · software 12 · core-cs 12 · dsa 20 · ielts 20 · review 9 · gate 1 · rest 5.
+Task counts: W13 33 · W14 34 · W15 34 · W16 33 = **134 tasks**. Types overall: theory 20 · reading 8 ·
+lab 23 · math 4 · software 12 · core-cs 12 · dsa 20 · ielts 20 · review 9 · gate 1 · rest 5.
 Lab tasks carry the prescribed paths (`labs/month-04/week-13/01-prompt-model-comparison.ipynb`,
 `…/week-14/02-semantic-search.ipynb`, `…/week-15/03-rag-citations.ipynb`,
 `…/week-16/04-rag-eval-contract.ipynb`). Lab notebook files themselves are out of scope for this

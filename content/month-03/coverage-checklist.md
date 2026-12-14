@@ -50,8 +50,8 @@ book chapter map (p. ix), Month 3 gate (p. 81).
   study not itemised in the budget lines. Buffer is never a task. Per-week arithmetic is in each file's
   `budgetReconciliation`.
 
-Task counts: W9 34 · W10 33 · W11 33 · W12 32 = **132 tasks**. Types overall: theory 20 · reading 8 ·
-lab 20 · math 4 · software 12 · core-cs 12 · dsa 20 · ielts 20 · review 9 · gate 1 · rest 5.
+Task counts: W9 35 · W10 33 · W11 35 · W12 32 = **135 tasks**. Types overall: theory 20 · reading 9 ·
+lab 23 · math 4 · software 12 · core-cs 12 · dsa 20 · ielts 20 · review 9 · gate 1 · rest 5.
 Lab tasks carry the prescribed paths (`labs/month-03/week-09/01-tokenizer-dataprep.ipynb`,
 `…/week-10/02-attention.ipynb`, `…/week-11/03-transformer-block.ipynb`,
 `…/week-12/04-small-gpt.ipynb`).

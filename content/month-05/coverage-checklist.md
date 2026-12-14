@@ -57,7 +57,7 @@ buy table (p. v), book chapter map (p. ix), Month 5 gate (p. 81). Book edition/o
   study not itemised in the budget lines. Buffer is never a task. Per-week arithmetic is in each file's
   `budgetReconciliation`. Planned totals (from tasks): W17 1275 · W18 1260 · W19 1320 · W20 1260.
 
-Task counts: W17 33 · W18 33 · W19 34 · W20 33 = **132 tasks**. Types overall: theory 20 · reading 9 ·
+Task counts: W17 33 · W18 33 · W19 34 · W20 33 = **133 tasks**. Types overall: theory 20 · reading 10 ·
 lab 20 · math 4 · software 12 · core-cs 12 · dsa 20 · ielts 20 · review 9 · gate 1 · rest 5.
 Lab tasks carry the prescribed paths (`labs/month-05/week-17/01-bounded-tool-loop.ipynb`,
 `…/week-18/02-orchestration-checkpoints.ipynb`, `…/week-19/03-lora-baseline.ipynb`,

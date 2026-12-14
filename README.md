@@ -7,7 +7,7 @@ A complete, day-by-day execution system for the 32-week **AI/ML Engineer Roadmap
 
 ## What's inside
 
-- **1,059 timed tasks** across 32 weeks / 8 months — theory, exact book sections with
+- **1,066 timed tasks** across 32 weeks / 8 months — theory, exact book sections with
   printed + PDF page numbers, labs, software & core-CS threads, DSA (159 tasks · 150 unique problems — the exact NeetCode 150 set, plus 9 mixed-pattern mocks),
   and four-skill IELTS (160 tasks), each with sub-steps, done-when criteria,
   checkpoints, and interview focus
