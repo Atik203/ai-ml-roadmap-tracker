@@ -57,7 +57,7 @@ export default async function WeekPage({
             </span>
           )}
         </div>
-        <div className="mt-4 max-w-xl">
+        <div className="mt-4 w-full">
           <WeekProgress taskIds={data.tasks.map((t) => t.id)} />
         </div>
       </header>
@@ -107,7 +107,7 @@ export default async function WeekPage({
       {/* Sticky day navigator */}
       <nav
         aria-label="Days of this week"
-        className="sticky top-14 z-30 -mx-4 mt-8 overflow-x-auto border-y border-neutral-200/80 bg-[#f6f4ee]/90 px-4 py-2.5 backdrop-blur lg:top-0"
+        className="no-scrollbar sticky top-14 z-30 -mx-4 mt-8 overflow-x-auto border-y border-neutral-200/80 bg-[#f6f4ee]/90 px-4 py-2.5 backdrop-blur lg:top-0"
       >
         <div className="flex gap-2">
           {[1, 2, 3, 4, 5, 6, 7].map((day) => {

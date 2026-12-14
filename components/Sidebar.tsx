@@ -19,6 +19,13 @@ import ProgressBar from "./ProgressBar";
 
 export type WeekNavItem = { week: number; theme: string; taskIds: string[] };
 
+const WEEK_SHORT_LABELS: Record<number, string> = {
+  1: "Baseline & setup",
+  2: "Supervised ML",
+  3: "Model quality",
+  4: "Deep-learning bridge",
+};
+
 const FUTURE_MONTHS = [
   { month: 2, label: "Deep Learning & PyTorch" },
   { month: 3, label: "NLP & LLM Internals" },
@@ -57,7 +64,7 @@ export function SidebarNav({ weeks }: { weeks: WeekNavItem[] }) {
         <Logo />
       </div>
 
-      <nav aria-label="Primary" className="flex-1 overflow-y-auto px-3 pt-4 pb-4">
+      <nav aria-label="Primary" className="sidebar-scroll flex-1 overflow-y-auto px-3 pt-3 pb-4">
         <Link
           href="/"
           aria-current={pathname === "/" ? "page" : undefined}
@@ -81,7 +88,7 @@ export function SidebarNav({ weeks }: { weeks: WeekNavItem[] }) {
           <SettingsIcon className="size-4" aria-hidden /> Settings &amp; backup
         </Link>
 
-        <p className="px-3 pt-6 pb-2 text-[10px] font-semibold tracking-[0.18em] text-white/40 uppercase">
+        <p className="px-3 pt-5 pb-1.5 text-[10px] font-semibold tracking-[0.18em] text-white/40 uppercase">
           Month 1 · Foundations
         </p>
         <ul className="space-y-1">
@@ -93,7 +100,7 @@ export function SidebarNav({ weeks }: { weeks: WeekNavItem[] }) {
                 <Link
                   href={`/week/${w.week}`}
                   aria-current={active ? "page" : undefined}
-                  className={`group block rounded-xl px-3 py-2.5 transition ${
+                  className={`group block rounded-xl px-3 py-2 transition ${
                     active ? "bg-emerald-500/15" : "hover:bg-white/5"
                   }`}
                 >
@@ -105,8 +112,8 @@ export function SidebarNav({ weeks }: { weeks: WeekNavItem[] }) {
                     >
                       {w.week}
                     </span>
-                    <span className={`flex-1 truncate text-sm font-medium ${active ? "text-emerald-200" : "text-white/75 group-hover:text-white"}`}>
-                      {w.theme}
+                    <span className={`min-w-0 flex-1 text-[13px] leading-snug font-medium ${active ? "text-emerald-200" : "text-white/75 group-hover:text-white"}`}>
+                      {WEEK_SHORT_LABELS[w.week] ?? w.theme}
                     </span>
                     {counts.done === w.taskIds.length && w.taskIds.length > 0 && (
                       <CheckCircle2 className="size-4 shrink-0 text-emerald-400" aria-label="Week complete" />
@@ -119,7 +126,7 @@ export function SidebarNav({ weeks }: { weeks: WeekNavItem[] }) {
                       className="h-1 flex-1 bg-white/10"
                       barClassName="bg-emerald-400"
                     />
-                    <span className="text-[11px] text-white/40">
+                    <span className="text-[11px] text-white/55 tabular-nums">
                       {counts.done}/{w.taskIds.length}
                     </span>
                   </span>
@@ -129,14 +136,14 @@ export function SidebarNav({ weeks }: { weeks: WeekNavItem[] }) {
           })}
         </ul>
 
-        <p className="px-3 pt-6 pb-2 text-[10px] font-semibold tracking-[0.18em] text-white/40 uppercase">
+        <p className="px-3 pt-5 pb-1.5 text-[10px] font-semibold tracking-[0.18em] text-white/40 uppercase">
           Coming next
         </p>
         <ul className="space-y-0.5">
           {FUTURE_MONTHS.map((m) => (
             <li
               key={m.month}
-              className="flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-[13px] text-white/35"
+              className="flex items-center gap-2.5 rounded-lg px-3 py-1 text-[13px] text-white/45"
               aria-disabled
             >
               <Lock className="size-3.5 shrink-0" aria-hidden />
@@ -159,7 +166,7 @@ export function SidebarNav({ weeks }: { weeks: WeekNavItem[] }) {
         </div>
       </nav>
 
-      <div className="border-t border-white/10 px-5 py-4">
+      <div className="shrink-0 border-t border-white/10 px-5 py-4">
         <p className="text-xs font-medium text-white/60">
           Month 1 ·{" "}
           <span className="text-white">
@@ -195,6 +202,10 @@ export function MobileHeader({ weeks }: { weeks: WeekNavItem[] }) {
           </span>
           <span className="font-display text-white">Roadmap</span>
         </span>
+        <span className="flex items-center gap-2">
+          <span className="hidden min-[420px]:block">
+            <AuthButton />
+          </span>
         <button
           type="button"
           onClick={() => setOpen(true)}
@@ -203,6 +214,7 @@ export function MobileHeader({ weeks }: { weeks: WeekNavItem[] }) {
         >
           <Menu className="size-5" aria-hidden />
         </button>
+        </span>
       </header>
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation">

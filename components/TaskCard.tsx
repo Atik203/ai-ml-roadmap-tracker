@@ -42,21 +42,19 @@ export default function TaskCard({ task }: { task: Task }) {
   return (
     <article className="group relative overflow-hidden rounded-2xl border border-neutral-200/90 bg-white p-4 pl-5 shadow-[0_1px_2px_rgba(16,24,20,0.05)] transition hover:shadow-md sm:p-5 sm:pl-6">
       <span className={`absolute inset-y-0 left-0 w-1.5 ${style.bar}`} aria-hidden />
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-bold ring-1 ${style.chip}`}>
-              <Icon className="size-3.5" aria-hidden />
-              {style.label}
-            </span>
-            <span className="inline-flex items-center gap-1 text-xs font-medium text-neutral-400">
-              <Clock3 className="size-3.5" aria-hidden /> {task.plannedMinutes}m
-            </span>
-          </div>
-          <h3 className="mt-2 leading-snug font-semibold text-neutral-900">{task.title}</h3>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-bold ring-1 ${style.chip}`}>
+            <Icon className="size-3.5" aria-hidden />
+            {style.label}
+          </span>
+          <span className="inline-flex items-center gap-1 text-xs font-medium text-neutral-400 tabular-nums">
+            <Clock3 className="size-3.5" aria-hidden /> {task.plannedMinutes}m
+          </span>
         </div>
         {task.type !== "rest" && <StatusToggle taskId={task.id} />}
       </div>
+      <h3 className="mt-2.5 leading-snug font-semibold text-neutral-900">{task.title}</h3>
 
       {task.details && <p className="mt-2 text-sm leading-relaxed text-neutral-600">{task.details}</p>}
 

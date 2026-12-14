@@ -26,11 +26,11 @@ export default function Home() {
       <section className="animate-rise relative overflow-hidden rounded-[28px] bg-[#0b130f] px-6 py-10 text-[#f3efe4] sm:px-10 sm:py-12">
         <div
           aria-hidden
-          className="pointer-events-none absolute -top-32 -right-24 size-80 rounded-full bg-emerald-500/20 blur-3xl"
+          className="pointer-events-none absolute -top-40 -right-32 size-96 rounded-full bg-emerald-500/15 blur-3xl"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute -bottom-40 left-1/3 size-80 rounded-full bg-amber-400/10 blur-3xl"
+          className="pointer-events-none absolute -bottom-48 left-1/3 size-80 rounded-full bg-amber-400/5 blur-3xl"
         />
         <div className="relative">
           <p className="text-[11px] font-bold tracking-[0.22em] text-emerald-300 uppercase">
@@ -53,7 +53,7 @@ export default function Home() {
                 <dt className="order-2 mt-0.5 block text-[11px] font-medium tracking-wide text-white/50 uppercase">
                   {s.label}
                 </dt>
-                <dd className="font-display order-1 text-2xl font-semibold">{s.value}</dd>
+                <dd className="font-display order-1 text-2xl font-semibold tabular-nums">{s.value}</dd>
               </div>
             ))}
           </dl>
@@ -96,7 +96,7 @@ export default function Home() {
               >
                 <span
                   aria-hidden
-                  className="font-display pointer-events-none absolute -top-4 right-3 text-[88px] leading-none font-semibold text-neutral-900/4 select-none"
+                  className="font-display pointer-events-none absolute top-3 right-5 text-7xl leading-none font-semibold text-neutral-900/5 select-none"
                 >
                   {w.week}
                 </span>
