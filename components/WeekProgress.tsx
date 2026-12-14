@@ -15,7 +15,7 @@ export default function WeekProgress({
   return (
     <div>
       <div className="flex items-baseline justify-between text-xs">
-        <span className="font-medium text-neutral-500">
+        <span className="font-medium text-neutral-600">
           {counts.done}/{taskIds.length} done
           {counts.in_progress > 0 && (
             <span className="text-amber-600"> · {counts.in_progress} in progress</span>

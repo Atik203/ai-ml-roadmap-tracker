@@ -63,7 +63,7 @@ export default function SettingsForm() {
       <div className="mt-5 flex items-center gap-3">
         <button
           type="submit"
-          className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-500 focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:outline-none"
+          className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-600 focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:outline-none"
         >
           <Save className="size-4" aria-hidden /> Save settings
         </button>

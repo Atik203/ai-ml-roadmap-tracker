@@ -12,7 +12,7 @@ const OPTIONS: { value: TaskStatus; label: string; icon: typeof Circle }[] = [
 const ACTIVE: Record<TaskStatus, string> = {
   todo: "bg-neutral-200 text-neutral-800",
   in_progress: "bg-amber-400 text-amber-950",
-  done: "bg-emerald-600 text-white",
+  done: "bg-emerald-700 text-white",
 };
 
 export default function StatusToggle({ taskId }: { taskId: string }) {

@@ -11,7 +11,7 @@ export default function AuthCodeError() {
       </p>
       <Link
         href="/"
-        className="mt-6 inline-block rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-500"
+        className="mt-6 inline-block rounded-full bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-500"
       >
         Back to dashboard
       </Link>

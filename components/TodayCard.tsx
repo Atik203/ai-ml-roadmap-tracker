@@ -36,7 +36,7 @@ export default function TodayCard({ weeks }: { weeks: SlimWeek[] }) {
         </div>
         <Link
           href="/settings"
-          className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-500 focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:outline-none"
+          className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-600 focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:outline-none"
         >
           Set start date <ArrowRight className="size-4" aria-hidden />
         </Link>
@@ -117,7 +117,7 @@ export default function TodayCard({ weeks }: { weeks: SlimWeek[] }) {
         {!isRest && (
           <Link
             href={`/week/${week.week}#day-${cycleDay}`}
-            className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-500 focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:outline-none"
+            className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-600 focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:outline-none"
           >
             Open today <ArrowRight className="size-4" aria-hidden />
           </Link>

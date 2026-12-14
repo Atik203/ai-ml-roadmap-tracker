@@ -50,7 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="min-w-0 flex-1">
             <MobileHeader groups={groups} futureMonths={futureMonths} />
             {children}
-            <footer className="mx-auto w-full max-w-6xl px-4 pb-10 text-xs text-neutral-500 sm:px-6 lg:px-8">
+            <footer className="mx-auto w-full max-w-6xl px-4 pb-10 text-xs text-neutral-600 sm:px-6 lg:px-8">
               AI/ML Roadmap Tracker · {groups.length} month{groups.length === 1 ? "" : "s"} live ·
               progress syncs to Supabase after GitHub login.
             </footer>

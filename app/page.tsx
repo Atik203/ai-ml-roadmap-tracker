@@ -98,7 +98,7 @@ export default function Home() {
       <section id="weeks" className="mt-12 scroll-mt-24">
         <div className="flex items-baseline justify-between gap-4">
           <h2 className="font-display text-2xl font-semibold">The plan so far</h2>
-          <span className="hidden text-sm text-neutral-500 sm:block">Tap a week to open its day plan</span>
+          <span className="hidden text-sm text-neutral-600 sm:block">Tap a week to open its day plan</span>
         </div>
 
         {grouped.map(({ month, weeks: monthWeeks }) => (
@@ -106,7 +106,7 @@ export default function Home() {
             <div className="flex flex-wrap items-end justify-between gap-3 border-b border-neutral-200 pb-3">
               <h3 className="font-display text-xl font-semibold">
                 <span className="text-emerald-700">Month {month}</span>
-                <span className="text-neutral-400"> — {MONTH_NAMES[month]}</span>
+                <span className="text-neutral-600"> — {MONTH_NAMES[month]}</span>
               </h3>
               <div className="hidden w-56 sm:block">
                 <WeekProgress
