@@ -1,0 +1,1324 @@
+{
+  "week": 2,
+  "month": 1,
+  "theme": "Supervised ML implementation",
+  "goal": "Know what the model optimises and where preprocessing leaks: implement linear and logistic regression in NumPy, then match scikit-learn on the same split. Mental model: a supervised model is a loss plus an optimizer.",
+  "weekBudgetMinutes": {
+    "read": 150,
+    "lab": 300,
+    "dsa": 225,
+    "ielts": 210,
+    "software": 90,
+    "core": 90,
+    "review": 120,
+    "buffer": 135,
+    "theoryMathPlanned": 140,
+    "plannedTaskTotal": 1340
+  },
+  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135. Planned tasks match read/lab/DSA/software/core/review exactly; IELTS slot-fill 225 (+15 over line); theory+math 140 are AI/ML-block study not itemised in week-budget lines. Buffer is not a task.",
+  "keyModel": "p(y=1|x) = sigmoid(w transpose x + b). Cross-entropy L = -[y log p + (1-y) log(1-p)].",
+  "workedExample": "For y=1: p=0.9 gives loss 0.105; p=0.1 gives 2.303. Confidently wrong is expensive, which is why cross-entropy dominates.",
+  "checkpointQuestions": [
+    "Derive the logistic-regression gradient from cross-entropy.",
+    "Explain when L1 is better than L2.",
+    "Show where preprocessing leaks if it runs before the split."
+  ],
+  "labSetup": "Dataset: breast cancer or a synthetic binary target. Stratified 70/15/15; scaling inside the pipeline; seed 42.",
+  "labBaseline": "scikit-learn LogisticRegression on scaled features.",
+  "labMetric": "Test log-loss and PR-AUC; coefficient or prediction gap versus baseline.",
+  "labFailure": "Scaling before the split; unstable sigmoid; comparing models on different splits.",
+  "productionNote": "Feature pipelines must be versioned and fitted on training data only; the serving path must apply the same transformations.",
+  "interviewFocus": [
+    {
+      "label": "Explain",
+      "text": "cross-entropy versus MSE; the sigmoid; L1 versus L2",
+      "taskIds": [
+        "m1-w2-d1-theory-1-1-loss-functions",
+        "m1-w2-d2-theory-1-3-logistic-regression",
+        "m1-w2-d3-theory-1-5-regularization-preprocessing",
+        "m1-w2-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Compare",
+      "text": "linear versus logistic regression; batch versus mini-batch training",
+      "taskIds": [
+        "m1-w2-d1-theory-1-2-linear-regression",
+        "m1-w2-d3-theory-1-4-gradient-descent",
+        "m1-w2-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Debug",
+      "text": "an unstable sigmoid; preprocessing fitted before the split",
+      "taskIds": [
+        "m1-w2-d4-lab-step2-logistic-stable-sigmoid",
+        "m1-w2-d5-lab-step3-compare-sklearn-pipeline",
+        "m1-w2-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Measure",
+      "text": "log-loss, PR-AUC and the coefficient gap against scikit-learn",
+      "taskIds": [
+        "m1-w2-d5-lab-step3-compare-sklearn-pipeline",
+        "m1-w2-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Design",
+      "text": "a train-only feature pipeline with versioned transformations",
+      "taskIds": [
+        "m1-w2-d4-theory-1-6-pipeline-discipline",
+        "m1-w2-d6-review-mock-checkpoint"
+      ]
+    }
+  ],
+  "artifact": "NumPy linear/logistic notebook, comparison table against scikit-learn, learning curves and a leakage note.",
+  "minimumViableWeek": "If the week collapses: keep the lab, one DSA pattern, one speaking recording and the artifact. Drop the extra reading, not sleep.",
+  "assumptions": [
+    "roadmap.json Week 2 conflicts with the PDF (two-pointer DSA set, postings-reading role evidence, speaking-only IELTS). PDF governs; roadmap.json-only items listed as unmapped in coverage-checklist.md.",
+    "Lab step 1 text emphasises loss/gradient/mini-batch GD; the theory-to-lab table adds 'closed form' to step 1 - included in lab step 1 substeps.",
+    "Core threads are split across three 30-min tasks (normalization/B-tree, ACID/isolation, applied consolidation) to fit the 30-min core block; all source topics are covered.",
+    "Day 6 re-solve uses a Week 1 problem (the only earlier Month 1 problem set available), not a literal two-weeks-earlier problem. All book pages null pending TODO_VERIFY_FROM_BOOK_TOC."
+  ],
+  "tasks": [
+    {
+      "id": "m1-w2-d1-read-geron-ch3",
+      "week": 2,
+      "day": 1,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: Geron Ch 3 - Classification",
+      "details": "Read Geron chapter 3 on classification, then write the read-with-purpose note (problem / assumption / what would break it) and note where the chapter's losses connect to lab step 2.",
+      "plannedMinutes": 75,
+      "subSteps": [
+        {
+          "title": "Read chapter 3",
+          "plannedMinutes": 65
+        },
+        {
+          "title": "Write purpose note linked to logistic lab step",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "geron",
+        "chapter": 3,
+        "sectionLabel": "Classification",
+        "pagePrinted": "pp. 107–134",
+        "pagePdf": "pp. 137–164",
+        "note": "Verified vs purchased copy (First edition of the PyTorch edition (Oct 2025; copyright 2026)); printed = PDF − 30"
+      },
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "local-book",
+          "label": "Geron Ch 3 - Classification (O'Reilly)",
+          "url": "https://www.oreilly.com/library/view/hands-on-machine-learning/9798341607972",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Chapter 3 read; purpose note written"
+      ],
+      "checkpoint": [
+        "Why does classification need a probabilistic loss rather than plain squared error?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w2-d1-theory-1-1-loss-functions",
+      "week": 2,
+      "day": 1,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1-1: Loss functions",
+      "details": "Compare MSE versus cross-entropy: convexity, sensitivity to outliers, and why the loss defines what 'wrong' means for the model. Key model: for logistic regression p(y=1|x)=sigmoid(w^T x + b), cross-entropy L=-[y log p+(1-y) log(1-p)].",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain why confidently-wrong predictions are penalised more by cross-entropy than by MSE"
+      ],
+      "checkpoint": [
+        "Worked example: for y=1, p=0.9 gives loss 0.105; p=0.1 gives 2.303. Why does that gap matter?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w2-d1-theory-1-2-linear-regression",
+      "week": 2,
+      "day": 1,
+      "order": 3,
+      "type": "theory",
+      "title": "Theory 1-2: Linear regression",
+      "details": "State the linear hypothesis, least squares, normal equation versus gradient descent, and the assumptions each method makes.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can state when the normal equation is preferable to gradient descent and when it is not"
+      ],
+      "checkpoint": [
+        "Derive or state the normal equation and name one assumption it makes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w2-d1-software-ts-generics-narrowing",
+      "week": 2,
+      "day": 1,
+      "order": 4,
+      "type": "software",
+      "title": "Software: TypeScript generics and narrowing",
+      "details": "Refresh TypeScript generics and type narrowing with small typed examples (e.g. a generic API response helper with discriminated-union narrowing).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Generics: write/read two generic signatures",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Narrowing: discriminated union / type guard example",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Two typed examples written and type-check"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w2-d1-dsa-encode-and-decode-strings",
+      "week": 2,
+      "day": 1,
+      "order": 5,
+      "type": "dsa",
+      "title": "DSA: Encode and Decode Strings",
+      "details": "Solve 'Encode and Decode Strings' (Medium) in Python. Pattern: Arrays & Hashing. Invariant: Prefix/suffix products, set membership. Complexity target: O(n) time, O(n) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Encode and Decode Strings",
+          "url": "https://leetcode.com/problems/encode-and-decode-strings/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Encode and Decode Strings solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Prefix/suffix products, set membership) and complexity target (O(n) time, O(n) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w2-d1-ielts-writing-t1",
+      "week": 2,
+      "day": 1,
+      "order": 6,
+      "type": "ielts",
+      "title": "IELTS Writing T1: line graph",
+      "details": "Complete the timed IELTS Writing T1 task 'line graph' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): line graph",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Write & Improve",
+          "url": "https://writeandimprove.com/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T1 task completed: line graph",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w2-d2-read-geron-ch4",
+      "week": 2,
+      "day": 2,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: Geron Ch 4 - Training Models",
+      "details": "Read Geron chapter 4 on training models, then write the read-with-purpose note and list the training-loop elements you will implement by hand in lab steps 1-2.",
+      "plannedMinutes": 75,
+      "subSteps": [
+        {
+          "title": "Read chapter 4",
+          "plannedMinutes": 65
+        },
+        {
+          "title": "Write purpose note; list hand-implemented training-loop elements",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "geron",
+        "chapter": 4,
+        "sectionLabel": "Training Models",
+        "pagePrinted": "pp. 135–178",
+        "pagePdf": "pp. 165–208",
+        "note": "Verified vs purchased copy (First edition of the PyTorch edition (Oct 2025; copyright 2026)); printed = PDF − 30"
+      },
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "local-book",
+          "label": "Geron Ch 4 - Training Models (O'Reilly)",
+          "url": "https://www.oreilly.com/library/view/hands-on-machine-learning/9798341607972",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Chapter 4 read; purpose note written"
+      ],
+      "checkpoint": [
+        "Which chapter idea would you check first if the loss plateaus?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w2-d2-theory-1-3-logistic-regression",
+      "week": 2,
+      "day": 2,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1-3: Logistic regression",
+      "details": "Work through log-odds, the sigmoid, cross-entropy loss and the decision boundary at p=0.5.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can derive the decision boundary (w^T x + b = 0) and explain log-odds"
+      ],
+      "checkpoint": [
+        "Checkpoint: derive the logistic-regression gradient from cross-entropy (with math task)."
+      ],
+      "prerequisites": [
+        "m1-w2-d1-theory-1-1-loss-functions"
+      ]
+    },
+    {
+      "id": "m1-w2-d2-math-sigmoid-ce-normal",
+      "week": 2,
+      "day": 2,
+      "order": 3,
+      "type": "math",
+      "title": "Math: sigmoid derivative, cross-entropy gradient, normal equation",
+      "details": "Derive the sigmoid derivative, the cross-entropy gradient for logistic regression, and the least-squares normal equation. Keep shapes explicit.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Sigmoid derivative",
+          "plannedMinutes": 7
+        },
+        {
+          "title": "Cross-entropy gradient derivation",
+          "plannedMinutes": 7
+        },
+        {
+          "title": "Least-squares normal equation",
+          "plannedMinutes": 6
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Three derivations written"
+      ],
+      "checkpoint": [
+        "Derive the logistic-regression gradient from cross-entropy."
+      ],
+      "prerequisites": [
+        "m1-w2-d2-theory-1-3-logistic-regression"
+      ]
+    },
+    {
+      "id": "m1-w2-d2-core-cs-normalization-btree",
+      "week": 2,
+      "day": 2,
+      "order": 4,
+      "type": "core-cs",
+      "title": "Core CS: normalization and B-tree indexes",
+      "details": "Review DBMS normal forms (why denormalised tables update-anomalise) and B-tree indexes (lookup/insert cost, why they fit disk pages).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Normalization: normalise one small schema to 3NF by hand",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "B-tree indexes: structure and cost reasoning",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "One schema normalised; B-tree lookup cost explained"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w2-d2-dsa-product-of-array-except-self",
+      "week": 2,
+      "day": 2,
+      "order": 5,
+      "type": "dsa",
+      "title": "DSA: Product of Array Except Self",
+      "details": "Solve 'Product of Array Except Self' (Medium) in Python. Pattern: Arrays & Hashing. Invariant: Prefix/suffix products, set membership. Complexity target: O(n) time, O(n) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Product of Array Except Self",
+          "url": "https://leetcode.com/problems/product-of-array-except-self/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Product of Array Except Self solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Prefix/suffix products, set membership) and complexity target (O(n) time, O(n) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w2-d2-ielts-listening",
+      "week": 2,
+      "day": 2,
+      "order": 6,
+      "type": "ielts",
+      "title": "IELTS Listening: Section 1-2",
+      "details": "Complete the timed IELTS Listening task 'Section 1-2' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (30 min): Section 1-2",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Review answers; log error types; note band estimate",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Four-skill mocks (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed listening completed: Section 1-2",
+        "Errors logged by type; band estimate recorded"
+      ],
+      "checkpoint": [
+        "Which error types (spelling, missed instruction, distractor) caused lost marks?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w2-d3-theory-1-4-gradient-descent",
+      "week": 2,
+      "day": 3,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1-4: Gradient descent variants",
+      "details": "Compare batch, stochastic and mini-batch gradient descent; learning rate, convergence behaviour and early stopping.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can choose batch vs mini-batch for a dataset size and justify it; can state an early-stopping rule"
+      ],
+      "checkpoint": [
+        "What happens to convergence if the learning rate is 10x too large, and how do you see it in the loss curve?"
+      ],
+      "prerequisites": [
+        "m1-w2-d1-theory-1-2-linear-regression"
+      ]
+    },
+    {
+      "id": "m1-w2-d3-theory-1-5-regularization-preprocessing",
+      "week": 2,
+      "day": 3,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1-5: Regularization and preprocessing",
+      "details": "Compare L1/L2 and weight decay; scaling, encoding, missing-value handling - all fitted on train only.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain when L1 is better than L2 (sparsity/feature selection) and why scaling must be train-only"
+      ],
+      "checkpoint": [
+        "Checkpoint: explain when L1 is better than L2."
+      ],
+      "prerequisites": [
+        "m1-w2-d1-theory-1-1-loss-functions"
+      ]
+    },
+    {
+      "id": "m1-w2-d3-lab-step1-linear-gd-closedform",
+      "week": 2,
+      "day": 3,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 1: Linear regression: loss/gradient, mini-batch GD, closed form",
+      "details": "Setup: breast cancer dataset or a synthetic binary target; stratified 70/15/15; seed 42. Implement the linear-regression loss and gradient and train with mini-batch gradient descent; also compute the closed-form (normal-equation) solution per the theory-to-lab table and compare losses.",
+      "plannedMinutes": 75,
+      "subSteps": [
+        {
+          "title": "Linear loss + gradient implementation",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Mini-batch GD training loop",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Closed-form solution; compare loss/coefficients with GD result",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Record run 1 (baseline configuration) in notebook",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-01/week-02/02-numpy-regression.ipynb",
+      "resources": [
+        {
+          "kind": "dataset",
+          "label": "Breast cancer dataset or synthetic binary target (seed 42)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Linear loss/gradient implemented",
+        "GD and closed-form results compared on the same split"
+      ],
+      "checkpoint": [
+        "Baseline (week): scikit-learn LogisticRegression on scaled features - recorded at lab step 3.",
+        "Does GD loss approach the closed-form loss?"
+      ],
+      "prerequisites": [
+        "m1-w2-d3-theory-1-4-gradient-descent"
+      ]
+    },
+    {
+      "id": "m1-w2-d3-software-async-api-validation",
+      "week": 2,
+      "day": 3,
+      "order": 4,
+      "type": "software",
+      "title": "Software: async/await and API validation",
+      "details": "Refresh async/await error propagation and runtime API validation (schema-check request bodies at the boundary; reject with a structured error).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "async/await error propagation example",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "API request validation at the boundary",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Validation example rejects a malformed payload with a structured error"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w2-d3-dsa-valid-sudoku",
+      "week": 2,
+      "day": 3,
+      "order": 5,
+      "type": "dsa",
+      "title": "DSA: Valid Sudoku",
+      "details": "Solve 'Valid Sudoku' (Medium) in Python. Pattern: Arrays & Hashing. Invariant: Prefix/suffix products, set membership. Complexity target: O(n) time, O(n) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Valid Sudoku",
+          "url": "https://leetcode.com/problems/valid-sudoku/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Valid Sudoku solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Prefix/suffix products, set membership) and complexity target (O(n) time, O(n) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w2-d3-ielts-reading",
+      "week": 2,
+      "day": 3,
+      "order": 6,
+      "type": "ielts",
+      "title": "IELTS Reading: Passage 1",
+      "details": "Complete the timed IELTS Reading task 'Passage 1' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): Passage 1",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Review answers; log question types and vocabulary gaps; note band estimate",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Reading practice (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/reading",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed reading completed: Passage 1",
+        "Question-type errors logged; band estimate recorded"
+      ],
+      "checkpoint": [
+        "Which question types took longest, and were they attempted in timed order?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w2-d4-theory-1-6-pipeline-discipline",
+      "week": 2,
+      "day": 4,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1-6: Pipeline discipline",
+      "details": "fit/transform discipline, ColumnTransformer, and cross-validation - preprocessing objects are fitted on train only and reused unchanged on validation/test/serving.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can state exactly where preprocessing leaks if it runs before the split",
+        "Can sketch a ColumnTransformer pipeline for mixed feature types"
+      ],
+      "checkpoint": [
+        "Checkpoint: show where preprocessing leaks if it runs before the split."
+      ],
+      "prerequisites": [
+        "m1-w2-d3-theory-1-5-regularization-preprocessing"
+      ]
+    },
+    {
+      "id": "m1-w2-d4-lab-step2-logistic-stable-sigmoid",
+      "week": 2,
+      "day": 4,
+      "order": 2,
+      "type": "lab",
+      "title": "Lab step 2: Logistic regression with stable sigmoid and cross-entropy",
+      "details": "Implement logistic regression with a numerically stable sigmoid and cross-entropy loss; train with the mini-batch loop from step 1 at a fixed seed, on the same stratified split and scaling-inside-pipeline setup.",
+      "plannedMinutes": 75,
+      "subSteps": [
+        {
+          "title": "Stable sigmoid + cross-entropy implementation",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Training loop reuse; guard log(0) via clipping/stable formulation",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Train/validation log-loss recorded per epoch",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Spot-check extreme logits for overflow/NaN",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-01/week-02/02-numpy-regression.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Logistic regression trains without NaN/inf loss",
+        "Validation log-loss recorded"
+      ],
+      "checkpoint": [
+        "Failure to avoid: unstable sigmoid - test logits at +/-500.",
+        "Metric (preview): test log-loss and PR-AUC recorded at step 3."
+      ],
+      "prerequisites": [
+        "m1-w2-d2-theory-1-3-logistic-regression",
+        "m1-w2-d3-lab-step1-linear-gd-closedform"
+      ]
+    },
+    {
+      "id": "m1-w2-d4-core-cs-acid-isolation",
+      "week": 2,
+      "day": 4,
+      "order": 3,
+      "type": "core-cs",
+      "title": "Core CS: ACID and transaction isolation",
+      "details": "Review ACID properties, transaction isolation levels and the anomalies each level prevents/allows, tied to the Week 1 SQLite ingestion.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "ACID properties mapped to the lab ingestion",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Isolation levels and one anomaly each",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can name one anomaly per isolation level and the level that prevents it"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w2-d4-dsa-longest-consecutive-sequence",
+      "week": 2,
+      "day": 4,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Longest Consecutive Sequence",
+      "details": "Solve 'Longest Consecutive Sequence' (Medium) in Python. Pattern: Arrays & Hashing. Invariant: Prefix/suffix products, set membership. Complexity target: O(n) time, O(n) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Longest Consecutive Sequence",
+          "url": "https://leetcode.com/problems/longest-consecutive-sequence/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Longest Consecutive Sequence solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Prefix/suffix products, set membership) and complexity target (O(n) time, O(n) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w2-d4-ielts-writing-t2",
+      "week": 2,
+      "day": 4,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Writing T2: discussion essay",
+      "details": "Complete the timed IELTS Writing T2 task 'discussion essay' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (40 min): discussion essay",
+          "plannedMinutes": 40
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Assessment criteria (IELTS.org)",
+          "url": "https://ielts.org/cdn/Guides/ielts-writing-key-assessment-criteria.pdf",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T2 task completed: discussion essay",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w2-d5-lab-step3-compare-sklearn-pipeline",
+      "week": 2,
+      "day": 5,
+      "order": 1,
+      "type": "lab",
+      "title": "Lab step 3: Compare with scikit-learn; pipeline and regularization check",
+      "details": "Compare coefficients, predictions and metrics with scikit-learn LogisticRegression on scaled features (the week baseline) on the same split. Verify the pipeline is fitted on train only, and run one L1-versus-L2 comparison so the regularization theory is exercised. Production note: pipelines must be versioned and fitted on training data only; the serving path applies the same transformations.",
+      "plannedMinutes": 75,
+      "subSteps": [
+        {
+          "title": "scikit-learn baseline on identical split/preprocessing",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Coefficient/prediction/metric comparison table",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "L1 vs L2 run; pipeline fit-scope audit (train only)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Record coefficient/prediction gap vs baseline",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-01/week-02/02-numpy-regression.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Comparison table (coefficients/predictions/metrics) saved",
+        "Pipeline verified fitted on train only; no leakage"
+      ],
+      "checkpoint": [
+        "Metric: test log-loss and PR-AUC; coefficient/prediction gap vs baseline.",
+        "Failure: scaling before the split; comparing models on different splits - audited here."
+      ],
+      "prerequisites": [
+        "m1-w2-d4-theory-1-6-pipeline-discipline",
+        "m1-w2-d4-lab-step2-logistic-stable-sigmoid"
+      ]
+    },
+    {
+      "id": "m1-w2-d5-lab-step4-learning-curves-failure-report",
+      "week": 2,
+      "day": 5,
+      "order": 2,
+      "type": "lab",
+      "title": "Lab step 4: Learning curves, over/underfit examples, week report",
+      "details": "Plot learning curves and examine failure cases: save one overfit and one underfit example (adjusting capacity/regularization/epochs). Write reports/week02.md with the coefficient/prediction gap, learning curves and a leakage note.",
+      "plannedMinutes": 75,
+      "subSteps": [
+        {
+          "title": "Learning curves (train/val loss and metric vs epochs/size)",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "One overfit and one underfit example identified and explained",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Leakage note (fit-scope) and reports/week02.md",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-01/week-02/02-numpy-regression.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Learning curves saved; one overfit and one underfit example explained",
+        "reports/week02.md has coefficient/prediction gap and a failure case"
+      ],
+      "checkpoint": [
+        "Done-when check: NumPy logistic within 0.01 log-loss of scikit-learn on the same split (record actual).",
+        "Failure: unstable sigmoid; different-split comparison - which failure did you reproduce or rule out?"
+      ],
+      "prerequisites": [
+        "m1-w2-d5-lab-step3-compare-sklearn-pipeline"
+      ]
+    },
+    {
+      "id": "m1-w2-d5-software-boundary-error-tests",
+      "week": 2,
+      "day": 5,
+      "order": 3,
+      "type": "software",
+      "title": "Software: boundary and error-path unit tests",
+      "details": "Add one unit test for a boundary case (e.g. empty/extreme input) and one for an error path (e.g. invalid payload rejected) around this week's typed/validated examples.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Boundary-case unit test",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Error-path unit test",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Both tests pass and fail for the right reason when the guard is removed"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m1-w2-d3-software-async-api-validation"
+      ]
+    },
+    {
+      "id": "m1-w2-d5-core-cs-btrees-in-practice",
+      "week": 2,
+      "day": 5,
+      "order": 4,
+      "type": "core-cs",
+      "title": "Core CS: indexes and isolation in the lab schema (applied)",
+      "details": "Applied consolidation: add/justify an index on the Week 1 orders schema query path by query plan, and state the isolation assumption behind the idempotent ingestion transaction.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Index the monthly-totals join/group path; read the query plan",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "State isolation/transaction assumption for ingestion",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Query plan shows index use (or a reasoned no-index call); transaction assumption written"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m1-w2-d2-core-cs-normalization-btree",
+        "m1-w2-d4-core-cs-acid-isolation"
+      ]
+    },
+    {
+      "id": "m1-w2-d5-dsa-valid-palindrome",
+      "week": 2,
+      "day": 5,
+      "order": 5,
+      "type": "dsa",
+      "title": "DSA: Valid Palindrome",
+      "details": "Solve 'Valid Palindrome' (Easy) in Python. Pattern: Arrays & Hashing. Invariant: Prefix/suffix products, set membership. Complexity target: O(n) time, O(n) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Valid Palindrome",
+          "url": "https://leetcode.com/problems/valid-palindrome/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Valid Palindrome solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Prefix/suffix products, set membership) and complexity target (O(n) time, O(n) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w2-d5-ielts-speaking",
+      "week": 2,
+      "day": 5,
+      "order": 6,
+      "type": "ielts",
+      "title": "IELTS Speaking: Part 1",
+      "details": "Complete the timed IELTS Speaking task 'Part 1' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (12 min): Part 1",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Self-score recording against fluency/coherence, lexical resource, grammatical range/accuracy, pronunciation; include a 2-minute long turn; fix one repeated error",
+          "plannedMinutes": 33
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Speaking mock (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/speaking",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed speaking recorded: Part 1",
+        "Recording self-scored against the four criteria; one repeated error identified for fixing"
+      ],
+      "checkpoint": [
+        "Record a 2-minute long turn and name one repeated error to fix next session."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w2-d6-review-dsa-resolve",
+      "week": 2,
+      "day": 6,
+      "order": 1,
+      "type": "review",
+      "title": "Review: DSA re-solve and error log",
+      "details": "Re-solve from memory, timed and explained aloud, one earlier problem: Top K Frequent Elements (Week 1 hardest; no two-weeks-earlier problem exists yet in Month 1) (origin: Week 1 Day 5). Then complete the weekly error log tagged by pattern, and fill the DSA log row (hardest problem, failure mode, re-solve).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Re-solve earlier problem from memory, timed, explaining aloud",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "20-minute error log tagged by pattern (not by problem); fill DSA log row",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Earlier problem re-solved from memory within the block",
+        "Error log entries tagged by pattern; DSA log row for this week completed"
+      ],
+      "checkpoint": [
+        "Name the pattern and invariant of the re-solved problem and the failure mode logged."
+      ],
+      "prerequisites": [
+        "m1-w2-d5-lab-step4-learning-curves-failure-report"
+      ]
+    },
+    {
+      "id": "m1-w2-d6-review-writing-speaking",
+      "week": 2,
+      "day": 6,
+      "order": 2,
+      "type": "review",
+      "title": "Review: writing rewrite and speaking fix",
+      "details": "Rewrite one paragraph of this week's Writing Task 2 from feedback/checklist errors, listen back to this week's speaking recording, fix one repeated error, and update the weekly 1-9 band sheet for all skills attempted this week.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Rewrite one Task 2 paragraph (or one Task 1 paragraph if Task 2 feedback is unavailable)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Listen to speaking recording; drill the one repeated error",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Update weekly band sheet (W1-W4 columns) and note the one fix per skill",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "One paragraph rewritten",
+        "One speaking error drilled; band sheet updated"
+      ],
+      "checkpoint": [
+        "What is the single fix you will carry into next week's writing and speaking?"
+      ],
+      "prerequisites": [
+        "m1-w2-d5-lab-step4-learning-curves-failure-report"
+      ]
+    },
+    {
+      "id": "m1-w2-d6-review-mock-checkpoint",
+      "week": 2,
+      "day": 6,
+      "order": 3,
+      "type": "review",
+      "title": "Review: checkpoint questions and interview-focus rehearsal",
+      "details": "Answer this week's Learns-page checkpoint questions aloud without notes, then rehearse a 90-second outline for each interview-focus item (rehearse the full set at outline level; say one aloud in full).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Answer this week's checkpoint questions aloud",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "90-second outline rehearsal: Explain cross-entropy versus MSE; the sigmoid; L1 versus L2",
+          "plannedMinutes": 3
+        },
+        {
+          "title": "90-second outline rehearsal: Compare linear versus logistic regression; batch versus mini-batch training",
+          "plannedMinutes": 3
+        },
+        {
+          "title": "90-second outline rehearsal: Debug an unstable sigmoid; preprocessing fitted before the split",
+          "plannedMinutes": 3
+        },
+        {
+          "title": "90-second outline rehearsal: Measure log-loss, PR-AUC and the coefficient gap against scikit-learn",
+          "plannedMinutes": 3
+        },
+        {
+          "title": "90-second outline rehearsal: Design a train-only feature pipeline with versioned transformations",
+          "plannedMinutes": 6
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "All checkpoint questions answered in your own words",
+        "A 90-second outline written for every interview-focus item this week"
+      ],
+      "checkpoint": [
+        "Derive the logistic-regression gradient from cross-entropy.",
+        "Explain when L1 is better than L2.",
+        "Show where preprocessing leaks if it runs before the split."
+      ],
+      "prerequisites": [
+        "m1-w2-d5-lab-step4-learning-curves-failure-report"
+      ]
+    },
+    {
+      "id": "m1-w2-d7-rest",
+      "week": 2,
+      "day": 7,
+      "order": 1,
+      "type": "rest",
+      "title": "Rest day",
+      "details": "No study planned. Rest is the task; do not make up missed hours here.",
+      "plannedMinutes": 0,
+      "subSteps": [
+        {
+          "title": "Rest - no study planned",
+          "plannedMinutes": 0
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Rest day taken with no planned study tasks"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    }
+  ]
+}

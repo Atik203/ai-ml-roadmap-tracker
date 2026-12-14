@@ -1,0 +1,1460 @@
+{
+  "week": 3,
+  "month": 1,
+  "theme": "Model quality and classical ML",
+  "goal": "Choose metric and threshold from the business decision, not habit: build an imbalanced classifier, select its threshold from a cost matrix on validation, and calibrate it. Mental model: a metric is a decision.",
+  "weekBudgetMinutes": {
+    "read": 120,
+    "lab": 330,
+    "dsa": 225,
+    "ielts": 210,
+    "software": 90,
+    "core": 90,
+    "review": 120,
+    "buffer": 195,
+    "theoryMathPlanned": 140,
+    "plannedTaskTotal": 1335
+  },
+  "budgetReconciliation": "PDF week budget 23h = read 120 + lab 330 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 195. Planned readings sum to 115 (PDF reading rows: 30+30+20+20+15), 5 min under the 120 read line - absorbed as flex. IELTS slot-fill 225 (+15 over line); theory+math 140 are AI/ML-block study not itemised in week-budget lines. Buffer is not a task.",
+  "keyModel": "Precision = TP/(TP+FP), Recall = TP/(TP+FN), F1 = 2PR/(P+R). Cost = C_FN*FN + C_FP*FP.",
+  "workedExample": "Threshold 0.3: TP=80, FP=20, FN=20, cost = 5*20 + 1*20 = 120. Threshold 0.5: TP=70, FP=8, FN=30, cost = 158. Pick 0.3 for this cost matrix.",
+  "checkpointQuestions": [
+    "Why is 99% accuracy useless at 1% prevalence?",
+    "When does k-fold cross-validation leak?",
+    "How do trees handle a missing value differently from logistic regression?"
+  ],
+  "labSetup": "Seed 42; 50,000 ordered transactions (see lab step 1 for the full generative spec). Chronological 70/15/15; C_FN=5, C_FP=1.",
+  "labBaseline": "Always-negative decision (cost = 5*FN/N); also report the fitted model at threshold 0.5.",
+  "labMetric": "PR-AUC, recall at fixed precision, and average cost per transaction: (5*FN + FP)/N.",
+  "labFailure": "Reporting accuracy only; tuning the threshold on test; leaking the target through a derived feature.",
+  "productionNote": "Monitor positive prevalence and threshold cost after deployment; a shift in prevalence changes the optimal threshold.",
+  "interviewFocus": [
+    {
+      "label": "Explain",
+      "text": "the 99% accuracy trap; PR-AUC versus ROC-AUC; random forest versus boosting",
+      "taskIds": [
+        "m1-w3-d4-theory-1-5-metrics-imbalance",
+        "m1-w3-d3-theory-1-4-trees-forests-boosting",
+        "m1-w3-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Compare",
+      "text": "stratified, grouped and time-based splits; precision versus recall",
+      "taskIds": [
+        "m1-w3-d2-theory-1-2-cv-splits",
+        "m1-w3-d4-theory-1-5-metrics-imbalance",
+        "m1-w3-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Debug",
+      "text": "target leakage; a threshold tuned on the test set",
+      "taskIds": [
+        "m1-w3-d2-theory-1-3-data-leakage",
+        "m1-w3-d5-lab-step4-threshold-cost",
+        "m1-w3-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Measure",
+      "text": "PR-AUC and expected cost at a chosen threshold",
+      "taskIds": [
+        "m1-w3-d5-lab-step4-threshold-cost",
+        "m1-w3-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Design",
+      "text": "an imbalanced evaluation report that links threshold to business cost",
+      "taskIds": [
+        "m1-w3-d5-lab-step5-calibration-report",
+        "m1-w3-d6-review-mock-checkpoint"
+      ]
+    }
+  ],
+  "artifact": "Imbalanced-model report with PR/ROC curves, cost-based threshold and a leakage audit.",
+  "minimumViableWeek": "If the week collapses: keep the lab, one DSA pattern, one speaking recording and the artifact. Drop the extra reading, not sleep.",
+  "assumptions": [
+    "Best Time to Buy and Sell Stock is grouped under Week 3 'Two Pointers' in the PDF practice sheet, but the standard solution is a running-minimum scan, not a two-pointer pair. Placed Day 5 in PDF order as instructed; the pattern mismatch is flagged here and in the task rather than silently re-teaching it as two pointers.",
+    "Theory-to-lab table offsets: 1.2 CV+splits -> 'Step 4 time/group split' is realised by lab step 1's chronological split + audit; 1.1 -> 'Step 1/4 learning curves' is realised in the Day 6/week report discussion via step 3-4 metrics (learning-curve plotting itself is a Week 2 lab skill, revisited in the interview rehearsal). Mapped by content.",
+    "roadmap.json Week 3 conflicts with the PDF (sliding-window DSA set, role-evidence track, speaking-only IELTS). PDF governs; roadmap.json-only items listed as unmapped in coverage-checklist.md.",
+    "Reading rows sum to 115 min vs the 120-min read budget line (5-min flex). All book pages null pending TODO_VERIFY_FROM_BOOK_TOC; StatQuest URLs null per brief (no guessed video IDs), titles labelled."
+  ],
+  "tasks": [
+    {
+      "id": "m1-w3-d1-read-geron-ch5",
+      "week": 3,
+      "day": 1,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: Geron Ch 5 - Decision Trees",
+      "details": "Read Geron chapter 5 on decision trees, then write the read-with-purpose note (problem / assumption / what would break it).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Read chapter 5",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Write purpose note",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "geron",
+        "chapter": 5,
+        "sectionLabel": "Decision Trees",
+        "pagePrinted": "pp. 179–194",
+        "pagePdf": "pp. 209–224",
+        "note": "Verified vs purchased copy (First edition of the PyTorch edition (Oct 2025; copyright 2026)); printed = PDF − 30"
+      },
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "local-book",
+          "label": "Geron Ch 5 - Decision Trees (O'Reilly)",
+          "url": "https://www.oreilly.com/library/view/hands-on-machine-learning/9798341607972",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Chapter 5 read; purpose note written"
+      ],
+      "checkpoint": [
+        "How does a tree handle a missing value differently from logistic regression (see checkpoint)?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w3-d1-read-statquest-bias-variance",
+      "week": 3,
+      "day": 1,
+      "order": 2,
+      "type": "reading",
+      "title": "Watch: StatQuest - Bias and Variance",
+      "details": "Watch the StatQuest bias-and-variance video, then write the read-with-purpose note (problem / assumption / what would break it) in three lines.",
+      "plannedMinutes": 15,
+      "subSteps": [
+        {
+          "title": "Watch video",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Three-line purpose note",
+          "plannedMinutes": 3
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "youtube",
+          "label": "StatQuest - Bias and Variance (Clearly Explained)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Video watched; purpose note written"
+      ],
+      "checkpoint": [
+        "Which error component dominates for a deep single tree on this week's data?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w3-d1-theory-1-1-bias-variance",
+      "week": 3,
+      "day": 1,
+      "order": 3,
+      "type": "theory",
+      "title": "Theory 1-1: Bias-variance and learning curves",
+      "details": "Under/overfitting, learning curves, regularization and error decomposition (bias^2 + variance + irreducible noise).",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can diagnose underfit vs overfit from learning curves and name a remedy for each"
+      ],
+      "checkpoint": [
+        "Checkpoint link: why is 99% accuracy useless at 1% prevalence? (metric choice, theory 1.5)"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w3-d1-lab-step1-imbalanced-dataset-audit",
+      "week": 3,
+      "day": 1,
+      "order": 4,
+      "type": "lab",
+      "title": "Lab step 1: Create 1% positive dataset with time-ordered split; leakage audit",
+      "details": "Setup (seed 42, 50,000 ordered transactions): x_amount and x_velocity ~ N(0,1); device ~ Bernoulli(.15); geo ~ Bernoulli(.08); three independent N(0,1) noise columns; add .3 to x_amount after row 35,000. Latent s = 1.0*x_amount + 1.1*device + .9*x_velocity + .8*geo + epsilon, epsilon ~ N(0,1); label the top 500 positive, then drop s and epsilon. Exclude target/post-outcome fields. Chronological 70/15/15; costs C_FN=5, C_FP=1. Audit features for target/post-outcome leakage before modelling.",
+      "plannedMinutes": 66,
+      "subSteps": [
+        {
+          "title": "Generate seed-42 transactions and latent label; drop s/epsilon and leakage fields",
+          "plannedMinutes": 26
+        },
+        {
+          "title": "Chronological 70/15/15 split; verify 1% prevalence per split",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Leakage audit: each feature justified as available at prediction time",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-01/week-03/03-model-quality.ipynb",
+      "resources": [
+        {
+          "kind": "dataset",
+          "label": "Seed-42 synthetic transactions (generated in lab step 1)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Dataset generated (~1% positive = top 500 of 50,000)",
+        "Chronological split verified; leakage audit recorded"
+      ],
+      "checkpoint": [
+        "Baseline (week): always-negative decision, cost = 5*FN/N (computed at lab step 4).",
+        "Which features would leak the target if derived after the outcome?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w3-d1-software-react-state-dataflow",
+      "week": 3,
+      "day": 1,
+      "order": 5,
+      "type": "software",
+      "title": "Software: React state and data flow",
+      "details": "Review React state and data flow: where model-result state lives, how it updates, and how derived/uncertain values are passed down.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "State/data-flow map for a small results view",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Derived vs stored state; uncertainty carried with the result",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Data-flow diagram saved; result+uncertainty path identified"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w3-d1-dsa-two-sum-ii-input-array-is-sorted",
+      "week": 3,
+      "day": 1,
+      "order": 6,
+      "type": "dsa",
+      "title": "DSA: Two Sum II",
+      "details": "Solve 'Two Sum II' (Medium) in Python. Pattern: Two Pointers. Invariant: Sorted order and a moving pair. Complexity target: O(n) after sort. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Two Sum II",
+          "url": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Two Sum II solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Sorted order and a moving pair) and complexity target (O(n) after sort) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w3-d1-ielts-writing-t1",
+      "week": 3,
+      "day": 1,
+      "order": 7,
+      "type": "ielts",
+      "title": "IELTS Writing T1: pie chart",
+      "details": "Complete the timed IELTS Writing T1 task 'pie chart' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): pie chart",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Official samples with band scores (IELTS.org)",
+          "url": "https://ielts.org/cdn/computer-delivered-sample-tests-academic-writing/ielts-academic-writing-example-responses-to-parts-1-and-2-with-band-scores-and-examiner-comments.pdf",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T1 task completed: pie chart",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w3-d2-read-geron-ch6",
+      "week": 3,
+      "day": 2,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: Geron Ch 6 - Ensemble Learning and Random Forests",
+      "details": "Read Geron chapter 6 on ensembles/random forests, then write the read-with-purpose note (problem / assumption / what would break it).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Read chapter 6",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Write purpose note",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "geron",
+        "chapter": 6,
+        "sectionLabel": "Ensemble Learning and Random Forests",
+        "pagePrinted": "pp. 195–220",
+        "pagePdf": "pp. 225–250",
+        "note": "Verified vs purchased copy (First edition of the PyTorch edition (Oct 2025; copyright 2026)); printed = PDF − 30"
+      },
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "local-book",
+          "label": "Geron Ch 6 - Ensemble Learning and Random Forests (O'Reilly)",
+          "url": "https://www.oreilly.com/library/view/hands-on-machine-learning/9798341607972",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Chapter 6 read; purpose note written"
+      ],
+      "checkpoint": [
+        "Bagging vs boosting: which assumption about errors does each exploit?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w3-d2-read-statquest-cross-validation",
+      "week": 3,
+      "day": 2,
+      "order": 2,
+      "type": "reading",
+      "title": "Watch: StatQuest - Cross Validation",
+      "details": "Watch the StatQuest cross-validation video, then write the read-with-purpose note (problem / assumption / what would break it).",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Watch video",
+          "plannedMinutes": 16
+        },
+        {
+          "title": "Write purpose note",
+          "plannedMinutes": 4
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "youtube",
+          "label": "StatQuest - Cross Validation",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Video watched; purpose note written"
+      ],
+      "checkpoint": [
+        "Checkpoint link: when does k-fold cross-validation leak?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w3-d2-theory-1-2-cv-splits",
+      "week": 3,
+      "day": 2,
+      "order": 3,
+      "type": "theory",
+      "title": "Theory 1-2: Cross-validation and split assumptions",
+      "details": "k-fold, stratified, grouped and time-series splits - what each assumes about independence and drift, and how to choose.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can match split type to data structure (iid / grouped / time-ordered) with justification"
+      ],
+      "checkpoint": [
+        "When does k-fold cross-validation leak? (e.g. shuffled time/group rows across folds)"
+      ],
+      "prerequisites": [
+        "m1-w3-d2-read-statquest-cross-validation"
+      ]
+    },
+    {
+      "id": "m1-w3-d2-theory-1-3-data-leakage",
+      "week": 3,
+      "day": 2,
+      "order": 4,
+      "type": "theory",
+      "title": "Theory 1-3: Data leakage types and discipline",
+      "details": "Target, preprocessing, group and temporal leakage; fit/select/report discipline (fit on train, select on validation, report once on test).",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can classify a given leak into target/preprocessing/group/temporal and state the fix"
+      ],
+      "checkpoint": [
+        "Checkpoint: how do trees handle a missing value differently from logistic regression? (imputation is itself a fit-on-train step)"
+      ],
+      "prerequisites": [
+        "m1-w3-d1-lab-step1-imbalanced-dataset-audit"
+      ]
+    },
+    {
+      "id": "m1-w3-d2-core-cs-processes-threads",
+      "week": 3,
+      "day": 2,
+      "order": 5,
+      "type": "core-cs",
+      "title": "Core CS: processes versus threads",
+      "details": "Processes vs threads: memory isolation, sharing, context-switch and failure boundaries; when each fits training/data-loading work.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Process vs thread comparison table",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "One training/data-loading implication each",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Comparison written with one lab implication per model"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w3-d2-dsa-3sum",
+      "week": 3,
+      "day": 2,
+      "order": 6,
+      "type": "dsa",
+      "title": "DSA: 3Sum",
+      "details": "Solve '3Sum' (Medium) in Python. Pattern: Two Pointers. Invariant: Sorted order and a moving pair. Complexity target: O(n) after sort. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - 3Sum",
+          "url": "https://leetcode.com/problems/3sum/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "3Sum solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Sorted order and a moving pair) and complexity target (O(n) after sort) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w3-d2-ielts-listening",
+      "week": 3,
+      "day": 2,
+      "order": 7,
+      "type": "ielts",
+      "title": "IELTS Listening: Section 3",
+      "details": "Complete the timed IELTS Listening task 'Section 3' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (30 min): Section 3",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Review answers; log error types; note band estimate",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Four-skill mocks (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed listening completed: Section 3",
+        "Errors logged by type; band estimate recorded"
+      ],
+      "checkpoint": [
+        "Which error types (spelling, missed instruction, distractor) caused lost marks?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w3-d3-read-statquest-roc-auc",
+      "week": 3,
+      "day": 3,
+      "order": 1,
+      "type": "reading",
+      "title": "Watch: StatQuest - ROC and AUC, Clearly Explained",
+      "details": "Watch the StatQuest ROC/AUC video, then write the read-with-purpose note (problem / assumption / what would break it), including why PR curves often matter more at low prevalence.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Watch video",
+          "plannedMinutes": 16
+        },
+        {
+          "title": "Write purpose note incl. PR vs ROC at 1% prevalence",
+          "plannedMinutes": 4
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "youtube",
+          "label": "StatQuest - ROC and AUC, Clearly Explained",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Video watched; purpose note written"
+      ],
+      "checkpoint": [
+        "Why can ROC-AUC look healthy while precision is poor at 1% prevalence?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w3-d3-theory-1-4-trees-forests-boosting",
+      "week": 3,
+      "day": 3,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1-4: Trees, forests and boosting",
+      "details": "CART splitting, bagging, feature subsampling, boosting residuals; XGBoost/LightGBM handling of NaN and categorical features versus linear models.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain bagging vs boosting from residuals/feature subsampling and how trees treat missing values"
+      ],
+      "checkpoint": [
+        "Checkpoint: how do trees handle a missing value differently from logistic regression?"
+      ],
+      "prerequisites": [
+        "m1-w3-d1-read-geron-ch5",
+        "m1-w3-d2-read-geron-ch6"
+      ]
+    },
+    {
+      "id": "m1-w3-d3-math-probability-confusion",
+      "week": 3,
+      "day": 3,
+      "order": 3,
+      "type": "math",
+      "title": "Math: conditional probability, Bayes, expectation, confusion matrix",
+      "details": "Worked practice: conditional probability and Bayes, expected value and variance, and building a confusion matrix from TP/FP/FN/TN at a stated threshold.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Bayes/conditional probability worked example",
+          "plannedMinutes": 7
+        },
+        {
+          "title": "Expected value and variance",
+          "plannedMinutes": 6
+        },
+        {
+          "title": "Confusion matrix arithmetic (precision/recall/F1)",
+          "plannedMinutes": 7
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Worked examples recorded"
+      ],
+      "checkpoint": [
+        "Why is 99% accuracy useless at 1% prevalence? (confusion-matrix arithmetic)"
+      ],
+      "prerequisites": [
+        "m1-w3-d3-theory-1-4-trees-forests-boosting"
+      ]
+    },
+    {
+      "id": "m1-w3-d3-lab-step2-train-three-models",
+      "week": 3,
+      "day": 3,
+      "order": 4,
+      "type": "lab",
+      "title": "Lab step 2: Train logistic regression, random forest and gradient boosting",
+      "details": "Train logistic regression, random forest and gradient boosting on the chronological train split with train-only preprocessing. Keep the validation split untouched by test logic; record hyperparameters/seeds per model.",
+      "plannedMinutes": 66,
+      "subSteps": [
+        {
+          "title": "Logistic regression (pipelined, train-fitted preprocessing)",
+          "plannedMinutes": 22
+        },
+        {
+          "title": "Random forest",
+          "plannedMinutes": 22
+        },
+        {
+          "title": "Gradient boosting",
+          "plannedMinutes": 22
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-01/week-03/03-model-quality.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Three models trained on the same chronological split",
+        "Seeds/hyperparameters logged per model"
+      ],
+      "checkpoint": [
+        "Failure to avoid: leaking the target through a derived feature - re-check feature list."
+      ],
+      "prerequisites": [
+        "m1-w3-d3-theory-1-4-trees-forests-boosting",
+        "m1-w3-d1-lab-step1-imbalanced-dataset-audit"
+      ]
+    },
+    {
+      "id": "m1-w3-d3-software-react-forms-loading-error",
+      "week": 3,
+      "day": 3,
+      "order": 5,
+      "type": "software",
+      "title": "Software: React forms and loading/error states",
+      "details": "Review forms (controlled inputs, validation messages) and loading/error states; every async model call needs idle/loading/error/result states.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Form state + validation pattern",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Loading/error/result state machine for a model call",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "State patterns saved with the four async states named"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m1-w3-d1-software-react-state-dataflow"
+      ]
+    },
+    {
+      "id": "m1-w3-d3-core-cs-stack-heap",
+      "week": 3,
+      "day": 3,
+      "order": 6,
+      "type": "core-cs",
+      "title": "Core CS: stack versus heap",
+      "details": "Stack vs heap: allocation lifetime, locality, and why large arrays/dataframes live on the heap while call frames and locals live on the stack.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Stack vs heap lifetimes with lab examples",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Implication for large in-memory datasets",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can place lab objects (arrays, frames, models) on stack/heap correctly"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w3-d3-dsa-container-with-most-water",
+      "week": 3,
+      "day": 3,
+      "order": 7,
+      "type": "dsa",
+      "title": "DSA: Container With Most Water",
+      "details": "Solve 'Container With Most Water' (Medium) in Python. Pattern: Two Pointers. Invariant: Sorted order and a moving pair. Complexity target: O(n) after sort. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Container With Most Water",
+          "url": "https://leetcode.com/problems/container-with-most-water/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Container With Most Water solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Sorted order and a moving pair) and complexity target (O(n) after sort) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w3-d3-ielts-reading",
+      "week": 3,
+      "day": 3,
+      "order": 8,
+      "type": "ielts",
+      "title": "IELTS Reading: Passage 2, timed",
+      "details": "Complete the timed IELTS Reading task 'Passage 2, timed' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): Passage 2, timed",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Review answers; log question types and vocabulary gaps; note band estimate",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Reading practice (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/reading",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed reading completed: Passage 2, timed",
+        "Question-type errors logged; band estimate recorded"
+      ],
+      "checkpoint": [
+        "Which question types took longest, and were they attempted in timed order?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w3-d4-theory-1-5-metrics-imbalance",
+      "week": 3,
+      "day": 4,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1-5: Metrics and imbalance handling",
+      "details": "PR-AUC vs ROC-AUC; class weights, undersampling, SMOTE leakage (resample inside folds only), scale_pos_weight. Key model: Precision=TP/(TP+FP), Recall=TP/(TP+FN), F1=2PR/(P+R); Cost=C_FN*FN + C_FP*FP.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can choose PR-AUC vs ROC-AUC for a prevalence and state where SMOTE must sit to avoid leakage"
+      ],
+      "checkpoint": [
+        "Worked example: threshold 0.3 (TP80 FP20 FN20) cost 120 beats threshold 0.5 (TP70 FP8 FN30) cost 158 at C_FN=5,C_FP=1."
+      ],
+      "prerequisites": [
+        "m1-w3-d3-math-probability-confusion"
+      ]
+    },
+    {
+      "id": "m1-w3-d4-theory-1-6-calibration-threshold",
+      "week": 3,
+      "day": 4,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1-6: Calibration and threshold choice",
+      "details": "Reliability curves, Brier score/ECE, Platt vs isotonic calibration; choose the threshold on validation cost, never on test.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can choose a threshold from a validation cost matrix and state why test must stay untouched"
+      ],
+      "checkpoint": [
+        "Checkpoint: when does tuning a threshold (or calibrator) on test invalidate the report?"
+      ],
+      "prerequisites": [
+        "m1-w3-d2-theory-1-3-data-leakage"
+      ]
+    },
+    {
+      "id": "m1-w3-d4-lab-step3-pr-roc-curves",
+      "week": 3,
+      "day": 4,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 3: PR/ROC curves with PR-AUC and ROC-AUC",
+      "details": "Plot precision-recall and ROC curves for the three models on validation; compute PR-AUC and ROC-AUC; report recall at a fixed precision. Compare curves before committing to a threshold (step 4).",
+      "plannedMinutes": 66,
+      "subSteps": [
+        {
+          "title": "PR and ROC curves per model (validation)",
+          "plannedMinutes": 26
+        },
+        {
+          "title": "PR-AUC and ROC-AUC table",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Recall at fixed precision; curve-choice note",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-01/week-03/03-model-quality.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "PR/ROC curves saved per model",
+        "PR-AUC, ROC-AUC and recall-at-fixed-precision recorded"
+      ],
+      "checkpoint": [
+        "Metric: PR-AUC, recall at fixed precision, average cost per transaction (5*FN+FP)/N (cost completed at step 4).",
+        "Failure to avoid: reporting accuracy only."
+      ],
+      "prerequisites": [
+        "m1-w3-d3-lab-step2-train-three-models"
+      ]
+    },
+    {
+      "id": "m1-w3-d4-core-cs-http-lifecycle",
+      "week": 3,
+      "day": 4,
+      "order": 4,
+      "type": "core-cs",
+      "title": "Core CS: HTTP request lifecycle",
+      "details": "Trace an HTTP request lifecycle: DNS/connect/TLS (conceptually), request, server handling, response, keep-alive - as the path a future model API will take.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Request lifecycle step-by-step for one lab-like call",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Where validation/auth/errors belong in the lifecycle",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Lifecycle written end-to-end with error placement"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w3-d4-dsa-trapping-rain-water",
+      "week": 3,
+      "day": 4,
+      "order": 5,
+      "type": "dsa",
+      "title": "DSA: Trapping Rain Water",
+      "details": "Solve 'Trapping Rain Water' (Hard) in Python. Pattern: Two Pointers. Invariant: Sorted order and a moving pair. Complexity target: O(n) after sort. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Trapping Rain Water",
+          "url": "https://leetcode.com/problems/trapping-rain-water/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Trapping Rain Water solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Sorted order and a moving pair) and complexity target (O(n) after sort) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w3-d4-ielts-writing-t2",
+      "week": 3,
+      "day": 4,
+      "order": 6,
+      "type": "ielts",
+      "title": "IELTS Writing T2: advantages essay",
+      "details": "Complete the timed IELTS Writing T2 task 'advantages essay' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (40 min): advantages essay",
+          "plannedMinutes": 40
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Band descriptors (IELTS.org)",
+          "url": "https://ielts.org/cdn/Guides/ielts-writing-band-descriptors.pdf",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T2 task completed: advantages essay",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w3-d5-lab-step4-threshold-cost",
+      "week": 3,
+      "day": 5,
+      "order": 1,
+      "type": "lab",
+      "title": "Lab step 4: Threshold from validation cost matrix; expected cost",
+      "details": "Choose the operating threshold on validation from the cost matrix (C_FN=5, C_FP=1); report expected/average cost. Compute the always-negative baseline cost (5*FN/N) and the fitted model at threshold 0.5 for comparison. Select model+threshold on validation only, then evaluate once on the untouched test split.",
+      "plannedMinutes": 66,
+      "subSteps": [
+        {
+          "title": "Cost matrix sweep on validation; pick threshold + model",
+          "plannedMinutes": 26
+        },
+        {
+          "title": "Always-negative baseline cost and model-at-0.5 cost",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Single untouched-test evaluation: PR-AUC and average cost",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-01/week-03/03-model-quality.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Model and threshold selected on validation, never on test",
+        "Test PR-AUC and average cost reported vs always-negative baseline (target: cost <=60% of baseline; report honestly if missed)"
+      ],
+      "checkpoint": [
+        "Metric: average cost per transaction (5*FN+FP)/N on untouched test.",
+        "Failure: tuning the threshold on test - state your selection split explicitly."
+      ],
+      "prerequisites": [
+        "m1-w3-d4-lab-step3-pr-roc-curves",
+        "m1-w3-d4-theory-1-6-calibration-threshold"
+      ]
+    },
+    {
+      "id": "m1-w3-d5-lab-step5-calibration-report",
+      "week": 3,
+      "day": 5,
+      "order": 2,
+      "type": "lab",
+      "title": "Lab step 5: Calibration before/after and week report",
+      "details": "Plot the reliability curve before/after calibration (Platt or isotonic, fitted on validation); recompute Brier, ECE and expected cost after calibration. Write reports/week03.md with the cost matrix, calibration plot and leakage audit. Production note: monitor positive prevalence and threshold cost after deployment - prevalence shift changes the optimal threshold.",
+      "plannedMinutes": 66,
+      "subSteps": [
+        {
+          "title": "Reliability curves before/after calibration",
+          "plannedMinutes": 24
+        },
+        {
+          "title": "Recompute Brier, ECE, expected cost after calibration",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "reports/week03.md: cost matrix, calibration plot, leakage audit, prevalence-monitoring note",
+          "plannedMinutes": 22
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-01/week-03/03-model-quality.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Reliability curve before/after calibration saved; Brier and ECE reported",
+        "reports/week03.md complete (cost matrix, calibration, leakage audit)"
+      ],
+      "checkpoint": [
+        "Failure: leaking target through derived feature; reporting accuracy only - confirm absent in report."
+      ],
+      "prerequisites": [
+        "m1-w3-d5-lab-step4-threshold-cost"
+      ]
+    },
+    {
+      "id": "m1-w3-d5-software-react-boundaries-uncertainty-ui",
+      "week": 3,
+      "day": 5,
+      "order": 3,
+      "type": "software",
+      "title": "Software: component boundaries and uncertainty in the UI",
+      "details": "Review component boundaries for a model-results view: keep the model result and its uncertainty (e.g. calibrated probability + threshold/cost note) visible in the UI, with boundaries at data-fetching vs presentation.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Component boundary sketch (fetch vs present)",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Uncertainty display: probability, threshold, cost note in UI copy",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Boundary sketch saved; result+uncertainty visible-by-design in the UI"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m1-w3-d3-software-react-forms-loading-error"
+      ]
+    },
+    {
+      "id": "m1-w3-d5-dsa-best-time-to-buy-and-sell-stock",
+      "week": 3,
+      "day": 5,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Best Time to Buy and Sell Stock",
+      "details": "Solve 'Best Time to Buy and Sell Stock' (Easy) in Python. Pattern: Two Pointers (source grouping; see assumptions). Invariant: Sorted order and a moving pair (source invariant; this problem is a running-minimum scan). Complexity target: O(n) after sort (source target; running-minimum is O(n) time, O(1) space). Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Best Time to Buy and Sell Stock",
+          "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Best Time to Buy and Sell Stock solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Sorted order and a moving pair (source invariant; this problem is a running-minimum scan)) and complexity target (O(n) after sort (source target; running-minimum is O(n) time, O(1) space)) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w3-d5-ielts-speaking",
+      "week": 3,
+      "day": 5,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Speaking: Parts 2-3",
+      "details": "Complete the timed IELTS Speaking task 'Parts 2-3' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (14 min): Parts 2-3",
+          "plannedMinutes": 14
+        },
+        {
+          "title": "Self-score recording against fluency/coherence, lexical resource, grammatical range/accuracy, pronunciation; include a 2-minute long turn; fix one repeated error",
+          "plannedMinutes": 31
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Speaking mock (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/speaking",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed speaking recorded: Parts 2-3",
+        "Recording self-scored against the four criteria; one repeated error identified for fixing"
+      ],
+      "checkpoint": [
+        "Record a 2-minute long turn and name one repeated error to fix next session."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w3-d6-review-dsa-resolve",
+      "week": 3,
+      "day": 6,
+      "order": 1,
+      "type": "review",
+      "title": "Review: DSA re-solve and error log",
+      "details": "Re-solve from memory, timed and explained aloud, one earlier problem: Group Anagrams (Week 1, i.e. two weeks earlier) (origin: Week 1 Day 4). Then complete the weekly error log tagged by pattern, and fill the DSA log row (hardest problem, failure mode, re-solve).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Re-solve earlier problem from memory, timed, explaining aloud",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "20-minute error log tagged by pattern (not by problem); fill DSA log row",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Earlier problem re-solved from memory within the block",
+        "Error log entries tagged by pattern; DSA log row for this week completed"
+      ],
+      "checkpoint": [
+        "Name the pattern and invariant of the re-solved problem and the failure mode logged."
+      ],
+      "prerequisites": [
+        "m1-w3-d5-lab-step5-calibration-report"
+      ]
+    },
+    {
+      "id": "m1-w3-d6-review-writing-speaking",
+      "week": 3,
+      "day": 6,
+      "order": 2,
+      "type": "review",
+      "title": "Review: writing rewrite and speaking fix",
+      "details": "Rewrite one paragraph of this week's Writing Task 2 from feedback/checklist errors, listen back to this week's speaking recording, fix one repeated error, and update the weekly 1-9 band sheet for all skills attempted this week.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Rewrite one Task 2 paragraph (or one Task 1 paragraph if Task 2 feedback is unavailable)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Listen to speaking recording; drill the one repeated error",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Update weekly band sheet (W1-W4 columns) and note the one fix per skill",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "One paragraph rewritten",
+        "One speaking error drilled; band sheet updated"
+      ],
+      "checkpoint": [
+        "What is the single fix you will carry into next week's writing and speaking?"
+      ],
+      "prerequisites": [
+        "m1-w3-d5-lab-step5-calibration-report"
+      ]
+    },
+    {
+      "id": "m1-w3-d6-review-mock-checkpoint",
+      "week": 3,
+      "day": 6,
+      "order": 3,
+      "type": "review",
+      "title": "Review: checkpoint questions and interview-focus rehearsal",
+      "details": "Answer this week's Learns-page checkpoint questions aloud without notes, then rehearse a 90-second outline for each interview-focus item (rehearse the full set at outline level; say one aloud in full).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Answer this week's checkpoint questions aloud",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "90-second outline rehearsal: Explain the 99% accuracy trap; PR-AUC versus ROC-AUC; random forest versus boosting",
+          "plannedMinutes": 3
+        },
+        {
+          "title": "90-second outline rehearsal: Compare stratified, grouped and time-based splits; precision versus recall",
+          "plannedMinutes": 3
+        },
+        {
+          "title": "90-second outline rehearsal: Debug target leakage; a threshold tuned on the test set",
+          "plannedMinutes": 3
+        },
+        {
+          "title": "90-second outline rehearsal: Measure PR-AUC and expected cost at a chosen threshold",
+          "plannedMinutes": 3
+        },
+        {
+          "title": "90-second outline rehearsal: Design an imbalanced evaluation report that links threshold to business cost",
+          "plannedMinutes": 6
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "All checkpoint questions answered in your own words",
+        "A 90-second outline written for every interview-focus item this week"
+      ],
+      "checkpoint": [
+        "Why is 99% accuracy useless at 1% prevalence?",
+        "When does k-fold cross-validation leak?",
+        "How do trees handle a missing value differently from logistic regression?"
+      ],
+      "prerequisites": [
+        "m1-w3-d5-lab-step5-calibration-report"
+      ]
+    },
+    {
+      "id": "m1-w3-d7-rest",
+      "week": 3,
+      "day": 7,
+      "order": 1,
+      "type": "rest",
+      "title": "Rest day",
+      "details": "No study planned. Rest is the task; do not make up missed hours here.",
+      "plannedMinutes": 0,
+      "subSteps": [
+        {
+          "title": "Rest - no study planned",
+          "plannedMinutes": 0
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Rest day taken with no planned study tasks"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    }
+  ]
+}

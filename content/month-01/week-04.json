@@ -1,0 +1,1278 @@
+{
+  "week": 4,
+  "month": 1,
+  "theme": "Bridge to deep learning",
+  "goal": "Make the chain rule concrete in NumPy before PyTorch hides it: implement and gradient-check a two-layer MLP, then reproduce it in PyTorch. Mental model: a neural network is a chain of linear maps and nonlinearities; backprop is the chain rule on that graph. DELOAD WEEK (see assumptions).",
+  "weekBudgetMinutes": {
+    "read": 135,
+    "lab": 330,
+    "dsa": 225,
+    "ielts": 210,
+    "software": 90,
+    "core": 90,
+    "review": 120,
+    "buffer": 180,
+    "theoryMathPlanned": 140,
+    "plannedTaskTotal": 1325
+  },
+  "budgetReconciliation": "PDF week budget 23h = read 135 + lab 330 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 (gate) + buffer 180. Planned: read/lab/DSA/software/core match lines; IELTS = T1 45 + Listening 45 + Reading 60 (official full set, +15 slot overrun) + T2 45 + Speaking 30 (in gate block) = 225; review/gate line realised as the 90-min gate task inside the 120-min Day 5 block (speaking 30 completes the 120); DSA 5th problem (45) is optional and outside the 120 gate block. Theory+math 140 are AI/ML-block study not itemised in week-budget lines. Buffer is not a task.",
+  "keyModel": "z = W a + b; p = softmax(z); L = -sum(y_k log p_k); dL/dz = p - y.",
+  "workedExample": "Gradient check: relative error = |g_a - g_n| / max(1, |g_a| + |g_n|). Expect < 1e-6; a larger error means a wrong local gradient or shape.",
+  "checkpointQuestions": [
+    "Why does stacking linear layers collapse to one linear map?",
+    "Write the shape of each gradient in a two-layer MLP.",
+    "What does a failed gradient check usually mean?"
+  ],
+  "labSetup": "Dataset: MNIST 10k subset. Split 80/10/10; float64 for the gradient check; seed 42; CPU is enough.",
+  "labBaseline": "Logistic regression on the same data.",
+  "labMetric": "Gradient-check relative error, validation accuracy and loss curve.",
+  "labFailure": "Wrong weight orientation; missing bias gradient; unstable log/exp; comparing different seeds.",
+  "productionNote": "Numerical stability and seed control are production concerns: a model that trains only on one machine is not reproducible.",
+  "interviewFocus": [
+    {
+      "label": "Explain",
+      "text": "why nonlinearities are needed; backpropagation; vanishing gradients",
+      "taskIds": [
+        "m1-w4-d1-theory-1-1-perceptron-activations",
+        "m1-w4-d2-theory-1-3-backpropagation",
+        "m1-w4-d5-gate-month1-review"
+      ]
+    },
+    {
+      "label": "Compare",
+      "text": "sigmoid, tanh and ReLU; NumPy gradients versus PyTorch autograd",
+      "taskIds": [
+        "m1-w4-d1-theory-1-1-perceptron-activations",
+        "m1-w4-d4-lab-step4-pytorch-reproduction-report",
+        "m1-w4-d5-gate-month1-review"
+      ]
+    },
+    {
+      "label": "Debug",
+      "text": "a failed gradient check; a NaN loss after 200 steps",
+      "taskIds": [
+        "m1-w4-d2-lab-step2-gradient-check",
+        "m1-w4-d4-theory-1-6-numerical-stability",
+        "m1-w4-d5-gate-month1-review"
+      ]
+    },
+    {
+      "label": "Measure",
+      "text": "gradient-check relative error and validation accuracy",
+      "taskIds": [
+        "m1-w4-d2-lab-step2-gradient-check",
+        "m1-w4-d3-lab-step3-train-mnist-plot",
+        "m1-w4-d5-gate-month1-review"
+      ]
+    },
+    {
+      "label": "Design",
+      "text": "a typed API boundary around a model with one integration test",
+      "taskIds": [
+        "m1-w4-d1-software-api-request-schema",
+        "m1-w4-d4-software-api-integration-test",
+        "m1-w4-d5-gate-month1-review"
+      ]
+    }
+  ],
+  "artifact": "NumPy MLP with a passing gradient check, PyTorch reproduction and a short numerical-stability note.",
+  "minimumViableWeek": "If the week collapses: keep the lab, one DSA pattern, one speaking recording and the artifact. Drop the extra reading, not sleep.",
+  "assumptions": [
+    "DELOAD ASSUMPTION (explicit, PDF p.iv): every fourth week is a deload - four focus days, one 2h gate/review block, two rest days; the monthly gate runs in that block. Week 4 therefore has Days 1-4 focus, Day 5 gate (120 min: gate task 90 + IELTS speaking 30), Days 6-7 rest. There is no Day 6 review day this week.",
+    "Week 4 budget tension in the source: the week card still budgets ~23h while the deload cycle allows 4x5h + 2h = 22h before buffer. Planned tasks follow the deload structure; some single-day block totals slightly exceed the 5h ceiling (Day 1) or the 150-min AI/ML sub-block (Day 3 Karpathy 90 min). Buffer is not tasked.",
+    "IELTS Writing T2 (Day 4) and Speaking (Day 5, inside the gate block) preserve the normal slot order Writing T1 D1 / Listening D2 / Reading D3 / Writing T2 D4 / Speaking D5. Reading full 3-passage set is officially 60 min and overruns the 45-min slot by 15 min on Day 3 (flagged in the task).",
+    "DSA problem 5 (Sliding Window Maximum, Hard) sits on gate Day 5 as an OPTIONAL 45-min task outside the 120-min gate block, per brief; Days 1-4 carry problems 1-4.",
+    "Practice-sheet cadence 'every fourth week: mixed set of 10 problems from prior patterns' cannot fit a 2h gate alongside the Month 1 gate demo; the gate task samples a mixed Month-1-pattern set (10 min) and the full 10-problem set is listed as partially mapped / optional extension in coverage-checklist.md.",
+    "roadmap.json Week 4 conflicts with the PDF (Next.js software thread, DNS/TCP/UDP core, stack DSA set, speaking-only IELTS). PDF governs; roadmap.json-only items listed as unmapped. All book pages null pending TODO_VERIFY_FROM_BOOK_TOC."
+  ],
+  "tasks": [
+    {
+      "id": "m1-w4-d1-read-geron-ch9",
+      "week": 4,
+      "day": 1,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: Geron Ch 9 - Introduction to ANNs",
+      "details": "Read Geron chapter 9 introducing ANNs, then write the read-with-purpose note (problem / assumption / what would break it) before implementing the NumPy MLP.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Read chapter 9",
+          "plannedMinutes": 38
+        },
+        {
+          "title": "Write purpose note linked to lab step 1",
+          "plannedMinutes": 7
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "geron",
+        "chapter": 9,
+        "sectionLabel": "Introduction to ANNs",
+        "pagePrinted": "pp. 285–316",
+        "pagePdf": "pp. 315–346",
+        "note": "Verified vs purchased copy (First edition of the PyTorch edition (Oct 2025; copyright 2026)); printed = PDF − 30"
+      },
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "local-book",
+          "label": "Geron Ch 9 - Introduction to ANNs (O'Reilly)",
+          "url": "https://www.oreilly.com/library/view/hands-on-machine-learning/9798341607972",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Chapter 9 read; purpose note written"
+      ],
+      "checkpoint": [
+        "Why is one layer insufficient for XOR? (perceptron limit)"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w4-d1-theory-1-1-perceptron-activations",
+      "week": 4,
+      "day": 1,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1-1: Perceptron and activations",
+      "details": "Linear separator, the XOR limit; sigmoid, tanh, ReLU - saturation and dead units, and how activation choice changes gradients.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can state the XOR limitation and pick an activation for a stated reason"
+      ],
+      "checkpoint": [
+        "Checkpoint link: why does stacking linear layers collapse to one linear map?"
+      ],
+      "prerequisites": [
+        "m1-w4-d1-read-geron-ch9"
+      ]
+    },
+    {
+      "id": "m1-w4-d1-lab-step1-forward-ce-backward",
+      "week": 4,
+      "day": 1,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 1: Forward pass, cross-entropy and manual backward pass (NumPy MLP)",
+      "details": "Setup: MNIST 10k subset, split 80/10/10, float64 for the gradient check, seed 42, CPU sufficient. Implement forward pass, softmax cross-entropy (10-class loss, log-sum-exp stable) and manual backward pass with vectorised dW/db. Choose hidden activation deliberately (theory 1.1).",
+      "plannedMinutes": 90,
+      "subSteps": [
+        {
+          "title": "Forward pass + stable softmax cross-entropy (10-class)",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Manual backward pass: dL/dz = p - y, vectorised dW/db",
+          "plannedMinutes": 35
+        },
+        {
+          "title": "One mini-batch training smoke run; loss recorded",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-01/week-04/04-numpy-mlp.ipynb",
+      "resources": [
+        {
+          "kind": "dataset",
+          "label": "MNIST 10k subset (80/10/10, seed 42)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Forward/CE/backward implemented in NumPy",
+        "Smoke run produces finite, decreasing loss"
+      ],
+      "checkpoint": [
+        "Baseline (week): logistic regression on the same data (compared at lab step 4).",
+        "Check one weight shape by hand: what should dW shapes be?"
+      ],
+      "prerequisites": [
+        "m1-w4-d1-theory-1-1-perceptron-activations"
+      ]
+    },
+    {
+      "id": "m1-w4-d1-software-api-request-schema",
+      "week": 4,
+      "day": 1,
+      "order": 4,
+      "type": "software",
+      "title": "Software: typed API boundary - request schema",
+      "details": "Build a small typed API boundary around a model: define the request schema (fields, types, required/optional) that any model call must satisfy.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Request schema definition (typed)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Document field constraints and examples",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Request schema written with types/constraints"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w4-d1-core-cs-memory-hierarchy-stack-heap",
+      "week": 4,
+      "day": 1,
+      "order": 5,
+      "type": "core-cs",
+      "title": "Core CS: memory hierarchy, stack versus heap",
+      "details": "Memory hierarchy (registers/cache/RAM/disk), stack vs heap lifetimes, applied to where model arrays and activations live. Note: stack/heap revisits Week 3 at greater depth (source sequence).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Hierarchy levels with lab examples",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Stack vs heap placement for arrays/activations",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Lab arrays/activations placed correctly on stack/heap"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w4-d1-dsa-longest-substring-without-repeating-characters",
+      "week": 4,
+      "day": 1,
+      "order": 6,
+      "type": "dsa",
+      "title": "DSA: Longest Substring Without Repeating Characters",
+      "details": "Solve 'Longest Substring Without Repeating Characters' (Medium) in Python. Pattern: Sliding Window. Invariant: Window validity + monotonic deque. Complexity target: O(n) time. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Longest Substring Without Repeating Characters",
+          "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Longest Substring Without Repeating Characters solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Window validity + monotonic deque) and complexity target (O(n) time) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w4-d1-ielts-writing-t1",
+      "week": 4,
+      "day": 1,
+      "order": 7,
+      "type": "ielts",
+      "title": "IELTS Writing T1: table",
+      "details": "Complete the timed IELTS Writing T1 task 'table' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): table",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Write & Improve",
+          "url": "https://writeandimprove.com/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T1 task completed: table",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w4-d2-theory-1-2-chain-rule",
+      "week": 4,
+      "day": 2,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1-2: Chain rule and computational graph",
+      "details": "Computational graph, local gradients and the backward pass as reverse-mode application of the chain rule, with Jacobian shapes for a two-layer graph.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can write the backward pass for a two-node graph and state each Jacobian's shape"
+      ],
+      "checkpoint": [
+        "Math task works the two-layer case with shapes."
+      ],
+      "prerequisites": [
+        "m1-w4-d1-theory-1-1-perceptron-activations"
+      ]
+    },
+    {
+      "id": "m1-w4-d2-theory-1-3-backpropagation",
+      "week": 4,
+      "day": 2,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1-3: Backpropagation mechanics",
+      "details": "Forward cache, loss gradient, parameter gradients and update order - what must be cached in the forward pass for the backward pass to reuse.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can list exactly what the forward pass must cache and the update order"
+      ],
+      "checkpoint": [
+        "Checkpoint: write the shape of each gradient in a two-layer MLP."
+      ],
+      "prerequisites": [
+        "m1-w4-d2-theory-1-2-chain-rule"
+      ]
+    },
+    {
+      "id": "m1-w4-d2-math-chainrule-jacobian-gradcheck",
+      "week": 4,
+      "day": 2,
+      "order": 3,
+      "type": "math",
+      "title": "Math: two-layer chain rule, Jacobian shapes, finite-difference check",
+      "details": "Work the chain rule on a two-layer graph, write all Jacobian/gradient shapes, and set up the finite-difference gradient check you will run in lab step 2 (relative error |g_a-g_n|/max(1,|g_a|+|g_n|), expect < 1e-6).",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Two-layer chain rule with shapes",
+          "plannedMinutes": 8
+        },
+        {
+          "title": "Finite-difference formula and relative-error criterion",
+          "plannedMinutes": 6
+        },
+        {
+          "title": "Predict what a failed check usually means (wrong local gradient or shape)",
+          "plannedMinutes": 6
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Shapes and check criterion written before running lab step 2"
+      ],
+      "checkpoint": [
+        "What does a failed gradient check usually mean?"
+      ],
+      "prerequisites": [
+        "m1-w4-d2-theory-1-3-backpropagation"
+      ]
+    },
+    {
+      "id": "m1-w4-d2-lab-step2-gradient-check",
+      "week": 4,
+      "day": 2,
+      "order": 4,
+      "type": "lab",
+      "title": "Lab step 2: Finite-difference gradient check on every parameter",
+      "details": "Run a finite-difference gradient check (float64) on every parameter of the lab step 1 MLP. Fix any failing gradient (orientation, missing bias gradient, unstable log/exp) before training longer.",
+      "plannedMinutes": 90,
+      "subSteps": [
+        {
+          "title": "Finite-difference check harness (float64, seed 42)",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Run check on all parameters; record relative errors",
+          "plannedMinutes": 35
+        },
+        {
+          "title": "Fix failures; re-run until every parameter passes (< 1e-6)",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-01/week-04/04-numpy-mlp.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Gradient-check relative error < 1e-6 in float64 for every parameter (or failures diagnosed/fixed and recorded)"
+      ],
+      "checkpoint": [
+        "Metric: gradient-check relative error.",
+        "Failure: wrong weight orientation; missing bias gradient; unstable log/exp."
+      ],
+      "prerequisites": [
+        "m1-w4-d1-lab-step1-forward-ce-backward",
+        "m1-w4-d2-math-chainrule-jacobian-gradcheck"
+      ]
+    },
+    {
+      "id": "m1-w4-d2-software-api-validation-errors",
+      "week": 4,
+      "day": 2,
+      "order": 5,
+      "type": "software",
+      "title": "Software: API validation and error response",
+      "details": "Add validation against the Day 1 request schema and a structured error response (status, code, message) for invalid model requests.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Validate requests against schema at the boundary",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Structured error response for invalid requests",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Invalid request returns a structured error; valid request passes"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m1-w4-d1-software-api-request-schema"
+      ]
+    },
+    {
+      "id": "m1-w4-d2-dsa-longest-repeating-character-replacement",
+      "week": 4,
+      "day": 2,
+      "order": 6,
+      "type": "dsa",
+      "title": "DSA: Longest Repeating Character Replacement",
+      "details": "Solve 'Longest Repeating Character Replacement' (Medium) in Python. Pattern: Sliding Window. Invariant: Window validity + monotonic deque. Complexity target: O(n) time. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Longest Repeating Character Replacement",
+          "url": "https://leetcode.com/problems/longest-repeating-character-replacement/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Longest Repeating Character Replacement solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Window validity + monotonic deque) and complexity target (O(n) time) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w4-d2-ielts-listening",
+      "week": 4,
+      "day": 2,
+      "order": 7,
+      "type": "ielts",
+      "title": "IELTS Listening: Section 3-4",
+      "details": "Complete the timed IELTS Listening task 'Section 3-4' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (30 min): Section 3-4",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Review answers; log error types; note band estimate",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Four-skill mocks (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed listening completed: Section 3-4",
+        "Errors logged by type; band estimate recorded"
+      ],
+      "checkpoint": [
+        "Which error types (spelling, missed instruction, distractor) caused lost marks?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w4-d3-read-karpathy-micrograd",
+      "week": 4,
+      "day": 3,
+      "order": 1,
+      "type": "reading",
+      "title": "Watch: Karpathy micrograd (value/graph and MLP segments)",
+      "details": "Watch the assigned micrograd segments: value/graph segment (0:00-0:40) and MLP segment (1:20-1:59). Pause to hand-trace one backward pass, then write the read-with-purpose note (problem / assumption / what would break it).",
+      "plannedMinutes": 90,
+      "subSteps": [
+        {
+          "title": "Watch value/graph segment",
+          "plannedMinutes": 40
+        },
+        {
+          "title": "Watch MLP segment; hand-trace one backward pass",
+          "plannedMinutes": 39
+        },
+        {
+          "title": "Write purpose note",
+          "plannedMinutes": 11
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "youtube",
+          "label": "Karpathy micrograd - Value/graph segment (0:00-0:40)",
+          "url": null,
+          "startSec": 0,
+          "endSec": 2400
+        },
+        {
+          "kind": "youtube",
+          "label": "Karpathy micrograd - MLP segment (1:20-1:59)",
+          "url": null,
+          "startSec": 4800,
+          "endSec": 7140
+        }
+      ],
+      "doneWhen": [
+        "Both assigned segments watched; one backward pass hand-traced; purpose note written"
+      ],
+      "checkpoint": [
+        "How does micrograd's per-value graph differ from your vectorised NumPy backward pass?"
+      ],
+      "prerequisites": [
+        "m1-w4-d2-theory-1-2-chain-rule"
+      ]
+    },
+    {
+      "id": "m1-w4-d3-theory-1-4-softmax-ce",
+      "week": 4,
+      "day": 3,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1-4: Softmax + cross-entropy",
+      "details": "Categorical cross-entropy, log-sum-exp stabilisation, the p - y gradient, and why sigmoid+CE is the binary special case. Key model: z = W a + b; p = softmax(z); L = -sum(y_k log p_k); dL/dz = p - y.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can derive dL/dz = p - y and explain the binary-case reduction"
+      ],
+      "checkpoint": [
+        "Why must log-sum-exp be used instead of naive softmax-then-log?"
+      ],
+      "prerequisites": [
+        "m1-w4-d1-lab-step1-forward-ce-backward"
+      ]
+    },
+    {
+      "id": "m1-w4-d3-lab-step3-train-mnist-plot",
+      "week": 4,
+      "day": 3,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 3: Train NumPy MLP on MNIST subset; plot loss",
+      "details": "Train the gradient-checked NumPy MLP on the 10k MNIST subset (80/10/10, seed 42); plot training/validation loss and accuracy. Record the logistic-regression baseline accuracy on the same split for lab step 4 comparison.",
+      "plannedMinutes": 75,
+      "subSteps": [
+        {
+          "title": "Mini-batch training run (fixed seed)",
+          "plannedMinutes": 35
+        },
+        {
+          "title": "Loss/accuracy curves plotted",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Logistic-regression baseline on same split",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-01/week-04/04-numpy-mlp.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "NumPy MLP validation accuracy recorded (target >=97% on the 10k subset; report actual)",
+        "Loss curve saved; logistic baseline recorded"
+      ],
+      "checkpoint": [
+        "Metric: validation accuracy and loss curve.",
+        "Failure to avoid: comparing different seeds/splits against the baseline."
+      ],
+      "prerequisites": [
+        "m1-w4-d2-lab-step2-gradient-check"
+      ]
+    },
+    {
+      "id": "m1-w4-d3-dsa-permutation-in-string",
+      "week": 4,
+      "day": 3,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Permutation in String",
+      "details": "Solve 'Permutation in String' (Medium) in Python. Pattern: Sliding Window. Invariant: Window validity + monotonic deque. Complexity target: O(n) time. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Permutation in String",
+          "url": "https://leetcode.com/problems/permutation-in-string/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Permutation in String solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Window validity + monotonic deque) and complexity target (O(n) time) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w4-d3-ielts-reading",
+      "week": 4,
+      "day": 3,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Reading: full 3-passage set",
+      "details": "Complete the timed IELTS Reading task 'full 3-passage set' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Timed first 45 min of the full 3-passage set",
+          "plannedMinutes": 45
+        },
+        {
+          "title": "Finish remaining passage(s) to complete the official 60-min set, then review question types (15-min slot overrun - see assumptions)",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Reading practice (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/reading",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed reading completed: full 3-passage set",
+        "Question-type errors logged; band estimate recorded"
+      ],
+      "checkpoint": [
+        "Which question types took longest, and were they attempted in timed order?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w4-d4-theory-1-5-numpy-mlp",
+      "week": 4,
+      "day": 4,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1-5: NumPy MLP construction",
+      "details": "Layers, activation choice, mini-batch training, vectorised dW and db - assembling theory 1.1-1.4 into the trainable two-layer network from the lab.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can state layer shapes and gradient shapes for the lab MLP without notes"
+      ],
+      "checkpoint": [
+        "Checkpoint: write the shape of each gradient in a two-layer MLP."
+      ],
+      "prerequisites": [
+        "m1-w4-d3-theory-1-4-softmax-ce"
+      ]
+    },
+    {
+      "id": "m1-w4-d4-theory-1-6-numerical-stability",
+      "week": 4,
+      "day": 4,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1-6: Numerical stability, initialization and NaN diagnosis",
+      "details": "Stable sigmoid/softmax, gradient checking, initialization choices, and diagnosing a NaN loss (learning rate, initialization, unstable log/exp, orientation).",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can run a NaN diagnosis checklist on a diverging run in order"
+      ],
+      "checkpoint": [
+        "Checkpoint: what does a failed gradient check usually mean, and what do you check first?"
+      ],
+      "prerequisites": [
+        "m1-w4-d2-lab-step2-gradient-check"
+      ]
+    },
+    {
+      "id": "m1-w4-d4-lab-step4-pytorch-reproduction-report",
+      "week": 4,
+      "day": 4,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 4: Reproduce in PyTorch, compare, and write stability report",
+      "details": "Reproduce the same architecture in PyTorch on the same split/seed and compare results against the NumPy MLP and logistic baseline. Deliberately trigger or revisit one instability (e.g. unstable softmax/LR) and record the fix. Write reports/week04.md explaining one instability and its fix.",
+      "plannedMinutes": 75,
+      "subSteps": [
+        {
+          "title": "PyTorch reproduction (same architecture/split/seed)",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Compare NumPy vs PyTorch vs logistic baseline (accuracy points)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Instability drill + reports/week04.md",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-01/week-04/04-numpy-mlp.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "PyTorch reproduction within 0.3 accuracy points of NumPy MLP (record actual)",
+        "reports/week04.md explains one instability and how it was fixed"
+      ],
+      "checkpoint": [
+        "Metric: gradient-check relative error, validation accuracy, loss curve (summarise all three).",
+        "Failure: wrong orientation; missing bias gradient; unstable log/exp; comparing different seeds."
+      ],
+      "prerequisites": [
+        "m1-w4-d3-lab-step3-train-mnist-plot",
+        "m1-w4-d4-theory-1-6-numerical-stability"
+      ]
+    },
+    {
+      "id": "m1-w4-d4-software-api-integration-test",
+      "week": 4,
+      "day": 4,
+      "order": 4,
+      "type": "software",
+      "title": "Software: integration test for the typed API boundary",
+      "details": "Add one integration test that sends a valid request through the Day 1-2 schema/validation/error boundary to the model stub and asserts the structured success (and one invalid-request error) response.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Valid-request integration test",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Invalid-request error integration test",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Integration tests pass for valid and invalid requests"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m1-w4-d2-software-api-validation-errors",
+        "m1-w4-d4-lab-step4-pytorch-reproduction-report"
+      ]
+    },
+    {
+      "id": "m1-w4-d4-core-cs-cache-locality",
+      "week": 4,
+      "day": 4,
+      "order": 5,
+      "type": "core-cs",
+      "title": "Core CS: cache locality",
+      "details": "Cache locality: why contiguous array layout (row-major traversal, blocked access) speeds up the NumPy operations in lab steps 1-3.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Locality principle with a matrix-traversal example",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Link to vectorised dW/db cost in the lab",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can predict which traversal order is faster for the lab arrays and why"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m1-w4-d1-core-cs-memory-hierarchy-stack-heap"
+      ]
+    },
+    {
+      "id": "m1-w4-d4-core-cs-array-layout",
+      "week": 4,
+      "day": 4,
+      "order": 6,
+      "type": "core-cs",
+      "title": "Core CS: why array layout matters",
+      "details": "Array layout (shape/strides/contiguity) as a performance and correctness concern: views vs copies when reshaping activations, and layout choices for training throughput.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Shape/strides/contiguity for lab tensors",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Layout decision recorded for the NumPy MLP",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Layout/contiguity choice for lab arrays written with rationale"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m1-w4-d4-core-cs-cache-locality"
+      ]
+    },
+    {
+      "id": "m1-w4-d4-dsa-minimum-window-substring",
+      "week": 4,
+      "day": 4,
+      "order": 7,
+      "type": "dsa",
+      "title": "DSA: Minimum Window Substring",
+      "details": "Solve 'Minimum Window Substring' (Hard) in Python. Pattern: Sliding Window. Invariant: Window validity + monotonic deque. Complexity target: O(n) time. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Minimum Window Substring",
+          "url": "https://leetcode.com/problems/minimum-window-substring/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Minimum Window Substring solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Window validity + monotonic deque) and complexity target (O(n) time) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w4-d4-ielts-writing-t2",
+      "week": 4,
+      "day": 4,
+      "order": 8,
+      "type": "ielts",
+      "title": "IELTS Writing T2: problem and solution",
+      "details": "Complete the timed IELTS Writing T2 task 'problem and solution' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (40 min): problem and solution",
+          "plannedMinutes": 40
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Assessment criteria (IELTS.org)",
+          "url": "https://ielts.org/cdn/Guides/ielts-writing-key-assessment-criteria.pdf",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T2 task completed: problem and solution",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w4-d5-gate-month1-review",
+      "week": 4,
+      "day": 5,
+      "order": 1,
+      "type": "gate",
+      "title": "Month 1 gate review (deload Day 5, 2h block part 1)",
+      "details": "DELOAD ASSUMPTION: Week 4 Days 1-4 focus, Day 5 = 2h Month-1 gate/review, Days 6-7 rest (PDF p.iv). Run the Month 1 gate (evidence: a classical ML pipeline, a baseline skills map, a learning-workspace README, and a 32-week calendar; gate tracker: Classical ML + workspace): demo from a clean checkout, update evidence, decide pass-or-repair. Also rehearse Week 4 interview-focus outlines and sample a mixed DSA set from Months 1 patterns (replaces the practice-sheet 'every fourth week mixed set of 10' at Month-1 scale - see assumptions).",
+      "plannedMinutes": 90,
+      "subSteps": [
+        {
+          "title": "Demo: clean-checkout run of Month 1 evidence (classical pipeline, skills map, README, calendar)",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Record/update evidence and CV line; mark gate tracker row 1",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Pass-or-repair decision with repair list if needed",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Interview-focus outlines (5 items) + checkpoint questions",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Mixed-pattern DSA sample from Month 1 patterns (timed, aloud)",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Month 1 gate evidence demonstrated from a clean checkout",
+        "Gate tracker updated: Classical ML + workspace = pass or repair list written"
+      ],
+      "checkpoint": [
+        "Why does stacking linear layers collapse to one linear map?",
+        "Write the shape of each gradient in a two-layer MLP.",
+        "What does a failed gradient check usually mean?"
+      ],
+      "prerequisites": [
+        "m1-w4-d4-lab-step4-pytorch-reproduction-report",
+        "m1-w4-d4-software-api-integration-test"
+      ]
+    },
+    {
+      "id": "m1-w4-d5-ielts-speaking",
+      "week": 4,
+      "day": 5,
+      "order": 2,
+      "type": "ielts",
+      "title": "IELTS Speaking: full 14-min mock",
+      "details": "Complete the timed IELTS Speaking task 'full 14-min mock' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Timed task (14 min): full 14-min mock",
+          "plannedMinutes": 14
+        },
+        {
+          "title": "Self-score recording against fluency/coherence, lexical resource, grammatical range/accuracy, pronunciation; include a 2-minute long turn; fix one repeated error",
+          "plannedMinutes": 16
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Speaking mock (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/speaking",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed speaking recorded: full 14-min mock",
+        "Recording self-scored against the four criteria; one repeated error identified for fixing"
+      ],
+      "checkpoint": [
+        "Record a 2-minute long turn and name one repeated error to fix next session."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w4-d5-dsa-sliding-window-maximum",
+      "week": 4,
+      "day": 5,
+      "order": 3,
+      "type": "dsa",
+      "title": "DSA: Sliding Window Maximum (optional)",
+      "details": "Solve 'Sliding Window Maximum' (Hard) in Python. Pattern: Sliding Window. Invariant: Window validity + monotonic deque. Complexity target: O(n) time. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Sliding Window Maximum",
+          "url": "https://leetcode.com/problems/sliding-window-maximum/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Sliding Window Maximum solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Window validity + monotonic deque) and complexity target (O(n) time) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w4-d6-rest",
+      "week": 4,
+      "day": 6,
+      "order": 1,
+      "type": "rest",
+      "title": "Rest day",
+      "details": "No study planned. Rest is the task; do not make up missed hours here.",
+      "plannedMinutes": 0,
+      "subSteps": [
+        {
+          "title": "Rest - no study planned",
+          "plannedMinutes": 0
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Rest day taken with no planned study tasks"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w4-d7-rest",
+      "week": 4,
+      "day": 7,
+      "order": 1,
+      "type": "rest",
+      "title": "Rest day",
+      "details": "No study planned. Rest is the task; do not make up missed hours here.",
+      "plannedMinutes": 0,
+      "subSteps": [
+        {
+          "title": "Rest - no study planned",
+          "plannedMinutes": 0
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Rest day taken with no planned study tasks"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    }
+  ]
+}

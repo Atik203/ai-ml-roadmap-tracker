@@ -1,0 +1,1378 @@
+{
+  "week": 1,
+  "month": 1,
+  "theme": "Baseline and engineering setup",
+  "goal": "Measure what you already know, reproduce a run, and keep evidence: build the workspace, establish the baseline, and choose the one capstone thread Months 4-8 will develop. Mental model: question -> data -> split -> baseline -> model -> evaluate -> deploy -> monitor; this week fixes the first three and makes the rest reproducible.",
+  "weekBudgetMinutes": {
+    "read": 135,
+    "lab": 300,
+    "dsa": 225,
+    "ielts": 210,
+    "software": 90,
+    "core": 90,
+    "review": 120,
+    "buffer": 150,
+    "theoryMathPlanned": 120,
+    "plannedTaskTotal": 1305
+  },
+  "budgetReconciliation": "PDF week budget 22h = read 135 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 150. Planned tasks match read/lab/DSA/software/core/review exactly; IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Buffer is not a task; unfilled focus-block time is flex/buffer. Planned total therefore approximates the 22h week including buffer.",
+  "keyModel": "Shapes: X (n x d), y (n). Loss L(theta) = average of ell(y, f(x; theta)). Fit preprocessing on train only.",
+  "workedExample": "Broadcasting: (2,3)+(3,) -> (2,3); (2,1)+(1,4) -> (2,4). A split is valid only when the test period is strictly after training.",
+  "checkpointQuestions": [
+    "Explain why a random split can leak on time-ordered data.",
+    "Write the broadcasting rule for shapes (3,1) and (1,4).",
+    "Name the three artifacts a clean checkout must reproduce."
+  ],
+  "labSetup": "California housing (i.i.d.) + seed-42 synthetic orders (5,000 orders, 500 customers, timestamps across 12 months). Random 70/15/15 for housing, chronological 70/15/15 for orders; lock the Python environment.",
+  "labBaseline": "Loop-based distance and a naive split.",
+  "labMetric": "No leakage; SQL totals match pandas; distance is at least 10x faster; loss decreases.",
+  "labFailure": "Train/test or time leakage, non-idempotent ingestion, or a run that works only on your machine.",
+  "productionNote": "Reproducibility: lock the environment, seed the run, snapshot the data version, and make the README enough for a clean checkout.",
+  "interviewFocus": [
+    {
+      "label": "Explain",
+      "text": "time leakage, broadcasting and gradient descent",
+      "taskIds": [
+        "m1-w1-d1-theory-1-2-splits-leakage",
+        "m1-w1-d1-theory-1-1-python-numpy-pandas",
+        "m1-w1-d3-theory-1-5-calculus",
+        "m1-w1-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Compare",
+      "text": "train/validation/test roles and the SQL result against pandas",
+      "taskIds": [
+        "m1-w1-d1-theory-1-2-splits-leakage",
+        "m1-w1-d2-lab-step2-sqlite-ingest-joins",
+        "m1-w1-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Design",
+      "text": "a reproducible workspace and one scoped capstone slice",
+      "taskIds": [
+        "m1-w1-d1-software-repo-env-layout",
+        "m1-w1-d5-lab-step5-capstone-brief-report",
+        "m1-w1-d6-review-mock-checkpoint"
+      ]
+    }
+  ],
+  "artifact": "Diagnostic notebook, tested SQLite ingestion/query, workspace README, Week 1 capstone brief, clean-checkout run and 32-week calendar.",
+  "minimumViableWeek": "If the week collapses: keep the lab, one DSA pattern, one speaking recording and the artifact. Drop the extra reading, not sleep.",
+  "assumptions": [
+    "CONFLICT (flagged): Fluent Python Ch 1 is assigned in Week 1 (PDF p.1, 30 min) but the buy list (p.v, book #18) classifies Fluent Python as P2 / Buy 'After M8'. Included as assigned; do not buy the book for this week alone - library/O'Reilly excerpt suffices.",
+    "Source inconsistency: the Learns-page 'Theory to lab' table maps 1.2 -> 'Step 2 implement 70/15/15' and 1.4 -> 'Step 5 mean and 95% bootstrap CI', but the Practice-page lab implements the split in step 3 and the bootstrap in step 4 (step 5 is the capstone brief). Mapped by content, not by the table's step numbers.",
+    "roadmap.json Month 1 blocks conflict with the PDF (e.g. only 3 DSA problems/week, speaking-only IELTS, TrustCal/ScholarFlow research-status and role-evidence tracks). The PDF weeks + Month 1 practice sheets govern this file per the task brief (DSA in PDF order, 5/week); roadmap.json-only items are listed as unmapped in coverage-checklist.md.",
+    "weeks_content.py holds Weeks 5-32 only; it contains no Month 1 content to reuse.",
+    "Focus-day blocks are ceilings (PDF p.ii): planned task minutes per day are at or under the 5h block structure where the week budget allows; remaining block time is unfilled flex/buffer, not tasked. Day 6 re-solve uses this week's hardest problem because no problem from two weeks earlier exists inside Month 1 yet.",
+    "All book page numbers are null pending TODO_VERIFY_FROM_BOOK_TOC; no pages invented. Day labels are cycle days 1-7, not calendar weekdays."
+  ],
+  "tasks": [
+    {
+      "id": "m1-w1-d1-read-geron-ch1",
+      "week": 1,
+      "day": 1,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: Geron Ch 1 - The ML Landscape",
+      "details": "Read Geron chapter 1 actively before the lab work. After reading, write the read-with-purpose note: problem it solves, assumption it makes, what would break it.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Read chapter 1",
+          "plannedMinutes": 35
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "geron",
+        "chapter": 1,
+        "sectionLabel": "The ML Landscape",
+        "pagePrinted": "pp. 3–40",
+        "pagePdf": "pp. 33–70",
+        "note": "Verified vs purchased copy (First edition of the PyTorch edition (Oct 2025; copyright 2026)); printed = PDF − 30"
+      },
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "local-book",
+          "label": "Geron Ch 1 - The ML Landscape (O'Reilly)",
+          "url": "https://www.oreilly.com/library/view/hands-on-machine-learning/9798341607972",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Chapter 1 read; purpose note written"
+      ],
+      "checkpoint": [
+        "What workflow stages does the chapter assume, and where would leakage enter?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w1-d1-theory-1-1-python-numpy-pandas",
+      "week": 1,
+      "day": 1,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1-1: Python, NumPy, pandas",
+      "details": "Refresh list/dict/comprehension idioms, array shape and dtype, broadcasting rules, views versus copies, and pandas groupby/joins. Check every shape explicitly.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain and demonstrate broadcasting, views vs copies, groupby and a join on the lab data"
+      ],
+      "checkpoint": [
+        "Broadcasting: (2,3)+(3,) -> (2,3); (2,1)+(1,4) -> (2,4). Checkpoint: write the broadcasting rule for shapes (3,1) and (1,4) -> (3,4)."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w1-d1-theory-1-2-splits-leakage",
+      "week": 1,
+      "day": 1,
+      "order": 3,
+      "type": "theory",
+      "title": "Theory 1-2: Train/validation/test and leakage",
+      "details": "Compare stratified, temporal and group splits. Establish the rule: fit preprocessing on train only; a valid time split has the test period strictly after training.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can state when each split type is required and why pre-split preprocessing leaks"
+      ],
+      "checkpoint": [
+        "Why can a random split leak on time-ordered data? (future rows influence training/preprocessing)"
+      ],
+      "prerequisites": [
+        "m1-w1-d1-read-geron-ch1"
+      ]
+    },
+    {
+      "id": "m1-w1-d1-lab-step1-load-clean-inspect",
+      "week": 1,
+      "day": 1,
+      "order": 4,
+      "type": "lab",
+      "title": "Lab step 1: Generate orders CSV and inspect both datasets",
+      "details": "Setup: California housing (i.i.d.) plus seed-42 synthetic orders (5,000 orders, 500 customers, timestamps across 12 months). Generate the orders CSV (order ID, customer, timestamp, amount, status); inspect housing and orders for shape, types, missing values and duplicate keys. Lock the Python environment.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Generate seed-42 synthetic orders CSV (5,000 orders / 500 customers / 12 months)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Inspect both datasets: shape, dtypes, missing values, duplicate keys",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Notebook section 1 runs end-to-end; record dataset shapes in report notes",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-01/week-01/01-diagnostic.ipynb",
+      "resources": [
+        {
+          "kind": "dataset",
+          "label": "California housing dataset (i.i.d.)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        },
+        {
+          "kind": "dataset",
+          "label": "Seed-42 synthetic orders (generated in lab step 1)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Orders CSV generated with the specified columns",
+        "Inspection table (shape/types/missing/duplicates) recorded for both datasets"
+      ],
+      "checkpoint": [
+        "Baseline for this week: loop-based distance and a naive split (recorded at lab step 3).",
+        "What duplicate-key or dtype problems did inspection reveal?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w1-d1-software-repo-env-layout",
+      "week": 1,
+      "day": 1,
+      "order": 5,
+      "type": "software",
+      "title": "Software: Git repo, locked environment, package layout",
+      "details": "Create the Git repository, a locked Python environment, and a minimal package layout that the diagnostic notebook runs inside.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Initialise Git repo and package layout",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Create and lock the Python environment; commit lockfile",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Repo exists with package layout",
+        "Environment is locked and reproducible from the repo"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w1-d1-dsa-contains-duplicate",
+      "week": 1,
+      "day": 1,
+      "order": 6,
+      "type": "dsa",
+      "title": "DSA: Contains Duplicate",
+      "details": "Solve 'Contains Duplicate' (Easy) in Python. Pattern: Arrays & Hashing. Invariant: Hash map/set membership and counts. Complexity target: O(n) time, O(n) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Contains Duplicate",
+          "url": "https://leetcode.com/problems/contains-duplicate/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Contains Duplicate solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Hash map/set membership and counts) and complexity target (O(n) time, O(n) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w1-d1-ielts-writing-t1",
+      "week": 1,
+      "day": 1,
+      "order": 7,
+      "type": "ielts",
+      "title": "IELTS Writing T1: diagnostic bar chart",
+      "details": "Complete the timed IELTS Writing T1 task 'diagnostic bar chart' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): diagnostic bar chart",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Official samples with band scores (IELTS.org)",
+          "url": "https://ielts.org/cdn/computer-delivered-sample-tests-academic-writing/ielts-academic-writing-example-responses-to-parts-1-and-2-with-band-scores-and-examiner-comments.pdf",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T1 task completed: diagnostic bar chart",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w1-d2-read-geron-ch2",
+      "week": 1,
+      "day": 2,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: Geron Ch 2 - End-to-End Project",
+      "details": "Read Geron chapter 2 (end-to-end project workflow). Write the read-with-purpose note: problem, assumption, what would break it. Connect each stage to this week's lab steps.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Read chapter 2",
+          "plannedMinutes": 50
+        },
+        {
+          "title": "Write purpose note and map stages to lab steps 1-5",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "geron",
+        "chapter": 2,
+        "sectionLabel": "End-to-End Project",
+        "pagePrinted": "pp. 41–106",
+        "pagePdf": "pp. 71–136",
+        "note": "Verified vs purchased copy (First edition of the PyTorch edition (Oct 2025; copyright 2026)); printed = PDF − 30"
+      },
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "local-book",
+          "label": "Geron Ch 2 - End-to-End Project (O'Reilly)",
+          "url": "https://www.oreilly.com/library/view/hands-on-machine-learning/9798341607972",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Chapter 2 read; purpose note and lab mapping written"
+      ],
+      "checkpoint": [
+        "Which pipeline stage would catch leakage earliest?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w1-d2-theory-1-3-linear-algebra",
+      "week": 1,
+      "day": 2,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1-3: Linear algebra",
+      "details": "Refresh vectors, matrices, dot products, norms and matrix multiplication, always checking shapes (X is n x d, y is n). Key model: loss L(theta) is the average of ell(y, f(x; theta)).",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can predict output shapes for dot products/matmul and verify them in code"
+      ],
+      "checkpoint": [
+        "Given X (n x d) and w (d,), what shape is Xw, and why?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w1-d2-lab-step2-sqlite-ingest-joins",
+      "week": 1,
+      "day": 2,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 2: SQLite tables, idempotent ingestion, joined monthly totals",
+      "details": "Create relational SQLite tables for orders/customers; idempotently ingest the 12-month CSV (re-running must not duplicate rows); query joined monthly totals; validate keys, dates and counts against pandas.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Design tables/keys and create schema",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Idempotent ingestion of the 12-month CSV",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Joined monthly totals query in SQL",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Validate keys/dates/counts and totals against pandas",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-01/week-01/01-diagnostic.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Second ingestion run leaves row counts unchanged (idempotent)",
+        "SQL monthly totals match pandas totals",
+        "Keys, dates and counts validated against pandas"
+      ],
+      "checkpoint": [
+        "Compare: SQL result versus pandas result - where could they silently disagree?"
+      ],
+      "prerequisites": [
+        "m1-w1-d1-lab-step1-load-clean-inspect"
+      ]
+    },
+    {
+      "id": "m1-w1-d2-core-cs-oop-big-o",
+      "week": 1,
+      "day": 2,
+      "order": 4,
+      "type": "core-cs",
+      "title": "Core CS: OOP and Big-O",
+      "details": "Review OOP principles (encapsulation, inheritance vs composition, interfaces) and Big-O reasoning; apply Big-O language to the lab's loop-versus-vectorised comparison.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "OOP principles with one small example each",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Big-O for the operations used in this week's lab",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can state the Big-O of the lab's main operations and justify them"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w1-d2-dsa-valid-anagram",
+      "week": 1,
+      "day": 2,
+      "order": 5,
+      "type": "dsa",
+      "title": "DSA: Valid Anagram",
+      "details": "Solve 'Valid Anagram' (Easy) in Python. Pattern: Arrays & Hashing. Invariant: Hash map/set membership and counts. Complexity target: O(n) time, O(n) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Valid Anagram",
+          "url": "https://leetcode.com/problems/valid-anagram/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Valid Anagram solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Hash map/set membership and counts) and complexity target (O(n) time, O(n) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w1-d2-ielts-listening",
+      "week": 1,
+      "day": 2,
+      "order": 6,
+      "type": "ielts",
+      "title": "IELTS Listening: diagnostic Section 1",
+      "details": "Complete the timed IELTS Listening task 'diagnostic Section 1' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (30 min): diagnostic Section 1",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Review answers; log error types; note band estimate",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Four-skill mocks (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed listening completed: diagnostic Section 1",
+        "Errors logged by type; band estimate recorded"
+      ],
+      "checkpoint": [
+        "Which error types (spelling, missed instruction, distractor) caused lost marks?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w1-d3-theory-1-4-probability",
+      "week": 1,
+      "day": 3,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1-4: Probability",
+      "details": "Refresh random variables, expectation, variance, conditional probability, Bayes' rule and independence. This feeds the bootstrap interval in lab step 4.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can compute expectation/variance by hand for a small discrete variable and state Bayes' rule"
+      ],
+      "checkpoint": [
+        "When does independence fail in the orders data (e.g. same customer)?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w1-d3-theory-1-5-calculus",
+      "week": 1,
+      "day": 3,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1-5: Calculus and one gradient-descent step",
+      "details": "Refresh derivative, partial derivative, gradient and the chain rule. Work one gradient-descent step by hand on a one-feature squared loss.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "One hand-worked gradient-descent step recorded with shapes/values"
+      ],
+      "checkpoint": [
+        "Explain gradient descent in one sentence using the chain rule."
+      ],
+      "prerequisites": [
+        "m1-w1-d2-theory-1-3-linear-algebra"
+      ]
+    },
+    {
+      "id": "m1-w1-d3-lab-step3-split-vectorise",
+      "week": 1,
+      "day": 3,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 3: Leakage-safe split by hand and vectorised distance",
+      "details": "Implement a leakage-safe 70/15/15 split by hand (random for housing, chronological for orders) and compare with scikit-learn. Vectorise one distance calculation and record the speed-up versus the loop baseline. Fit any preprocessing on train only. Note: the Learns-page theory-to-lab table points 1.2 at 'Step 2'; the split itself is implemented here in lab step 3 (see assumptions).",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Hand-written 70/15/15 splits (random housing; chronological orders)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Compare hand split with scikit-learn splitter; verify disjointness",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Vectorise one distance calculation; time loop vs vectorised",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Record speed-up and split sizes",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-01/week-01/01-diagnostic.ipynb",
+      "resources": [
+        {
+          "kind": "docs",
+          "label": "scikit-learn train_test_split / model selection",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Split is disjoint; preprocessing (if any) fits on train only",
+        "Vectorised distance speed-up recorded versus loop baseline (target in metric)",
+        "Hand split agrees with scikit-learn on sizes/disjointness"
+      ],
+      "checkpoint": [
+        "Metric: no leakage; distance at least 10x faster (record actual).",
+        "Why must the test period be strictly after training for orders?"
+      ],
+      "prerequisites": [
+        "m1-w1-d1-theory-1-2-splits-leakage",
+        "m1-w1-d2-lab-step2-sqlite-ingest-joins"
+      ]
+    },
+    {
+      "id": "m1-w1-d3-software-typescript-structure",
+      "week": 1,
+      "day": 3,
+      "order": 4,
+      "type": "software",
+      "title": "Software: TypeScript structure and API boundaries in a known codebase",
+      "details": "Review TypeScript project structure, API boundaries and error-handling conventions in one small codebase you know. Do not rewrite it; note two strengths and two debt items.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Map project structure and API boundaries",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Review error-handling conventions; note strengths/debt",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Short written map of structure, boundaries and error handling saved"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w1-d3-dsa-two-sum",
+      "week": 1,
+      "day": 3,
+      "order": 5,
+      "type": "dsa",
+      "title": "DSA: Two Sum",
+      "details": "Solve 'Two Sum' (Easy) in Python. Pattern: Arrays & Hashing. Invariant: Hash map/set membership and counts. Complexity target: O(n) time, O(n) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Two Sum",
+          "url": "https://leetcode.com/problems/two-sum/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Two Sum solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Hash map/set membership and counts) and complexity target (O(n) time, O(n) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w1-d3-ielts-reading",
+      "week": 1,
+      "day": 3,
+      "order": 6,
+      "type": "ielts",
+      "title": "IELTS Reading: diagnostic Passage 1",
+      "details": "Complete the timed IELTS Reading task 'diagnostic Passage 1' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): diagnostic Passage 1",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Review answers; log question types and vocabulary gaps; note band estimate",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Reading practice (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/reading",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed reading completed: diagnostic Passage 1",
+        "Question-type errors logged; band estimate recorded"
+      ],
+      "checkpoint": [
+        "Which question types took longest, and were they attempted in timed order?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w1-d4-read-fluent-python-ch1",
+      "week": 1,
+      "day": 4,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: Fluent Python Ch 1 - The Python Data Model",
+      "details": "Read Fluent Python chapter 1 on the Python data model. Write the read-with-purpose note. Flagged conflict: see week assumptions (buy list places this book after Month 8).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Read chapter 1",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "fluent-python-2e-ramalho",
+        "chapter": 1,
+        "sectionLabel": "The Python Data Model",
+        "pagePrinted": null,
+        "pagePdf": null,
+        "note": "TODO_VERIFY_FROM_BOOK_TOC"
+      },
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "local-book",
+          "label": "Fluent Python Ch 1 - The Python Data Model (O'Reilly)",
+          "url": "https://www.oreilly.com/library/view/fluent-python-2nd/9781492056348/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Chapter 1 read (conflict flagged in assumptions); purpose note written"
+      ],
+      "checkpoint": [
+        "Which dunder methods would you actually use in this week's code?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w1-d4-math-shapes-gradient",
+      "week": 1,
+      "day": 4,
+      "order": 2,
+      "type": "math",
+      "title": "Math: shapes, derivative/gradient, one GD step by hand",
+      "details": "Worked practice: vector/matrix shapes for X (n x d) and y (n); derivative and gradient of a one-feature squared loss; one gradient-descent step by hand with numbers.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Shape checks for the week's matrices/vectors",
+          "plannedMinutes": 7
+        },
+        {
+          "title": "Derivative/gradient derivation for one-feature squared loss",
+          "plannedMinutes": 7
+        },
+        {
+          "title": "One numeric gradient-descent step by hand",
+          "plannedMinutes": 6
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Hand derivation and numeric step recorded"
+      ],
+      "checkpoint": [
+        "Write the broadcasting rule for shapes (3,1) and (1,4)."
+      ],
+      "prerequisites": [
+        "m1-w1-d3-theory-1-5-calculus"
+      ]
+    },
+    {
+      "id": "m1-w1-d4-lab-step4-gd-closed-form-bootstrap",
+      "week": 1,
+      "day": 4,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 4: One-feature regression by hand-written gradient descent; bootstrap interval",
+      "details": "Fit one-feature linear regression with hand-written gradient descent; plot loss against the closed-form solution; report a mean with a 95% bootstrap interval. Note: the theory-to-lab table points probability at 'Step 5'; the bootstrap is implemented here in lab step 4 (see assumptions).",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Hand-written gradient descent for one-feature regression",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Closed-form solution and loss-versus-closed-form plot",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Mean with 95% bootstrap interval",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Record loss decrease and interval in notebook",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-01/week-01/01-diagnostic.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Loss decreases over iterations and is plotted against the closed form",
+        "Mean reported with a 95% bootstrap interval"
+      ],
+      "checkpoint": [
+        "Failure to avoid: leakage or a run that only works on your machine - does a fresh run reproduce this?"
+      ],
+      "prerequisites": [
+        "m1-w1-d3-theory-1-5-calculus",
+        "m1-w1-d3-theory-1-4-probability"
+      ]
+    },
+    {
+      "id": "m1-w1-d4-core-cs-sql-keys-joins",
+      "week": 1,
+      "day": 4,
+      "order": 4,
+      "type": "core-cs",
+      "title": "Core CS: SQL tables, keys and joins",
+      "details": "Consolidate SQL tables, primary/foreign keys and joins using this week's SQLite schema as the worked example.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Keys and constraints in the lab schema",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Join patterns used for monthly totals",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain each key/join in the lab schema and what breaks without it"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m1-w1-d2-lab-step2-sqlite-ingest-joins"
+      ]
+    },
+    {
+      "id": "m1-w1-d4-dsa-group-anagrams",
+      "week": 1,
+      "day": 4,
+      "order": 5,
+      "type": "dsa",
+      "title": "DSA: Group Anagrams",
+      "details": "Solve 'Group Anagrams' (Medium) in Python. Pattern: Arrays & Hashing. Invariant: Hash map/set membership and counts. Complexity target: O(n) time, O(n) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Group Anagrams",
+          "url": "https://leetcode.com/problems/group-anagrams/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Group Anagrams solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Hash map/set membership and counts) and complexity target (O(n) time, O(n) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w1-d4-ielts-writing-t2",
+      "week": 1,
+      "day": 4,
+      "order": 6,
+      "type": "ielts",
+      "title": "IELTS Writing T2: diagnostic opinion essay",
+      "details": "Complete the timed IELTS Writing T2 task 'diagnostic opinion essay' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (40 min): diagnostic opinion essay",
+          "plannedMinutes": 40
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Band descriptors (IELTS.org)",
+          "url": "https://ielts.org/cdn/Guides/ielts-writing-band-descriptors.pdf",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T2 task completed: diagnostic opinion essay",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w1-d5-lab-step5-capstone-brief-report",
+      "week": 1,
+      "day": 5,
+      "order": 1,
+      "type": "lab",
+      "title": "Lab step 5: Capstone brief, skill gaps and week report",
+      "details": "Choose one scoped capstone or roadmap lab; brief user/problem, data, baseline, metric, scope boundary and one Month 4-8 end-to-end slice; list three skill gaps. Write reports/week01.md recording baseline, metric, failure and next step. Run the notebook and SQLite pipeline from a fresh clone using only the README.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Capstone brief: user/problem, data, baseline, metric, scope, Month 4-8 slice",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "List three skill gaps",
+          "plannedMinutes": 10
+        },
+        {
+          "title": "Write reports/week01.md (baseline/metric/failure/next step)",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Clean-checkout run: fresh clone to notebook+pipeline output via README only",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-01/week-01/01-diagnostic.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Capstone brief lists scope and three skill gaps",
+        "reports/week01.md records baseline, metric, failure and next step",
+        "Notebook and SQLite pipeline run from a fresh clone"
+      ],
+      "checkpoint": [
+        "Metric: no leakage; SQL totals match pandas; distance at least 10x faster; loss decreases (record actuals).",
+        "Failure modes: train/test or time leakage, non-idempotent ingestion, machine-only run - which did you hit?"
+      ],
+      "prerequisites": [
+        "m1-w1-d4-lab-step4-gd-closed-form-bootstrap"
+      ]
+    },
+    {
+      "id": "m1-w1-d5-software-readme-first-test-calendar",
+      "week": 1,
+      "day": 5,
+      "order": 2,
+      "type": "software",
+      "title": "Software: README, first test, 32-week calendar",
+      "details": "Finish the workspace README so a clean checkout reproduces the lab (production note: lockfile, seed, data-version snapshot). Add the first test (e.g. split disjointness or ingestion idempotency). Draft the 32-week calendar artifact from the roadmap map.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "README sufficient for a clean checkout (setup, lockfile, seed, data version)",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Add and pass one first test",
+          "plannedMinutes": 10
+        },
+        {
+          "title": "Draft 32-week calendar into the workspace",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "README alone reproduces the run on a fresh clone",
+        "First test passes; 32-week calendar drafted"
+      ],
+      "checkpoint": [
+        "Name the three artifacts a clean checkout must reproduce."
+      ],
+      "prerequisites": [
+        "m1-w1-d1-software-repo-env-layout",
+        "m1-w1-d5-lab-step5-capstone-brief-report"
+      ]
+    },
+    {
+      "id": "m1-w1-d5-core-cs-groupby-transactions",
+      "week": 1,
+      "day": 5,
+      "order": 3,
+      "type": "core-cs",
+      "title": "Core CS: GROUP BY and transactions",
+      "details": "Review GROUP BY aggregation (as used in monthly totals) and transactions (atomicity of ingestion); tie both back to the SQLite lab.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "GROUP BY patterns for monthly totals",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Transactions: making ingestion atomic/idempotent",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain the GROUP BY query and transaction boundary in the lab"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m1-w1-d4-core-cs-sql-keys-joins"
+      ]
+    },
+    {
+      "id": "m1-w1-d5-dsa-top-k-frequent-elements",
+      "week": 1,
+      "day": 5,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Top K Frequent Elements",
+      "details": "Solve 'Top K Frequent Elements' (Medium) in Python. Pattern: Arrays & Hashing. Invariant: Hash map/set membership and counts. Complexity target: O(n) time, O(n) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Top K Frequent Elements",
+          "url": "https://leetcode.com/problems/top-k-frequent-elements/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Top K Frequent Elements solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Hash map/set membership and counts) and complexity target (O(n) time, O(n) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w1-d5-ielts-speaking",
+      "week": 1,
+      "day": 5,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Speaking: diagnostic Parts 1-2",
+      "details": "Complete the timed IELTS Speaking task 'diagnostic Parts 1-2' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (12 min): diagnostic Parts 1-2",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Self-score recording against fluency/coherence, lexical resource, grammatical range/accuracy, pronunciation; include a 2-minute long turn; fix one repeated error",
+          "plannedMinutes": 33
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Speaking mock (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/speaking",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed speaking recorded: diagnostic Parts 1-2",
+        "Recording self-scored against the four criteria; one repeated error identified for fixing"
+      ],
+      "checkpoint": [
+        "Record a 2-minute long turn and name one repeated error to fix next session."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m1-w1-d6-review-dsa-resolve",
+      "week": 1,
+      "day": 6,
+      "order": 1,
+      "type": "review",
+      "title": "Review: DSA re-solve and error log",
+      "details": "Re-solve from memory, timed and explained aloud, one earlier problem: Top K Frequent Elements (this week's hardest) (origin: Week 1 Day 5). Then complete the weekly error log tagged by pattern, and fill the DSA log row (hardest problem, failure mode, re-solve).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Re-solve earlier problem from memory, timed, explaining aloud",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "20-minute error log tagged by pattern (not by problem); fill DSA log row",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Earlier problem re-solved from memory within the block",
+        "Error log entries tagged by pattern; DSA log row for this week completed"
+      ],
+      "checkpoint": [
+        "Name the pattern and invariant of the re-solved problem and the failure mode logged."
+      ],
+      "prerequisites": [
+        "m1-w1-d5-lab-step5-capstone-brief-report"
+      ]
+    },
+    {
+      "id": "m1-w1-d6-review-writing-speaking",
+      "week": 1,
+      "day": 6,
+      "order": 2,
+      "type": "review",
+      "title": "Review: writing rewrite and speaking fix",
+      "details": "Rewrite one paragraph of this week's Writing Task 2 from feedback/checklist errors, listen back to this week's speaking recording, fix one repeated error, and update the weekly 1-9 band sheet for all skills attempted this week.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Rewrite one Task 2 paragraph (or one Task 1 paragraph if Task 2 feedback is unavailable)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Listen to speaking recording; drill the one repeated error",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Update weekly band sheet (W1-W4 columns) and note the one fix per skill",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "One paragraph rewritten",
+        "One speaking error drilled; band sheet updated"
+      ],
+      "checkpoint": [
+        "What is the single fix you will carry into next week's writing and speaking?"
+      ],
+      "prerequisites": [
+        "m1-w1-d5-lab-step5-capstone-brief-report"
+      ]
+    },
+    {
+      "id": "m1-w1-d6-review-mock-checkpoint",
+      "week": 1,
+      "day": 6,
+      "order": 3,
+      "type": "review",
+      "title": "Review: checkpoint questions and interview-focus rehearsal",
+      "details": "Answer this week's Learns-page checkpoint questions aloud without notes, then rehearse a 90-second outline for each interview-focus item (rehearse the full set at outline level; say one aloud in full).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Answer this week's checkpoint questions aloud",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "90-second outline rehearsal: Explain time leakage, broadcasting and gradient descent",
+          "plannedMinutes": 6
+        },
+        {
+          "title": "90-second outline rehearsal: Compare train/validation/test roles and the SQL result against pandas",
+          "plannedMinutes": 6
+        },
+        {
+          "title": "90-second outline rehearsal: Design a reproducible workspace and one scoped capstone slice",
+          "plannedMinutes": 6
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "All checkpoint questions answered in your own words",
+        "A 90-second outline written for every interview-focus item this week"
+      ],
+      "checkpoint": [
+        "Explain why a random split can leak on time-ordered data.",
+        "Write the broadcasting rule for shapes (3,1) and (1,4).",
+        "Name the three artifacts a clean checkout must reproduce."
+      ],
+      "prerequisites": [
+        "m1-w1-d5-lab-step5-capstone-brief-report"
+      ]
+    },
+    {
+      "id": "m1-w1-d7-rest",
+      "week": 1,
+      "day": 7,
+      "order": 1,
+      "type": "rest",
+      "title": "Rest day",
+      "details": "No study planned. Rest is the task; do not make up missed hours here.",
+      "plannedMinutes": 0,
+      "subSteps": [
+        {
+          "title": "Rest - no study planned",
+          "plannedMinutes": 0
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Rest day taken with no planned study tasks"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    }
+  ]
+}
