@@ -13,9 +13,9 @@
     "review": 120,
     "buffer": 135,
     "theoryMathPlanned": 120,
-    "plannedTaskTotal": 1260
+    "plannedTaskTotal": 1275
   },
-  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 (prescribed set uses buffer 150 - see assumptions). Planned tasks match lab/DSA/software/core/review exactly; reading tasks sum to 90 (PDF rows: Illustrated Guide Ch 4: 45 + Ch 6: 45), 60 min under the 150 line - absorbed as flex/buffer, not tasked; IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Worked day totals: 245/285/200/200/210 (AI/ML sub-blocks 125/165/80/80/60 - Day 2 +15 over the 150 sub-block, flagged). Buffer is not a task. Planned total from tasks: 1260. Update 2026-12-15 (M5-3): memory-tiers + re-plan substeps +15m (lab 300->315; plannedTaskTotal 1260->1275).",
+  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 (prescribed set uses buffer 150 - see assumptions). Planned tasks match lab/DSA/software/core/review exactly; reading tasks sum to 90 (PDF rows: Illustrated Guide Ch 4: 45 + Ch 6: 45), 60 min under the 150 line - absorbed as flex/buffer, not tasked; IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Worked day totals: 260/285/200/200/210 (AI/ML sub-blocks 125/165/80/80/60 - Day 2 +15 over the 150 sub-block, flagged). Buffer is not a task. Planned total from tasks: 1260. Update 2026-12-15 (M5-3): memory-tiers + re-plan substeps +15m (lab 300->315; plannedTaskTotal 1260->1275).",
   "keyModel": "Orchestration = a graph of typed steps with checkpoints, idempotency keys and approval gates.",
   "workedExample": "A four-node graph: research -> draft -> review -> send. Put an approval gate before send; inject a failure after draft and resume from the checkpoint without repeating research.",
   "checkpointQuestions": [
@@ -206,6 +206,13 @@
           "url": null,
           "startSec": null,
           "endSec": null
+        },
+        {
+          "kind": "youtube",
+          "label": "OpenAI - Build Hour: Agent Memory Patterns (0:00-42:45)",
+          "url": "https://www.youtube.com/watch?v=WsGVXiWzTpI",
+          "startSec": 0,
+          "endSec": 2565
         }
       ],
       "doneWhen": [
@@ -467,7 +474,7 @@
       "order": 4,
       "type": "math",
       "title": "Math: resume, duplicate and completion arithmetic",
-      "details": "Worked example arithmetic: four-node graph research -> draft -> review -> send; failure injected after draft, resume continues at review - research is not repeated (0 completed nodes re-run). Duplicate guard: injecting the same delivery twice must still produce exactly one side effect (duplicate actions = recorded effects - deliveries attempted, target 0). Completion rate = completed tasks / attempted tasks from your lab runs; approval latency = approval-wait time summed over gated actions.",
+      "details": "Worked example arithmetic: four-node graph research -> draft -> review -> send; failure injected after draft, resume continues at review - research is not repeated (0 completed nodes re-run). Duplicate guard: injecting the same delivery twice must still produce exactly one side effect (duplicate actions = recorded side effects − distinct idempotency keys handled (target 0)). Completion rate = completed tasks / attempted tasks from your lab runs; approval latency = approval-wait time summed over gated actions.",
       "plannedMinutes": 20,
       "subSteps": [
         {

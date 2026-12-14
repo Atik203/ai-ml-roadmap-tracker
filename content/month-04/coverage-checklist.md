@@ -5,7 +5,7 @@ Checkpoint question, Software/Core thread, DSA problem, IELTS task, Interview-fo
 PDF Weeks 13–16 (printed pp. 31–38) and the Month 4 practice sheets (DSA p. 39, IELTS p. 40) maps to ≥1 task
 in `week-13.json` … `week-16.json`. Front matter used: Day 1–7 template (p. ii), deload rule (p. iv),
 book chapter map (p. ix), buy table (p. v), Month 4 gate (p. 81). Book edition/offset audit:
-`docs/books/month-04-index.md` + `content/books-additions-month-04.json`.
+`docs/books/month-04-index.md` + `content/books.json`.
 
 ## Allocation rules applied (assumptions)
 
@@ -26,9 +26,7 @@ book chapter map (p. ix), buy table (p. v), Month 4 gate (p. 81). Book edition/o
   generic “state the invariant before coding / derive from the optimal solution”; see §P8).
 - **IELTS:** 1/focus day in slot order (Writing T1 D1 · Listening D2 · Reading D3 · Writing T2 D4 ·
   Speaking D5), official minutes + review to fill the 45-min slot (Week 16 Speaking = 30 in gate block).
-- Pages: merged from books.json (printed + PDF verified against purchased/local copies, incl. Fluent Python from Books/Ref).
-  (per brief; verified pages were computed in the Part A audit and are listed in §P9 for the main
-  agent's merge from `books-additions-month-04.json`). Assigned refs: ai-engineering Ch 1–2 + Ch 5 (W13),
+- Book pages are filled in `books.json` (printed + PDF offsets verified against purchased/local copies, incl. Fluent Python from Books/Ref). Assigned refs: ai-engineering Ch 1–2 + Ch 5 (W13),
   Ch 6 (W14), Ch 3–4 (W15), Ch 3–4 second pass (W16); evals-ai-engineers Ch 7 (W15), Ch 5 (W16).
   Optional support only: hands-on-llms Ch 6 on W13 prompting theory, Ch 8 on W14 cosine math.
   illustrated-guide-agents is **not** tasked in Month 4 (Month 5 text per buy table; §P9).
@@ -317,9 +315,7 @@ Sum / II state exponential search-tree time pruned by target/duplicates rather t
 bound; Word Search II states the trie-pruned worst case explicitly.
 
 **P9 — Book-ref scope, page merge data, and support-only titles.** Only the assigned refs are attached
-(ai-engineering Ch 1–2, Ch 5, Ch 6, Ch 3–4 ×2; evals-ai-engineers Ch 7, Ch 5), all with null page fields
-- Pages: merged from books.json (printed + PDF verified against purchased/local copies, incl. Fluent Python from Books/Ref).
-(`docs/books/month-04-index.md`, `content/books-additions-month-04.json`) for that merge:
+(ai-engineering Ch 1–2, Ch 5, Ch 6, Ch 3–4 ×2; evals-ai-engineers Ch 7, Ch 5), all page fields now filled from `books.json` (`docs/books/month-04-index.md`) for that merge:
 ai-engineering offset 24 high (Ch 1 printed 1–48/PDF 25–72; Ch 2 49–112/73–136; Ch 3 113–158/137–182;
 Ch 4 159–210/183–234; Ch 5 211–252/235–276; Ch 6 253–306/277–330 — the `"1-2"` and `"3-4"` range refs
 need splitting into per-chapter refs on merge); evals-ai-engineers offset 0 high (Ch 5 printed/PDF

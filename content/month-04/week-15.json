@@ -152,7 +152,15 @@
       ],
       "bookRef": null,
       "labPath": null,
-      "resources": [],
+      "resources": [
+        {
+          "kind": "youtube",
+          "label": "IBM Technology - Sparse, Dense & Hybrid Retrieval Explained (full video)",
+          "url": "https://www.youtube.com/watch?v=r0Dciuq0knU",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
       "doneWhen": [
         "Can state why hybrid helps on this corpus (exact entities + paraphrases) and name the fusion rule used in lab step 1"
       ],

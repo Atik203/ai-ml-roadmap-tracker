@@ -1,9 +1,17 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, BookOpen, CalendarRange, CloudUpload, Trophy } from "lucide-react";
-import TodayCard from "@/components/TodayCard";
-import WeekProgress from "@/components/WeekProgress";
+import { ArrowRight, BookOpen, CalendarRange, CloudUpload } from "lucide-react";
+import Dashboard from "@/components/Dashboard";
+import CurrentWeekSpotlight from "@/components/CurrentWeekSpotlight";
 import DsaReviewQueue from "@/components/DsaReviewQueue";
+import BooksLibrary, { type BookView } from "@/components/BooksLibrary";
+import WeekProgress from "@/components/WeekProgress";
 import { MONTH_NAMES, getAvailableWeeks, getBooks } from "@/lib/content";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: { url: "/" },
+};
 
 export default function Home() {
   const weeks = getAvailableWeeks();
@@ -34,17 +42,55 @@ export default function Home() {
       weeks: weeks.filter((w) => w.month === month),
     }));
 
+  const dashWeeks = weeks.map((w) => ({
+    week: w.week,
+    theme: w.theme,
+    minimumViableWeek: w.minimumViableWeek ?? null,
+    tasks: w.tasks.map((t) => ({
+      id: t.id,
+      day: t.day,
+      order: t.order,
+      title: t.title,
+      type: t.type,
+      plannedMinutes: t.plannedMinutes,
+      optional: t.optional === true,
+    })),
+  }));
+
+  const bookViews: BookView[] = books.map((b) => ({
+    slug: b.slug,
+    title: b.title,
+    author: b.author,
+    editionFound: b.editionFound,
+    priority: b.priority,
+    buyMonth: b.buyMonth,
+    category: (b.category ?? "tech") as BookView["category"],
+    url: b.url ?? null,
+    chapters: b.chapters
+      ? b.chapters.map((c) => ({
+          number: c.number,
+          title: c.title,
+          printedPages:
+            c.printedPageStart != null
+              ? c.printedPageEnd != null && c.printedPageEnd !== c.printedPageStart
+                ? `${c.printedPageStart}–${c.printedPageEnd}`
+                : String(c.printedPageStart)
+              : undefined,
+        }))
+      : null,
+  }));
+
   const stats = [
-    { value: String(totalTasks), label: "day-level tasks" },
-    { value: String(dsaCount), label: "DSA tasks" },
+    { value: String(totalTasks), label: "timed tasks" },
+    { value: String(dsaCount), label: "DSA tasks · NeetCode 150" },
     { value: String(ieltsCount), label: "IELTS tasks" },
-    { value: `${Math.round(totalMins / 60)}h`, label: "planned live" },
+    { value: `${Math.round(totalMins / 60)}h`, label: "planned hours" },
   ];
 
   return (
     <main id="main-content" className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
       {/* Hero */}
-      <section className="animate-rise relative overflow-hidden rounded-[28px] bg-[#0b130f] px-6 py-10 text-[#f3efe4] sm:px-10 sm:py-12">
+      <section className="animate-rise bg-grid-dark relative overflow-hidden rounded-[28px] bg-[#0b130f] px-6 py-9 text-[#f3efe4] sm:px-10 sm:py-12">
         <div
           aria-hidden
           className="pointer-events-none absolute -top-40 -right-32 size-96 rounded-full bg-emerald-500/15 blur-3xl"
@@ -62,13 +108,14 @@ export default function Home() {
           <h1 className="font-display mt-3 max-w-2xl text-4xl leading-[1.05] font-semibold text-balance sm:text-5xl">
             Know where you stand. Then move, day by day.
           </h1>
-          <p className="mt-4 max-w-2xl leading-relaxed text-white/65">
+          <p className="mt-4 max-w-2xl leading-relaxed text-white/70">
             Every roadmap item broken into timed daily tasks — theory, exact book sections
             with page numbers, labs linked to GitHub notebooks, DSA and IELTS. Mark each
             task <span className="text-white/90">Todo</span>,{" "}
-            <span className="text-amber-300">In Progress</span> or{" "}
-            <span className="text-emerald-300">Done</span>; after GitHub login your
-            progress syncs across devices.
+            <span className="text-amber-300">In Progress</span>,{" "}
+            <span className="text-emerald-300">Done</span> (with a logged attempt) or{" "}
+            <span className="text-slate-300">Known</span> (proof of prior mastery);
+            after GitHub login your progress syncs across devices.
           </p>
           <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/10 ring-1 ring-white/10 sm:grid-cols-4">
             {stats.map((s) => (
@@ -80,46 +127,48 @@ export default function Home() {
               </div>
             ))}
           </dl>
-          <a
-            href="#weeks"
-            className="mt-8 inline-flex items-center gap-2 rounded-full bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-emerald-950 transition hover:bg-emerald-400 focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:outline-none"
-          >
-            Start Week 1 <ArrowRight className="size-4" aria-hidden />
-          </a>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Link
+              href="/week/1"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-emerald-500 px-5 text-sm font-semibold text-emerald-950 transition hover:bg-emerald-400 focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:outline-none"
+            >
+              Start Week 1 <ArrowRight className="size-4" aria-hidden />
+            </Link>
+            <a
+              href="#weeks"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-5 text-sm font-medium text-white/80 transition hover:border-white/40 hover:text-white focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:outline-none"
+            >
+              Browse 32 weeks
+            </a>
+          </div>
         </div>
       </section>
 
-      <TodayCard
-        weeks={weeks.map((w) => ({
-          week: w.week,
-          theme: w.theme,
-          tasks: w.tasks.map((t) => ({
-            id: t.id,
-            day: t.day,
-            plannedMinutes: t.plannedMinutes,
-          })),
-        }))}
-      />
+      {/* Personalised surface: Today + momentum (heatmap, pace, catch-up, share) */}
+      <Dashboard weeks={dashWeeks} />
 
       <DsaReviewQueue labels={dsaLabels} />
 
       {/* Months & weeks */}
       <section id="weeks" className="mt-12 scroll-mt-24">
+        <CurrentWeekSpotlight />
         <div className="flex items-baseline justify-between gap-4">
-          <h2 className="font-display text-2xl font-semibold">The plan so far</h2>
-          <span className="hidden text-sm text-neutral-600 sm:block">Tap a week to open its day plan</span>
+          <h2 className="font-display text-2xl font-semibold text-ink">The full roadmap — 32 weeks</h2>
+          <span className="hidden text-sm text-ink-4 sm:block">Tap a week to open its day plan</span>
         </div>
 
         {grouped.map(({ month, weeks: monthWeeks }) => (
           <div key={month} className="mt-10 first:mt-8">
-            <div className="flex flex-wrap items-end justify-between gap-3 border-b border-neutral-200 pb-3">
-              <h3 className="font-display text-xl font-semibold">
-                <span className="text-emerald-700">Month {month}</span>
-                <span className="text-neutral-600"> — {MONTH_NAMES[month]}</span>
+            <div className="flex flex-wrap items-end justify-between gap-3 border-b border-line pb-3">
+              <h3 className="font-display text-xl font-semibold text-ink">
+                <span className="text-accent">Month {month}</span>
+                <span className="text-ink-3"> — {MONTH_NAMES[month]}</span>
               </h3>
               <div className="hidden w-56 sm:block">
                 <WeekProgress
-                  taskIds={monthWeeks.flatMap((w) => w.tasks.map((t) => t.id))}
+                  taskIds={monthWeeks.flatMap((w) =>
+                    w.tasks.filter((t) => t.type !== "rest" && !t.optional).map((t) => t.id),
+                  )}
                   label={`Month ${month} progress`}
                 />
               </div>
@@ -133,24 +182,30 @@ export default function Home() {
                   <Link
                     key={w.week}
                     href={`/week/${w.week}`}
+                    data-week={w.week}
                     style={{ animationDelay: `${i * 70}ms` }}
-                    className="animate-rise group relative overflow-hidden rounded-3xl border border-neutral-200/90 bg-white p-6 shadow-[0_1px_2px_rgba(16,24,20,0.05)] transition hover:-translate-y-0.5 hover:border-emerald-600/50 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:outline-none"
+                    className="week-card animate-rise group relative overflow-hidden rounded-3xl border border-line bg-surface p-6 shadow-[0_1px_2px_rgba(16,24,20,0.05)] transition hover:-translate-y-0.5 hover:border-accent/60 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
                   >
                     <span
                       aria-hidden
-                      className="font-display pointer-events-none absolute top-3 right-5 text-7xl leading-none font-semibold text-neutral-900/5 select-none"
+                      className="font-display pointer-events-none absolute top-3 right-5 text-7xl leading-none font-semibold text-ink/5 select-none"
                     >
                       {weekInMonth}
                     </span>
-                    <p className="text-[11px] font-bold tracking-[0.18em] text-emerald-700 uppercase">
-                      Week {w.week} · {w.tasks.length} tasks · {mins}m
+                    <p className="flex flex-wrap items-center gap-2 text-[11px] font-bold tracking-[0.18em] text-accent uppercase">
+                      <span>Week {w.week} · {w.tasks.length} tasks · {mins}m</span>
+                      <span className="week-now chip chip-emerald hidden">This week</span>
                     </p>
-                    <h4 className="font-display relative mt-2 text-xl font-semibold">{w.theme}</h4>
-                    <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-neutral-600">{w.goal}</p>
+                    <h4 className="font-display relative mt-2 text-xl font-semibold text-ink">{w.theme}</h4>
+                    <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-ink-3">{w.goal}</p>
                     <div className="mt-5">
-                      <WeekProgress taskIds={w.tasks.map((t) => t.id)} />
+                      <WeekProgress
+                        taskIds={w.tasks
+                          .filter((t) => t.type !== "rest" && !t.optional)
+                          .map((t) => t.id)}
+                      />
                     </div>
-                    <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700">
+                    <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
                       Open day plan
                       <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
                     </span>
@@ -163,97 +218,38 @@ export default function Home() {
       </section>
 
       {/* How it works */}
-      <section className="mt-12 grid gap-4 sm:grid-cols-3">
-        {[
-          {
-            icon: CalendarRange,
-            title: "Timed day plans",
-            text: "Each focus day is a 5-hour block split into theory, lab, DSA, IELTS, software and core CS — with sub-steps down to 5-minute increments.",
-          },
-          {
-            icon: BookOpen,
-            title: "Exact pages to study",
-            text: "Reading tasks name the chapter, section and printed + PDF page ranges verified against your purchased copies — no guessing, no cover-to-cover traps.",
-          },
-          {
-            icon: CloudUpload,
-            title: "Syncs after login",
-            text: "Continue with GitHub (sidebar) and every Todo / In Progress / Done moves to Supabase, so phone and laptop stay in step.",
-          },
-        ].map((c) => (
-          <div
-            key={c.title}
-            className="rounded-3xl border border-neutral-200/90 bg-white p-5 shadow-[0_1px_2px_rgba(16,24,20,0.05)]"
-          >
-            <c.icon className="size-5 text-emerald-700" aria-hidden />
-            <h3 className="mt-3 font-semibold">{c.title}</h3>
-            <p className="mt-1.5 text-sm leading-relaxed text-neutral-600">{c.text}</p>
-          </div>
-        ))}
+      <section aria-labelledby="how-heading" className="mt-14">
+        <h2 id="how-heading" className="font-display text-2xl font-semibold text-ink">
+          How this plan works
+        </h2>
+        <div className="mt-4 grid gap-4 sm:grid-cols-3">
+          {[
+            {
+              icon: CalendarRange,
+              title: "Timed day plans",
+              text: "Each focus day is a 5-hour block split into theory, lab, DSA, IELTS, software and core CS — with sub-steps down to 5-minute increments.",
+            },
+            {
+              icon: BookOpen,
+              title: "Exact pages to study",
+              text: "Reading tasks name the chapter, section and printed + PDF page ranges verified against your purchased copies — no guessing, no cover-to-cover traps.",
+            },
+            {
+              icon: CloudUpload,
+              title: "Syncs after login",
+              text: "Continue with GitHub from the sidebar or menu and every Todo / In Progress / Done / Known moves to Supabase, so phone and laptop stay in step. Offline changes queue and sync when you reconnect.",
+            },
+          ].map((c) => (
+            <div key={c.title} className="rounded-3xl border border-line bg-surface p-5 shadow-[0_1px_2px_rgba(16,24,20,0.05)]">
+              <c.icon className="size-5 text-accent" aria-hidden />
+              <h3 className="mt-3 font-semibold text-ink">{c.title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-3">{c.text}</p>
+            </div>
+          ))}
+        </div>
       </section>
 
-      {/* Books library */}
-      <section className="mt-12">
-        <div className="flex items-center gap-2.5">
-          <Trophy className="size-5 text-emerald-700" aria-hidden />
-          <h2 className="font-display text-2xl font-semibold">Books library</h2>
-        </div>
-        {(
-          [
-            ["tech", "Core books"],
-            ["ielts", "IELTS shelf"],
-            ["reference", "Reference shelf · free / digital"],
-          ] as const
-        ).map(([category, heading]) => {
-          const group = books.filter((b) => (b.category ?? "tech") === category);
-          if (group.length === 0) return null;
-          return (
-            <div key={category} className="mt-6">
-              <h3 className="text-[11px] font-bold tracking-[0.18em] text-neutral-600 uppercase">
-                {heading} · {group.length}
-              </h3>
-              <ul className="mt-3 divide-y divide-neutral-100 overflow-hidden rounded-3xl border border-neutral-200/90 bg-white shadow-[0_1px_2px_rgba(16,24,20,0.05)]">
-                {group.map((b) => (
-                  <li key={b.slug} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-4">
-                    <span className="min-w-0">
-                      {b.url ? (
-                        <a
-                          href={b.url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex min-h-8 items-center gap-1 rounded-md font-medium text-neutral-900 underline-offset-2 transition hover:text-emerald-700 hover:underline focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:outline-none"
-                        >
-                          {b.title}
-                          <ArrowUpRight className="size-3.5 shrink-0 text-emerald-600" aria-hidden />
-                          <span className="sr-only">(opens in new tab)</span>
-                        </a>
-                      ) : (
-                        <span className="font-medium">{b.title}</span>
-                      )}
-                      <span
-                        className="block text-sm text-neutral-600 line-clamp-2"
-                        title={`${b.author} · ${b.editionFound}`}
-                      >
-                        {b.author} · {b.editionFound}
-                      </span>
-                    </span>
-                    {category === "tech" && (
-                      <span className="flex gap-2">
-                        <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700 ring-1 ring-emerald-200">
-                          {b.priority}
-                        </span>
-                        <span className="rounded-full bg-neutral-100 px-2.5 py-1 text-[11px] font-medium text-neutral-600">
-                          {b.buyMonth >= 9 ? "After Month 8" : `Buy Month ${b.buyMonth}`}
-                        </span>
-                      </span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          );
-        })}
-      </section>
+      <BooksLibrary books={bookViews} />
     </main>
   );
 }

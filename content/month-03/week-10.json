@@ -330,11 +330,11 @@
       "order": 1,
       "type": "reading",
       "title": "Watch: Karpathy - Let's build GPT (attention in code)",
-      "details": "Watch Andrej Karpathy's 'Let's build GPT: from scratch, in code, spelled out.' attention-in-code portion (the assigned 60-min slice centred on the self-attention implementation, multi-head attention and scaling): pause to re-derive the softmax/scale step by hand, then write the read-with-purpose note (problem / assumption / what would break it). Assigned slice 0:42:13–1:24:25 (chapters: 'version 1: averaging past context' → 'multi-headed self-attention'; the embedded player starts at the slice).",
+      "details": "Watch Andrej Karpathy's 'Let's build GPT: from scratch, in code, spelled out.' attention-in-code portion (the assigned 42-min slice (60-min task including notes) centred on the self-attention implementation, multi-head attention and scaling): pause to re-derive the softmax/scale step by hand, then write the read-with-purpose note (problem / assumption / what would break it). Assigned slice 0:42:13–1:24:25 (chapters: 'version 1: averaging past context' → 'multi-headed self-attention'; the embedded player starts at the slice).",
       "plannedMinutes": 60,
       "subSteps": [
         {
-          "title": "Watch the assigned attention-in-code slice (60 min assigned)",
+          "title": "Watch the assigned attention-in-code slice (42-min video; 60-min task)",
           "plannedMinutes": 50
         },
         {

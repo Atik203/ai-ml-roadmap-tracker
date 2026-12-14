@@ -1,8 +1,73 @@
 @import "tailwindcss";
 
-@theme {
-  --font-sans: var(--font-archivo), ui-sans-system, system-ui, sans-serif;
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-ink-4: var(--ink-4);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+}
+
+/* ---------------------------------------------------------------------------
+   Theme tokens — warm paper light / deep forest dark
+   --------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+  --page: #f6f4ee;
+  --surface: #ffffff;
+  --surface-2: #f3f1ea;
+  --surface-3: #e8e5db;
+  --ink: #161a16;
+  --ink-2: #2e342e;
+  --ink-3: #525a51;
+  --ink-4: #636b61;
+  --line: #e6e2d8;
+  --line-2: #cfc9bc;
+  --accent: #047857;
+  --accent-strong: #065f46;
+  --accent-soft: #ecfdf5;
+  --accent-line: #a7f3d0;
+  --warn: #b45309;
+  --danger: #b91c1c;
+  --selection-bg: #a7f3d0;
+  --selection-ink: #022c22;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0a110d;
+  --surface: #111b15;
+  --surface-2: #17241d;
+  --surface-3: #223329;
+  --ink: #eef4ee;
+  --ink-2: #d5e0d7;
+  --ink-3: #aebdb2;
+  --ink-4: #8fa095;
+  --line: #223128;
+  --line-2: #34483b;
+  --accent: #6ee7b7;
+  --accent-strong: #34d399;
+  --accent-soft: rgba(16, 185, 129, 0.12);
+  --accent-line: rgba(52, 211, 153, 0.32);
+  --warn: #fbbf24;
+  --danger: #fca5a5;
+  --selection-bg: #065f46;
+  --selection-ink: #ecfdf5;
 }
 
 html {
@@ -10,12 +75,32 @@ html {
 }
 
 body {
-  background-color: #f6f4ee;
+  background-color: var(--page);
+  color: var(--ink);
 }
 
 ::selection {
-  background-color: #a7f3d0;
-  color: #022c22;
+  background-color: var(--selection-bg);
+  color: var(--selection-ink);
+}
+
+::placeholder {
+  color: var(--ink-4);
+  opacity: 1;
+}
+
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+/* Visible focus ring survives Windows High Contrast / forced-colors mode. */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 3px solid Highlight !important;
+    outline-offset: 2px;
+  }
 }
 
 @keyframes rise {
@@ -31,6 +116,12 @@ body {
 
 .animate-rise {
   animation: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Quiet dot-grid texture for dark feature panels (hero, weekly interview focus). */
+.bg-grid-dark {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
 }
 
 /* Slim, quiet scrollbar for the dark sidebar */
@@ -57,6 +148,185 @@ body {
   display: none;
 }
 
+/* Long week pages: let the browser skip off-screen day layout work. */
+.day-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1200px;
+}
+
+/* Current week card on the dashboard (CurrentWeekSpotlight sets the attribute). */
+.week-card[data-current="true"] {
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 2px var(--accent-line),
+    0 14px 34px -16px rgba(4, 120, 87, 0.45);
+}
+.week-card[data-current="true"] .week-now {
+  display: inline-flex !important;
+}
+
+/* ---------------------------------------------------------------------------
+   Semantic chips (light + dark)
+   --------------------------------------------------------------------------- */
+@layer components {
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    border-radius: 9999px;
+    padding: 0.125rem 0.625rem;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.45;
+    white-space: nowrap;
+    background: var(--chip-bg);
+    color: var(--chip-ink);
+    box-shadow: inset 0 0 0 1px var(--chip-line);
+  }
+  .chip-neutral {
+    --chip-bg: var(--surface-2);
+    --chip-ink: var(--ink-2);
+    --chip-line: var(--line-2);
+  }
+  .chip-sky {
+    --chip-bg: #f0f9ff;
+    --chip-ink: #0369a1;
+    --chip-line: #bae6fd;
+  }
+  .chip-amber {
+    --chip-bg: #fffbeb;
+    --chip-ink: #92400e;
+    --chip-line: #fde68a;
+  }
+  .chip-emerald {
+    --chip-bg: #ecfdf5;
+    --chip-ink: #047857;
+    --chip-line: #a7f3d0;
+  }
+  .chip-violet {
+    --chip-bg: #f5f3ff;
+    --chip-ink: #6d28d9;
+    --chip-line: #ddd6fe;
+  }
+  .chip-orange {
+    --chip-bg: #fff7ed;
+    --chip-ink: #c2410c;
+    --chip-line: #fed7aa;
+  }
+  .chip-teal {
+    --chip-bg: #f0fdfa;
+    --chip-ink: #0f766e;
+    --chip-line: #99f6e4;
+  }
+  .chip-rose {
+    --chip-bg: #fff1f2;
+    --chip-ink: #be123c;
+    --chip-line: #fecdd3;
+  }
+  .chip-cyan {
+    --chip-bg: #ecfeff;
+    --chip-ink: #0e7490;
+    --chip-line: #a5f3fc;
+  }
+  .chip-lime {
+    --chip-bg: #f7fee7;
+    --chip-ink: #3f6212;
+    --chip-line: #d9f99d;
+  }
+  .chip-slate {
+    --chip-bg: #f1f5f9;
+    --chip-ink: #334155;
+    --chip-line: #cbd5e1;
+  }
+  .chip-red {
+    --chip-bg: #fef2f2;
+    --chip-ink: #b91c1c;
+    --chip-line: #fecaca;
+  }
+}
+
+[data-theme="dark"] .chip-neutral {
+  --chip-bg: var(--surface-2);
+  --chip-ink: var(--ink-2);
+  --chip-line: var(--line-2);
+}
+[data-theme="dark"] .chip-sky {
+  --chip-bg: rgba(56, 189, 248, 0.12);
+  --chip-ink: #7dd3fc;
+  --chip-line: rgba(125, 211, 252, 0.3);
+}
+[data-theme="dark"] .chip-amber {
+  --chip-bg: rgba(251, 191, 36, 0.12);
+  --chip-ink: #fcd34d;
+  --chip-line: rgba(252, 211, 77, 0.3);
+}
+[data-theme="dark"] .chip-emerald {
+  --chip-bg: rgba(52, 211, 153, 0.12);
+  --chip-ink: #6ee7b7;
+  --chip-line: rgba(110, 231, 183, 0.3);
+}
+[data-theme="dark"] .chip-violet {
+  --chip-bg: rgba(167, 139, 250, 0.14);
+  --chip-ink: #c4b5fd;
+  --chip-line: rgba(196, 181, 253, 0.3);
+}
+[data-theme="dark"] .chip-orange {
+  --chip-bg: rgba(251, 146, 60, 0.13);
+  --chip-ink: #fdba74;
+  --chip-line: rgba(253, 186, 116, 0.3);
+}
+[data-theme="dark"] .chip-teal {
+  --chip-bg: rgba(45, 212, 191, 0.12);
+  --chip-ink: #5eead4;
+  --chip-line: rgba(94, 234, 212, 0.3);
+}
+[data-theme="dark"] .chip-rose {
+  --chip-bg: rgba(251, 113, 133, 0.12);
+  --chip-ink: #fda4af;
+  --chip-line: rgba(253, 164, 175, 0.3);
+}
+[data-theme="dark"] .chip-cyan {
+  --chip-bg: rgba(34, 211, 238, 0.12);
+  --chip-ink: #67e8f9;
+  --chip-line: rgba(103, 232, 249, 0.3);
+}
+[data-theme="dark"] .chip-lime {
+  --chip-bg: rgba(163, 230, 53, 0.12);
+  --chip-ink: #bef264;
+  --chip-line: rgba(190, 242, 100, 0.3);
+}
+[data-theme="dark"] .chip-slate {
+  --chip-bg: rgba(148, 163, 184, 0.14);
+  --chip-ink: #cbd5e1;
+  --chip-line: rgba(203, 213, 225, 0.3);
+}
+[data-theme="dark"] .chip-red {
+  --chip-bg: rgba(248, 113, 113, 0.12);
+  --chip-ink: #fca5a5;
+  --chip-line: rgba(252, 165, 165, 0.3);
+}
+
+/* ---------------------------------------------------------------------------
+   Week view density controls (ViewControls toggles the <html> data attributes)
+   --------------------------------------------------------------------------- */
+[data-density="compact"] .task-details,
+[data-density="compact"] .task-bookref,
+[data-density="compact"] .task-substeps,
+[data-density="compact"] .task-checklist {
+  display: none;
+}
+[data-density="compact"] .task-shell article {
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+}
+[data-density="compact"] .task-shell h3 {
+  margin-top: 0.35rem;
+}
+[data-hide-done="true"] .task-shell[data-status="done"],
+[data-hide-done="true"] .task-shell[data-status="skipped"] {
+  display: none;
+}
+
 /* Respect vestibular preferences: no smooth scroll / entrance animation. */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -74,20 +344,63 @@ body {
   }
 }
 
-/* Print: paper week plans without chrome or interactive controls. */
+/* Print: paper week plans (always light tokens, chrome hidden, all tasks shown). */
 @media print {
+  :root,
+  [data-theme="dark"] {
+    color-scheme: light;
+    --page: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f6f6f6;
+    --surface-3: #ececec;
+    --ink: #000000;
+    --ink-2: #1a1a1a;
+    --ink-3: #333333;
+    --ink-4: #444444;
+    --line: #d4d4d4;
+    --line-2: #a3a3a3;
+    --accent: #065f46;
+    --accent-strong: #064e3b;
+    --accent-soft: #f0fdf4;
+    --accent-line: #a7f3d0;
+    --warn: #92400e;
+    --danger: #991b1b;
+  }
+  .site-header,
   aside,
-  header,
   footer,
   nav[aria-label="Days of this week"],
   nav[aria-label="Week navigation"],
-  button {
+  button,
+  .no-print {
     display: none !important;
   }
   body {
-    background: #fff;
+    background: #fff !important;
   }
   main {
     padding-top: 0 !important;
+    max-width: none !important;
+  }
+  .animate-rise {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .day-section {
+    content-visibility: visible;
+  }
+  article {
+    break-inside: avoid;
+  }
+  [data-hide-done="true"] .task-shell[data-status="done"],
+  [data-hide-done="true"] .task-shell[data-status="skipped"] {
+    display: block !important;
+  }
+  [data-density="compact"] .task-details,
+  [data-density="compact"] .task-bookref,
+  [data-density="compact"] .task-substeps,
+  [data-density="compact"] .task-checklist {
+    display: block !important;
   }
 }

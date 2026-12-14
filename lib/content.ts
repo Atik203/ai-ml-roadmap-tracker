@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+export { GITHUB_REPO } from "./repo";
 
 export type SubStep = { title: string; plannedMinutes: number };
 export type ResourceLink = {
@@ -59,18 +60,36 @@ export type WeekFile = {
   plannedTaskTotal?: number;
   tasks: Task[];
 };
+export type BookChapter = {
+  number: number;
+  title?: string;
+  printedPageStart?: number | null;
+  printedPageEnd?: number | null;
+  pdfPageStart?: number | null;
+  pdfPageEnd?: number | null;
+  relevance?: string;
+  sections?: {
+    heading: string;
+    printedPageStart?: number | null;
+    pdfPageStart?: number | null;
+  }[];
+};
+
 export type Book = {
   slug: string;
   title: string;
   author: string;
   editionFound: string;
+  editionExpected?: string;
   priority: string;
   buyMonth: number;
   category?: string; // "tech" (default) | "ielts" | "reference"
   isbn?: string | null;
   url?: string | null;
   year?: number | null;
-  chapters?: { chapter: number; title?: string; pagePrinted?: string | null; pagePdf?: string | null }[] | null;
+  offsetConfidence?: string;
+  pdfPageOffset?: number | null;
+  chapters?: BookChapter[] | null;
 };
 
 export const MONTH_NAMES: Record<number, string> = {
@@ -135,4 +154,3 @@ export function tasksByDay(week: WeekFile, day: number): Task[] {
     .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 }
 
-export const GITHUB_REPO = "https://github.com/Atik203/ai-ml-roadmap-tracker";

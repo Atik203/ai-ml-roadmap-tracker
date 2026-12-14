@@ -3,7 +3,24 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, CalendarClock } from "lucide-react";
-import { loadReviews, REVIEW_EVENT, type ReviewEntry } from "@/lib/progress";
+import {
+  gradeReview,
+  loadReviews,
+  previewReview,
+  REVIEW_EVENT,
+  REVIEW_INTERVALS,
+  type ReviewEntry,
+  type ReviewGrade,
+} from "@/lib/progress";
+import { dayDiffISO, formatShortDate } from "@/lib/dates";
+import { useClientToday } from "@/lib/today";
+
+const GRADES: { grade: ReviewGrade; label: string; hint: string }[] = [
+  { grade: "again", label: "Again", hint: "Reset to 1 day" },
+  { grade: "hard", label: "Hard", hint: "Repeat this interval" },
+  { grade: "good", label: "Good", hint: "Step up the ladder" },
+  { grade: "easy", label: "Easy", hint: "Skip a step" },
+];
 
 function weekDayFromId(taskId: string): { week: number; day: number } | null {
   const m = taskId.match(/^m\d+-w(\d+)-d(\d+)-/);
@@ -12,9 +29,8 @@ function weekDayFromId(taskId: string): { week: number; day: number } | null {
 }
 
 export default function DsaReviewQueue({ labels }: { labels?: Record<string, string> }) {
-  const labelFor = (e: { taskId: string; label: string }) =>
-    e.label && e.label !== e.taskId ? e.label : labels?.[e.taskId] ?? e.label;
   const [reviews, setReviews] = useState<Record<string, ReviewEntry>>({});
+  const [flash, setFlash] = useState<string | null>(null);
 
   useEffect(() => {
     const refresh = () => setReviews(loadReviews());
@@ -27,28 +43,40 @@ export default function DsaReviewQueue({ labels }: { labels?: Record<string, str
     };
   }, []);
 
-  const today = new Date().toISOString().slice(0, 10);
+  const today = useClientToday() ?? "";
+  const labelFor = (e: { taskId: string; label: string }) =>
+    e.label && e.label !== e.taskId ? e.label : labels?.[e.taskId] ?? e.label;
   const entries = Object.entries(reviews)
     .map(([taskId, e]) => ({ taskId, ...e }))
     .sort((a, b) => a.due.localeCompare(b.due));
-  const due = entries.filter((e) => e.due <= today);
-  const upcoming = entries.filter((e) => e.due > today);
+  const due = today ? entries.filter((e) => e.due <= today) : [];
+  const upcoming = today ? entries.filter((e) => e.due > today) : entries;
+
+  const grade = (taskId: string, g: ReviewGrade, label: string) => {
+    const updated = gradeReview(taskId, g);
+    if (!updated) return;
+    const days = REVIEW_INTERVALS[updated.step ?? 3];
+    setFlash(`“${label.split(":").pop()?.trim() ?? label}” graded ${g} — next re-solve in ${days} day${days === 1 ? "" : "s"}.`);
+    window.setTimeout(() => setFlash(null), 3500);
+  };
 
   return (
-    <section aria-label="DSA spaced reviews" className="mt-6 rounded-3xl border border-neutral-200/90 bg-white p-5 shadow-[0_1px_2px_rgba(16,24,20,0.05)] sm:p-6">
-      <div className="flex items-center gap-2.5">
-        <CalendarClock className="size-5 text-emerald-700" aria-hidden />
-        <h2 className="font-display text-xl font-semibold">DSA spaced reviews</h2>
-        {due.length > 0 && (
-          <span className="rounded-full bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-rose-700 ring-1 ring-rose-200">
-            {due.length} due
-          </span>
-        )}
+    <section aria-label="DSA spaced reviews" className="mt-6 rounded-3xl border border-line bg-surface p-5 shadow-[0_1px_2px_rgba(16,24,20,0.05)] sm:p-6">
+      <div className="flex flex-wrap items-center gap-2.5">
+        <CalendarClock className="size-5 text-accent" aria-hidden />
+        <h2 className="font-display text-xl font-semibold text-ink">DSA spaced reviews</h2>
+        {due.length > 0 && <span className="chip chip-rose">{due.length} due</span>}
       </div>
+      <p role="status" aria-live="polite" className={flash ? "mt-2 text-xs font-medium text-accent" : "sr-only"}>
+        {flash ?? ""}
+      </p>
+
       {entries.length === 0 ? (
-        <p className="mt-2 text-sm leading-relaxed text-neutral-600">
-          Mark any DSA task Done and a +14-day re-solve lands here automatically —
-          interview recall is spaced retrieval, not one-and-done.
+        <p className="mt-2 text-sm leading-relaxed text-ink-3">
+          Mark any DSA task Done and a +14-day re-solve lands here automatically.
+          When a re-solve is due, grade your recall — Again, Hard, Good or Easy sets
+          the next interval (1 → 3 → 7 → 14 → 30 → 60 → 90 days). Interview recall is
+          spaced retrieval, not one-and-done.
         </p>
       ) : (
         <>
@@ -56,29 +84,61 @@ export default function DsaReviewQueue({ labels }: { labels?: Record<string, str
             <ul className="mt-3 space-y-2">
               {due.map((e) => {
                 const wd = weekDayFromId(e.taskId);
+                const overdue = Math.max(0, dayDiffISO(e.due, today));
+                const label = labelFor(e);
+                const step = e.step ?? 3;
                 return (
-                  <li key={e.taskId} className="flex flex-wrap items-center gap-2 rounded-2xl bg-rose-50/70 px-4 py-3 ring-1 ring-rose-200">
-                    <span className="min-w-0 flex-1 text-sm font-medium text-neutral-800">
-                      Re-solve: {labelFor(e)}
-                      <span className="block text-xs font-normal text-neutral-500">Due since {e.due} — AI-off first, then log the failure mode</span>
-                    </span>
-                    {wd && (
-                      <Link
-                        href={`/week/${wd.week}#day-${wd.day}`}
-                        className="inline-flex min-h-11 items-center gap-1 rounded-full bg-white px-3 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-200 transition hover:ring-emerald-600 focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:outline-none"
-                      >
-                        Open <ArrowRight className="size-3.5" aria-hidden />
-                      </Link>
-                    )}
+                  <li key={e.taskId} className="rounded-2xl border border-accent-line bg-accent-soft px-4 py-3">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div className="min-w-48 flex-1">
+                        <p className="text-sm font-medium text-ink">Re-solve: {label}</p>
+                        <p className="mt-0.5 text-xs text-ink-3">
+                          {overdue > 0 ? `Due ${formatShortDate(e.due)} (${overdue} day${overdue === 1 ? "" : "s"} ago)` : "Due today"}
+                          {" · "}
+                          {REVIEW_INTERVALS[step]}-day interval{e.reps ? ` · ${e.reps} review${e.reps === 1 ? "" : "s"} logged` : ""}
+                          {" · "}AI-off first, then grade your recall
+                        </p>
+                      </div>
+                      {wd && (
+                        <Link
+                          href={`/week/${wd.week}#day-${wd.day}`}
+                          aria-label={`Open ${label} in Week ${wd.week}, Day ${wd.day}`}
+                          className="inline-flex min-h-11 items-center gap-1 rounded-full bg-surface px-3 text-xs font-semibold text-accent ring-1 ring-accent-line transition hover:ring-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+                        >
+                          Open task <ArrowRight className="size-3.5" aria-hidden />
+                        </Link>
+                      )}
+                    </div>
+                    <div className="mt-2.5 flex flex-wrap items-center gap-1.5" role="group" aria-label={`Grade recall for ${label}`}>
+                      {GRADES.map(({ grade: g, label: gLabel, hint }) => {
+                        const preview = previewReview({ step }, g, today);
+                        return (
+                          <button
+                            key={g}
+                            type="button"
+                            title={`${hint} — next in ${preview.intervalDays} day${preview.intervalDays === 1 ? "" : "s"}`}
+                            onClick={() => grade(e.taskId, g, label)}
+                            className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line-2 bg-surface px-3 text-xs font-semibold text-ink-2 transition hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none sm:min-h-9"
+                          >
+                            {gLabel}
+                            <span className="font-normal text-ink-4 tabular-nums">+{preview.intervalDays}d</span>
+                          </button>
+                        );
+                      })}
+                    </div>
                   </li>
                 );
               })}
             </ul>
           )}
           {upcoming.length > 0 && (
-            <p className="mt-3 text-xs leading-relaxed text-neutral-500">
-              Upcoming: {upcoming.slice(0, 3).map((e) => `${labelFor(e).split(":").pop()?.trim() ?? labelFor(e)} (${e.due})`).join(" · ")}
-              {upcoming.length > 3 ? ` · +${upcoming.length - 3} more` : ""}
+            <p className="mt-3 text-xs leading-relaxed text-ink-4">
+              Upcoming:{" "}
+              {upcoming
+                .slice(0, 4)
+                .map((e) => `${labelFor(e).split(":").pop()?.trim() ?? labelFor(e)} (${formatShortDate(e.due)})`)
+                .join(" · ")}
+              {upcoming.length > 4 ? ` · +${upcoming.length - 4} more` : ""}
             </p>
           )}
         </>

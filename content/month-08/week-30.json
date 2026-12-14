@@ -699,7 +699,15 @@
       ],
       "bookRef": null,
       "labPath": "labs/month-08/week-30/02-production-case-study.ipynb",
-      "resources": [],
+      "resources": [
+        {
+          "kind": "youtube",
+          "label": "Google SRE Prodcast - Postmortems with Ayelet Sachto (full video)",
+          "url": "https://www.youtube.com/watch?v=TRpvjO0Oc9c",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
       "doneWhen": [
         "Postmortem saved: timeline, impact, causes, owned fixes",
         "Failure analysed to a system condition, not merely mentioned"

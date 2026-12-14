@@ -13,9 +13,9 @@
     "review": 120,
     "buffer": 135,
     "theoryMathPlanned": 120,
-    "plannedTaskTotal": 1275
+    "plannedTaskTotal": 1290
   },
-  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 (prescribed set uses buffer 150 - see assumptions). Planned tasks match lab/DSA/software/core/review exactly; reading tasks sum to 105 (PDF rows: Illustrated Guide Ch 5: 60 + HF Agents Unit 1: 45), 45 min under the 150 line - absorbed as flex/buffer, not tasked; IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Worked day totals: 260/265/220/200/210 (AI/ML sub-blocks 140/145/100/80/60 - no overrun of the 150 sub-block). Buffer is not a task. Planned total from tasks: 1275. Update 2026-12-15 (M5-2): MCP-shaped boundary substep +15m (lab 300->315; plannedTaskTotal 1275->1290).",
+  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 (prescribed set uses buffer 150 - see assumptions). Planned tasks match lab/DSA/software/core/review exactly; reading tasks sum to 105 (PDF rows: Illustrated Guide Ch 5: 60 + HF Agents Unit 1: 45), 45 min under the 150 line - absorbed as flex/buffer, not tasked; IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Worked day totals: 260/265/235/200/210 (AI/ML sub-blocks 140/145/100/80/60 - no overrun of the 150 sub-block). Buffer is not a task. Planned total from tasks: 1275. Update 2026-12-15 (M5-2): MCP-shaped boundary substep +15m (lab 300->315; plannedTaskTotal 1275->1290).",
   "keyModel": "Agent = policy (LLM) + tools + state + stop condition + permission boundary. Remove any one and the system is either useless or unsafe.",
   "workedExample": "A three-step trace: search -> read -> answer. Mark one redundant search and one file-read scope that is broader than the task requires; fix both before adding tools.",
   "checkpointQuestions": [
@@ -160,7 +160,15 @@
         "note": "Verified vs purchased copy (First edition (December 2024; copyright 2025)); printed = PDF − 24"
       },
       "labPath": null,
-      "resources": [],
+      "resources": [
+        {
+          "kind": "youtube",
+          "label": "Anthropic - The Model Context Protocol (MCP) (full video)",
+          "url": "https://www.youtube.com/watch?v=CQywdSdi5iA",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
       "doneWhen": [
         "Can state the four parts of a tool contract (name, description, JSON schema, typed errors) and why the description drives selection"
       ],

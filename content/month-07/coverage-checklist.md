@@ -31,7 +31,7 @@ audit: `docs/books/month-07-index.md`.
   Speaking D5), official minutes + review to fill the 45-min slot (Week 28 Speaking = 30 in gate
   block). Listening is assigned "Full test" and Reading is assigned multi-passage sets in all four
   weeks - see ¶P7.
-- Pages: merged from books.json (printed + PDF verified against purchased/local copies, incl. Fluent Python from Books/Ref).
+- Book pages are filled in `books.json` (printed + PDF offsets verified against purchased/local copies, incl. Fluent Python from Books/Ref).
   (per brief; verified merge data is in `content/books.json` for pre-existing slugs and in
   `docs/books/month-07-index.md` for Release It!). Assigned refs:
   ai-engineering Ch 9 (W25), ddia chapter range "1-2" (W26), evals-ai-engineers Ch 11 (W27),
@@ -210,7 +210,7 @@ content task (main agent owns `labs/`).
 
 | Week | Problem (level) | Maps to task |
 |---|---|---|
-| 25 | Maximum Subarray (Medium) | `m7-w25-d1-dsa-maximum-subarray` |
+| 25 | Maximum Subarray (Medium) | `m7-w25-d4-dsa-maximum-subarray` |
 | 25 | Jump Game (Medium) | `m7-w25-d2-dsa-jump-game` |
 | 25 | Jump Game II (Medium) | `m7-w25-d3-dsa-jump-game-ii` |
 | 25 | Gas Station (Medium) | `m7-w25-d4-dsa-gas-station` |
@@ -344,8 +344,7 @@ states Floyd detection at O(1) space; Pow(x, n) states binary exponentiation wit
 x=0 edges. LeetCode slugs are derived from the PDF problem names (sheet links are the word "solve").
 
 **P9 — Book-ref scope, page merge data, label mismatches, and resource-only titles.** Only the
-assigned + defensible Week 26 support refs are attached, all with null page fields pending
-- Pages: merged from books.json (printed + PDF verified against purchased/local copies, incl. Fluent Python from Books/Ref).
+assigned + defensible Week 26 support refs are attached, all page fields now filled from `books.json`.
 Ch 9 "Inference Optimization" (printed 405-448/PDF 429-472, offset 24 high) matches the W25 page
 and p. ix map - **match**; evals-ai-engineers Ch 11 "Data Analysis for Traces" (printed 198-204,
 offset 0) matches W27 - **match**; ddia range "1-2" (Ch 1 printed 1-32/PDF 25-56, Ch 2 printed

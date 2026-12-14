@@ -193,7 +193,15 @@
       ],
       "bookRef": null,
       "labPath": null,
-      "resources": [],
+      "resources": [
+        {
+          "kind": "youtube",
+          "label": "Andrej Karpathy - Let's build the GPT Tokenizer: BPE (23:50-39:20)",
+          "url": "https://www.youtube.com/watch?v=zduSFxRajkE",
+          "startSec": 1430,
+          "endSec": 2360
+        }
+      ],
       "doneWhen": [
         "Can run the merge loop by hand on a tiny corpus and state the vocabulary-size / sequence-length trade-off"
       ],

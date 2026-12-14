@@ -44,7 +44,7 @@ buy table (p. v), book chapter map (p. ix), Month 8 gate (p. 81). Book edition/o
   Speaking D5; W32 Speaking = 30 inside the gate block), per ladder p. 80 slot-mapped with official
   minutes + review to fill the 45-min slot. Full tests/mocks exceed slots whole — partials flagged
   in-task and in ¶P7.
-- Pages: merged from books.json (printed + PDF verified against purchased/local copies, incl. Fluent Python from Books/Ref).
+- Book pages are filled in `books.json` (printed + PDF offsets verified against purchased/local copies, incl. Fluent Python from Books/Ref).
   (per brief; verified merge data in `content/books.json` for pre-existing slugs, and in
   `docs/books/month-08-index.md` for the four Month 8 books).
   Assigned refs: ml-system-design-interview Ch 1-3 (W31), Ch 8 + Ch 10 (W32); system-design-interview
@@ -169,12 +169,12 @@ content task (main agent owns `labs/`).
 | Reading: Agents Guide Ch 8 Multi-agent systems (45) | `m8-w31-d3-read-agents-ch8` (`bookRef` illustrated-guide-agents Ch 8; heading vs books.json "Multi-Agent Systems" — match) |
 | Read-with-purpose ×3 | Purpose-note substep in all three reading tasks |
 | Worked example ('design a RAG assistant' in five layers) | `m8-w31-d3-lab-step3-system-design-mock` (case + layers in details); week-level `workedExample` |
-| Checkpoint Q1 60-second pitch · Q2 design template · Q3 three STAR stories | `m8-w31-d5-theory-1.5-mock-loop` / `m8-w31-d3-theory-1.2-ml-system-design` / `m8-w31-d4-theory-1.4-behavioural-star` (`checkpoint` fields) + `m8-w31-d6-review-mock-checkpoint` |
+| Checkpoint Q1 60-second pitch · Q2 design template · Q3 four STAR stories | `m8-w31-d5-theory-1.5-mock-loop` / `m8-w31-d3-theory-1.2-ml-system-design` / `m8-w31-d4-theory-1.4-behavioural-star` (`checkpoint` fields) + `m8-w31-d6-review-mock-checkpoint` |
 | Setup: four mock sessions; question bank; timer; five-dimension rubric; recording device | Lab steps 1-5 (details/recordings); week-level `labSetup`; rubric arithmetic `m8-w31-d5-math-rubric-arithmetic` |
 | Lab 1: coding mock (correctness/complexity/communication) | `m8-w31-d1-lab-step1-coding-mock` |
 | Lab 2: ML fundamentals mock, fix one weak topic | `m8-w31-d2-lab-step2-ml-fundamentals-mock` |
 | Lab 3: system-design mock, five-layer template | `m8-w31-d3-lab-step3-system-design-mock` |
-| Lab 4: behavioural mock, three STAR stories | `m8-w31-d4-lab-step4-behavioural-mock` |
+| Lab 4: behavioural mock, four STAR stories | `m8-w31-d4-lab-step4-behavioural-mock` |
 | Lab 5: review recordings, fix single largest weakness (+ write-up) | `m8-w31-d5-lab-step5-recordings-review` |
 | Baseline: first unscored mock · Metric: rubric per round + improvement between rounds · Failure: correct answer without structure/trade-offs (+ Learn: jumping to a model, no metrics, rambling, blaming teammates) | Lab steps 1/2/3/4/5 `doneWhen`/`checkpoint`; week-level `labBaseline`/`labMetric`/`labFailure` |
 | Run table (1 · 2 · 3) | Lab 1 (baseline round) + lab 5 (row 2: drilled fix as one variable; row 3: re-scored repeat) |

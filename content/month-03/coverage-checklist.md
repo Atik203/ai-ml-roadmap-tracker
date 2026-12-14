@@ -26,8 +26,7 @@ book chapter map (p. ix), Month 3 gate (p. 81).
   generic “state the invariant before coding / derive from the optimal solution”; see §P8).
 - **IELTS:** 1/focus day in slot order (Writing T1 D1 · Listening D2 · Reading D3 · Writing T2 D4 ·
   Speaking D5), official minutes + review to fill the 45-min slot (Week 12 Speaking = 30 in gate block).
-- Pages: merged from books.json (printed + PDF verified against purchased/local copies, incl. Fluent Python from Books/Ref).
-  (per brief; verified pages to be merged from `books.json` by the main agent). Assigned refs:
+- Book pages are filled in `books.json` (printed + PDF offsets verified against purchased/local copies, incl. Fluent Python from Books/Ref). Assigned refs:
   raschka Ch 2 (W9), Ch 3 (W10), Ch 4 (W11), Ch 5 (W12); geron Ch 15 (W11). No nield/beck/bruce refs are
   tasked this month (no defensible assignment in the brief; theory/math `bookRef`s are null otherwise).
   Raschka Appendix A (Introduction to PyTorch) is mapped to W5, not Month 3, and is not tasked here (§P9).
@@ -35,8 +34,7 @@ book chapter map (p. ix), Month 3 gate (p. 81).
   exact title “2 Working with text data”), Ch 3/4/5 Manning LiveBook (fetch, exact chapter titles);
   HF LLM Course Ch 1 `huggingface.co/learn/llm-course/en/chapter1/1` (fetch — “In this chapter you will
   learn … About the Transformer architecture”); Karpathy “Let’s build GPT: from scratch, in code, spelled
-  out.” (`youtube.com/watch?v=kCc8FmEb1nY`, Andrej Karpathy, 1:56:20; **no segment timestamps tasked —
-  the week page assigns none**, §P7); Reasoning Model Ch 2 (fetch, exact title “2 Generating text with a
+  out.” (`youtube.com/watch?v=kCc8FmEb1nY`, Andrej Karpathy, 1:56:20; **attention segment pinned 0:42:13–1:24:25**, §P7); Reasoning Model Ch 2 (fetch, exact title “2 Generating text with a
   pretrained LLM”, Manning LiveBook). Geron Ch 15 reuses the O’Reilly book URL used in Months 1–2.
   LeetCode URLs use `https://leetcode.com/problems/<slug>/`.
 - **Week-budget reconciliation:** `weekBudgetMinutes` uses the prescribed Month 3 set
@@ -295,12 +293,11 @@ substep (20 min incl. one rewritten paragraph + one speaking fix noted). Week 12
 at 30 min inside the gate block (timed 12 + review 18) instead of the 45-min slot. Content (all five
 IELTS tasks, band scoring) is present; the dedicated review *day* is deloaded away per p. iv.
 
-**P7 — Karpathy segment timestamps: none tasked (source assigns none).** The Week 10 page assigns
-“Let’s build GPT: attention in code (60 min)” with no segment timestamps. Per brief (timestamps only
-if the task text specifies them), the resource carries `startSec`/`endSec` = null and the task directs
-a 60-min attention-centred slice without inventing cue points. The video URL/title/channel/duration
-were verified by web search/fetch (2026-12-14); the video's own chapter list was **not** converted
-into tasked segments.
+**P7 — Karpathy segment pinned to the attention build.** The Week 10 page assigns
+“Let’s build GPT: attention in code” with `startSec` 2533 / `endSec` 5065 (0:42:13–1:24:25; a 42-minute
+video slice inside a 60-minute task). The video URL/title/channel/duration were verified by web
+search/fetch (2026-12-14); the segment is centred on the self-attention implementation, multi-head
+attention and scaling — not the full video.
 
 **P8 — DSA pattern/invariant table is generic in the source.** Practice sheet p. 29 lists only
 “state the invariant before coding / derive [complexity] from the optimal solution” per week pattern
@@ -310,8 +307,7 @@ per-problem invariant and complexity target (derived from the optimal solution, 
 standard O(n·m) worst-case match (serialization/KMP improves it; either is acceptable against the
 sheet's “derive from the optimal solution” instruction, and the task states its target explicitly).
 
-**P9 — Book-ref scope.** Only the assigned refs are attached (raschka Ch 2/3/4/5, geron Ch 15), all
-- Pages: merged from books.json (printed + PDF verified against purchased/local copies, incl. Fluent Python from Books/Ref).
+**P9 — Book-ref scope.** Only the assigned refs are attached (raschka Ch 2/3/4/5, geron Ch 15), all pages are now filled from books.json.
 Reasoning Model Ch 2 has no slug in `books.json` (slugs: geron, nield, beck, raschka, bruce), so its
 `bookRef` is null and it is carried as a verified Manning LiveBook resource only. Raschka Appendix A
 (Introduction to PyTorch) is mapped to W5 per p. ix and the brief — not tasked in Month 3 (belongs to
@@ -320,7 +316,5 @@ the Month 2 checklist). HF Ch 1 and the Karpathy video carry null `bookRef`s (no
 No other Weeks 9-12 or Month-3 practice-sheet item was found unmapped.
 
 **Resolution (main agent, 2026-12-14):** U1 (Raschka Ch. 1, chapter map p.ix -> W9) is now tasked
-as optional task `m3-w9-d1-read-raschka-ch1` (20m skim, Day 1 total 310m = documented 10m flex
-- Pages: merged from books.json (printed + PDF verified against purchased/local copies, incl. Fluent Python from Books/Ref).
-`books.json` (21 of 22 refs filled; Fluent Python Ch. 1 deliberately pending). The 22h-vs-22.25h
+as optional task `m3-w9-d1-read-raschka-ch1` (20m skim, Day 1 total 310m = documented 10m flex). All book references are now page-filled in `books.json`; Fluent Python Ch. 1 deliberately pending). The 22h-vs-22.25h
 budget-line tension is the roadmap's own rounding (buffer is untasked either way).

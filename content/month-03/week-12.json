@@ -393,7 +393,15 @@
       ],
       "bookRef": null,
       "labPath": null,
-      "resources": [],
+      "resources": [
+        {
+          "kind": "youtube",
+          "label": "AI Coffee Break with Letitia - Decoding strategies: greedy, top-k, top-p, temperature (2:05-8:11)",
+          "url": "https://www.youtube.com/watch?v=o-_SZ_itxeA",
+          "startSec": 125,
+          "endSec": 491
+        }
+      ],
       "doneWhen": [
         "Can contrast greedy, temperature, top-k and top-p on one stated distribution"
       ],

@@ -17,7 +17,7 @@
   },
   "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135. Planned tasks match lab/DSA/software/core/review exactly; reading tasks sum to 135 (PDF reading rows: Geron Ch 11 75 + Karpathy makemore 2 60), 15 min under the 150 line - absorbed as flex/buffer, not tasked; IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Buffer is not a task; unfilled focus-block time is flex/buffer. Planned total therefore approximates the 22h week including buffer. Day 1 AI/ML sub-block is 175 min (+25 over the 150 sub-block) and Day 2 is 160 (+10); day totals stay at or under the 300-min ceiling (Day 1 295, Day 2 280).",
   "keyModel": "z1 = W1x + b1; h = ReLU(z1); z2 = W2h + b2; L = cross_entropy(z2, y). Backprop walks backward through each Jacobian.",
-  "workedExample": "One hidden unit: x=1, w=2, b=0, target y=1, squared loss. Forward gives 2; loss is 1. Gradient dL/dw is 4. With learning rate 0.1 the new weight is 1.6.",
+  "workedExample": "One hidden unit: x=1, w=2, b=0, target y=1, squared loss. Forward gives 2; loss is 1. With L = (wx − y)² the gradient dL/dw = 2(wx − y)x = 2; at learning rate 0.1 the new weight is 1.8.",
   "checkpointQuestions": [
     "Derive dL/dW2 and dL/dW1 for a two-layer network.",
     "Why does zero initialization fail?",
@@ -444,7 +444,7 @@
       "order": 3,
       "type": "math",
       "title": "Math: derive dL/dW2 and dL/dW1; one-unit worked example",
-      "details": "Derive dL/dW2 and dL/dW1 for a two-layer network with shapes, then work the one-hidden-unit example by hand: x=1, w=2, b=0, target y=1, squared loss. Forward gives 2; loss is 1. Gradient dL/dw is 4. With learning rate 0.1 the new weight is 1.6. Retrieval check against Week 4 (m1-w4-d2-math-chainrule-jacobian-gradcheck): if you can already write dL/dW2/dL/dW1 with shapes, spend the time on the GELU/tanh derivative cases instead of re-deriving ReLU.",
+      "details": "Derive dL/dW2 and dL/dW1 for a two-layer network with shapes, then work the one-hidden-unit example by hand: x=1, w=2, b=0, target y=1, squared loss. Forward gives 2; loss is 1. With L = (wx − y)² the gradient dL/dw = 2(wx − y)x = 2; at learning rate 0.1 the new weight is 1.8. Retrieval check against Week 4 (m1-w4-d2-math-chainrule-jacobian-gradcheck): if you can already write dL/dW2/dL/dW1 with shapes, spend the time on the GELU/tanh derivative cases instead of re-deriving ReLU.",
       "plannedMinutes": 20,
       "subSteps": [
         {
@@ -456,7 +456,7 @@
           "plannedMinutes": 7
         },
         {
-          "title": "One-unit numeric step: forward 2, loss 1, dL/dw 4, w -> 1.6 at lr 0.1",
+          "title": "One-unit numeric step: forward 2, loss 1, dL/dw 2, w -> 1.8 at lr 0.1",
           "plannedMinutes": 6
         }
       ],
@@ -656,7 +656,15 @@
       ],
       "bookRef": null,
       "labPath": null,
-      "resources": [],
+      "resources": [
+        {
+          "kind": "youtube",
+          "label": "DeepLearningAI - Adam Optimization Algorithm (full video)",
+          "url": "https://www.youtube.com/watch?v=JXQT_vxqwIs",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
       "doneWhen": [
         "Can state when SGD with momentum is chosen over Adam and what bias correction changes early on"
       ],

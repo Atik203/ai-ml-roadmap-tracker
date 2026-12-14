@@ -15,7 +15,7 @@
     "theoryMathPlanned": 155,
     "plannedTaskTotal": 1340
   },
-  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135. Planned tasks match read/lab/DSA/software/core/review exactly; IELTS slot-fill 225 (+15 over line); theory+math 140 are AI/ML-block study not itemised in week-budget lines. Buffer is not a task.",
+  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135. Planned tasks match read/DSA/software/core/review exactly; the lab block is 285 min (15 under its 300 line); IELTS slot-fill 225 (+15 over line); theory+math 155 are AI/ML-block study not itemised in week-budget lines. Buffer is not a task.",
   "keyModel": "p(y=1|x) = sigmoid(w transpose x + b). Cross-entropy L = -[y log p + (1-y) log(1-p)].",
   "workedExample": "For y=1: p=0.9 gives loss 0.105; p=0.1 gives 2.303. Confidently wrong is expensive, which is why cross-entropy dominates.",
   "checkpointQuestions": [
@@ -564,7 +564,15 @@
       ],
       "bookRef": null,
       "labPath": null,
-      "resources": [],
+      "resources": [
+        {
+          "kind": "youtube",
+          "label": "StatQuest - Stochastic Gradient Descent, Clearly Explained!!! (full video)",
+          "url": "https://www.youtube.com/watch?v=vMh0zPT0tLI",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
       "doneWhen": [
         "Can choose batch vs mini-batch for a dataset size and justify it; can state an early-stopping rule"
       ],

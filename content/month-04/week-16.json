@@ -13,10 +13,10 @@
     "review": 0,
     "buffer": 135,
     "theoryMathPlanned": 120,
-    "plannedTaskTotal": 1230,
+    "plannedTaskTotal": 1245,
     "gate": 90
   },
-  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 (prescribed set uses buffer 150 - see assumptions). DELOAD REALISATION (flagged tension): the deload cycle (4 focus days x 5h + 2h gate = 22h before buffer) leaves no room for the buffer line, so planned tasks follow the deload structure: reading tasks sum to 105 (PDF rows: AI Engineering Ch 3-4: 60 + Evals Ch 5: 45), 45 min under the read line, absorbed as flex; lab/DSA/software/core match their lines; IELTS = T1 45 + Listening 45 + Reading 45 + T2 45 + Speaking 30 (inside the gate block) = 210 exactly; the review line is realised as the 90-min gate task inside the 120-min Day 5 block (speaking 30 completes the block), and DSA problem 5 (45) is optional outside that block. theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Worked day totals: 260/265/280/260 (AI/ML sub-blocks 140/145/160/80 - Day 3 +10 over the 150 sub-block, flagged). Buffer is not a task. Update 2026-12-15: judge-validation lab step 2b added (+30m; lab step 2 slimmed 60->45m; net +15m from deload reading flex; plannedTaskTotal 1230->1245).",
+  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 (prescribed set uses buffer 150 - see assumptions). DELOAD REALISATION (flagged tension): the deload cycle (4 focus days x 5h + 2h gate = 22h before buffer) leaves no room for the buffer line, so planned tasks follow the deload structure: reading tasks sum to 105 (PDF rows: AI Engineering Ch 3-4: 60 + Evals Ch 5: 45), 45 min under the read line, absorbed as flex; lab/DSA/software/core match their lines; IELTS = T1 45 + Listening 45 + Reading 45 + T2 45 + Speaking 30 (inside the gate block) = 210 exactly; the review line is realised as the 90-min gate task inside the 120-min Day 5 block (speaking 30 completes the block), and DSA problem 5 (45) is optional outside that block. theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Worked day totals: 260/280/280/260 (AI/ML sub-blocks 140/145/160/80 - Day 3 +10 over the 150 sub-block, flagged). Buffer is not a task. Update 2026-12-15: judge-validation lab step 2b added (+30m; lab step 2 slimmed 60->45m; net +15m from deload reading flex; plannedTaskTotal 1230->1245).",
   "keyModel": "Evaluate in two layers: retrieval first, then answer quality. A generation fix cannot recover evidence that was never retrieved.",
   "workedExample": "On 50 questions, Recall@5 is 0.80 and answer accuracy is 0.70. Of 15 failures, 10 are retrieval misses and 5 are generation errors; fix retrieval first.",
   "checkpointQuestions": [
@@ -81,7 +81,7 @@
   "assumptions": [
     "DELOAD ASSUMPTION (explicit, PDF p.iv): every fourth week is a deload - four focus days, one 2h gate/review block, two rest days; the monthly gate runs in that block. Week 16 therefore has Days 1-4 focus, Day 5 gate (120 min: gate task 90 + IELTS speaking 30), Days 6-7 rest. There is no Day 6 review day this week; the writing-rewrite/speaking-fix and band-sheet update are compressed into the gate task's evidence substep (flagged partial in coverage-checklist.md).",
     "Budget-value flag (prescribed set vs PDF): weekBudgetMinutes uses the prescribed set (read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 150), which sums to 1335 min (22.25h) - 15 min over the PDF 22h week line, whose buffer is 135 min (PDF week cards: read 2.5h + lab 5h + DSA 3.75h + IELTS 3.5h + software 1.5h + core 1.5h + review 2h + buffer 2.25h = 22h). Buffer is not tasked; set buffer to 135 for a strict 22h sum (the roadmap rounding noted in Months 1-3).",
-    "Week 16 budget tension in the source (flagged): the week card still budgets 22h including a buffer line, while the deload cycle allows 4x5h + 2h = 22h before buffer. Planned tasks follow the deload structure; reading tasks sum to 105 min (PDF rows) against the 150-min read line. Focus-day totals stay at or under the 300-min ceiling (260/265/280/260).",
+    "Week 16 budget tension in the source (flagged): the week card still budgets 22h including a buffer line, while the deload cycle allows 4x5h + 2h = 22h before buffer. Planned tasks follow the deload structure; reading tasks sum to 105 min (PDF rows) against the 150-min read line. Focus-day totals stay at or under the 300-min ceiling (260/280/280/260).",
     "DSA problem 5 (Clone Graph, Medium) sits on gate Day 5 as an OPTIONAL 45-min task outside the 120-min gate block, per brief; Days 1-4 carry problems 1-4. IELTS Speaking (Full mock, timed 12 min) sits inside the gate block at 30 min (12 timed + 18 review/self-score), preserving slot order Writing T1 D1 / Listening D2 / Reading D3 / Writing T2 D4 / Speaking D5. Full-mock Reading runs its first passage timed (20 min) inside the 45-min slot and Full-mock Listening runs 30 min timed - neither full test fits the slot whole (flagged).",
     "Practice-sheet cadence 'every fourth week: mixed set of 10 problems from prior patterns' cannot fit a 2h gate alongside the Month 4 gate demo and oral/coding assessment; the gate task samples a mixed Months 1-4 pattern set plus the two-weeks-earlier re-solve (10 min inside the gate task) and the full 10-problem set is listed as partially mapped / optional extension in coverage-checklist.md (same treatment as Months 1-3 deloads).",
     "Theory is scheduled by lab dependency rather than numeric order (1.1 Day 1 -> lab step 1; 1.2 Day 2 -> lab step 2; 1.4+1.5 Day 3 -> lab steps 3-4; 1.3 Day 4 -> lab step 5 error report, with faithfulness already scored in lab step 2); all five theory items are covered. Lab steps 3 and 4 share Day 3 (two 60-min labs, deload pattern from Weeks 8/12). Day 3 AI/ML sub-block overruns the 150-min sub-block by 10 min (flagged in budgetReconciliation); day totals stay <= 300.",
@@ -200,6 +200,13 @@
           "url": null,
           "startSec": null,
           "endSec": null
+        },
+        {
+          "kind": "youtube",
+          "label": "Evidently AI - How to evaluate a RAG system: methods and metrics (1:03-6:42)",
+          "url": "https://www.youtube.com/watch?v=qI2qQfOG0Js",
+          "startSec": 63,
+          "endSec": 402
         }
       ],
       "doneWhen": [
@@ -334,50 +341,10 @@
       "aiMode": "attempt-first"
     },
     {
-      "id": "m4-w16-d2-lab-step2b-judge-validation",
-      "week": 16,
-      "day": 2,
-      "order": 1,
-      "type": "lab",
-      "title": "Lab step 2b: Validate the judge before it gates anything",
-      "details": "Validate the judge before it gates anything (core experiment). Freeze the exact judge prompt + model/version from lab step 1 (record version; temperature 0 if supported). Human-label a stratified subset of >=30 answers YOURSELF against gold passages, blind to the judge verdict: 10 retrieval-hit/correct, 10 retrieval-hit/wrong-answer, 10 retrieval-miss (abstain expected). The judge scores the same 30 with the frozen prompt. Report raw agreement, Cohen's kappa, and confusion by stratum, with 3 disagreement examples quoted. House decision rule (record yours if different): kappa < 0.60 or raw agreement < 80% => judge is advisory only and must not fail CI; both met => judge may gate alongside exact/token-F1. The manual-review-of-ten in lab step 2 is NOT this validation (n=10, unblinded, no agreement statistic).",
-      "plannedMinutes": 30,
-      "subSteps": [
-        {
-          "title": "Freeze judge prompt/version; sample stratified 30 (strata recorded)",
-          "plannedMinutes": 8
-        },
-        {
-          "title": "Human labels written blind to judge verdicts",
-          "plannedMinutes": 12
-        },
-        {
-          "title": "Judge run + agreement/kappa/confusion by stratum; gating decision recorded",
-          "plannedMinutes": 10
-        }
-      ],
-      "bookRef": null,
-      "labPath": "labs/month-04/week-16/04-rag-eval-contract.ipynb",
-      "resources": [],
-      "doneWhen": [
-        "Judge validated on >=30 blind human labels (agreement + kappa reported by stratum)",
-        "Gating decision recorded: judge gates CI only if validation passes, else advisory-only"
-      ],
-      "checkpoint": [
-        "Metric: Recall@5, answer accuracy, faithfulness, p95 latency and cost per 1,000 (latency/cost in step 4).",
-        "Failure to avoid: a flaky judge passing/failing the same answers run to run."
-      ],
-      "prerequisites": [
-        "m4-w16-d2-lab-step2-metrics",
-        "m4-w16-d2-theory-1-2-answer-metrics"
-      ],
-      "aiMode": "attempt-first"
-    },
-    {
       "id": "m4-w16-d2-read-evals-ch5",
       "week": 16,
       "day": 2,
-      "order": 2,
+      "order": 1,
       "type": "reading",
       "title": "Read: Evals for AI Engineers Ch 5 - Implementing Automated Evaluators",
       "details": "Read Evals for AI Engineers chapter 5 on implementing automated evaluators (defining the right metrics, writing LLM-as-judge prompts, data splits for designing/validating the judge, estimating true success rates with imperfect judges), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it.",
@@ -423,7 +390,7 @@
       "id": "m4-w16-d2-theory-1-2-answer-metrics",
       "week": 16,
       "day": 2,
-      "order": 3,
+      "order": 2,
       "type": "theory",
       "title": "Theory 1.2: Answer metrics",
       "details": "Exact match and token F1 are cheap but brittle; an LLM judge is flexible but must be validated against human labels before its numbers mean anything.",
@@ -456,7 +423,7 @@
       "id": "m4-w16-d2-math-failure-split",
       "week": 16,
       "day": 2,
-      "order": 4,
+      "order": 3,
       "type": "math",
       "title": "Math: worked failure split: retrieval vs generation",
       "details": "Worked example: on 50 questions, Recall@5 is 0.80 and answer accuracy is 0.70. Of 15 failures, 10 are retrieval misses and 5 are generation errors; fix retrieval first. Verify the arithmetic: 0.80·50 = 40 questions have their gold passage in top-5; 0.70·50 = 35 answered correctly; 15 failures split 10 (evidence never retrieved - generation cannot recover it) + 5 (evidence present, answer wrong).",
@@ -490,7 +457,7 @@
       "id": "m4-w16-d2-lab-step2-metrics",
       "week": 16,
       "day": 2,
-      "order": 5,
+      "order": 4,
       "type": "lab",
       "title": "Lab step 2: Compute Recall@5, MRR, answer accuracy and faithfulness",
       "details": "Compute Recall@5, MRR, answer accuracy and faithfulness from the Day 1 harness output on the frozen set, and split every failure into retrieval miss vs generation error (the Day 2 math, on your numbers). The manual review of ten answers is the baseline run - compare the harness verdicts against it before trusting the judge. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
@@ -524,6 +491,54 @@
         "m4-w16-d1-lab-step1-eval-harness",
         "m4-w16-d2-theory-1-2-answer-metrics",
         "m4-w16-d2-math-failure-split"
+      ],
+      "aiMode": "attempt-first"
+    },
+    {
+      "id": "m4-w16-d2-lab-step2b-judge-validation",
+      "week": 16,
+      "day": 2,
+      "order": 5,
+      "type": "lab",
+      "title": "Lab step 2b: Validate the judge before it gates anything",
+      "details": "Validate the judge before it gates anything (core experiment). Freeze the exact judge prompt + model/version from lab step 1 (record version; temperature 0 if supported). Human-label a stratified subset of >=30 answers YOURSELF against gold passages, blind to the judge verdict: 10 retrieval-hit/correct, 10 retrieval-hit/wrong-answer, 10 retrieval-miss (abstain expected). The judge scores the same 30 with the frozen prompt. Report raw agreement, Cohen's kappa, and confusion by stratum, with 3 disagreement examples quoted. House decision rule (record yours if different): kappa < 0.60 or raw agreement < 80% => judge is advisory only and must not fail CI; both met => judge may gate alongside exact/token-F1. The manual-review-of-ten in lab step 2 is NOT this validation (n=10, unblinded, no agreement statistic).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Freeze judge prompt/version; sample stratified 30 (strata recorded)",
+          "plannedMinutes": 8
+        },
+        {
+          "title": "Human labels written blind to judge verdicts",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Judge run + agreement/kappa/confusion by stratum; gating decision recorded",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-04/week-16/04-rag-eval-contract.ipynb",
+      "resources": [
+        {
+          "kind": "youtube",
+          "label": "Evidently AI - Create an LLM judge and align it with human labels (0:30-5:06)",
+          "url": "https://www.youtube.com/watch?v=kP_aaFnXLmY",
+          "startSec": 30,
+          "endSec": 306
+        }
+      ],
+      "doneWhen": [
+        "Judge validated on >=30 blind human labels (agreement + kappa reported by stratum)",
+        "Gating decision recorded: judge gates CI only if validation passes, else advisory-only"
+      ],
+      "checkpoint": [
+        "Metric: Recall@5, answer accuracy, faithfulness, p95 latency and cost per 1,000 (latency/cost in step 4).",
+        "Failure to avoid: a flaky judge passing/failing the same answers run to run."
+      ],
+      "prerequisites": [
+        "m4-w16-d2-lab-step2-metrics",
+        "m4-w16-d2-theory-1-2-answer-metrics"
       ],
       "aiMode": "attempt-first"
     },

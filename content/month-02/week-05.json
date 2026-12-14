@@ -15,7 +15,7 @@
     "theoryMathPlanned": 120,
     "plannedTaskTotal": 1290
   },
-  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135. Planned tasks match lab/DSA/software/core/review exactly; reading tasks sum to 90 (PDF reading rows: Geron Ch 10 45 + PyTorch Basics 45), 60 min under the 150 line - absorbed as flex/buffer, not tasked; IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Buffer is not a task; unfilled focus-block time is flex/buffer. Planned total therefore approximates the 22h week including buffer.",
+  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135. Planned tasks match lab/DSA/software/core/review exactly; reading tasks sum to 120 (PDF reading rows: Géron Ch 10 45 + PyTorch Basics 45 + the optional 30m Raschka Appendix A support reading), 30 min under the 150 line - absorbed as flex/buffer, not tasked; IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Buffer is not a task; unfilled focus-block time is flex/buffer. Planned total therefore approximates the 22h week including buffer.",
   "keyModel": "A training step is forward -> loss -> backward -> optimizer step -> zero_grad. Every tensor carries shape, dtype and device; assert all three at the boundary.",
   "workedExample": "A batch (32,3,64,64) through 64 filters of 3x3, stride 1, padding 1 gives (32,64,64,64). Parameters: 64 x (3x3x3 + 1) = 1,792. Time one epoch with num_workers 0 versus 4.",
   "checkpointQuestions": [
@@ -78,7 +78,7 @@
   "artifact": "Tensor lab notebook and a small dataset-loading experiment.",
   "minimumViableWeek": "If the week collapses: keep the lab, one DSA pattern, one speaking recording and the artifact. Drop the extra reading, not sleep.",
   "assumptions": [
-    "Reading shortfall (flagged): the PDF reading rows sum to 90 min (Geron Ch 10: 45 + PyTorch Basics: 45) against the 150-min read budget line; the 60-min gap is absorbed as flex/buffer and is not tasked (same treatment as Month 1 Week 3).",
+    "Reading shortfall (flagged): the PDF reading rows sum to 90 min (Géron Ch 10: 45 + PyTorch Basics: 45), plus the optional 30m Raschka Appendix A support reading = 120 min against the 150-min read budget line; the 30-min gap is absorbed as flex/buffer and is not tasked.",
     "Book chapter map (p. ix) also maps Raschka Appendix A (Introduction to PyTorch) to W5, but the Week 5 page does not assign it; the week page governs ('the week page gives the assignment'), so Raschka A is not tasked this week (listed partial in coverage-checklist.md).",
     "Theory is scheduled by lab dependency rather than numeric order (1.5 DataLoader on Day 3 before 1.4 Autograd on Day 4, because lab step 3 implements the loader); all five theory items are covered. Day totals stay at or under the 300-min block ceiling; AI/ML sub-blocks: Day 1 145, Day 2 145, Day 3 80, Day 4 80, Day 5 60.",
     "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Fluent Python Ch.1 indexed from the local Books/Ref copy (2026-12-14); all 78 bookRefs now page-filled.",
@@ -902,7 +902,15 @@
       ],
       "bookRef": null,
       "labPath": null,
-      "resources": [],
+      "resources": [
+        {
+          "kind": "youtube",
+          "label": "PyTorch Foundation - The Fundamentals of Autograd (full video)",
+          "url": "https://www.youtube.com/watch?v=M0fX15_-xrY",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
       "doneWhen": [
         "Can trace a grad_fn chain and state exactly where .grad is accumulated and cleared"
       ],

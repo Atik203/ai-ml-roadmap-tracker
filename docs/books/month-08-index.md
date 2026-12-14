@@ -54,7 +54,7 @@ following buy-table titles have **no PDF there and were not audited**:
 | #12 | Designing Machine Learning Systems — Huyen, 2022 | P1 / M7 | Not assigned by any Week 29-32 page; not tasked in Month 8 |
 | #15 (free shelf) | Acing the System Design Interview — Tan, 2024 (Manning digital) | M8 (p. vii) | Not assigned by any Week 29-32 card; not tasked (recorded in the W32 checklist ¶P13) |
 
-## Assigned chapter tables (= `content/books-additions-month-08.json`)
+## Assigned chapter tables (= `content/books.json`)
 
 ### Machine Learning System Design Interview (offset 5; P1, buyMonth 8)
 
@@ -183,7 +183,7 @@ Ch 9 Foundations: Styles Versus Patterns 131/155 · Fundamental Patterns 133/157
 Detail chapters chosen for W31/W32 relevance: **Ch 2** (trade-off analysis for defending decisions),
 **Ch 4-6** (characteristics: defining/identifying/measuring — stating design characteristics and
 trade-offs aloud in mocks), **Ch 9** (styles vs patterns, monolithic-vs-distributed fallacies for
-system-design follow-ups). Attached in week files (pages null pending merge):
+system-design follow-ups). Attached in week files (page ranges filled from `books.json`):
 
 | Week task | Thread | Fundamentals section | Printed/PDF |
 |---|---|---|---|
@@ -197,7 +197,7 @@ Ch 5-6 and Ch 9 section detail is recorded in the JSON above for later months' u
 
 ## Month 8 refs to pre-existing books (cross-check for the main merge; no changes made)
 
-Assigned `bookRef`s in Weeks 29-32 (pages null with `TODO_VERIFY_FROM_BOOK_TOC` per
+Assigned `bookRef`s in Weeks 29-32 (pages filled from `books.json` per
 brief). Verified merge data already in `content/books.json`:
 
 | Slug | Chapter used in Month 8 | Stored heading in books.json | Printed | PDF | Cross-check vs week page / chapter map |

@@ -19,7 +19,7 @@ Notebook: `03-mock-interviews.ipynb` (+ `question_bank.py` helper)
 - [ ] Coding mock run and scored (correctness, complexity, communication within the five-dimension rubric); communication scored as heavily as the solution
 - [ ] ML fundamentals mock run; one weak topic identified from scores and fixed (with a concrete-example follow-up survived)
 - [ ] System-design mock run through the five-layer template (metrics and failure modes included, assumptions/trade-offs stated aloud)
-- [ ] Behavioural mock run with three STAR stories (conflict, failure, influence/ambiguity), results quantified, no teammate-blaming
+- [ ] Behavioural mock run with four STAR stories (failure, conflict/influence, ambiguity, feedback) (conflict, failure, influence/ambiguity), results quantified, no teammate-blaming
 - [ ] Recordings reviewed; single largest weakness (prioritized gap #1) drilled and a re-run shows the trend
 - [ ] `reports/week-31.md` complete (rubric scores per round + improvement); fresh-clone/repro check passes (identical `SUMMARY_W31` bank/sample/demo aggregates on re-run)
 

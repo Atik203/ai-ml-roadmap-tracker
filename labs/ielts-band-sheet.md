@@ -18,4 +18,4 @@ Rules:
 - Writing Task 2 gets external feedback **every** timed essay (Write & Improve or equivalent) — it carries ~2/3 of the Writing score.
 - Speaking: at least one interlocutor/AI-examiner rubric pass per week; solo recordings alone plateau.
 - Listening/Reading: record raw scores out of 40 (or per-passage %) so progress is visible before full mocks.
-- Cambridge mock weeks (W8/16/24/32): log the full-test band per skill here.
+- Full-test mock weeks are W16 and W32 — log the full band per skill here (log W8/W24 section scores the same way).

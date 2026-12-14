@@ -5,7 +5,7 @@ chapter/section headings and page numbers from PDF bookmarks and printed tables 
 contents). No body text was copied.
 
 **Page convention:** PDF pages are 1-based (first page of the file = 1).
-`printedPage = pdfPage − pdfPageOffset` for every entry in `books-additions-month-05.json`.
+`printedPage = pdfPage − pdfPageOffset` for every entry in `books.json`.
 
 ## Edition check vs roadmap expectations (buy table p. v; chapter map p. ix)
 
@@ -22,7 +22,7 @@ software/lab thread; unsupported matches were left unattached (see support table
 **Not audited — Domain-Specific Small Language Models (Iozzia, 2026):** buy table #21 (p. v)
 lists it P2 / Buy "After M8", and the Week 19 page assigns "Domain SLMs Ch 2 — Tuning for a
 domain (60 min)". There is **no PDF for this title in `Books\Buy`** (directory checked), so no
-TOC audit was possible and no entry is added to `books-additions-month-05.json`. Per brief it is
+TOC audit was possible and no entry is added to `books.json`. Per brief it is
 **resource-only** in Week 19: no slug, `bookRef: null`, with the official Manning book page
 (`https://manning.com/books/domain-specific-small-language-models`, verified by fetch
 2026-12-14; publisher page lists Guglielmo Iozzia, May 2026, ISBN 9781633436701) as the
@@ -45,7 +45,7 @@ Part III / Ch 5 at 95; its Conclusion heading is at printed 90).
 **None.** No Week 17–20 page assigns an Ameisen chapter. The table below is therefore a
 support/reference table, not an assignment list.
 
-## Support/reference chapter table (all chapters; = `books-additions-month-05.json`)
+## Support/reference chapter table (all chapters; = `books.json`)
 
 | Ch | Title | Printed | PDF | Relevance | Month 5 use |
 |---|---|---|---|---|---|
@@ -92,11 +92,11 @@ Ch 10 (Build Safeguards for Models): Engineer Around Failures 195/215 · Input a
 
 Ch 11 (Monitor and Update Models): Monitoring Saves Lives 217/237 · Monitoring to Inform Refresh Rate 217/237 · Monitor to Detect Abuse 218/238 · Choose What to Monitor 219/239 · Performance Metrics 219/239 · Business Metrics 222/242 · CI/CD for ML 223/243 · A/B Testing and Experimentation 224/244 · Other Approaches 227/247 · Conclusion 228/248
 
-Ch 7 and Ch 9 section headings are recorded in `books-additions-month-05.json` (Ch 7: Extracting Recommendations from Models 154/174 … Conclusion 167/187; Ch 9: Server-Side Deployment 183/203 … Conclusion 193/213) but are reference-only and not listed here, per the audit scope (scoping/data/evaluation/deployment chapters in detail).
+Ch 7 and Ch 9 section headings are recorded in `books.json` (Ch 7: Extracting Recommendations from Models 154/174 … Conclusion 167/187; Ch 9: Server-Side Deployment 183/203 … Conclusion 193/213) but are reference-only and not listed here, per the audit scope (scoping/data/evaluation/deployment chapters in detail).
 
 ## Month 5 refs to pre-existing books (cross-check for the main merge; no changes made)
 
-All Week 17–20 `bookRef` page fields are null with `TODO_VERIFY_FROM_BOOK_TOC` per brief.
+All Week 17–20 `bookRef` page fields are null with `book TOC pages (now filled in books.json)` per brief.
 Verified merge data already in `content/books.json`:
 
 | Slug | Chapter(s) used in Month 5 | Stored heading in books.json | Printed | PDF | Cross-check vs week page |

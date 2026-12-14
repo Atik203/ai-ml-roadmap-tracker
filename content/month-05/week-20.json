@@ -16,7 +16,7 @@
     "plannedTaskTotal": 1260,
     "gate": 90
   },
-  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 (prescribed set uses buffer 150 - see assumptions). DELOAD REALISATION (flagged tension): the deload cycle (4 focus days x 5h + 2h gate = 22h before buffer) leaves no room for the buffer line, so planned tasks follow the deload structure: reading tasks sum to 135 (PDF rows: Evals Ch 8: 60 + Illustrated Guide Ch 7: 45 + OWASP Top 10: 30), 15 min under the read line, absorbed as flex; lab/DSA/software/core match their lines; IELTS = T1 45 + Listening 45 + Reading 45 + T2 45 + Speaking 30 (inside the gate block) = 210 exactly; the review line is realised as the 90-min gate task inside the 120-min Day 5 block (speaking 30 completes the block), and DSA problem 5 (45) is optional outside that block. theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Worked day totals: 260/295/280/260 (AI/ML sub-blocks 140/175/160/80 - Day 2 +25 and Day 3 +10 over the 150 sub-block, flagged). Buffer is not a task. Planned total from tasks: 1260.",
+  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 (prescribed set uses buffer 150 - see assumptions). DELOAD REALISATION (flagged tension): the deload cycle (4 focus days x 5h + 2h gate = 22h before buffer) leaves no room for the buffer line, so planned tasks follow the deload structure: reading tasks sum to 135 (PDF rows: Evals Ch 8: 60 + Illustrated Guide Ch 7: 45 + OWASP Top 10: 30), 15 min under the read line, absorbed as flex; lab/DSA/software/core match their lines; IELTS = T1 45 + Listening 45 + Reading 45 + T2 45 + Speaking 30 (inside the gate block) = 210 exactly; the review line is realised as the 90-min gate task inside the 120-min Day 5 block (speaking 30 completes the block), and DSA problem 5 (45) is optional outside that block. theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Worked day totals: 250/285/300/260 (AI/ML sub-blocks 140/175/160/80 - Day 2 +25 and Day 3 +10 over the 150 sub-block, flagged). Buffer is not a task. Planned total from tasks: 1260.",
   "keyModel": "Agent eval = outcome + trajectory + safety, repeated across runs. Report all three or the result is incomplete.",
   "workedExample": "Ten tasks, three runs each: 7/10 succeed at least once, 2 attempts trigger an unsafe tool. pass@3 is 0.70; the safety rate is 18/30 = 0.60 and must be fixed before launch. (Arithmetic inconsistency in the source flagged in the Day 2 math task: 18/30 safe implies 12 unsafe runs, not 2.)",
   "checkpointQuestions": [
@@ -81,7 +81,7 @@
   "assumptions": [
     "DELOAD ASSUMPTION (explicit, PDF p.iv): every fourth week is a deload - four focus days, one 2h gate/review block, two rest days; the monthly gate runs in that block. Week 20 therefore has Days 1-4 focus, Day 5 gate (120 min: gate task 90 + IELTS speaking 30), Days 6-7 rest. There is no Day 6 review day this week; the writing-rewrite/speaking-fix and band-sheet update are compressed into the gate task's evidence substep (flagged partial in coverage-checklist.md).",
     "Budget-value flag (prescribed set vs PDF): weekBudgetMinutes uses the prescribed set (read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 150), which sums to 1335 min (22.25h) - 15 min over the PDF 22h week line, whose buffer is 135 min (PDF week cards: read 2.5h + lab 5h + DSA 3.75h + IELTS 3.5h + software 1.5h + core 1.5h + review 2h + buffer 2.25h = 22h). Buffer is not tasked; set buffer to 135 for a strict 22h sum (the roadmap rounding noted in Months 1-4).",
-    "Week 20 budget tension in the source (flagged): the week card still budgets 22h including a buffer line, while the deload cycle allows 4x5h + 2h = 22h before buffer. Planned tasks follow the deload structure; reading tasks sum to 135 min (PDF rows: Evals Ch 8: 60 + Illustrated Guide Ch 7: 45 + OWASP Top 10: 30), 15 min under the read line. Focus-day totals stay at or under the 300-min ceiling (260/295/280/260).",
+    "Week 20 budget tension in the source (flagged): the week card still budgets 22h including a buffer line, while the deload cycle allows 4x5h + 2h = 22h before buffer. Planned tasks follow the deload structure; reading tasks sum to 135 min (PDF rows: Evals Ch 8: 60 + Illustrated Guide Ch 7: 45 + OWASP Top 10: 30), 15 min under the read line. Focus-day totals stay at or under the 300-min ceiling (250/285/300/260).",
     "DSA problem 5 (House Robber, Medium) sits on gate Day 5 as an OPTIONAL 45-min task outside the 120-min gate block; Days 1-4 carry problems 1-4. IELTS Speaking (Part 3 future, timed 12 min) sits inside the gate block at 30 min (12 timed + 18 review/self-score), preserving slot order Writing T1 D1 / Listening D2 / Reading D3 / Writing T2 D4 / Speaking D5. Listening 'Full test' runs its timed sections (30 min) inside the 45-min slot (flagged).",
     "Practice-sheet cadence 'every fourth week: mixed set of 10 problems from prior patterns' cannot fit a 2h gate alongside the Month-5 gate demo and oral/coding assessment; the gate task samples a mixed Months 1-5 pattern set plus the two-weeks-earlier re-solve (10 min inside the gate task) and the full 10-problem set is listed as partially mapped / optional extension in coverage-checklist.md (same treatment as Months 1-4 deloads).",
     "Theory is scheduled by lab dependency: 1.1 Day 1 -> lab step 1; 1.2 Day 2 -> lab step 2; 1.3+1.5 Day 3 -> lab steps 3-4 (two labs share Day 3, deload pattern from Weeks 12/16); 1.4 Day 4 -> lab step 5. Lab steps 3 and 4 share Day 3. Day 2 carries two readings (Illustrated Ch 7 + OWASP) so all three PDF reading rows are tasked before lab steps 3-4: AI/ML sub-blocks are 140/175/160/80 (Day 2 +25, Day 3 +10 over the 150 sub-block, flagged); day totals stay <= 300.",
@@ -719,7 +719,22 @@
         "note": "Verified vs purchased copy (First edition (February 2020)); printed = PDF − 20"
       },
       "labPath": null,
-      "resources": [],
+      "resources": [
+        {
+          "kind": "youtube",
+          "label": "Stanford Online - Agent Safety: Prompt Injection & Guardrails (39:58-51:30)",
+          "url": "https://www.youtube.com/watch?v=svGRZtwuUs4",
+          "startSec": 2398,
+          "endSec": 3090
+        },
+        {
+          "kind": "youtube",
+          "label": "Stanford Online - Agent Safety: Defenses, Guard Models & Secure Design (1:05:22-1:14:00)",
+          "url": "https://www.youtube.com/watch?v=svGRZtwuUs4",
+          "startSec": 3922,
+          "endSec": 4440
+        }
+      ],
       "doneWhen": [
         "Can name the attack classes tested (direct/indirect injection, PII extraction, secret access, destructive actions) and map them to OWASP risks"
       ],

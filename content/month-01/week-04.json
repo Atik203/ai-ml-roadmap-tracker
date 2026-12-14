@@ -629,7 +629,7 @@
       "order": 1,
       "type": "reading",
       "title": "Watch: Karpathy micrograd (value/graph and MLP segments)",
-      "details": "Watch the assigned micrograd segments: value/graph segment (0:00:00–0:40:00) and MLP segment (1:20:00–1:59:00). Pause to hand-trace one backward pass, then write the read-with-purpose note (problem / assumption / what would break it).",
+      "details": "Watch the assigned micrograd segments: value/graph segment (0:00:00–0:40:00) and backprop/tanh + MLP library segment (1:20:00–1:59:00). Pause to hand-trace one backward pass, then write the read-with-purpose note (problem / assumption / what would break it).",
       "plannedMinutes": 90,
       "subSteps": [
         {
@@ -637,7 +637,7 @@
           "plannedMinutes": 40
         },
         {
-          "title": "Watch MLP segment; hand-trace one backward pass",
+          "title": "Watch backprop/tanh + MLP library segment; hand-trace one backward pass",
           "plannedMinutes": 39
         },
         {
@@ -657,7 +657,7 @@
         },
         {
           "kind": "youtube",
-          "label": "Karpathy micrograd - MLP segment (1:20:00–1:59:00)",
+          "label": "Karpathy micrograd - backprop/tanh + MLP library (1:20:00–1:59:00)",
           "url": "https://www.youtube.com/watch?v=VMj-3S1tku0",
           "startSec": 4800,
           "endSec": 7140
@@ -926,7 +926,15 @@
       ],
       "bookRef": null,
       "labPath": "labs/month-01/week-04/01-numpy-mlp.ipynb",
-      "resources": [],
+      "resources": [
+        {
+          "kind": "youtube",
+          "label": "MIT OpenCourseWare - PyTorch Tutorial: Autograd to nn.Module (16:08-28:59)",
+          "url": "https://www.youtube.com/watch?v=o5gPABcGZwc",
+          "startSec": 968,
+          "endSec": 1739
+        }
+      ],
       "doneWhen": [
         "PyTorch reproduction within 0.3 accuracy points of NumPy MLP (record actual)",
         "reports/week-04.md explains one instability and how it was fixed"

@@ -1,0 +1,55 @@
+"use client";
+
+import { Eye, EyeOff } from "lucide-react";
+import { useViewPrefs } from "@/lib/view-prefs";
+
+/**
+ * Density controls for week pages. "Compact" hides details, "exact to study"
+ * boxes, sub-steps and checklists; "Hide completed" folds Done + Known tasks.
+ * Preferences persist per device (roadmap-view-v1) and are ignored when printing.
+ */
+export default function ViewControls() {
+  const { prefs, update } = useViewPrefs();
+  const compact = prefs.density === "compact";
+
+  return (
+    <div className="no-print flex flex-wrap items-center gap-2" role="group" aria-label="Week view options">
+      <div className="inline-flex overflow-hidden rounded-full border border-line-2 bg-surface">
+        <button
+          type="button"
+          aria-pressed={!compact}
+          onClick={() => update({ density: "comfortable" })}
+          className={`inline-flex min-h-11 items-center px-3.5 text-xs font-semibold transition focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none focus-visible:ring-inset sm:min-h-9 ${
+            !compact ? "bg-emerald-700 text-white" : "text-ink-3 hover:bg-surface-2 hover:text-ink"
+          }`}
+        >
+          Comfortable
+        </button>
+        <button
+          type="button"
+          aria-pressed={compact}
+          onClick={() => update({ density: "compact" })}
+          title="Compact hides task details, sub-steps and checklists so a whole week fits on one screen"
+          className={`inline-flex min-h-11 items-center px-3.5 text-xs font-semibold transition focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none focus-visible:ring-inset sm:min-h-9 ${
+            compact ? "bg-emerald-700 text-white" : "text-ink-3 hover:bg-surface-2 hover:text-ink"
+          }`}
+        >
+          Compact
+        </button>
+      </div>
+      <button
+        type="button"
+        aria-pressed={prefs.hideDone}
+        onClick={() => update({ hideDone: !prefs.hideDone })}
+        className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none sm:min-h-9 ${
+          prefs.hideDone
+            ? "border-emerald-700 bg-emerald-700 text-white"
+            : "border-line-2 bg-surface text-ink-2 hover:border-accent hover:text-accent"
+        }`}
+      >
+        {prefs.hideDone ? <Eye className="size-3.5" aria-hidden /> : <EyeOff className="size-3.5" aria-hidden />}
+        Hide completed
+      </button>
+    </div>
+  );
+}

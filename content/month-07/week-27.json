@@ -467,7 +467,15 @@
       ],
       "bookRef": null,
       "labPath": null,
-      "resources": [],
+      "resources": [
+        {
+          "kind": "youtube",
+          "label": "Google Cloud Tech - Getting started with SLOs (full video)",
+          "url": "https://www.youtube.com/watch?v=U53wC2A75Is",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
       "doneWhen": [
         "Service SLO vocabulary recorded; burn-rate principle noted"
       ],

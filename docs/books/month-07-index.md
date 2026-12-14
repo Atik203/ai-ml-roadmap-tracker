@@ -6,7 +6,7 @@ contents, and printed folios on the pages themselves). No body text was copied.
 
 **Page convention:** PDF pages are 1-based (first page of the file = 1). Release It!
 has **no single printed-to-PDF offset** (see below): every chapter and section in
-`content/books-additions-month-07.json` carries its own printed and PDF starts, and
+`content/books.json` carries its own printed and PDF starts, and
 the chapter end is (next chapter start − 1) in the same numbering.
 
 ## Edition check vs roadmap expectations (buy table p. v)
@@ -30,7 +30,7 @@ left without a Release It! ref (see `content/month-07/coverage-checklist.md` ¶P
 | Release It! (2e 2018) | **null (no single value)** — per-chapter offsets: Ch 1 **14**, Ch 2 **13**, Ch 3-5 **12**, Ch 6 **10**, Ch 7-9 **9**, Ch 10-11 **8**, Ch 12 **7**, Ch 13-14 **6**, Ch 15-17 **4** | Three-way agreement: (1) the 134 printed-TOC numerals (Contents pages, PDF 7-11) zipped positionally against the 134 corresponding PDF-bookmark headings (front matter through Index) — every chapter and section start agrees with its chapter's offset above (113/113 sections checked); (2) printed folios on sampled pages across the book (e.g. Ch 1 Wrapping Up PDF 20 = printed 6; Ch 3 Wrapping Up PDF 42 = printed 30; Ch 4 §Slow Responses PDF 95 = printed 83; Ch 5 §Governor PDF 135 = printed 123; Ch 11 §OWASP PDF 235 = printed 227; Ch 16 §System Architecture PDF 315 = printed 311; Bibliography PDF 342 = printed 338); (3) part-divider structure explains the steps: the PDF drops blank chapter-break/part pages that carry printed folios, so the offset falls by 1-2 at several chapter/part boundaries and never rises | **low** for a single global `pdfPageOffset` (hence `null` in the additions JSON, following the `illustrated-guide-agents` precedent); **high** for the per-chapter/per-section mapping recorded in the JSON |
 
 `pdfPageOffset` is therefore `null` with `offsetConfidence: "low"` in
-`content/books-additions-month-07.json`. **Merge caveat for the main agent:**
+`content/books.json`. **Merge caveat for the main agent:**
 `scripts/merge_book_pages.py` writes the note "PDF pages operative (this PDF has no
 printed folios)" whenever the offset is null — that sentence is wrong for this book
 (it has folios; the offset is non-constant). The attached Week 26 refs are all Ch 5
@@ -57,7 +57,7 @@ and no slug/`bookRef`:
 | #20 | Database Internals — Petrov, 2019 | P2 / After M8 | W26 reading (Ch 8-9, 45 min), resource-only: O'Reilly page `https://www.oreilly.com/library/view/database-internals/9781492040330/` (fetched 2026-12-14, official domain) |
 | #21 | Domain-Specific Small Language Models — Iozzia, 2026 | P2 / After M8 | W25 reading (Ch 6 Quantization, 45 min), resource-only: Manning page `https://www.manning.com/books/domain-specific-small-language-models` (fetched 2026-12-14, official domain). Ch 4 (Running inference) is Month-8-governing (W29) and is not tasked in Month 7 |
 
-## Support chapter table (all chapters; = `content/books-additions-month-07.json`)
+## Support chapter table (all chapters; = `content/books.json`)
 
 | Ch | Title | Printed | PDF | Offset | Relevance |
 |---|---|---|---|---|---|
@@ -99,7 +99,7 @@ Integration Points 33/45 · Chain Reactions 46/58 · Cascading Failures 49/61 ·
 
 Timeouts 91/103 · Circuit Breaker 95/107 · Bulkheads 98/110 · Steady State 101/113 · Fail Fast 106/118 · Let It Crash 108/120 · Handshaking 111/123 · Test Harnesses 113/125 · Decoupling Middleware 117/129 · Shed Load 119/131 · Create Back Pressure 120/132 · Governor 123/135 · Wrapping Up 125/137
 
-Week 26 support attachments (pages null in `week-26.json` pending the main merge;
+Week 26 support attachments (pages filled in `week-26.json`;
 all Ch 5 ⇒ offset 12):
 
 | W26 task | Thread | Release It! section (Ch 5) | Printed/PDF |
@@ -124,7 +124,7 @@ heading and is the one attached (one ref per task).
 ## Section headings - Ch 1-2, 6-17 (recorded in the additions JSON)
 
 All section headings with printed/PDF starts for Ch 1, 2 and 6-17 (94 sections) are
-in `content/books-additions-month-07.json` alongside the 19 sections of Ch 3-5 above
+in `content/books.json` alongside the 19 sections of Ch 3-5 above
 (113 total), each folio/TOC-verified at its chapter offset. Notable unattached
 relevances recorded for later months (examined, deliberately not attached in
 Month 7): Ch 7 §Physical Hosts, Virtual Machines, and Containers 146/155 (containers
@@ -136,7 +136,7 @@ Testing 281/285 and Ch 17 (Chaos Engineering, whole chapter) — Month-8-governi
 
 ## Month 7 refs to pre-existing books (cross-check for the main merge; no changes made)
 
-Assigned `bookRef`s in Weeks 25-28 (pages null with `TODO_VERIFY_FROM_BOOK_TOC` per
+Assigned `bookRef`s in Weeks 25-28 (pages filled from `books.json` per
 brief). Verified merge data already in `content/books.json`:
 
 | Slug | Chapter(s) used in Month 7 | Stored heading in books.json | Printed | PDF | Cross-check vs week page / chapter map |

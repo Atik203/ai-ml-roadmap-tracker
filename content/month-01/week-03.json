@@ -987,7 +987,15 @@
       ],
       "bookRef": null,
       "labPath": null,
-      "resources": [],
+      "resources": [
+        {
+          "kind": "youtube",
+          "label": "DataTrek - Model Calibration, Brier Score, Platt & Isotonic (full video)",
+          "url": "https://www.youtube.com/watch?v=rG2EfFOXyg0",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
       "doneWhen": [
         "Can choose a threshold from a validation cost matrix and state why test must stay untouched"
       ],

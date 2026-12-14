@@ -516,7 +516,15 @@
       ],
       "bookRef": null,
       "labPath": "labs/month-06/week-22/02-paired-tests-ab.ipynb",
-      "resources": [],
+      "resources": [
+        {
+          "kind": "youtube",
+          "label": "Sebastian Raschka - McNemar's Test for Pairwise Classifier Comparison (full video)",
+          "url": "https://www.youtube.com/watch?v=nzznkiW8ulk",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
       "doneWhen": [
         "Discordant pairs counted from the paired outputs",
         "McNemar p-value recorded with delta/interval/effect size"
@@ -671,7 +679,15 @@
       ],
       "bookRef": null,
       "labPath": null,
-      "resources": [],
+      "resources": [
+        {
+          "kind": "youtube",
+          "label": "Ronny Kohavi - A/B Testing Pitfalls (full video)",
+          "url": "https://www.youtube.com/watch?v=HEGI5QN3fXE",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
       "doneWhen": [
         "Can explain power in plain language and apply it in the linked lab step"
       ],

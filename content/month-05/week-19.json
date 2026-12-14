@@ -714,7 +714,15 @@
         "note": "Verified vs purchased copy (First edition (copyright 2025)); printed = PDF − 22"
       },
       "labPath": null,
-      "resources": [],
+      "resources": [
+        {
+          "kind": "youtube",
+          "label": "Edward Hu - What is Low-Rank Adaptation (LoRA)? (full video)",
+          "url": "https://www.youtube.com/watch?v=DhRoTONcyZE",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
       "doneWhen": [
         "Can explain W + BA, what rank/alpha control, and why a frozen base makes the adapter non-reproducible alone"
       ],

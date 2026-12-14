@@ -192,7 +192,15 @@
       ],
       "bookRef": null,
       "labPath": "labs/month-03/week-11/03-transformer-block.ipynb",
-      "resources": [],
+      "resources": [
+        {
+          "kind": "youtube",
+          "label": "Andrej Karpathy - Let's build GPT: transformer block, residuals, LayerNorm (1:24:25-1:37:49)",
+          "url": "https://www.youtube.com/watch?v=kCc8FmEb1nY",
+          "startSec": 5065,
+          "endSec": 5869
+        }
+      ],
       "doneWhen": [
         "One pre-norm block implemented with shape checks at every stage",
         "Width preservation asserted through both sublayers"
@@ -621,7 +629,15 @@
       ],
       "bookRef": null,
       "labPath": null,
-      "resources": [],
+      "resources": [
+        {
+          "kind": "youtube",
+          "label": "Hugging Face - RoPE: rotary positional embeddings (0:40-15:08)",
+          "url": "https://www.youtube.com/watch?v=jlGf2qieSk0",
+          "startSec": 40,
+          "endSec": 908
+        }
+      ],
       "doneWhen": [
         "Can state why attention alone cannot see order and where position IDs must stay consistent"
       ],

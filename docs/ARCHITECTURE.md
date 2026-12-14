@@ -1,44 +1,92 @@
-# Architecture — AI/ML Roadmap Tracker (approved)
+# Architecture — AI/ML Roadmap Tracker
 
-## Stack (verified live 2026-12-14)
+## Stack (verified live 2026-12-15)
 
 | Layer | Choice | Notes |
 |---|---|---|
 | Repo | GitHub **public** `Atik203/ai-ml-roadmap-tracker` | Content + labs + app in one monorepo; book PDFs never committed (gitignored) |
-| Frontend/backend | Next.js + TypeScript (App Router) on Vercel | No separate backend service; server actions/API routes |
-| Database | Supabase Postgres; **Prisma schema/migrations** (SQL applied via Supabase CLI), runtime via Supabase JS + RLS | Project `ai-ml-roadmap-tracker`, ref `qljnxpexkifggplouxei`, region `ap-southeast-1`, status ACTIVE_HEALTHY; migrations applied 2026-12-14 |
-| Auth | Supabase Auth, GitHub provider, **open to any GitHub user** (RLS per-user isolation; optional `OWNER_ONLY_LOGIN` env lock for single-user deployments) | User creates GitHub OAuth app; secrets only in dashboard/Vercel env |
+| Frontend/backend | Next.js 16 (App Router, React 19, TypeScript, Tailwind CSS 4) on Vercel | No separate backend service; Route Handlers for `/auth/callback` + `/search-index` |
+| Database | Supabase Postgres; **Prisma schema/migrations** (SQL applied via Supabase CLI), runtime via Supabase JS + RLS | Project ref `qljnxpexkifggplouxei`, region `ap-southeast-1`; migrations applied 2026-12-14 |
+| Auth | Supabase Auth, GitHub provider, **open to any GitHub user** (RLS per-user isolation; optional `OWNER_ONLY_LOGIN` env lock) | Callback allowlists vercel.app hosts / configured site; never trusts an arbitrary host header |
 | Storage | Not used (local-first) | Speaking recordings/artifacts are a possible future addition |
-| Supabase ops | Supabase CLI v3.6.0 (`db push`, link, types) + optional MCP PAT | CLI is primary; OAuth MCP dynamic registration currently broken upstream ("Unrecognized client_id") |
-| UI | Tailwind CSS 4 (custom design system in `app/globals.css`; no shadcn) | Mobile-first day view |
+| UI | Tailwind CSS 4 + semantic CSS-variable theme (warm paper / deep forest dark), no shadcn | Editorial display/body type, mobile-first day view, print styles |
+| Distribution | PWA (manifest + `public/sw.js` offline shell) | Installable; visited pages/assets cached; RSC data requests never intercepted |
 
-Secrets live only in: local `.env` (gitignored), Windows user env (`SUPABASE_ACCESS_TOKEN`,
-`SUPABASE_MCP_PAT`, `SUPABASE_DB_PASSWORD`), Supabase dashboard, Vercel env vars. Never in chat or git.
-Book PDFs stay local in `E:\ROADMAP\Books\Buy` — repo stores only section/page metadata.
+Secrets live only in: local `.env.local` (gitignored), Windows user env
+(`SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD`), Supabase dashboard, Vercel env vars.
+Never in chat or git. Book PDFs stay local in `E:\ROADMAP\Books\Buy` — the repo stores
+only section/page metadata.
 
 ## Content model (single source of truth: versioned JSON in `content/`)
 
 `Book → Chapter → Section` (edition-locked printed + PDF page ranges, est. minutes,
 required/skim/reference) · `Month → Week → Day → Task` (type, plannedMinutes, subSteps[],
 bookRef, labPath, resources[], doneWhen[], checkpoint[]) · `ResourceLink`
-(github notebook, YouTube with timestamps, LeetCode, docs, dataset, IELTS official).
-User-generated: `TaskProgress` (todo/in_progress/done/blocked/skipped + actualMinutes + notes),
-`DsaAttempt`, `IeltsScore`, `DailyLog`, `LabRun`, `MonthlyGate`.
-Content files use stable slug IDs; week/book JSON is read server-side at runtime (`lib/content.ts`) — there is no seeding step. Per-user progress, settings, DSA reviews (`dsa_attempts`, problem_slug = roadmap taskId) and IELTS scores live in Postgres (Supabase JS + RLS, local-first with LWW merge + retry). Content fixes ship as git commits.
+(leetcode, youtube with `startSec`/`endSec`, docs, dataset, IELTS official, local-book).
+
+Week JSON also carries `checkpointQuestions`, `minimumViableWeek`, `interviewFocus`,
+`labSetup/labBaseline/labMetric`, `weekBudgetMinutes` and `budgetReconciliation`.
+Content files use stable slug IDs; the app reads them server-side at runtime
+(`lib/content.ts`) — there is no seeding step. Fixes ship as git commits.
+
+### Per-user state (local-first)
+
+Postgres: `task_progress` (status + JSON note with attempt/verified/Known evidence),
+`dsa_attempts` (`problem_slug` = roadmap taskId by design; `next_review`),
+`ielts_scores`, `user_settings`, gate/lab tables. RLS scopes every row to `auth.uid()`.
+
+Browser stores (single source of keys in `lib/storage-keys.ts`): progress + notes + LWW
+metadata, persistent sync outboxes (progress + reviews), DSA review entries with interval
+step/reps, IELTS scores + draft, activity log, focus-seconds log, weekly reviews, book
+chapter progress, project checks/artifacts, quiz results, view prefs and theme.
+
+Sync is local-first: mutations write localStorage first, then upsert; failures (and
+offline writes) go to a **persistent outbox** that retries on `online`, on a 15 s timer
+while failed, and on login. Merge is last-write-wins by per-task timestamp; sign-out
+clears all per-account device data after confirmation (device theme/density are kept).
+
+### Progress definition
+
+Progress rings/bars/percentages count **required work only**: `type !== "rest"` and
+`!optional` (1,016 of 1,066 tasks). **Done + Known = complete**; Known is also reported
+separately so it is never conflated with Done. Rest days and optional flex tasks remain
+visible in the plan but cannot hold a week below 100%.
 
 ## Views
 
-Dashboard (`/`: today card, DSA spaced-review queue, books library) · Week (`/week/[week]`: Day 1–7
-cards with timed sub-steps, exact-to-study book card, resource previews incl. embedded video + GitHub
-notebooks + Colab) · Tier projects (`/projects`) · Settings & backup (`/settings`: start date, IELTS
-target + weekly scores, JSON export/import) · Auth (`/auth/callback`, `/auth/auth-code-error`).
+- **Dashboard (`/`)** — hero, start-date-driven Today list with inline status controls,
+  momentum band (13-week activity heatmap/streak, pace projection from the weekly-hours
+  target, focus log, catch-up planner, share card), DSA spaced-review queue with recall
+  grading, full 32-week map with current-week spotlight, book library with shelf filters
+  and chapter trackers.
+- **Week (`/week/[week]`)** — goal/key-model/artifact/lab-setup cards, day overview,
+  sticky day rail with today/complete markers, task cards (density + hide-completed
+  controls, exact pages, lab/Colab/raw links, YouTube facade, copy-tutor prompt, focus
+  timer, status/reflection dialogs), interview focus + minimum-viable week, timed
+  checkpoint quiz, weekly review journal.
+- **Tier projects (`/projects`)** — capstone milestones + Tier-2 deliverables as
+  checklists with artifact links; status toggles.
+- **Settings & backup (`/settings`)** — start date, weekly-hours + IELTS target, account &
+  sync status, IELTS scores/trend/calculator/writing drill, JSON backup/restore, Markdown
+  study-log export, `.ics` calendar export, PWA install.
+- **System routes** — `/auth/callback`, `/auth/auth-code-error`, `/search-index` (lazy
+  command-palette index), `/manifest.webmanifest`, `/sitemap.xml`, `/robots.txt`,
+  `/opengraph-image`, `/week/[week]/opengraph-image`, `/sw.js`, `/offline.html`.
+
+## Security & a11y
+
+HSTS, frame denial, nosniff, referrer + permissions policies; OAuth callback validates
+`next` and host; RLS on all tables; no `dangerouslySetInnerHTML`/eval. Skip link, landmarks,
+focus-visible rings (including forced-colors), modal focus trap/restore, roving status
+toggles, labelled progress/rings, reduced-motion CSS, 44 px touch targets on mobile, and
+semantic light/dark contrast tokens.
 
 ## Status
 
-Complete (2026-12-14; updated 2026-12-15): Months 1–8 were deepened one at a time (Weeks 1–4 pilot
-first, same template throughout); all 32 weeks are live. Final audits (content, resources, UI/UX)
-plus a 7-track deep audit have been applied — see `docs/audits/`.
+Complete (2026-12-15): all 32 weeks live and hardened by the seven-track audit wave.
+Lengthy week pages are mitigated by compact/hide-completed views and `content-visibility`;
+an adaptive re-planning engine and a full automated test/CI suite remain future work.
 
-Known source conflicts to resolve in Phase 0: Fluent Python assigned Week 1 but listed P2/after-M8;
-Week 4 deload (4 focus + gate + 2 rest) vs its 23h budget/heavy MLP lab; week-budget (22h) vs
-Day-cycle (~27h incl. buffer) minute totals; IELTS resources generic in PDF (pin exact sources).
+Known source conflicts are documented in week `assumptions`/`budgetReconciliation` rather
+than silently resolved; several PDF-vs-roadmap discrepancies are flagged there (for
+example the Week 31 lab title counts vs four mock rounds).

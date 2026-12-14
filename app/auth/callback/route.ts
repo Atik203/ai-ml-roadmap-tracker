@@ -8,6 +8,10 @@ export async function GET(request: Request) {
   const next =
     nextParam.startsWith("/") && !nextParam.startsWith("//") ? nextParam : "/";
 
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+    return NextResponse.redirect(`${origin}/auth/auth-code-error`);
+  }
+
   if (code) {
     const supabase = await createClient();
     const { error, data } = await supabase.auth.exchangeCodeForSession(code);
@@ -27,7 +31,7 @@ export async function GET(request: Request) {
         }
       }
       // Ensure the app_users row exists (FK target for progress tables).
-      await supabase.from("app_users").upsert(
+      const { error: upsertError } = await supabase.from("app_users").upsert(
         {
           id: data.user.id,
           email: data.user.email ?? null,
@@ -40,12 +44,23 @@ export async function GET(request: Request) {
         },
         { onConflict: "id" },
       );
-      const forwardedHost = request.headers.get("x-forwarded-host");
+      if (upsertError) console.error("app_users upsert failed", upsertError);
+
+      // Redirect only to this app: in production accept the Vercel-forwarded
+      // host only when it is a vercel.app domain, otherwise the configured site
+      // or the request origin. Never trust an arbitrary Host header.
       const isLocal = process.env.NODE_ENV === "development";
-      if (isLocal) return NextResponse.redirect(`${origin}${next}`);
-      if (forwardedHost)
-        return NextResponse.redirect(`https://${forwardedHost}${next}`);
-      return NextResponse.redirect(`${origin}${next}`);
+      const forwardedHost = request.headers.get("x-forwarded-host");
+      const configuredSite = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "");
+      let base = origin;
+      if (!isLocal) {
+        if (forwardedHost && /^(?:[a-z0-9-]+\.)*vercel\.app$/i.test(forwardedHost)) {
+          base = `https://${forwardedHost}`;
+        } else if (configuredSite) {
+          base = configuredSite;
+        }
+      }
+      return NextResponse.redirect(`${base}${next}`);
     }
   }
 

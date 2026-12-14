@@ -81,7 +81,7 @@
   "assumptions": [
     "DELOAD ASSUMPTION (explicit, PDF p.iv): every fourth week is a deload - four focus days, one 2h gate/review block, two rest days; the monthly gate runs in that block. Week 28 therefore has Days 1-4 focus, Day 5 gate (120 min: gate task 90 + IELTS speaking 30), Days 6-7 rest. There is no Day 6 review day this week; the writing-rewrite/speaking-fix and band-sheet update are compressed into the gate task's evidence substep (flagged partial in coverage-checklist.md).",
     "Budget-value flag (prescribed set vs PDF): weekBudgetMinutes uses the prescribed set (read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 150), which sums to 1335 min (22.25h) - 15 min over the PDF 22h week line, whose buffer is 135 min (PDF week cards: read 2.5h + lab 5h + DSA 3.75h + IELTS 3.5h + software 1.5h + core 1.5h + review 2h + buffer 2.25h = 22h). Buffer is not tasked; set buffer to 135 for a strict 22h sum (the roadmap rounding noted in Months 1-6).",
-    "Week 28 budget tension in the source (flagged): the week card still budgets 22h including a buffer line, while the deload cycle allows 4x5h + 2h = 22h before buffer. Planned tasks follow the deload structure; reading tasks sum to 75 min (PDF rows: Huyen Ch 10: 45 + Terraform tutorials: 30), 75 min under the read line. Focus-day totals stay at or under the 300-min ceiling (245/230/280/280; Day 5 gate block 120 + optional DSA 45).",
+    "Week 28 budget tension in the source (flagged): the week card still budgets 22h including a buffer line, while the deload cycle allows 4x5h + 2h = 22h before buffer. Planned tasks follow the deload structure; reading tasks sum to 75 min (PDF rows: Huyen Ch 10: 45 + Terraform tutorials: 30), 75 min under the read line. Focus-day totals stay at or under the 300-min ceiling (245/275/220/295; Day 5 gate block 120 + optional DSA 45).",
     "DSA problem 5 (Pow(x, n), Medium) sits on gate Day 5 as an OPTIONAL 45-min task outside the 120-min gate block; Days 1-4 carry problems 1-4. IELTS Speaking (Full mock, timed 12 min) sits inside the gate block at 30 min (12 timed + 18 review/self-score), preserving slot order Writing T1 D1 / Listening D2 / Reading D3 / Writing T2 D4 / Speaking D5. Listening 'Full test' and the 3-passage Reading run their timed segments inside the 45-min slots (flagged partial).",
     "Practice-sheet cadence 'every fourth week: mixed set of 10 problems from prior patterns' cannot fit a 2h gate alongside the Month-7 gate demo and oral/coding assessment; the gate task samples a mixed Months 1-7 pattern set plus the two-weeks-earlier re-solve (10 min inside the gate task, origin Week 26 Day 5 Merge Intervals) and the full 10-problem set is listed as partially mapped / optional extension in coverage-checklist.md (same treatment as Months 1-6 deloads).",
     "Theory is scheduled by lab dependency: 1.1 Day 1 -> lab step 1; 1.3 Day 2 -> lab step 2 (IaC before the staging deploy); 1.2 Day 3 -> lab steps 3-4 (lab steps 3–4 split across Days 3–4 (overnight canary observation), deload pattern from Weeks 4/8/12/16/20/24); 1.4+1.5 Day 4 -> lab step 5 runbook/migration plan. The math task (canary trigger arithmetic) sits Day 3 ahead of lab step 3 rather than the usual Day 2 - same dependency logic, flagged. Day 3 AI/ML sub-block is 160 min (+10 over the 150 sub-block, flagged); day totals stay <= 300.",
@@ -716,7 +716,15 @@
       ],
       "bookRef": null,
       "labPath": "labs/month-07/week-28/04-canary-release.ipynb",
-      "resources": [],
+      "resources": [
+        {
+          "kind": "youtube",
+          "label": "CNCF - Progressive Delivery with Argo Rollouts (6:33-26:19)",
+          "url": "https://www.youtube.com/watch?v=tnB0TwEqNFA",
+          "startSec": 393,
+          "endSec": 1579
+        }
+      ],
       "doneWhen": [
         "5% canary live with error-rate/p95 watched vs baseline",
         "Decision recorded against pre-registered thresholds"

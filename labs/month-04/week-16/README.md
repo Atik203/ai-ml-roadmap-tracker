@@ -2,7 +2,7 @@
 
 **Goal:** separate retrieval quality from answer quality, add contract tests, and put an evaluation gate in CI before the first application (roadmap Week 16). Closes Month 4.
 
-Notebook: `04-rag-eval-contract.ipynb (+ `tests/test_contracts.py`)`
+Notebook: `04-rag-eval-contract.ipynb` (+ `tests/test_contracts.py`)
 
 | Step | Section in notebook |
 |---|---|
@@ -11,6 +11,7 @@ Notebook: `04-rag-eval-contract.ipynb (+ `tests/test_contracts.py`)`
 | 3 | Contract-test concepts markdown (schema/refusal/citation/latency) -> starter pytest suite in tests/ vs in-file mock |
 | 4 | Error-report top-3-categories template + runnable categoriser |
 | 5 | CI regression gate markdown (>2% drop fails) + real regression_gate comparator; CI wiring TODO |
+| 6 | Judge validation helpers (agreement + Cohen's kappa) — fill with your ≥30 stratified labels |
 
 **Setup:** toy labelled eval set in-notebook (replace with your 50-100 labelled questions for the real run); contract tests run against a minimal in-file mock provider (no network/API keys); CI job is markdown/TODO - nothing is deployed in Month 4.
 

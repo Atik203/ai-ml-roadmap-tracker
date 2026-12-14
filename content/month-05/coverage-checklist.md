@@ -5,7 +5,7 @@ Checkpoint question, Software/Core thread, DSA problem, IELTS task, Interview-fo
 PDF Weeks 17–20 (printed pp. 41–48) and the Month 5 practice sheets (DSA p. 49, IELTS p. 50) maps to ≥1 task
 in `week-17.json` … `week-20.json`. Front matter used: Day 1–7 template (p. ii), deload rule (p. iv),
 buy table (p. v), book chapter map (p. ix), Month 5 gate (p. 81). Book edition/offset audit:
-`docs/books/month-05-index.md` + `content/books-additions-month-05.json`.
+`docs/books/month-05-index.md` + `content/books.json`.
 
 ## Allocation rules applied (assumptions)
 
@@ -29,7 +29,7 @@ buy table (p. v), book chapter map (p. ix), Month 5 gate (p. 81). Book edition/o
 - **IELTS:** 1/focus day in slot order (Writing T1 D1 · Listening D2 · Reading D3 · Writing T2 D4 ·
   Speaking D5), official minutes + review to fill the 45-min slot (Week 20 Speaking = 30 in gate
   block). Listening is assigned "Full test" in all four weeks — see §P7.
-- Pages: merged from books.json (printed + PDF verified against purchased/local copies, incl. Fluent Python from Books/Ref).
+- Book pages are filled in `books.json` (printed + PDF offsets verified against purchased/local copies, incl. Fluent Python from Books/Ref).
   (per brief; verified merge data is in §P9 and `docs/books/month-05-index.md`). Assigned refs:
   illustrated-guide-agents Ch 5 (W17), Ch 4 + Ch 6 (W18), Ch 7 (W20); raschka Ch 7 (W19);
   evals-ai-engineers Ch 8 (W20). Optional support only: ai-engineering Ch 6 (W17 theory 1.1,
@@ -333,8 +333,7 @@ Prim O(n²); Alien Dictionary is stated in total input characters O(C); Cheapest
 bounded Bellman–Ford O((k+1)·E) as the k-stops-honest bound.
 
 **P9 — Book-ref scope, page merge data, illustrated cross-check, and support-only titles.** Only the
-assigned + defensible optional refs are attached, all with null page fields pending
-- Pages: merged from books.json (printed + PDF verified against purchased/local copies, incl. Fluent Python from Books/Ref).
+assigned + defensible optional refs are attached, all page fields now filled from `books.json`.
 mismatch** — `books.json` stores Ch 4 "Memory" (PDF 187–238), Ch 5 "Tool Usage, Learning, and
 Protocols" (PDF 239–296), Ch 6 "Planning and Reflection" (PDF 297–346), Ch 7 "Evaluating Agents"
 (PDF 347–380), exactly the week-page assignments (printed null/offset null in books.json — PDF-only

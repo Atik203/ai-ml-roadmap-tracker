@@ -15,7 +15,7 @@
     "theoryMathPlanned": 120,
     "plannedTaskTotal": 1235
   },
-  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 (prescribed set uses buffer 150 - see assumptions). Planned tasks match lab/DSA/software/core/review exactly; reading tasks sum to 65 (PDF rows: Evals Ch 3: 45 + scikit-learn Cohen kappa docs: 20), 85 min under the 150 line - absorbed as flex/buffer, not tasked; IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Worked day totals: 245/240/220/200/210/120/0 (AI/ML sub-blocks stay at or under the 150 sub-block). Buffer is not a task. Planned total from tasks: 1235.",
+  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 (prescribed set uses buffer 150 - see assumptions). Planned tasks match lab/DSA/software/core/review exactly; reading tasks sum to 65 (PDF rows: Evals Ch 3: 45 + scikit-learn Cohen kappa docs: 20), 85 min under the 150 line - absorbed as flex/buffer, not tasked; IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Worked day totals: 275/225/220/200/195/120/0 (AI/ML sub-blocks stay at or under the 150 sub-block). Buffer is not a task. Planned total from tasks: 1235.",
   "keyModel": "Improve the largest coherent error slice, not the average. Measure the slice before and after the fix.",
   "workedExample": "Of 100 errors: 40 retrieval, 30 reasoning, 20 label, 10 ambiguous. Fixing retrieval addresses 40% of failures; retraining on the same data addresses almost none.",
   "checkpointQuestions": [
@@ -153,7 +153,15 @@
       ],
       "bookRef": null,
       "labPath": null,
-      "resources": [],
+      "resources": [
+        {
+          "kind": "youtube",
+          "label": "DeepLearningAI - Carrying Out Error Analysis (full video)",
+          "url": "https://www.youtube.com/watch?v=JoAxZsdw_3w",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
       "doneWhen": [
         "Can explain error taxonomy in plain language and apply it in the linked lab step"
       ],

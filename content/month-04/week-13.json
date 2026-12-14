@@ -403,7 +403,15 @@
         "note": "Verified vs purchased copy (First edition (September 2024)); printed = PDF − 22"
       },
       "labPath": null,
-      "resources": [],
+      "resources": [
+        {
+          "kind": "youtube",
+          "label": "Anthropic - Prompting 101 (full video)",
+          "url": "https://www.youtube.com/watch?v=ysPbXH0LpIE",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
       "doneWhen": [
         "Can rewrite one weak prompt with explicit instructions, delimiters and a stated output format, keeping user/retrieved text inside a data block"
       ],
@@ -707,8 +715,8 @@
       "resources": [
         {
           "kind": "docs",
-          "label": "JSON Schema validation (your validator library docs)",
-          "url": null,
+          "label": "JSON Schema — getting started (validation basics)",
+          "url": "https://json-schema.org/learn/getting-started-step-by-step",
           "startSec": null,
           "endSec": null
         }

@@ -1,99 +1,176 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { CheckCircle2, Save } from "lucide-react";
 import { useSettings } from "@/lib/settings";
+import { localDateStr, parseYmd } from "@/lib/dates";
 
 export default function SettingsForm() {
-  const { settings, save } = useSettings();
+  const { settings, save, ready } = useSettings();
   const [startDate, setStartDate] = useState("");
   const [weeklyHours, setWeeklyHours] = useState("");
   const [ieltsTarget, setIeltsTarget] = useState("");
+  const [dirty, setDirty] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const savedTimer = useRef<number | null>(null);
+  const baseId = useId();
 
   useEffect(() => {
+    if (dirty) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- sync the form from synced settings after mount
     setStartDate(settings.startDate ?? "");
     setWeeklyHours(settings.weeklyHours != null ? String(settings.weeklyHours) : "");
     setIeltsTarget(settings.ieltsTarget != null ? String(settings.ieltsTarget) : "");
-  }, [settings.startDate, settings.weeklyHours, settings.ieltsTarget]);
+  }, [settings.startDate, settings.weeklyHours, settings.ieltsTarget, dirty]);
+
+  useEffect(() => {
+    return () => {
+      if (savedTimer.current) window.clearTimeout(savedTimer.current);
+    };
+  }, []);
+
+  const inputCls =
+    "mt-1.5 min-h-11 w-full rounded-xl border border-line-2 bg-surface px-3 py-2.5 text-sm text-ink placeholder:text-ink-4 focus:border-accent focus:ring-2 focus:ring-accent/30 focus:outline-none";
 
   return (
     <form
-      className="rounded-3xl border border-neutral-200/90 bg-white p-5 shadow-sm sm:p-6"
+      aria-label="Study settings"
+      className="rounded-3xl border border-line bg-surface p-5 shadow-sm sm:p-6"
       onSubmit={(e) => {
         e.preventDefault();
-        save({
-          startDate: startDate || null,
-          weeklyHours: weeklyHours ? Number(weeklyHours) : null,
-          ieltsTarget: ieltsTarget ? Number(ieltsTarget) : null,
-        });
+        setError(null);
+        if (startDate && !parseYmd(startDate)) {
+          setError("Start date must be a valid calendar date (YYYY-MM-DD).");
+          return;
+        }
+        let wh: number | null = null;
+        if (weeklyHours.trim() !== "") {
+          wh = Number(weeklyHours);
+          if (!Number.isFinite(wh) || !Number.isInteger(wh) || wh < 1 || wh > 60) {
+            setError("Weekly hours target must be a whole number between 1 and 60.");
+            return;
+          }
+        }
+        let it: number | null = null;
+        if (ieltsTarget.trim() !== "") {
+          it = Number(ieltsTarget);
+          if (!Number.isFinite(it) || it < 4 || it > 9 || Math.abs(it * 2 - Math.round(it * 2)) > 1e-9) {
+            setError("IELTS target must be between 4.0 and 9.0 in 0.5 steps (e.g. 7.0).");
+            return;
+          }
+        }
+        save({ startDate: startDate || null, weeklyHours: wh, ieltsTarget: it });
+        setDirty(false);
         setSaved(true);
-        window.setTimeout(() => setSaved(false), 2500);
+        if (savedTimer.current) window.clearTimeout(savedTimer.current);
+        savedTimer.current = window.setTimeout(() => setSaved(false), 2500);
       }}
     >
-      <div className="grid gap-5 sm:grid-cols-2">
-        <label className="block">
-          <span className="text-sm font-semibold">Start date (Day 1 of Week 1)</span>
+      <div className="grid gap-5 sm:grid-cols-3">
+        <div>
+          <label htmlFor={`${baseId}-start`} className="block text-sm font-semibold text-ink-2">
+            Start date (Day 1 of Week 1)
+          </label>
           <input
+            id={`${baseId}-start`}
+            name="startDate"
             type="date"
             value={startDate}
-            onChange={(e) => setStartDate(e.target.value)}
-            className="mt-1.5 min-h-11 w-full rounded-xl border border-neutral-300 bg-white px-3 py-2.5 text-sm focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/30 focus:outline-none"
+            aria-describedby={`${baseId}-start-help`}
+            onChange={(e) => {
+              setStartDate(e.target.value);
+              setDirty(true);
+            }}
+            className={inputCls}
           />
-          <span className="mt-1 block text-xs text-neutral-500">
-            Day 1 of Week 1 is your first focus day. The cycle then runs Day 1–7
-            (Week 4 uses the deload template automatically).
-          </span>
-        </label>
-        <label className="block">
-          <span className="text-sm font-semibold">Weekly hours target</span>
+          <p id={`${baseId}-start-help`} className="mt-1 text-xs leading-relaxed text-ink-4">
+            Day 1 of Week 1 is your first focus day; the cycle runs Day 1–7.{" "}
+            <button
+              type="button"
+              onClick={() => {
+                setStartDate(localDateStr());
+                setDirty(true);
+              }}
+              className="min-h-6 font-semibold text-accent underline-offset-2 hover:underline focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+            >
+              Use today
+            </button>
+          </p>
+        </div>
+        <div>
+          <label htmlFor={`${baseId}-hours`} className="block text-sm font-semibold text-ink-2">
+            Weekly hours target
+          </label>
           <input
+            id={`${baseId}-hours`}
+            name="weeklyHours"
             type="number"
+            inputMode="numeric"
             min={1}
             max={60}
             step={1}
             value={weeklyHours}
-            onChange={(e) => setWeeklyHours(e.target.value)}
+            aria-describedby={`${baseId}-hours-help`}
+            onChange={(e) => {
+              setWeeklyHours(e.target.value);
+              setDirty(true);
+            }}
             placeholder="Roadmap default: 22"
-            className="mt-1.5 min-h-11 w-full rounded-xl border border-neutral-300 bg-white px-3 py-2.5 text-sm focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/30 focus:outline-none"
+            className={inputCls}
           />
-          <span className="mt-1 block text-xs text-neutral-500">
-            Your plan at a glance. The roadmap budgets ~22h/week; set your realistic
-            number — minimum-viable weeks keep the lab + 1 DSA + 1 speaking recording.
-          </span>
-        </label>
-        <label className="block">
-          <span className="text-sm font-semibold">IELTS target band (overall)</span>
+          <p id={`${baseId}-hours-help`} className="mt-1 text-xs leading-relaxed text-ink-4">
+            Drives the dashboard finishing projection. The roadmap budgets ~22 h/week; set your
+            realistic number. Minimum-viable weeks keep the lab + 1 DSA + 1 speaking recording.
+          </p>
+        </div>
+        <div>
+          <label htmlFor={`${baseId}-ielts`} className="block text-sm font-semibold text-ink-2">
+            IELTS target band (overall)
+          </label>
           <input
+            id={`${baseId}-ielts`}
+            name="ieltsTarget"
             type="number"
+            inputMode="decimal"
             min={4}
             max={9}
             step={0.5}
             value={ieltsTarget}
-            onChange={(e) => setIeltsTarget(e.target.value)}
-            placeholder="e.g. 7.0 (set from your Week 1 diagnostic)"
-            className="mt-1.5 min-h-11 w-full rounded-xl border border-neutral-300 bg-white px-3 py-2.5 text-sm focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/30 focus:outline-none lg:min-h-0"
+            aria-describedby={`${baseId}-ielts-help`}
+            onChange={(e) => {
+              setIeltsTarget(e.target.value);
+              setDirty(true);
+            }}
+            placeholder="e.g. 7.0"
+            className={inputCls}
           />
-          <span className="mt-1 block text-xs text-neutral-500">
-            Writing and Speaking only improve with external feedback (Write &amp; Improve
-            / examiner-style review) — self-scores run ~0.5–1.0 band high. Log per-skill
-            results in your weekly band sheet.
-          </span>
-        </label>
+          <p id={`${baseId}-ielts-help`} className="mt-1 text-xs leading-relaxed text-ink-4">
+            Shown on the IELTS scores card and as the dashed target line on your band trend
+            chart. Set it from your Week 1 diagnostic. Writing and Speaking only improve with
+            external feedback (Write &amp; Improve / examiner-style review).
+          </p>
+        </div>
       </div>
+      {error && (
+        <p role="alert" className="mt-4 rounded-xl border border-danger/30 bg-danger/5 px-3 py-2 text-sm font-medium text-danger">
+          {error}
+        </p>
+      )}
       <div className="mt-5 flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3">
         <button
           type="submit"
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-emerald-700 px-4 py-2.5 text-sm font-semibold whitespace-nowrap text-white transition hover:bg-emerald-800 focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:outline-none"
+          disabled={!ready}
+          className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-emerald-700 px-4 text-sm font-semibold whitespace-nowrap text-white transition hover:bg-emerald-800 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none disabled:opacity-60"
         >
           <Save className="size-4" aria-hidden /> Save settings
         </button>
         {saved && (
-          <span role="status" className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-700">
+          <span role="status" className="inline-flex items-center gap-1.5 text-sm font-medium text-accent">
             <CheckCircle2 className="size-4" aria-hidden /> Saved
           </span>
         )}
-        <span className="text-xs text-neutral-500">Syncs to Supabase when logged in.</span>
+        <span className="text-xs text-ink-4">Syncs to Supabase when logged in; otherwise stays on this device.</span>
       </div>
     </form>
   );

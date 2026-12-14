@@ -1,5 +1,9 @@
 # Deep Audit — 2026-12-14 (7 parallel tracks) + Fixes Applied
 
+> A later seven-track audit wave on 2026-12-15 produced further fixes and new product features.
+> See [`full-audit-2026-12-15.md`](./full-audit-2026-12-15.md) for those findings, fixes and the
+> honest remaining items.
+
 Method: seven read-only sub-agents (UI/UX, content integrity, roadmap pedagogy,
 resources/books, code/security/architecture, lab notebooks, AI-native/DSA/IELTS/career),
 then primary-agent verification of every load-bearing claim against the live DB,

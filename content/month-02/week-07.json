@@ -423,7 +423,15 @@
       ],
       "bookRef": null,
       "labPath": null,
-      "resources": [],
+      "resources": [
+        {
+          "kind": "youtube",
+          "label": "DeepLearningAI - Batch Norm At Test Time (full video)",
+          "url": "https://www.youtube.com/watch?v=5qefnAek8OA",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
       "doneWhen": [
         "Can state BatchNorm train/eval statistics and choose BatchNorm vs LayerNorm for images vs sequences"
       ],

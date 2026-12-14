@@ -6,7 +6,9 @@ import { defineConfig, env } from "prisma/config";
 export default defineConfig({
   schema: "prisma/schema.prisma",
   migrations: {
-    path: "prisma/migrations",
+    // SQL migrations live in supabase/migrations (applied with the Supabase CLI;
+    // prisma/schema.prisma is the source-of-truth schema for types/validation).
+    path: "supabase/migrations",
   },
   datasource: {
     url: env("DIRECT_URL"),

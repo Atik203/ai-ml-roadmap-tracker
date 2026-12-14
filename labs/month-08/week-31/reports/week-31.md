@@ -36,7 +36,7 @@ Roadmap example: a correct answer delivered without structure or trade-offs. You
 ## Done-when checklist
 - [ ] Coding mock scored (correctness/complexity/communication); ML fundamentals mock scored + one weak topic fixed
 - [ ] System-design mock done through the five layers (metrics + failure modes, trade-offs aloud)
-- [ ] Behavioural mock: 3 STAR stories with quantified results, no teammate-blaming
+- [ ] Behavioural mock: 4 STAR stories with quantified results, no teammate-blaming
 - [ ] Recordings reviewed; single largest weakness drilled; re-run trend recorded
 - [ ] One failure explained with fix (roadmap; e.g. correct-but-unstructured answer, no metrics in design, rambling, blame in STAR)
 - [ ] Fresh-clone/repro check passes (identical SUMMARY_W31 bank counts/sample ids/demo aggregates on re-run)

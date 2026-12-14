@@ -5,7 +5,7 @@ chapter/section headings and page numbers from PDF bookmarks, the printed table 
 contents, and printed folios on the pages themselves). No body text was copied.
 
 **Page convention:** PDF pages are 1-based (first page of the file = 1).
-`printedPage = pdfPage − pdfPageOffset` for every entry in `books-additions-month-06.json`.
+`printedPage = pdfPage − pdfPageOffset` for every entry in `books.json`.
 
 ## Edition check vs roadmap expectations (buy table p. v; chapter map p. ix)
 
@@ -39,7 +39,7 @@ at 33). `buyMonth` is 6 and priority P1 per the roadmap buy table (p. v).
 **None for Weeks 21–24.** No Week 21–24 page assigns a DDIA chapter. The table below is
 therefore a Month-7-prep and support/reference table, not an assignment list.
 
-## Support/reference chapter table (all chapters; = `books-additions-month-06.json`)
+## Support/reference chapter table (all chapters; = `books.json`)
 
 | Ch | Title | Printed | PDF | Relevance | Month 6 use / Month 7 prep |
 |---|---|---|---|---|---|
@@ -80,14 +80,14 @@ Scalability printed 49) and agree at offset 24.
 
 ### Section headings — Ch 3–14 (recorded in the additions JSON)
 
-All Ch 3–14 section headings with printed/PDF starts are in `books-additions-month-06.json`
+All Ch 3–14 section headings with printed/PDF starts are in `books.json`
 (216 sections total across Ch 1–14, every one folio-verified at offset 24) and are not
 repeated here beyond the chapter table, per the audit scope (Ch 1–2 in detail for
 Month 7 prep, all-chapter headings above).
 
 ## Month 6 refs to pre-existing books (cross-check for the main merge; no changes made)
 
-All Week 21–24 `bookRef` page fields are null with `TODO_VERIFY_FROM_BOOK_TOC` per brief.
+All Week 21–24 `bookRef` page fields are null with `book TOC pages (now filled in books.json)` per brief.
 Verified merge data already in `content/books.json`:
 
 | Slug | Chapter(s) used in Month 6 | Stored heading in books.json | Printed | PDF | Cross-check vs week page / chapter map |

@@ -5,7 +5,7 @@ chapter/section headings and page numbers from PDF bookmarks and printed tables 
 contents). No body text was copied.
 
 **Page convention:** PDF pages are 1-based (first page of the file = 1).
-`printedPage = pdfPage − pdfPageOffset` for every entry in `books-additions-month-04.json`.
+`printedPage = pdfPage − pdfPageOffset` for every entry in `books.json`.
 
 ## Edition check vs roadmap expectations (buy table p. v; chapter map p. ix)
 

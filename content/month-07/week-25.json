@@ -423,7 +423,15 @@
       ],
       "bookRef": null,
       "labPath": "labs/month-07/week-25/01-containerized-serving.ipynb",
-      "resources": [],
+      "resources": [
+        {
+          "kind": "youtube",
+          "label": "PyTorch Foundation - vLLM: Easy, Fast, and Cheap LLM Serving (3:00-13:04)",
+          "url": "https://www.youtube.com/watch?v=Tv71-g75OgU",
+          "startSec": 180,
+          "endSec": 784
+        }
+      ],
       "doneWhen": [
         "OpenAI-compatible serving route live on the pinned artifact",
         "Runtime defaults recorded as the change-one-variable pivot"

@@ -1,21 +1,30 @@
+import type { Metadata } from "next";
 import ExportProgress from "@/components/ExportProgress";
-import SettingsForm from "@/components/SettingsForm";
+import ExportMarkdown from "@/components/ExportMarkdown";
 import ImportProgress from "@/components/ImportProgress";
 import IeltsScores from "@/components/IeltsScores";
-import type { Metadata } from "next";
+import IeltsWritingCoach from "@/components/IeltsWritingCoach";
+import LocalIeltsCourseCard from "@/components/LocalIeltsCourseCard";
+import CalendarExport from "@/components/CalendarExport";
+import InstallApp from "@/components/InstallApp";
+import SettingsForm from "@/components/SettingsForm";
+import AccountCard from "@/components/AccountCard";
 
-export const metadata: Metadata = { title: "Settings & backup" };
+export const metadata: Metadata = {
+  title: "Settings & backup",
+  description:
+    "Set your start date, weekly hours target and IELTS target band; back up progress as JSON or Markdown, export your schedule to a calendar, and install the app.",
+  alternates: { canonical: "/settings" },
+};
 
 export default function SettingsPage() {
   return (
-    <main id="main-content" className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
-      <p className="text-[11px] font-bold tracking-[0.22em] text-emerald-700 uppercase">
-        Settings
-      </p>
-      <h1 className="font-display mt-2 text-3xl font-semibold">Your study rhythm</h1>
-      <p className="mt-2 max-w-xl text-neutral-600">
-        Set your start date and a realistic weekly-hours target. The dashboard
-        “Today” card follows your start date automatically.
+    <main id="main-content" className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+      <p className="text-[11px] font-bold tracking-[0.22em] text-accent uppercase">Settings</p>
+      <h1 className="font-display mt-2 text-3xl font-semibold text-ink">Your study rhythm</h1>
+      <p className="mt-2 max-w-2xl leading-relaxed text-ink-3">
+        Set your start date, weekly hours target and IELTS target band — the dashboard opens on
+        today’s tasks, your momentum, pace projection and catch-up plan follow automatically.
       </p>
 
       <div className="mt-6">
@@ -23,44 +32,70 @@ export default function SettingsPage() {
       </div>
 
       <div className="mt-6">
-        <IeltsScores />
+        <AccountCard />
       </div>
 
-      <section className="mt-6 rounded-3xl border border-neutral-200/90 bg-white p-5 shadow-sm sm:p-6">
-        <h2 className="text-lg font-semibold">AI-native learning protocol</h2>
-        <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-neutral-600">
+      <div className="mt-6 grid gap-6">
+        <IeltsScores />
+        <LocalIeltsCourseCard />
+        <IeltsWritingCoach />
+      </div>
+
+      <section className="mt-6 rounded-3xl border border-line bg-surface p-5 shadow-sm sm:p-6">
+        <h2 className="font-display text-xl font-semibold text-ink">AI-native learning protocol</h2>
+        <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink-3">
           <li>
-            <span className="font-semibold text-neutral-800">Attempt first (AI-off):</span> 20–30
+            <span className="font-semibold text-ink-2">Attempt first (AI-off):</span> 20–30
             min solo or closed-book recall before using AI — required for core theory, DSA re-solves
             and checkpoint questions.
           </li>
           <li>
-            <span className="font-semibold text-neutral-800">AI as tutor:</span> hint → skeleton →
-            critique my attempt → full solution only after logging the attempt.
+            <span className="font-semibold text-ink-2">AI as tutor:</span> hint → skeleton →
+            critique my attempt → full solution only after logging the attempt. Use “Copy AI-tutor
+            prompt” on any In Progress task to start from your own attempt.
           </li>
           <li>
-            <span className="font-semibold text-neutral-800">AI full-send + verify:</span> free
+            <span className="font-semibold text-ink-2">AI full-send + verify:</span> free
             generation for boilerplate/plumbing, but every output gets run, edge-tested and measured.
           </li>
           <li>
-            Start a task (<span className="font-semibold text-neutral-800">In Progress</span>) and log your
+            Start a task (<span className="font-semibold text-ink-2">In Progress</span>) and log your
             attempt before touching AI; marking{" "}
-            <span className="font-semibold text-neutral-800">Done</span> then requires the
-            attempt + verified-by reflection — blank is refused.{" "}
-            <span className="font-semibold text-neutral-800">Known</span> skips a topic only with
+            <span className="font-semibold text-ink-2">Done</span> now opens a short gate asking for
+            the attempt + verified-by reflection — blank is refused.{" "}
+            <span className="font-semibold text-ink-2">Known</span> skips a topic only with
             recorded evidence of prior mastery, and is counted separately from Done.
           </li>
         </ul>
       </section>
 
-      <section className="mt-6 rounded-3xl border border-neutral-200/90 bg-white p-5 shadow-sm sm:p-6">
-        <h2 className="text-lg font-semibold">Backup &amp; export</h2>
-        <p className="mt-1.5 text-sm leading-relaxed text-neutral-600">
-          Download every task status, your reflection notes (attempt / verified / Known evidence) and your settings as one JSON file. Stored progress
-          also lives in Supabase when you’re logged in — this export is your portable backup — Import progress (JSON) restores it on any device or browser.
+      <section className="mt-6 rounded-3xl border border-line bg-surface p-5 shadow-sm sm:p-6">
+        <h2 className="font-display text-xl font-semibold text-ink">Backup &amp; export</h2>
+        <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-ink-3">
+          Download everything as one JSON file — task statuses, reflections and Known evidence,
+          settings, DSA reviews, IELTS scores, activity + focus logs, weekly reviews, and
+          book/project checklists. Import restores it on any device and pushes it to your account
+          when logged in. The Markdown export builds a portable study log; the calendar export
+          turns your start date into 224 all-day events.
+        </p>
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <ExportProgress />
+          <ImportProgress />
+        </div>
+        <div className="mt-3 flex flex-wrap items-center gap-3">
+          <ExportMarkdown />
+          <CalendarExport />
+        </div>
+      </section>
+
+      <section className="mt-6 rounded-3xl border border-line bg-surface p-5 shadow-sm sm:p-6">
+        <h2 className="font-display text-xl font-semibold text-ink">App &amp; offline</h2>
+        <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-ink-3">
+          Install the tracker as an app for a full-screen, offline-capable shell. Progress edits
+          queue on this device and sync automatically when you reconnect.
         </p>
         <div className="mt-4">
-          <span className="flex flex-wrap gap-3"><ExportProgress /><ImportProgress /></span>
+          <InstallApp />
         </div>
       </section>
     </main>

@@ -13,9 +13,9 @@
     "review": 120,
     "buffer": 115,
     "theoryMathPlanned": 140,
-    "plannedTaskTotal": 1305
+    "plannedTaskTotal": 1325
   },
-  "budgetReconciliation": "PDF week budget 22h = read 135 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 150. Planned tasks match read/lab/DSA/software/core/review exactly; IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Buffer is not a task; unfilled focus-block time is flex/buffer. Planned total therefore approximates the 22h week including buffer. Update 2026-12-15: Theory 1-1 split into NumPy (1-1) + Python/pandas (1-1b), +20m (theoryMathPlanned 120->140, buffer 135->115, plannedTaskTotal 1305->1325).",
+  "budgetReconciliation": "PDF week budget 22h = read 135 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 150. Planned tasks match read/lab/DSA/software/core/review exactly; IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (140) are AI/ML-block study not itemised in the week-budget lines. Buffer is not a task; unfilled focus-block time is flex/buffer. Planned total therefore approximates the 22h week including buffer. Update 2026-12-15: Theory 1-1 split into NumPy (1-1) + Python/pandas (1-1b), +20m (theoryMathPlanned 120->140, buffer 135->115, plannedTaskTotal 1305->1325).",
   "keyModel": "Shapes: X (n x d), y (n). Loss L(theta) = average of ell(y, f(x; theta)). Fit preprocessing on train only.",
   "workedExample": "Broadcasting: (2,3)+(3,) -> (2,3); (2,1)+(1,4) -> (2,4). A split is valid only when the test period is strictly after training.",
   "checkpointQuestions": [
@@ -61,7 +61,7 @@
   "artifact": "Diagnostic notebook, tested SQLite ingestion/query, workspace README, Week 1 capstone brief, clean-checkout run and 32-week calendar.",
   "minimumViableWeek": "If the week collapses: keep the lab, one DSA pattern, one speaking recording and the artifact. Drop the extra reading, not sleep.",
   "assumptions": [
-    "CONFLICT (flagged): Fluent Python Ch 1 is assigned in Week 1 (PDF p.1, 30 min) but the buy list (p.v, book #18) classifies Fluent Python as P2 / Buy 'After M8'. Included as assigned; do not buy the book for this week alone - library/O'Reilly excerpt suffices.",
+    "Fluent Python Ch 1 is assigned in Week 1 (30 min; the Month-1 index maps printed/PDF pages). Use your indexed copy, the O'Reilly subscription, or a library copy; the book is listed as a Month-1 purchase if you do not already have it.",
     "Source inconsistency: the Learns-page 'Theory to lab' table maps 1.2 -> 'Step 2 implement 70/15/15' and 1.4 -> 'Step 5 mean and 95% bootstrap CI', but the Practice-page lab implements the split in step 3 and the bootstrap in step 4 (step 5 is the capstone brief). Mapped by content, not by the table's step numbers.",
     "roadmap.json Month 1 blocks conflict with the PDF (e.g. only 3 DSA problems/week, speaking-only IELTS, TrustCal/ScholarFlow research-status and role-evidence tracks). The PDF weeks + Month 1 practice sheets govern this file per the task brief (DSA in PDF order, 5/week); roadmap.json-only items are listed as unmapped in coverage-checklist.md.",
     "weeks_content.py holds Weeks 5-32 only; it contains no Month 1 content to reuse.",
@@ -692,7 +692,15 @@
       ],
       "bookRef": null,
       "labPath": null,
-      "resources": [],
+      "resources": [
+        {
+          "kind": "youtube",
+          "label": "StatQuest - Gradient Descent, Step-by-Step (0:00-21:55)",
+          "url": "https://www.youtube.com/watch?v=sDv4f4s2SB8",
+          "startSec": 0,
+          "endSec": 1315
+        }
+      ],
       "doneWhen": [
         "One hand-worked gradient-descent step recorded with shapes/values"
       ],
@@ -736,8 +744,8 @@
       "resources": [
         {
           "kind": "docs",
-          "label": "scikit-learn train_test_split / model selection",
-          "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+          "label": "scikit-learn train_test_split reference",
+          "url": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html",
           "startSec": null,
           "endSec": null
         }

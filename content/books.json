@@ -10721,7 +10721,7 @@
       }
     ],
     "category": "tech",
-    "url": "https://www.systemdesigninterview.com/"
+    "url": "https://bytebytego.com/courses/system-design-interview"
   },
   {
     "slug": "building-reasoning-model",
@@ -10732,7 +10732,7 @@
     "year": 2026,
     "isbn": "9781633434677",
     "priority": "P2",
-    "buyMonth": 9,
+    "buyMonth": 3,
     "pdfPageOffset": 25,
     "offsetConfidence": "high",
     "chapters": [
@@ -11047,7 +11047,7 @@
     "pdfPageOffset": null,
     "offsetConfidence": "low",
     "chapters": [],
-    "url": "https://manning.com/books/domain-specific-small-language-models"
+    "url": "https://www.manning.com/books/domain-specific-small-language-models"
   },
   {
     "slug": "cambridge-ielts-21-academic",
@@ -11191,7 +11191,7 @@
     "pdfPageOffset": null,
     "offsetConfidence": "low",
     "chapters": [],
-    "url": "https://abseil.io/resources/swe-book/html/ch11.html"
+    "url": "https://abseil.io/resources/swe-book"
   },
   {
     "slug": "think-stats",

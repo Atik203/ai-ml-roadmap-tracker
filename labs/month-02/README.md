@@ -7,4 +7,4 @@
 | 07 | `week-07/03-cnn-transfer.ipynb` | Small CNN, SGD-momentum vs Adam, augmentation/dropout/weight-decay ablations, frozen vs unfrozen pretrained backbone | Val acc · macro-F1 · train-val gap |
 | 08 | `week-08/04-reproducibility.ipynb` (+ `week-08/tests/test_training.py`) | Central seed control, checkpoint round-trip, local MLflow logging, DVC dataset versioning notes, pytest pointers | Seed variance · coverage |
 
-Run all notebooks from their week folder (`cd labs/month-02/week-0X`). Seed is 42 throughout. Datasets are generated or downloaded at runtime into each week's local `data/` folder where applicable -- nothing dataset-sized is committed (see the per-week `data/README.md` files). Weekly evidence goes in each week's `reports/` folder (`reports/week-0X.md`).
+Run all notebooks from their week folder (`cd labs/month-02/week-0X`). Seed is 42 throughout. Datasets are generated or downloaded at runtime into each week's local `data/` folder where applicable -- nothing dataset-sized is committed (see the per-week `data/README.md` files where present). Weekly evidence goes in each week's `reports/` folder (`reports/week-0X.md`).

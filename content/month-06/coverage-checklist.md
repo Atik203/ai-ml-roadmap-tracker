@@ -5,7 +5,7 @@ Checkpoint question, Software/Core thread, DSA problem, IELTS task, Interview-fo
 Month 6 gate from PDF Weeks 21–24 (printed pp. 51–58) and the Month 6 practice sheets (DSA p. 59, IELTS
 p. 60) maps to ≥1 task in `week-21.json` … `week-24.json`. Front matter used: Day 1–7 template (p. ii),
 deload rule (p. iv), buy table (p. v), book chapter map (p. ix), Month 6 gate (p. 81). Book edition/offset
-audit: `docs/books/month-06-index.md` + `content/books-additions-month-06.json`.
+audit: `docs/books/month-06-index.md` + `content/books.json`.
 
 ## Allocation rules applied (assumptions)
 
@@ -28,9 +28,9 @@ audit: `docs/books/month-06-index.md` + `content/books-additions-month-06.json`.
 - **IELTS:** 1/focus day in slot order (Writing T1 D1 · Listening D2 · Reading D3 · Writing T2 D4 ·
   Speaking D5), official minutes + review to fill the 45-min slot (Week 24 Speaking = 30 in gate
   block). Listening is assigned "Full test" in all four weeks — see §P7.
-- Pages: merged from books.json (printed + PDF verified against purchased/local copies, incl. Fluent Python from Books/Ref).
+- Book pages are filled in `books.json` (printed + PDF offsets verified against purchased/local copies, incl. Fluent Python from Books/Ref).
   (per brief; verified merge data is in `content/books.json` for pre-existing slugs and in
-  `docs/books/month-06-index.md` / `content/books-additions-month-06.json` for DDIA). Assigned refs:
+  `docs/books/month-06-index.md` / `content/books.json` for DDIA). Assigned refs:
   evals-ai-engineers Ch 2 (W21), Ch 11 (W22), Ch 3 (W23), Ch 9 (W24). Optional support only:
   ai-engineering Ch 3 (W21 theory 1.1, W23 theory 1.4), Ch 4 (W22 theory 1.3, W24 theory 1.1);
   bruce Ch 5 (W21 theory 1.2), Ch 2 (W21 theory 1.5, W23 theory 1.3, W24 theory 1.2), Ch 3 (W22 theory 1.1);
@@ -322,9 +322,7 @@ honest O(n²)-with-slice-checks bound; Regular Expression Matching states O(text
 rolling-row space reduction noted. LeetCode slugs are derived from the PDF problem names (sheet
 links are the word “solve”).
 
-**P9 — Book-ref scope, page merge data, DDIA scope, and support-only titles.** Only the assigned +
-- Pages: merged from books.json (printed + PDF verified against purchased/local copies, incl. Fluent Python from Books/Ref).
-for the main agent's merge. **Evals cross-check: no mismatch** — `books.json` stores Ch 2
+**P9 — Book-ref scope, page merge data, DDIA scope, and support-only titles.** Only the assigned + defensible refs are attached; all pages are filled in `books.json`. **Evals cross-check: no mismatch** — `books.json` stores Ch 2
 "LLMs and Evaluation Basics" (29–51), Ch 11 "Data Analysis for Traces" (198–204), Ch 3 "Error Analysis"
 (52–68), Ch 9 "Continuous Integration and Deployment for LLM Agents" (164–177), exactly the
 week-page assignments. Verified merge data: evals-ai-engineers offset 0 high; ai-engineering

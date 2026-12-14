@@ -12,20 +12,28 @@ export default function WeekProgress({
 }) {
   const { map } = useTaskProgress();
   const counts = countByStatus(map, taskIds);
+  const covered = counts.done + counts.skipped;
   return (
     <div>
-      <div className="flex items-baseline justify-between text-xs">
-        <span className="font-medium text-neutral-600">
-          {counts.done}/{taskIds.length} done
+      <div className="flex items-baseline justify-between gap-2 text-xs">
+        <span className="font-medium text-ink-3">
+          {covered}/{taskIds.length} complete
+          {counts.skipped > 0 && <span className="text-ink-4"> · {counts.skipped} known</span>}
           {counts.in_progress > 0 && (
-            <span className="text-amber-700"> · {counts.in_progress} in progress</span>
+            <span className="text-warn"> · {counts.in_progress} in progress</span>
           )}
         </span>
-        <span className="font-semibold text-emerald-700">
-          {taskIds.length === 0 ? 0 : Math.round((counts.done / taskIds.length) * 100)}%
+        <span className="font-semibold text-accent tabular-nums">
+          {taskIds.length === 0 ? 0 : Math.round((covered / taskIds.length) * 100)}%
         </span>
       </div>
-      <ProgressBar done={counts.done} total={taskIds.length} className="mt-1.5" label={label} />
+      <ProgressBar
+        done={counts.done}
+        known={counts.skipped}
+        total={taskIds.length}
+        className="mt-1.5"
+        label={label}
+      />
     </div>
   );
 }
