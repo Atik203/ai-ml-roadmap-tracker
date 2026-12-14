@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { LogIn, LogOut } from "lucide-react";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 
-export default function AuthButton() {
+export default function AuthButton({ compact = false }: { compact?: boolean }) {
   const [email, setEmail] = useState<string | null>(null);
 
   useEffect(() => {
@@ -21,6 +21,48 @@ export default function AuthButton() {
     ).data.subscription;
     return () => sub.unsubscribe();
   }, []);
+
+  if (compact) {
+    if (!isSupabaseConfigured) {
+      return (
+        <span
+          title="Login · setup pending"
+          className="grid size-11 cursor-not-allowed place-items-center rounded-full border border-white/20 text-white/50"
+        >
+          <LogIn className="size-4" aria-hidden />
+        </span>
+      );
+    }
+    if (email) {
+      return (
+        <button
+          type="button"
+          title={`Signed in as ${email} — sign out`}
+          aria-label={`Signed in as ${email}. Sign out`}
+          onClick={() => void createClient().auth.signOut()}
+          className="grid size-11 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
+        >
+          <LogOut className="size-4" aria-hidden />
+        </button>
+      );
+    }
+    return (
+      <button
+        type="button"
+        title="Continue with GitHub"
+        aria-label="Continue with GitHub"
+        onClick={() =>
+          void createClient().auth.signInWithOAuth({
+            provider: "github",
+            options: { redirectTo: `${window.location.origin}/auth/callback` },
+          })
+        }
+        className="grid size-11 place-items-center rounded-full bg-emerald-500 text-emerald-950 transition hover:bg-emerald-400 focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:outline-none"
+      >
+        <LogIn className="size-4" aria-hidden />
+      </button>
+    );
+  }
 
   if (!isSupabaseConfigured) {
     return (

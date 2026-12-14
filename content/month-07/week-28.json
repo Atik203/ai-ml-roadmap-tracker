@@ -4,13 +4,13 @@
   "theme": "Release, cloud and security",
   "goal": "Shipping is a controlled experiment: automate build, scan, migration and canary release, then prove rollback before the model reaches all users. Mental model: Release = artifact + config + migration + canary + rollback, all automated; manual steps are unverified steps. DELOAD WEEK (see assumptions).",
   "weekBudgetMinutes": {
-    "read": 150,
+    "read": 75,
     "lab": 300,
     "dsa": 225,
     "ielts": 210,
     "software": 90,
     "core": 90,
-    "review": 120,
+    "review": 90,
     "buffer": 150,
     "theoryMathPlanned": 120,
     "plannedTaskTotal": 1200

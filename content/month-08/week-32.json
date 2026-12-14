@@ -4,13 +4,13 @@
   "theme": "Final review and next-stage plan",
   "goal": "Evidence audit plus a plan you can actually run: consolidate the capstone, score your skills honestly, run the blameless postmortem, and set the next 90 days. Mental model: next stage = evidence audit -> gaps -> three goals -> weekly cadence -> monthly review. Deload week (PDF p.iv): Days 1-4 focus, Day 5 gate, Days 6-7 rest.",
   "weekBudgetMinutes": {
-    "read": 150,
+    "read": 135,
     "lab": 300,
-    "dsa": 225,
+    "dsa": 180,
     "ielts": 210,
     "software": 90,
     "core": 90,
-    "review": 120,
+    "review": 90,
     "buffer": 135,
     "theoryMathPlanned": 120,
     "plannedTaskTotal": 1215

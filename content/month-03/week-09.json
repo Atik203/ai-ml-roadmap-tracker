@@ -4,16 +4,16 @@
   "theme": "Text representations",
   "goal": "Turn text into integers correctly - tokenization, vocabulary, embeddings and context limits - so later attention and RAG work rests on a correct representation. Mental model: text -> tokens -> IDs -> embeddings of shape (batch, time, dim) -> model; the tokenizer is part of the model contract.",
   "weekBudgetMinutes": {
-    "read": 150,
+    "read": 155,
     "lab": 300,
     "dsa": 225,
-    "ielts": 210,
+    "ielts": 225,
     "software": 90,
     "core": 90,
     "review": 120,
     "buffer": 150,
     "theoryMathPlanned": 120,
-    "plannedTaskTotal": 1305
+    "plannedTaskTotal": 1325
   },
   "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 (prescribed set uses buffer 150 - see assumptions). Planned tasks match lab/DSA/software/core/review exactly; reading tasks sum to 135 (PDF rows: Raschka Ch 2 90 + HF Ch 1 45), 15 min under the 150 line - absorbed as flex/buffer, not tasked; IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Buffer is not a task; unfilled focus-block time is flex/buffer. Day 1 AI/ML sub-block is 170 min (+20 over the 150 sub-block); day totals stay at or under the 300-min ceiling (290/265/220/200/210).",
   "keyModel": "Text -> tokens -> IDs -> embeddings of shape (batch, time, dim) -> model. The tokenizer is part of the model contract.",

@@ -4,10 +4,10 @@
   "theme": "Statistical testing and experiment design",
   "goal": "Most model comparisons are underpowered: add paired tests, bootstrap intervals, power calculations and multiple-comparison control so a claimed improvement is defensible. Mental model: Claim = effect size + confidence interval + test + decision; a p-value alone is not a decision.",
   "weekBudgetMinutes": {
-    "read": 150,
+    "read": 75,
     "lab": 300,
     "dsa": 225,
-    "ielts": 210,
+    "ielts": 225,
     "software": 90,
     "core": 90,
     "review": 120,

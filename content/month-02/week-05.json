@@ -4,16 +4,16 @@
   "theme": "PyTorch core",
   "goal": "Make tensors, devices, autograd and data loading mechanical, so model bugs are model bugs and not shape bugs. Mental model: every tensor carries shape, dtype and device; assert all three at the boundary.",
   "weekBudgetMinutes": {
-    "read": 150,
+    "read": 120,
     "lab": 300,
     "dsa": 225,
-    "ielts": 210,
+    "ielts": 225,
     "software": 90,
     "core": 90,
     "review": 120,
     "buffer": 135,
     "theoryMathPlanned": 120,
-    "plannedTaskTotal": 1260
+    "plannedTaskTotal": 1290
   },
   "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135. Planned tasks match lab/DSA/software/core/review exactly; reading tasks sum to 90 (PDF reading rows: Geron Ch 10 45 + PyTorch Basics 45), 60 min under the 150 line - absorbed as flex/buffer, not tasked; IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Buffer is not a task; unfilled focus-block time is flex/buffer. Planned total therefore approximates the 22h week including buffer.",
   "keyModel": "A training step is forward -> loss -> backward -> optimizer step -> zero_grad. Every tensor carries shape, dtype and device; assert all three at the boundary.",

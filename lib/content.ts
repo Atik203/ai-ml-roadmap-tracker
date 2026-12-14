@@ -32,6 +32,8 @@ export type Task = {
   resources?: ResourceLink[];
   doneWhen?: string[];
   checkpoint?: string[];
+  prerequisites?: string[];
+  optional?: boolean;
 };
 export type WeekFile = {
   week: number;
@@ -56,6 +58,7 @@ export type Book = {
   editionFound: string;
   priority: string;
   buyMonth: number;
+  category?: string; // "tech" (default) | "ielts" | "reference"
 };
 
 export const MONTH_NAMES: Record<number, string> = {

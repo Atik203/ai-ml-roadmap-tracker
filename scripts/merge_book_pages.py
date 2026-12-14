@@ -39,6 +39,8 @@ def fix(task):
             return 0
         printed_start, printed_end = ch["printedPageStart"], ch["printedPageEnd"]
         pdf_start, pdf_end = ch["pdfPageStart"], ch["pdfPageEnd"]
+    if printed_start is None and pdf_start is None:
+        return 0  # catalogue-only stub (no indexed pages) — leave ref untouched
     ref["bookSlug"] = slug
     ref["pagePrinted"] = f"pp. {printed_start}–{printed_end}" if printed_start is not None else None
     ref["pagePdf"] = f"pp. {pdf_start}–{pdf_end}" if pdf_start is not None else None

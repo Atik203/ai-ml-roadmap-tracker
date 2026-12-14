@@ -4,10 +4,10 @@
   "theme": "Deploy the LLM service",
   "goal": "A model in a notebook is not a service: deploy an LLM endpoint, measure latency and cost under load, and find the first real capacity limit. Mental model: Capacity is concurrency times tokens per second; latency is queue time plus prefill plus decode, measured separately.",
   "weekBudgetMinutes": {
-    "read": 150,
+    "read": 165,
     "lab": 300,
     "dsa": 225,
-    "ielts": 210,
+    "ielts": 225,
     "software": 90,
     "core": 90,
     "review": 120,

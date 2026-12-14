@@ -4,13 +4,13 @@
   "theme": "Reproducible experiments and testing",
   "goal": "Make runs, data and tests reproducible - a result you cannot reproduce is not a result. Mental model: reproducibility = code version + data version + config + seed + environment; any missing term makes the result anecdotal. DELOAD WEEK (see assumptions).",
   "weekBudgetMinutes": {
-    "read": 150,
+    "read": 55,
     "lab": 300,
     "dsa": 225,
     "ielts": 210,
     "software": 90,
     "core": 90,
-    "review": 120,
+    "review": 90,
     "buffer": 135,
     "theoryMathPlanned": 120,
     "plannedTaskTotal": 1180

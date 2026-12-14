@@ -4,13 +4,13 @@
   "theme": "Agent evaluation, safety and red-teaming",
   "goal": "An agent that succeeds once is not reliable: evaluate outcomes and trajectories over repeated runs, then red-team for injection, data leakage and destructive actions. Mental model: Agent eval = outcome + trajectory + safety, repeated across runs - report all three or the result is incomplete. DELOAD WEEK (see assumptions).",
   "weekBudgetMinutes": {
-    "read": 150,
+    "read": 135,
     "lab": 300,
     "dsa": 225,
     "ielts": 210,
     "software": 90,
     "core": 90,
-    "review": 120,
+    "review": 90,
     "buffer": 150,
     "theoryMathPlanned": 120,
     "plannedTaskTotal": 1260

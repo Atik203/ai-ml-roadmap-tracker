@@ -4,10 +4,10 @@
   "theme": "LLM application fundamentals",
   "goal": "Choose a model, shape prompts, enforce structured output and measure cost before building a RAG feature. Mental model: application = prompt template + model + output validator + fallback; evaluate the whole chain on a fixed task set, not the model in isolation.",
   "weekBudgetMinutes": {
-    "read": 150,
+    "read": 120,
     "lab": 300,
     "dsa": 225,
-    "ielts": 210,
+    "ielts": 225,
     "software": 90,
     "core": 90,
     "review": 120,

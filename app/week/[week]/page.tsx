@@ -54,13 +54,13 @@ export default async function WeekPage({
       <header className="animate-rise mt-5">
         <div className="flex items-start justify-between gap-6">
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-medium text-neutral-500">
+            <p className="text-xs font-medium text-neutral-600">
               Dashboard <span aria-hidden>/</span> Month {data.month} · {MONTH_NAMES[data.month]}{" "}
               <span aria-hidden>/</span>{" "}
-              <span className="font-semibold text-neutral-600">Week {weekInMonth}</span>
+              <span className="font-semibold text-neutral-700">Week {week}</span>
             </p>
             <p className="mt-3 text-[11px] font-bold tracking-[0.22em] text-emerald-700 uppercase">
-              Month {data.month} · Week {weekInMonth} of 4
+              Week {week} · Month {data.month} — {MONTH_NAMES[data.month]} (week {weekInMonth} of month)
             </p>
             <h1 className="font-display mt-2 text-3xl leading-tight font-semibold text-balance sm:text-4xl">
               {data.theme}
@@ -164,7 +164,7 @@ export default async function WeekPage({
               <a
                 key={day}
                 href={`#day-${day}`}
-                className="shrink-0 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-neutral-700 ring-1 ring-neutral-200 transition hover:ring-emerald-600 hover:text-emerald-700 focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:outline-none"
+                className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-neutral-700 ring-1 ring-neutral-200 transition hover:ring-emerald-600 hover:text-emerald-700 focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:outline-none"
               >
                 {label} · {tasks.reduce((n, t) => n + t.plannedMinutes, 0)}m
               </a>
@@ -195,13 +195,13 @@ export default async function WeekPage({
                 <span className="mt-2 w-px flex-1 bg-neutral-300/70" />
               </div>
               <div className="min-w-0 flex-1">
-                <h2 className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-display text-xl font-semibold">
-                    Day {day} <span className="text-neutral-500">— {label}</span>
+                <h2 className="font-display flex flex-wrap items-center justify-between gap-2 text-xl font-semibold">
+                  <span>
+                    Day {day} <span className="text-neutral-600">— {label}</span>
                   </span>
                   <span className="flex items-center gap-2.5">
                     {day !== 7 && <DayRing taskIds={tasks.map((t) => t.id)} />}
-                    <span className="text-sm text-neutral-500 tabular-nums">{mins}m planned</span>
+                    <span className="font-sans text-sm font-normal text-neutral-600 tabular-nums">{mins}m planned</span>
                   </span>
                 </h2>
                 <div className="mt-4 grid gap-3">

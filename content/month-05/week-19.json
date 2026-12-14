@@ -4,16 +4,16 @@
   "theme": "Model adaptation and LoRA",
   "goal": "Fine-tuning is often the wrong first move: compare prompting, retrieval and adaptation, then train a small LoRA adapter and defend the choice with held-out evidence. Mental model: Adaptation choice = f(failure type, data volume, latency, cost); prompt -> retrieve -> fine-tune, in that order.",
   "weekBudgetMinutes": {
-    "read": 150,
+    "read": 170,
     "lab": 300,
     "dsa": 225,
-    "ielts": 210,
+    "ielts": 225,
     "software": 90,
     "core": 90,
     "review": 120,
     "buffer": 150,
     "theoryMathPlanned": 120,
-    "plannedTaskTotal": 1320
+    "plannedTaskTotal": 1340
   },
   "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 (prescribed set uses buffer 150 - see assumptions). Planned tasks match lab/DSA/software/core/review exactly and reading exactly (PDF rows: Raschka Ch 7: 90 + Domain SLMs Ch 2: 60 = 150 = the read line); IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Worked day totals: 290/280/220/200/210 (AI/ML sub-blocks 170/160/100/80/60 - Day 1 +20 and Day 2 +10 over the 150 sub-block, flagged; every day total <= 300). Buffer is not a task. Planned total from tasks: 1320.",
   "keyModel": "Adaptation choice = f(failure type, data volume, latency, cost). Prompt -> retrieve -> fine-tune, in that order.",

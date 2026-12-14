@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { GITHUB_REPO, type Task } from "@/lib/content";
 import StatusToggle from "./StatusToggle";
+import TaskReflection from "./TaskReflection";
 
 const TYPE_STYLES: Record<string, { label: string; icon: LucideIcon; chip: string; bar: string }> = {
   theory: { label: "Theory", icon: GraduationCap, chip: "bg-sky-50 text-sky-700 ring-sky-200", bar: "bg-sky-500" },
@@ -53,9 +54,10 @@ export default function TaskCard({ task }: { task: Task }) {
             <Clock3 className="size-3.5" aria-hidden /> {task.plannedMinutes}m
           </span>
         </div>
-        {task.type !== "rest" && <StatusToggle taskId={task.id} />}
+        <StatusToggle taskId={task.id} />
       </div>
       <h3 className="mt-2.5 leading-snug font-semibold text-neutral-900">{task.title}</h3>
+      <TaskReflection taskId={task.id} taskType={task.type} />
 
       {task.details && <p className="mt-2 text-sm leading-relaxed text-neutral-600">{task.details}</p>}
 
@@ -90,7 +92,7 @@ export default function TaskCard({ task }: { task: Task }) {
         <div className="mt-4 flex flex-wrap items-center gap-2 rounded-xl bg-[#0b130f] px-3.5 py-2.5">
           <NotebookPen className="size-4 text-emerald-400" aria-hidden />
           <a
-            className="text-xs font-semibold text-white underline-offset-2 hover:underline"
+            className="inline-flex min-h-11 items-center text-xs font-semibold text-white underline-offset-2 hover:underline sm:min-h-0"
             href={`${GITHUB_REPO}/blob/main/${task.labPath}`}
             target="_blank"
             rel="noreferrer"
@@ -99,7 +101,7 @@ export default function TaskCard({ task }: { task: Task }) {
           </a>
           <span className="hidden text-[11px] text-white/40 sm:inline">{task.labPath}</span>
           <a
-            className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-emerald-300 hover:text-emerald-200"
+            className="ml-auto inline-flex min-h-11 items-center gap-1 text-xs font-medium text-emerald-300 hover:text-emerald-200 sm:min-h-0"
             href={`https://colab.research.google.com/github/Atik203/ai-ml-roadmap-tracker/blob/main/${task.labPath}`}
             target="_blank"
             rel="noreferrer"
@@ -108,7 +110,7 @@ export default function TaskCard({ task }: { task: Task }) {
             Open in Colab <ArrowUpRight className="size-3.5" aria-hidden />
           </a>
           <a
-            className="inline-flex items-center gap-1 text-xs font-medium text-white/60 hover:text-emerald-200"
+            className="inline-flex min-h-11 items-center gap-1 text-xs font-medium text-white/70 hover:text-emerald-200 sm:min-h-0"
             href={`${GITHUB_REPO}/blob/main/${task.labPath}?raw=true`}
             title="Fallback: download the .ipynb and upload it in Colab (File → Upload)"
           >
@@ -126,14 +128,14 @@ export default function TaskCard({ task }: { task: Task }) {
                 href={r.url}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 rounded-full border border-neutral-300 px-3 py-1 text-xs font-medium text-neutral-700 transition hover:border-emerald-600 hover:text-emerald-700 focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:outline-none"
+                className="inline-flex min-h-9 items-center gap-1 rounded-full border border-neutral-300 px-3 py-1 text-xs font-medium text-neutral-700 transition hover:border-emerald-600 hover:text-emerald-700 focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:outline-none"
               >
                 {r.label} <ArrowUpRight className="size-3" aria-hidden />
               </a>
             ) : (
               <span
                 key={i}
-                className="rounded-full border border-dashed border-neutral-300 px-3 py-1 text-xs text-neutral-400"
+                className="inline-flex min-h-9 items-center rounded-full border border-dashed border-neutral-400 px-3 py-1 text-xs font-medium text-neutral-600"
               >
                 {r.label} · link pending
               </span>

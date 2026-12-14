@@ -4,10 +4,10 @@
   "theme": "Interview practice",
   "goal": "Interviewing is a separate skill from building: run a full mock loop, score each round against a rubric, and fix the one weakness that costs the most. Mental model: interview = structured thinking aloud + explicit trade-offs + evidence from your work; silence is a negative signal. Mock week: focus days map to mock rounds and their prep (PDF p. ii Month 8 structure).",
   "weekBudgetMinutes": {
-    "read": 150,
+    "read": 180,
     "lab": 300,
     "dsa": 225,
-    "ielts": 210,
+    "ielts": 225,
     "software": 90,
     "core": 90,
     "review": 120,

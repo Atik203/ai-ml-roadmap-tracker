@@ -4,10 +4,10 @@
   "theme": "Embeddings and retrieval",
   "goal": "Build embeddings, chunking and an index, then measure whether the right evidence is actually retrieved. Mental model: retrieval = embed query -> search top-k -> optionally rerank -> build context; the embedding model at index time must match query time.",
   "weekBudgetMinutes": {
-    "read": 150,
+    "read": 105,
     "lab": 300,
     "dsa": 225,
-    "ielts": 210,
+    "ielts": 225,
     "software": 90,
     "core": 90,
     "review": 120,

@@ -4,10 +4,10 @@
   "theme": "Async processing and reliability",
   "goal": "LLM calls fail, rate-limit and time out: make the path asynchronous and reliable with queues, retries, idempotency, dead-letter handling and a circuit breaker. Mental model: Reliable async = queue + retry policy + idempotency + DLQ + observability; remove one and failure becomes data loss or duplication. (The concept also covers long-running inference, streaming and resumable runners: the same queue/worker path carries them, with the correlation ID propagated throughout.)",
   "weekBudgetMinutes": {
-    "read": 150,
+    "read": 90,
     "lab": 300,
     "dsa": 225,
-    "ielts": 210,
+    "ielts": 225,
     "software": 90,
     "core": 90,
     "review": 120,

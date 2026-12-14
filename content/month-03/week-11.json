@@ -4,10 +4,10 @@
   "theme": "Transformer architecture",
   "goal": "Assemble the transformer block, add positions and residuals, and train a tiny stack so the architecture stops being a diagram. Mental model: pre-norm block x = x + Attention(LayerNorm(x)); x = x + FeedForward(LayerNorm(x)) - shape and width are preserved.",
   "weekBudgetMinutes": {
-    "read": 150,
+    "read": 135,
     "lab": 300,
     "dsa": 225,
-    "ielts": 210,
+    "ielts": 225,
     "software": 90,
     "core": 90,
     "review": 120,

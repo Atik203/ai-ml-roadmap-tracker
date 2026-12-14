@@ -4,10 +4,10 @@
   "theme": "Agent loop, tools and permissions",
   "goal": "Build the smallest useful agent loop, then make stopping conditions and permissions explicit before any autonomy is added. Mental model: Agent = policy (LLM) + tools + state + stop condition + permission boundary; remove any one and the system is either useless or unsafe.",
   "weekBudgetMinutes": {
-    "read": 150,
+    "read": 105,
     "lab": 300,
     "dsa": 225,
-    "ielts": 210,
+    "ielts": 225,
     "software": 90,
     "core": 90,
     "review": 120,

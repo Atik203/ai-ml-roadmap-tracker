@@ -4,10 +4,10 @@
   "theme": "Error analysis, annotation and robustness",
   "goal": "Averages hide the failures that matter: build an error taxonomy, measure slices and label quality, and stress-test the model on data it was not trained for. Mental model: Improve the largest coherent error slice, not the average; measure the slice before and after the fix.",
   "weekBudgetMinutes": {
-    "read": 150,
+    "read": 65,
     "lab": 300,
     "dsa": 225,
-    "ielts": 210,
+    "ielts": 225,
     "software": 90,
     "core": 90,
     "review": 120,

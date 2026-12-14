@@ -4,10 +4,10 @@
   "theme": "Production case study",
   "goal": "One production story you can defend: turn the capstone into a case study, a test report and a blameless postmortem with measured impact and honest limits. Mental model: case study = decision + evidence + failure + trade-off; remove the failure and the story becomes marketing.",
   "weekBudgetMinutes": {
-    "read": 150,
+    "read": 90,
     "lab": 300,
     "dsa": 225,
-    "ielts": 210,
+    "ielts": 225,
     "software": 90,
     "core": 90,
     "review": 120,

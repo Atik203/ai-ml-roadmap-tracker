@@ -18,7 +18,32 @@ export default function SettingsPage() {
       </div>
 
       <section className="mt-6 rounded-3xl border border-neutral-200/90 bg-white p-5 shadow-sm sm:p-6">
-        <h2 className="font-semibold">Backup &amp; export</h2>
+        <h2 className="text-lg font-semibold">AI-native learning protocol</h2>
+        <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-neutral-600">
+          <li>
+            <span className="font-semibold text-neutral-800">Attempt first (AI-off):</span> 20–30
+            min solo or closed-book recall before using AI — required for core theory, DSA re-solves
+            and checkpoint questions.
+          </li>
+          <li>
+            <span className="font-semibold text-neutral-800">AI as tutor:</span> hint → skeleton →
+            critique my attempt → full solution only after logging the attempt.
+          </li>
+          <li>
+            <span className="font-semibold text-neutral-800">AI full-send + verify:</span> free
+            generation for boilerplate/plumbing, but every output gets run, edge-tested and measured.
+          </li>
+          <li>
+            Marking a task <span className="font-semibold text-neutral-800">Done</span> reveals the
+            20-second reflection (attempted-before-AI / verified-by) on the task card;{" "}
+            <span className="font-semibold text-neutral-800">Known</span> skips topics a Week 1
+            diagnostic already proved.
+          </li>
+        </ul>
+      </section>
+
+      <section className="mt-6 rounded-3xl border border-neutral-200/90 bg-white p-5 shadow-sm sm:p-6">
+        <h2 className="text-lg font-semibold">Backup &amp; export</h2>
         <p className="mt-1.5 text-sm leading-relaxed text-neutral-600">
           Download every task status and your settings as one JSON file. Stored progress
           also lives in Supabase when you’re logged in — this export is your portable backup.

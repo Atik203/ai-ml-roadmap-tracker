@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -58,7 +58,7 @@ const WEEK_SHORT_LABELS: Record<number, string> = {
 
 function Logo() {
   return (
-    <Link href="/" className="flex items-center gap-3 focus-visible:outline-none">
+    <Link href="/" className="flex items-center gap-3 rounded-xl focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none">
       <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-emerald-500 text-emerald-950 shadow-lg shadow-emerald-500/20">
         <Route className="size-5" aria-hidden />
       </span>
@@ -84,6 +84,13 @@ export function SidebarNav({
   const allIds = groups.flatMap((g) => g.weeks.flatMap((w) => w.taskIds));
   const overall = countByStatus(map, allIds);
 
+  // Keep the active week visible in the (scrollable) nav on deep links.
+  useEffect(() => {
+    const el = document.querySelector('[aria-current="page"]');
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el?.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+  }, [pathname]);
+
   return (
     <div className="flex h-full flex-col">
       <div className="px-5 pt-6 pb-2">
@@ -94,7 +101,7 @@ export function SidebarNav({
         <Link
           href="/"
           aria-current={pathname === "/" ? "page" : undefined}
-          className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
+          className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium transition focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none ${
             pathname === "/"
               ? "bg-emerald-500/15 text-emerald-300"
               : "text-white/70 hover:bg-white/5 hover:text-white"
@@ -105,7 +112,7 @@ export function SidebarNav({
         <Link
           href="/settings"
           aria-current={pathname === "/settings" ? "page" : undefined}
-          className={`mt-1 flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
+          className={`mt-1 flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium transition focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none ${
             pathname === "/settings"
               ? "bg-emerald-500/15 text-emerald-300"
               : "text-white/70 hover:bg-white/5 hover:text-white"
@@ -128,7 +135,7 @@ export function SidebarNav({
                     <Link
                       href={`/week/${w.week}`}
                       aria-current={active ? "page" : undefined}
-                      className={`group block rounded-xl px-3 py-2 transition ${
+                      className={`group block rounded-xl px-3 py-2 transition focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none ${
                         active ? "bg-emerald-500/15" : "hover:bg-white/5"
                       }`}
                     >
@@ -194,7 +201,7 @@ export function SidebarNav({
             href="https://github.com/Atik203/ai-ml-roadmap-tracker"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-white/70 transition hover:text-emerald-300"
+            className="inline-flex items-center gap-1.5 rounded-md text-xs font-medium text-white/70 transition hover:text-emerald-300 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
           >
             GitHub repo <ExternalLink className="size-3.5" aria-hidden />
           </a>
@@ -238,14 +245,12 @@ export function MobileHeader(props: { groups: NavGroup[]; futureMonths: FutureMo
           <span className="font-display text-white">Roadmap</span>
         </span>
         <span className="flex items-center gap-2">
-          <span className="hidden min-[420px]:block">
-            <AuthButton />
-          </span>
+          <AuthButton compact />
           <button
             type="button"
             onClick={() => setOpen(true)}
             aria-label="Open navigation"
-            className="grid size-9 place-items-center rounded-lg text-white/80 transition hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
+            className="grid size-11 place-items-center rounded-lg text-white/80 transition hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
           >
             <Menu className="size-5" aria-hidden />
           </button>
@@ -264,7 +269,7 @@ export function MobileHeader(props: { groups: NavGroup[]; futureMonths: FutureMo
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close navigation"
-              className="absolute top-4 right-4 z-10 grid size-8 place-items-center rounded-lg text-white/70 hover:bg-white/10"
+              className="absolute top-4 right-4 z-10 grid size-11 place-items-center rounded-lg text-white/70 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
             >
               <X className="size-5" aria-hidden />
             </button>

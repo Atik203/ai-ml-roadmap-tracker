@@ -2107,7 +2107,8 @@
           }
         ]
       }
-    ]
+    ],
+    "category": "tech"
   },
   {
     "slug": "beck",
@@ -2515,7 +2516,8 @@
         "relevance": "reference",
         "sections": []
       }
-    ]
+    ],
+    "category": "tech"
   },
   {
     "slug": "nield",
@@ -3375,7 +3377,8 @@
           }
         ]
       }
-    ]
+    ],
+    "category": "tech"
   },
   {
     "slug": "bruce",
@@ -4667,7 +4670,8 @@
           }
         ]
       }
-    ]
+    ],
+    "category": "tech"
   },
   {
     "slug": "raschka",
@@ -5399,7 +5403,8 @@
           }
         ]
       }
-    ]
+    ],
+    "category": "tech"
   },
   {
     "slug": "ai-engineering",
@@ -6035,7 +6040,8 @@
         "relevance": "required-later",
         "sections": []
       }
-    ]
+    ],
+    "category": "tech"
   },
   {
     "slug": "evals-ai-engineers",
@@ -6322,7 +6328,8 @@
         "relevance": "reference",
         "sections": []
       }
-    ]
+    ],
+    "category": "tech"
   },
   {
     "slug": "hands-on-llms",
@@ -6457,7 +6464,8 @@
         "relevance": "reference",
         "sections": []
       }
-    ]
+    ],
+    "category": "tech"
   },
   {
     "slug": "illustrated-guide-agents",
@@ -6572,7 +6580,8 @@
         "relevance": "reference",
         "sections": []
       }
-    ]
+    ],
+    "category": "tech"
   },
   {
     "slug": "building-ml-apps",
@@ -7378,7 +7387,8 @@
           }
         ]
       }
-    ]
+    ],
+    "category": "tech"
   },
   {
     "slug": "ddia",
@@ -8627,7 +8637,8 @@
           }
         ]
       }
-    ]
+    ],
+    "category": "tech"
   },
   {
     "slug": "release-it",
@@ -9393,7 +9404,8 @@
           }
         ]
       }
-    ]
+    ],
+    "category": "tech"
   },
   {
     "slug": "fundamentals-software-architecture",
@@ -9943,7 +9955,8 @@
         "relevance": "reference",
         "sections": []
       }
-    ]
+    ],
+    "category": "tech"
   },
   {
     "slug": "ml-system-design-interview",
@@ -10353,7 +10366,8 @@
         "relevance": "reference",
         "sections": []
       }
-    ]
+    ],
+    "category": "tech"
   },
   {
     "slug": "system-design-interview",
@@ -10691,7 +10705,8 @@
         "relevance": "reference",
         "sections": []
       }
-    ]
+    ],
+    "category": "tech"
   },
   {
     "slug": "building-reasoning-model",
@@ -10868,6 +10883,378 @@
         "relevance": "reference",
         "sections": []
       }
+    ],
+    "category": "tech"
+  },
+  {
+    "slug": "designing-machine-learning-systems",
+    "title": "Designing Machine Learning Systems",
+    "author": "Chip Huyen",
+    "editionExpected": "Catalogue entry — no local copy indexed (no page data)",
+    "editionFound": "Catalogue entry — no local copy indexed (no page data)",
+    "year": 2022,
+    "isbn": null,
+    "priority": "P1",
+    "buyMonth": 7,
+    "category": "tech",
+    "pdfPageOffset": null,
+    "offsetConfidence": "low",
+    "chapters": []
+  },
+  {
+    "slug": "staff-engineers-path",
+    "title": "The Staff Engineer's Path",
+    "author": "Will Larson",
+    "editionExpected": "Catalogue entry — no local copy indexed (no page data)",
+    "editionFound": "Catalogue entry — no local copy indexed (no page data)",
+    "year": 2022,
+    "isbn": null,
+    "priority": "P2",
+    "buyMonth": 9,
+    "category": "tech",
+    "pdfPageOffset": null,
+    "offsetConfidence": "low",
+    "chapters": []
+  },
+  {
+    "slug": "fluent-python-2e-ramalho",
+    "title": "Fluent Python",
+    "author": "Luciano Ramalho",
+    "editionExpected": "Catalogue entry — no local copy indexed (no page data)",
+    "editionFound": "Catalogue entry — no local copy indexed (no page data)",
+    "year": 2022,
+    "isbn": null,
+    "priority": "P2",
+    "buyMonth": 9,
+    "category": "tech",
+    "pdfPageOffset": null,
+    "offsetConfidence": "low",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "The Python Data Model",
+        "printedPageStart": null,
+        "printedPageEnd": null,
+        "pdfPageStart": null,
+        "pdfPageEnd": null,
+        "relevance": "required-later",
+        "sections": []
+      }
     ]
+  },
+  {
+    "slug": "database-internals",
+    "title": "Database Internals",
+    "author": "Alex Petrov",
+    "editionExpected": "Catalogue entry — no local copy indexed (no page data)",
+    "editionFound": "Catalogue entry — no local copy indexed (no page data)",
+    "year": 2019,
+    "isbn": null,
+    "priority": "P2",
+    "buyMonth": 9,
+    "category": "tech",
+    "pdfPageOffset": null,
+    "offsetConfidence": "low",
+    "chapters": []
+  },
+  {
+    "slug": "domain-specific-slms",
+    "title": "Domain-Specific Small Language Models",
+    "author": "Iozzia",
+    "editionExpected": "Catalogue entry — no local copy indexed (no page data)",
+    "editionFound": "Catalogue entry — no local copy indexed (no page data)",
+    "year": 2026,
+    "isbn": null,
+    "priority": "P2",
+    "buyMonth": 9,
+    "category": "tech",
+    "pdfPageOffset": null,
+    "offsetConfidence": "low",
+    "chapters": []
+  },
+  {
+    "slug": "cambridge-ielts-21-academic",
+    "title": "Cambridge IELTS 21 Academic with Answers",
+    "author": "Cambridge University Press",
+    "editionExpected": "Catalogue entry — roadmap test schedule: Weeks 1, 8, 16, 24, 32",
+    "editionFound": "Catalogue entry — roadmap test schedule: Weeks 1, 8, 16, 24, 32",
+    "year": 2026,
+    "isbn": null,
+    "priority": "P0",
+    "buyMonth": 1,
+    "category": "ielts",
+    "pdfPageOffset": null,
+    "offsetConfidence": "low",
+    "chapters": []
+  },
+  {
+    "slug": "official-cambridge-guide-to-ielts",
+    "title": "The Official Cambridge Guide to IELTS",
+    "author": "Cullen, French & Jakeman",
+    "editionExpected": "Catalogue entry — all four skills guide",
+    "editionFound": "Catalogue entry — all four skills guide",
+    "year": 2025,
+    "isbn": null,
+    "priority": "P0",
+    "buyMonth": 1,
+    "category": "ielts",
+    "pdfPageOffset": null,
+    "offsetConfidence": "low",
+    "chapters": []
+  },
+  {
+    "slug": "ielts-advantage-writing-skills",
+    "title": "IELTS Advantage: Writing Skills",
+    "author": "Brown & Richards",
+    "editionExpected": "Catalogue entry — Writing Tasks 1 & 2",
+    "editionFound": "Catalogue entry — Writing Tasks 1 & 2",
+    "year": null,
+    "isbn": null,
+    "priority": "P0",
+    "buyMonth": 1,
+    "category": "ielts",
+    "pdfPageOffset": null,
+    "offsetConfidence": "low",
+    "chapters": []
+  },
+  {
+    "slug": "ielts-advantage-speaking-listening",
+    "title": "IELTS Advantage: Speaking & Listening Skills",
+    "author": "Marks",
+    "editionExpected": "Catalogue entry — buy only if Speaking < 6.5 (roadmap p. vi)",
+    "editionFound": "Catalogue entry — buy only if Speaking < 6.5 (roadmap p. vi)",
+    "year": null,
+    "isbn": null,
+    "priority": "P1",
+    "buyMonth": 2,
+    "category": "ielts",
+    "pdfPageOffset": null,
+    "offsetConfidence": "low",
+    "chapters": []
+  },
+  {
+    "slug": "mathematics-for-machine-learning",
+    "title": "Mathematics for Machine Learning",
+    "author": "Deisenroth, Faisal & Ong",
+    "editionExpected": "Free online edition (roadmap reference shelf)",
+    "editionFound": "Free online edition (roadmap reference shelf)",
+    "year": 2020,
+    "isbn": null,
+    "priority": "REF",
+    "buyMonth": 1,
+    "category": "reference",
+    "pdfPageOffset": null,
+    "offsetConfidence": "low",
+    "chapters": []
+  },
+  {
+    "slug": "operating-systems-three-easy-pieces",
+    "title": "Operating Systems: Three Easy Pieces",
+    "author": "Arpaci-Dusseau & Arpaci-Dusseau",
+    "editionExpected": "Free online edition (roadmap reference shelf)",
+    "editionFound": "Free online edition (roadmap reference shelf)",
+    "year": null,
+    "isbn": null,
+    "priority": "REF",
+    "buyMonth": 1,
+    "category": "reference",
+    "pdfPageOffset": null,
+    "offsetConfidence": "low",
+    "chapters": []
+  },
+  {
+    "slug": "dive-into-deep-learning",
+    "title": "Dive into Deep Learning",
+    "author": "Zhang et al.",
+    "editionExpected": "Free online edition (roadmap reference shelf)",
+    "editionFound": "Free online edition (roadmap reference shelf)",
+    "year": null,
+    "isbn": null,
+    "priority": "REF",
+    "buyMonth": 2,
+    "category": "reference",
+    "pdfPageOffset": null,
+    "offsetConfidence": "low",
+    "chapters": []
+  },
+  {
+    "slug": "understanding-deep-learning",
+    "title": "Understanding Deep Learning",
+    "author": "Simon J. D. Prince",
+    "editionExpected": "Free online edition (roadmap reference shelf)",
+    "editionFound": "Free online edition (roadmap reference shelf)",
+    "year": 2023,
+    "isbn": null,
+    "priority": "REF",
+    "buyMonth": 2,
+    "category": "reference",
+    "pdfPageOffset": null,
+    "offsetConfidence": "low",
+    "chapters": []
+  },
+  {
+    "slug": "software-engineering-at-google",
+    "title": "Software Engineering at Google",
+    "author": "Winters et al.",
+    "editionExpected": "Free online edition (roadmap reference shelf)",
+    "editionFound": "Free online edition (roadmap reference shelf)",
+    "year": 2020,
+    "isbn": null,
+    "priority": "REF",
+    "buyMonth": 2,
+    "category": "reference",
+    "pdfPageOffset": null,
+    "offsetConfidence": "low",
+    "chapters": []
+  },
+  {
+    "slug": "think-stats",
+    "title": "Think Stats",
+    "author": "Downey",
+    "editionExpected": "Free online edition (roadmap reference shelf)",
+    "editionFound": "Free online edition (roadmap reference shelf)",
+    "year": null,
+    "isbn": null,
+    "priority": "REF",
+    "buyMonth": 3,
+    "category": "reference",
+    "pdfPageOffset": null,
+    "offsetConfidence": "low",
+    "chapters": []
+  },
+  {
+    "slug": "statistical-learning-python",
+    "title": "An Introduction to Statistical Learning with Python",
+    "author": "James et al.",
+    "editionExpected": "Free online edition (roadmap reference shelf)",
+    "editionFound": "Free online edition (roadmap reference shelf)",
+    "year": null,
+    "isbn": null,
+    "priority": "REF",
+    "buyMonth": 3,
+    "category": "reference",
+    "pdfPageOffset": null,
+    "offsetConfidence": "low",
+    "chapters": []
+  },
+  {
+    "slug": "speech-and-language-processing",
+    "title": "Speech and Language Processing",
+    "author": "Jurafsky & Martin (3e draft)",
+    "editionExpected": "Free online edition (roadmap reference shelf)",
+    "editionFound": "Free online edition (roadmap reference shelf)",
+    "year": null,
+    "isbn": null,
+    "priority": "REF",
+    "buyMonth": 3,
+    "category": "reference",
+    "pdfPageOffset": null,
+    "offsetConfidence": "low",
+    "chapters": []
+  },
+  {
+    "slug": "architecture-patterns-python",
+    "title": "Architecture Patterns with Python",
+    "author": "Percival & Gregory",
+    "editionExpected": "Free online edition (roadmap reference shelf)",
+    "editionFound": "Free online edition (roadmap reference shelf)",
+    "year": 2020,
+    "isbn": null,
+    "priority": "REF",
+    "buyMonth": 3,
+    "category": "reference",
+    "pdfPageOffset": null,
+    "offsetConfidence": "low",
+    "chapters": []
+  },
+  {
+    "slug": "llm-engineers-handbook",
+    "title": "LLM Engineer's Handbook",
+    "author": "Iusztin & Labonne",
+    "editionExpected": "Digital edition via O'Reilly/library (roadmap reference shelf)",
+    "editionFound": "Digital edition via O'Reilly/library (roadmap reference shelf)",
+    "year": 2024,
+    "isbn": null,
+    "priority": "REF",
+    "buyMonth": 4,
+    "category": "reference",
+    "pdfPageOffset": null,
+    "offsetConfidence": "low",
+    "chapters": []
+  },
+  {
+    "slug": "site-reliability-engineering",
+    "title": "Site Reliability Engineering (Google)",
+    "author": "Google SRE team",
+    "editionExpected": "Free online edition (roadmap reference shelf)",
+    "editionFound": "Free online edition (roadmap reference shelf)",
+    "year": null,
+    "isbn": null,
+    "priority": "REF",
+    "buyMonth": 7,
+    "category": "reference",
+    "pdfPageOffset": null,
+    "offsetConfidence": "low",
+    "chapters": []
+  },
+  {
+    "slug": "observability-engineering",
+    "title": "Observability Engineering",
+    "author": "Majors et al.",
+    "editionExpected": "Digital edition via O'Reilly/library (roadmap reference shelf)",
+    "editionFound": "Digital edition via O'Reilly/library (roadmap reference shelf)",
+    "year": 2026,
+    "isbn": null,
+    "priority": "REF",
+    "buyMonth": 7,
+    "category": "reference",
+    "pdfPageOffset": null,
+    "offsetConfidence": "low",
+    "chapters": []
+  },
+  {
+    "slug": "cuda-for-llms",
+    "title": "CUDA for LLMs",
+    "author": "Arledge",
+    "editionExpected": "Digital edition via O'Reilly/library (roadmap reference shelf)",
+    "editionFound": "Digital edition via O'Reilly/library (roadmap reference shelf)",
+    "year": 2026,
+    "isbn": null,
+    "priority": "REF",
+    "buyMonth": 7,
+    "category": "reference",
+    "pdfPageOffset": null,
+    "offsetConfidence": "low",
+    "chapters": []
+  },
+  {
+    "slug": "ai-systems-performance-engineering",
+    "title": "AI Systems Performance Engineering",
+    "author": "Fregly",
+    "editionExpected": "Digital edition via O'Reilly/library (roadmap reference shelf)",
+    "editionFound": "Digital edition via O'Reilly/library (roadmap reference shelf)",
+    "year": 2025,
+    "isbn": null,
+    "priority": "REF",
+    "buyMonth": 7,
+    "category": "reference",
+    "pdfPageOffset": null,
+    "offsetConfidence": "low",
+    "chapters": []
+  },
+  {
+    "slug": "acing-system-design-interview",
+    "title": "Acing the System Design Interview",
+    "author": "Tan",
+    "editionExpected": "Digital edition via O'Reilly/library (roadmap reference shelf)",
+    "editionFound": "Digital edition via O'Reilly/library (roadmap reference shelf)",
+    "year": 2024,
+    "isbn": null,
+    "priority": "REF",
+    "buyMonth": 8,
+    "category": "reference",
+    "pdfPageOffset": null,
+    "offsetConfidence": "low",
+    "chapters": []
   }
 ]

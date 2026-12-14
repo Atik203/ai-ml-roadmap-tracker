@@ -4,10 +4,10 @@
   "theme": "Backpropagation and MLPs",
   "goal": "Derive backpropagation once, then rebuild it in NumPy and PyTorch so the training loop stops being magic - you cannot debug a network you cannot differentiate. Mental model: backprop is a vector-Jacobian product applied from the loss backward, through cached activations.",
   "weekBudgetMinutes": {
-    "read": 150,
+    "read": 135,
     "lab": 300,
     "dsa": 225,
-    "ielts": 210,
+    "ielts": 225,
     "software": 90,
     "core": 90,
     "review": 120,

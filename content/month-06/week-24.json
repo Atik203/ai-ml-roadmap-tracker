@@ -4,13 +4,13 @@
   "theme": "Reproducibility and ablations",
   "goal": "An improvement claim needs an ablation, seed variance and a leakage check: turn a demo into evidence that another engineer can reproduce and challenge. Mental model: Claim = ablation delta + seed variance + leakage check + stated scope; any missing term weakens the result. DELOAD WEEK (see assumptions).",
   "weekBudgetMinutes": {
-    "read": 150,
+    "read": 75,
     "lab": 300,
     "dsa": 225,
     "ielts": 210,
     "software": 90,
     "core": 90,
-    "review": 120,
+    "review": 90,
     "buffer": 150,
     "theoryMathPlanned": 120,
     "plannedTaskTotal": 1200

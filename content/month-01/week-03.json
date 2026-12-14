@@ -4,10 +4,10 @@
   "theme": "Model quality and classical ML",
   "goal": "Choose metric and threshold from the business decision, not habit: build an imbalanced classifier, select its threshold from a cost matrix on validation, and calibrate it. Mental model: a metric is a decision.",
   "weekBudgetMinutes": {
-    "read": 120,
+    "read": 115,
     "lab": 330,
     "dsa": 225,
-    "ielts": 210,
+    "ielts": 225,
     "software": 90,
     "core": 90,
     "review": 120,

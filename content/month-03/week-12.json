@@ -4,13 +4,13 @@
   "theme": "Small GPT and generation",
   "goal": "Train a small GPT, implement the sampling controls, and measure quality, speed and failure modes - generation is where a language model becomes a product. Mental model: L = -(1/T) sum log p(x_t | x_<t); generation samples one token at a time and appends it to the context. DELOAD WEEK (see assumptions).",
   "weekBudgetMinutes": {
-    "read": 150,
+    "read": 135,
     "lab": 300,
     "dsa": 225,
     "ielts": 210,
     "software": 90,
     "core": 90,
-    "review": 120,
+    "review": 90,
     "buffer": 150,
     "theoryMathPlanned": 120,
     "plannedTaskTotal": 1260

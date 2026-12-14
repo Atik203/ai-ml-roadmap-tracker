@@ -4,10 +4,10 @@
   "theme": "Orchestration, memory and human approval",
   "goal": "Replace a fragile chain of prompts with a graph that can checkpoint, retry and pause for a human. Mental model: Orchestration = a graph of typed steps with checkpoints, idempotency keys and approval gates; multi-step work needs explicit, resumable state.",
   "weekBudgetMinutes": {
-    "read": 150,
+    "read": 90,
     "lab": 300,
     "dsa": 225,
-    "ielts": 210,
+    "ielts": 225,
     "software": 90,
     "core": 90,
     "review": 120,

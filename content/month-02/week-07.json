@@ -4,10 +4,10 @@
   "theme": "Training discipline and CNNs",
   "goal": "Read learning curves, choose regularization, and use a CNN or a pretrained backbone without leaking data - a model that fits the training set is not a model that generalises. Mental model: fix capacity, then data, then regularization; do not tune the test set.",
   "weekBudgetMinutes": {
-    "read": 150,
+    "read": 105,
     "lab": 300,
     "dsa": 225,
-    "ielts": 210,
+    "ielts": 225,
     "software": 90,
     "core": 90,
     "review": 120,

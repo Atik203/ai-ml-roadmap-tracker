@@ -4,13 +4,13 @@
   "theme": "Evaluation and first applications",
   "goal": "Separate retrieval quality from answer quality, add contract tests, and put an evaluation gate in CI before the first application. Mental model: evaluate in two layers - retrieval first, then answer quality; a generation fix cannot recover evidence that was never retrieved. DELOAD WEEK (see assumptions).",
   "weekBudgetMinutes": {
-    "read": 150,
+    "read": 105,
     "lab": 300,
     "dsa": 225,
     "ielts": 210,
     "software": 90,
     "core": 90,
-    "review": 120,
+    "review": 90,
     "buffer": 150,
     "theoryMathPlanned": 120,
     "plannedTaskTotal": 1230

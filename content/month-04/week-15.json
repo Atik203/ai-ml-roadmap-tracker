@@ -4,10 +4,10 @@
   "theme": "Evidence verification and RAG quality",
   "goal": "Combine lexical and dense evidence, rerank it, force citations and add an abstain path - retrieval alone does not make an answer trustworthy. Mental model: RAG answer = retrieve -> rerank -> build context -> generate with citations -> verify claims -> answer or abstain.",
   "weekBudgetMinutes": {
-    "read": 150,
+    "read": 105,
     "lab": 300,
     "dsa": 225,
-    "ielts": 210,
+    "ielts": 225,
     "software": 90,
     "core": 90,
     "review": 120,

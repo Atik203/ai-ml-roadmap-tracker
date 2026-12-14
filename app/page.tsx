@@ -183,32 +183,54 @@ export default function Home() {
         ))}
       </section>
 
-      {/* Books */}
+      {/* Books library */}
       <section className="mt-12">
         <div className="flex items-center gap-2.5">
           <Trophy className="size-5 text-emerald-700" aria-hidden />
-          <h2 className="font-display text-2xl font-semibold">Books in play</h2>
+          <h2 className="font-display text-2xl font-semibold">Books library</h2>
         </div>
-        <ul className="mt-4 divide-y divide-neutral-100 overflow-hidden rounded-3xl border border-neutral-200/90 bg-white shadow-[0_1px_2px_rgba(16,24,20,0.05)]">
-          {books.map((b) => (
-            <li key={b.slug} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-4">
-              <span className="min-w-0">
-                <span className="font-medium">{b.title}</span>
-                <span className="block truncate text-sm text-neutral-500">
-                  {b.author} · {b.editionFound}
-                </span>
-              </span>
-              <span className="flex gap-2">
-                <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700 ring-1 ring-emerald-200">
-                  {b.priority}
-                </span>
-                <span className="rounded-full bg-neutral-100 px-2.5 py-1 text-[11px] font-medium text-neutral-600">
-                  Buy Month {b.buyMonth}
-                </span>
-              </span>
-            </li>
-          ))}
-        </ul>
+        {(
+          [
+            ["tech", "Core books"],
+            ["ielts", "IELTS shelf"],
+            ["reference", "Reference shelf · free / digital"],
+          ] as const
+        ).map(([category, heading]) => {
+          const group = books.filter((b) => (b.category ?? "tech") === category);
+          if (group.length === 0) return null;
+          return (
+            <div key={category} className="mt-6">
+              <h3 className="text-[11px] font-bold tracking-[0.18em] text-neutral-500 uppercase">
+                {heading} · {group.length}
+              </h3>
+              <ul className="mt-3 divide-y divide-neutral-100 overflow-hidden rounded-3xl border border-neutral-200/90 bg-white shadow-[0_1px_2px_rgba(16,24,20,0.05)]">
+                {group.map((b) => (
+                  <li key={b.slug} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-4">
+                    <span className="min-w-0">
+                      <span className="font-medium">{b.title}</span>
+                      <span
+                        className="block text-sm text-neutral-500 line-clamp-2"
+                        title={`${b.author} · ${b.editionFound}`}
+                      >
+                        {b.author} · {b.editionFound}
+                      </span>
+                    </span>
+                    {category === "tech" && (
+                      <span className="flex gap-2">
+                        <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700 ring-1 ring-emerald-200">
+                          {b.priority}
+                        </span>
+                        <span className="rounded-full bg-neutral-100 px-2.5 py-1 text-[11px] font-medium text-neutral-600">
+                          Buy Month {b.buyMonth}
+                        </span>
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
       </section>
     </main>
   );

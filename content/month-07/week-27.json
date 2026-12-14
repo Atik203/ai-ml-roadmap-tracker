@@ -4,10 +4,10 @@
   "theme": "Evaluation, tracing and observability",
   "goal": "You cannot operate what you cannot see: add traces, metrics, structured logs, drift checks and SLOs, then gate evaluation in CI so quality is observable like latency. Mental model: Observability = traces + metrics + logs + evals, joined by request ID; each alone leaves a blind spot. (Drift checks from theory 1.4 run over the dashboard's input/output distributions; the eval gate is the quality half of the same signals.)",
   "weekBudgetMinutes": {
-    "read": 150,
+    "read": 75,
     "lab": 300,
     "dsa": 225,
-    "ielts": 210,
+    "ielts": 225,
     "software": 90,
     "core": 90,
     "review": 120,
