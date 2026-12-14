@@ -15,7 +15,6 @@ import { GITHUB_REPO } from "@/lib/repo";
 import {
   DEFAULT_LOCAL_IELTS_ROOT,
   IELTS_LOCAL_MODULES,
-  LOCAL_IELTS_BRIDGE_BASE,
   LOCAL_IELTS_GENERATOR_PATH,
   LOCAL_IELTS_INDEX_FILE,
   buildLocalBridgeLauncher,
@@ -37,7 +36,6 @@ export default function LocalIeltsCourseCard() {
   const { settings, ready, update } = useLocalIeltsSettings();
   const [rootDraft, setRootDraft] = useState(settings.root);
   const [msg, setMsg] = useState<string | null>(null);
-  const [bridgeState, setBridgeState] = useState<"unknown" | "checking" | "running" | "offline">("unknown");
   const baseId = useId();
 
   if (!ready) {
@@ -81,18 +79,8 @@ export default function LocalIeltsCourseCard() {
     });
   };
 
-  const checkBridge = async () => {
-    setBridgeState("checking");
-    try {
-      await fetch(`${LOCAL_IELTS_BRIDGE_BASE}/`, { mode: "no-cors", cache: "no-store" });
-      setBridgeState("running");
-      toast.success("Local bridge is running", { description: "Module and index links will open in this browser." });
-    } catch {
-      setBridgeState("offline");
-      toast.error("Local bridge is not running", {
-        description: "Download the bridge launcher and double-click it once.",
-      });
-    }
+  const openBridge = () => {
+    setMsg("Opening the local bridge in this tab — use Back to return.");
   };
 
   return (
@@ -134,9 +122,9 @@ export default function LocalIeltsCourseCard() {
 
       {!enabled ? (
         <p className="mt-4 rounded-2xl border border-dashed border-line-2 bg-surface-2 px-4 py-3 text-xs leading-relaxed text-ink-3">
-          The course is not bundled. When enabled, each IELTS task shows a small
-          “IELTS Advantage · local” chip in its resources, and this card can download
-          folder/index shortcuts or copy paths into Explorer. Do not enable this on a device
+          The course is not bundled. When enabled, the 22 curated IELTS anchor tasks show a small
+          “IELTS Advantage · local” chip in their resources, and this card can download the local
+          bridge, folder/index shortcuts or copy paths into Explorer. Do not enable this on a device
           that does not have the files.
         </p>
       ) : (
@@ -186,22 +174,12 @@ export default function LocalIeltsCourseCard() {
             </button>
             <a
               href={bridgeIndexUrl}
-              target="_blank"
-              rel="noreferrer"
+              onClick={openBridge}
+              title="Opens the local bridge in this tab — start the bridge launcher first; use Back to return"
               className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line-2 bg-surface px-4 text-sm font-semibold text-ink-2 transition hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
             >
               <Video className="size-4" aria-hidden /> Open index (bridge)
             </a>
-            <button
-              type="button"
-              onClick={() => void checkBridge()}
-              disabled={bridgeState === "checking"}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line-2 bg-surface px-4 text-sm font-semibold text-ink-2 transition hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none disabled:opacity-60"
-            >
-              {bridgeState === "checking" ? "Checking bridge…" : "Check bridge"}
-              {bridgeState === "running" && <span className="size-2 rounded-full bg-emerald-500" aria-label="running" />}
-              {bridgeState === "offline" && <span className="size-2 rounded-full bg-danger" aria-label="not running" />}
-            </button>
             <button
               type="button"
               onClick={() => void copy(root, "Course folder path")}
@@ -278,9 +256,7 @@ export default function LocalIeltsCourseCard() {
                     </button>
                     <a
                       href={moduleBridgeUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      title="Opens through the local bridge (start the launcher first)"
+                      title="Opens through the local bridge (start the launcher first); use Back to return"
                       className="inline-flex min-h-9 items-center gap-1 rounded-full border border-line-2 px-3 text-xs font-semibold text-ink-2 transition hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
                     >
                       Open

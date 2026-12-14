@@ -116,9 +116,7 @@ export default function LocalIeltsTaskChip({
           <div className="mt-4 grid gap-2 sm:grid-cols-2">
             <a
               href={lessonBridgeUrl}
-              target="_blank"
-              rel="noreferrer"
-              title="Opens through the local bridge — start the bridge launcher in Settings first"
+              title="Opens through the local bridge in this tab — start the bridge launcher in Settings first; use Back to return"
               className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-emerald-700 px-4 text-sm font-semibold text-white transition hover:bg-emerald-800 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
             >
               <Play className="size-4" aria-hidden /> Open lesson
@@ -146,16 +144,14 @@ export default function LocalIeltsTaskChip({
             </button>
             <a
               href={folderBridgeUrl}
-              target="_blank"
-              rel="noreferrer"
+              title="Opens the module folder through the local bridge in this tab; use Back to return"
               className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-line-2 bg-surface px-4 text-sm font-semibold text-ink-2 transition hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
             >
               <FolderOpen className="size-4" aria-hidden /> Open module folder
             </a>
             <a
               href={indexBridgeUrl}
-              target="_blank"
-              rel="noreferrer"
+              title="Opens the searchable course index through the local bridge in this tab; use Back to return"
               className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-line-2 bg-surface px-4 text-sm font-semibold text-ink-2 transition hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
             >
               <Link2 className="size-4" aria-hidden /> Full course index
