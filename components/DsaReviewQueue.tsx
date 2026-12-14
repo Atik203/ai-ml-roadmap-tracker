@@ -13,6 +13,7 @@ import {
   type ReviewGrade,
 } from "@/lib/progress";
 import { dayDiffISO, formatShortDate } from "@/lib/dates";
+import { toast } from "sonner";
 import { useClientToday } from "@/lib/today";
 
 const GRADES: { grade: ReviewGrade; label: string; hint: string }[] = [
@@ -56,7 +57,9 @@ export default function DsaReviewQueue({ labels }: { labels?: Record<string, str
     const updated = gradeReview(taskId, g);
     if (!updated) return;
     const days = REVIEW_INTERVALS[updated.step ?? 3];
-    setFlash(`“${label.split(":").pop()?.trim() ?? label}” graded ${g} — next re-solve in ${days} day${days === 1 ? "" : "s"}.`);
+    const cleanLabel = label.split(":").pop()?.trim() ?? label;
+    setFlash(`“${cleanLabel}” graded ${g} — next re-solve in ${days} day${days === 1 ? "" : "s"}.`);
+    toast.success(`Graded ${g}`, { description: `${cleanLabel} · next re-solve in ${days} day${days === 1 ? "" : "s"}.` });
     window.setTimeout(() => setFlash(null), 3500);
   };
 

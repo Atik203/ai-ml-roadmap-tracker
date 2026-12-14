@@ -6,6 +6,7 @@ import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import { clearLocalProgress } from "@/lib/progress";
 import { clearLocalSettings } from "@/lib/settings";
 import Modal from "./Modal";
+import { toast } from "sonner";
 
 export default function AuthButton({ compact = false }: { compact?: boolean }) {
   const [email, setEmail] = useState<string | null>(null);
@@ -26,6 +27,7 @@ export default function AuthButton({ compact = false }: { compact?: boolean }) {
       await createClient().auth.signOut();
       clearDevice();
       setConfirmOpen(false);
+      toast.success("Signed out", { description: "Device-local study data was cleared." });
     } catch (err) {
       console.error("sign out failed", err);
       setSigningOut(false);

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { ClipboardCopy, Sparkles } from "lucide-react";
 import { useTaskProgress } from "@/lib/progress";
+import { toast } from "sonner";
 
 const PROMPTS: Record<
   string,
@@ -195,6 +196,7 @@ export default function TaskReflection({
               known: false,
             });
             setDirty(false);
+            toast.success("Reflection saved");
             setSaved(true);
             window.setTimeout(() => setSaved(false), 2000);
           }}

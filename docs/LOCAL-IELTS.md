@@ -26,10 +26,11 @@ contains only:
 2. Open **Settings → IELTS → IELTS Advantage (local copy)** in the app, enable
    **Enable on this device**, and set the root if it differs.
 
-3. Click **Download folder/index shortcut (.url)**, then double-click the downloaded shortcut
-   once. A hosted HTTPS page usually cannot open `file://` links directly; the shortcut and
-   the **Copy path** buttons are the reliable route. The index itself is a local file, so its
-   links work normally.
+3. Use **Bridge launcher (.bat)** once per session. It starts a loopback-only Python HTTP
+   server on `127.0.0.1:8765` and opens the searchable index. Then the app's **Open** buttons
+   (module folders, exact lesson files, full index) work in the browser. If you prefer not to
+   run the bridge, use the **.url** shortcuts / **Copy path** buttons and open files in
+   Explorer or VLC. A hosted HTTPS page cannot open `file://` paths directly.
 
 4. IELTS task cards with a curated course lesson (22 anchor tasks across the roadmap) now
    show a compact **IELTS Advantage · local** chip in their resource row. It opens that exact
@@ -40,9 +41,9 @@ contains only:
 
 - `.ts` lesson files are MPEG-TS; Chrome may not play them inline. Use the `.m3u` playlist
   with VLC (or Windows' default player), or the index's “Copy path” button.
-- A nested exact duplicate copy named `IELTS Advantage` (983 files) exists inside the download
-  in this case. The generator skips a child folder whose name matches the root; the index covers
-  the 990 unique files. You can delete the nested copy to reclaim space.
+- A nested exact mirror named `IELTS Advantage` (988 files, 59 GB) exists inside this download.
+  The generator skips a child folder whose name matches the root; the index covers the 990 unique
+  files. You can delete the nested copy to reclaim space.
 - If you move the course, update the root in Settings and rebuild the index.
 - If you share this repo, leave the toggle off; the public app is unaffected.
 - Course content remains © IELTS Advantage / its authors; this repository stores no course

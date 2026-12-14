@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import { Check, ClipboardCopy, Download, Share2, X } from "lucide-react";
 import Modal from "./Modal";
+import { toast } from "sonner";
 
 export type ShareStats = {
   total: number;
@@ -142,6 +143,7 @@ export default function ShareProgressButton({ stats }: { stats: ShareStats }) {
       const canvas = document.createElement("canvas");
       if (!drawShareCard(stats, canvas)) {
         setMsg("Could not generate the card image on this browser.");
+      toast.error("Card download failed", { description: "This browser could not generate the PNG." });
         return;
       }
       canvas.toBlob((blob) => {
@@ -158,6 +160,7 @@ export default function ShareProgressButton({ stats }: { stats: ShareStats }) {
         a.remove();
         window.setTimeout(() => URL.revokeObjectURL(url), 1000);
         setMsg("Card downloaded ✓");
+        toast.success("Progress card downloaded", { description: "PNG saved in your browser." });
       }, "image/png");
     } catch {
       setMsg("Could not generate the card image on this browser.");
@@ -221,6 +224,8 @@ export default function ShareProgressButton({ stats }: { stats: ShareStats }) {
               onClick={async () => {
                 const ok = await copyText(summary);
                 setMsg(ok ? "Summary copied ✓" : "Copy failed — select the text below and copy manually.");
+                if (ok) toast.success("Progress summary copied");
+                else toast.error("Copy failed", { description: "Select the summary text and copy manually." });
               }}
               className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line-2 bg-surface px-4 text-sm font-semibold text-ink-2 transition hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
             >

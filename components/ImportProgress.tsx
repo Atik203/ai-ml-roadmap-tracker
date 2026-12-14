@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { Upload } from "lucide-react";
+import { toast } from "sonner";
 import { EVENTS, STORAGE_KEYS, emit } from "@/lib/storage-keys";
 import { requestSync, type TaskStatus } from "@/lib/progress";
 import { parseYmd } from "@/lib/dates";
@@ -41,11 +42,13 @@ export default function ImportProgress() {
     } catch {
       setIsError(true);
       setMessage("That file is not valid JSON — nothing was imported.");
+      toast.error("Import failed", { description: "That file is not valid JSON." });
       return;
     }
     if (!isPlainObject(payload) || !isPlainObject(payload.progress)) {
       setIsError(true);
       setMessage("Not a roadmap backup (missing progress object) — nothing was imported.");
+      toast.error("Import failed", { description: "Not a roadmap backup — missing progress object." });
       return;
     }
     const ok = window.confirm(
@@ -153,12 +156,13 @@ export default function ImportProgress() {
 
       const taskCount = Object.keys(progress).length;
       const noteCount = Object.keys(notes).length;
-      setMessage(
-        `Imported ✓ ${taskCount} task status${taskCount === 1 ? "" : "es"}, ${noteCount} note${noteCount === 1 ? "" : "s"}, ${reviewCount} review${reviewCount === 1 ? "" : "s"}, ${scoreCount} IELTS score${scoreCount === 1 ? "" : "s"}. Sync will push if you are signed in.`,
-      );
+      const summary = `${taskCount} task status${taskCount === 1 ? "" : "es"} · ${noteCount} note${noteCount === 1 ? "" : "s"} · ${reviewCount} review${reviewCount === 1 ? "" : "s"} · ${scoreCount} IELTS score${scoreCount === 1 ? "" : "s"}`;
+      setMessage(`Imported ✓ ${summary}. Sync will push if you are signed in.`);
+      toast.success("Backup imported", { description: `${summary}. Sync will push when signed in.` });
     } catch {
       setIsError(true);
       setMessage("Import failed — browser storage could not be written.");
+      toast.error("Import failed", { description: "Browser storage could not be written." });
     }
   }
 

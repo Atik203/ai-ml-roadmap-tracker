@@ -4,6 +4,7 @@ import "./globals.css";
 import { DesktopSidebar, MobileHeader } from "@/components/Sidebar";
 import CommandPalette from "@/components/CommandPalette";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
+import AppToaster from "@/components/AppToaster";
 import { THEME_INIT_SCRIPT } from "@/lib/theme-script";
 import { MONTH_NAMES, getAvailableWeeks } from "@/lib/content";
 
@@ -98,6 +99,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <span className="mx-1">to search.</span>
             </footer>
             <CommandPalette />
+            <AppToaster />
             <ServiceWorkerRegister />
           </div>
         </div>

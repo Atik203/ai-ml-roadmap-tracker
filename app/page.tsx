@@ -6,11 +6,23 @@ import CurrentWeekSpotlight from "@/components/CurrentWeekSpotlight";
 import DsaReviewQueue from "@/components/DsaReviewQueue";
 import BooksLibrary, { type BookView } from "@/components/BooksLibrary";
 import WeekProgress from "@/components/WeekProgress";
+import MonthProgress from "@/components/MonthProgress";
 import { MONTH_NAMES, getAvailableWeeks, getBooks } from "@/lib/content";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: { url: "/" },
+};
+
+const MONTH_BLURBS: Record<number, string> = {
+  1: "Python, SQL, the ML workflow and the capstone brief.",
+  2: "PyTorch, training loops and reproducible experiments.",
+  3: "Tokenizers, attention and a small GPT built from scratch.",
+  4: "Retrieval, RAG evaluation and application quality.",
+  5: "Agents, tools, orchestration and parameter-efficient tuning.",
+  6: "Measurement, statistics and trustworthy evaluation.",
+  7: "Serving, observability, reliability and release discipline.",
+  8: "Portfolio evidence, interviews and the next 90 days.",
 };
 
 export default function Home() {
@@ -152,69 +164,97 @@ export default function Home() {
       {/* Months & weeks */}
       <section id="weeks" className="mt-12 scroll-mt-24">
         <CurrentWeekSpotlight />
-        <div className="flex items-baseline justify-between gap-4">
-          <h2 className="font-display text-2xl font-semibold text-ink">The full roadmap — 32 weeks</h2>
-          <span className="hidden text-sm text-ink-4 sm:block">Tap a week to open its day plan</span>
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <div>
+            <p className="text-[11px] font-bold tracking-[0.18em] text-accent uppercase">Curriculum map</p>
+            <h2 className="font-display mt-1 text-2xl font-semibold text-ink">Eight months, four weeks each</h2>
+          </div>
+          <p className="text-sm text-ink-4">Open any week → day plan → tasks</p>
         </div>
 
-        {grouped.map(({ month, weeks: monthWeeks }) => (
-          <div key={month} className="mt-10 first:mt-8">
-            <div className="flex flex-wrap items-end justify-between gap-3 border-b border-line pb-3">
-              <h3 className="font-display text-xl font-semibold text-ink">
-                <span className="text-accent">Month {month}</span>
-                <span className="text-ink-3"> — {MONTH_NAMES[month]}</span>
-              </h3>
-              <div className="hidden w-56 sm:block">
-                <WeekProgress
-                  taskIds={monthWeeks.flatMap((w) =>
-                    w.tasks.filter((t) => t.type !== "rest" && !t.optional).map((t) => t.id),
-                  )}
-                  label={`Month ${month} progress`}
-                />
-              </div>
-            </div>
-
-            <div className="mt-5 grid gap-4 md:grid-cols-2">
-              {monthWeeks.map((w, i) => {
-                const mins = w.tasks.reduce((n, t) => n + t.plannedMinutes, 0);
-                const weekInMonth = ((w.week - 1) % 4) + 1;
-                return (
-                  <Link
-                    key={w.week}
-                    href={`/week/${w.week}`}
-                    data-week={w.week}
-                    style={{ animationDelay: `${i * 70}ms` }}
-                    className="week-card animate-rise group relative overflow-hidden rounded-3xl border border-line bg-surface p-6 shadow-[0_1px_2px_rgba(16,24,20,0.05)] transition hover:-translate-y-0.5 hover:border-accent/60 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
-                  >
-                    <span
-                      aria-hidden
-                      className="font-display pointer-events-none absolute top-3 right-5 text-7xl leading-none font-semibold text-ink/5 select-none"
-                    >
-                      {weekInMonth}
-                    </span>
-                    <p className="flex flex-wrap items-center gap-2 text-[11px] font-bold tracking-[0.18em] text-accent uppercase">
-                      <span>Week {w.week} · {w.tasks.length} tasks · {mins}m</span>
-                      <span className="week-now chip chip-emerald hidden">This week</span>
+        {grouped.map(({ month, weeks: monthWeeks }) => {
+          const monthRequiredIds = monthWeeks.flatMap((w) =>
+            w.tasks.filter((t) => t.type !== "rest" && !t.optional).map((t) => t.id),
+          );
+          const monthTasks = monthWeeks.reduce((n, w) => n + w.tasks.length, 0);
+          const monthMins = monthWeeks.reduce(
+            (n, w) => n + w.tasks.reduce((m, t) => m + t.plannedMinutes, 0),
+            0,
+          );
+          return (
+            <section
+              key={month}
+              data-month={month}
+              className="month-chapter mt-6 rounded-[26px] border border-line bg-surface/60 p-4 sm:p-5"
+            >
+              <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-4">
+                <div className="flex min-w-0 items-start gap-3.5">
+                  <span className="font-display grid size-12 shrink-0 place-items-center rounded-2xl bg-[#0b130f] text-lg font-semibold text-emerald-300 tabular-nums">
+                    {String(month).padStart(2, "0")}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="flex flex-wrap items-center gap-2 text-[10px] font-bold tracking-[0.18em] text-ink-4 uppercase">
+                      Phase {month} · Weeks {(month - 1) * 4 + 1}–{month * 4}
+                      <span className="month-now chip chip-emerald hidden">Current month</span>
                     </p>
-                    <h4 className="font-display relative mt-2 text-xl font-semibold text-ink">{w.theme}</h4>
-                    <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-ink-3">{w.goal}</p>
-                    <div className="mt-5">
-                      <WeekProgress
-                        taskIds={w.tasks
-                          .filter((t) => t.type !== "rest" && !t.optional)
-                          .map((t) => t.id)}
-                      />
-                    </div>
-                    <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
-                      Open day plan
-                      <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
-                    </span>
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-        ))}
+                    <h3 className="font-display mt-0.5 text-xl leading-tight font-semibold text-ink">
+                      Month {month} — {MONTH_NAMES[month]}
+                    </h3>
+                    <p className="mt-0.5 text-xs leading-relaxed text-ink-3">{MONTH_BLURBS[month]}</p>
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center gap-4">
+                  <MonthProgress taskIds={monthRequiredIds} label={`Month ${month} progress`} />
+                  <div className="text-right text-[11px] text-ink-4 tabular-nums">
+                    <p>{monthTasks} tasks</p>
+                    <p>{Math.round(monthMins / 60)}h planned</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                {monthWeeks.map((w, i) => {
+                  const mins = w.tasks.reduce((n, t) => n + t.plannedMinutes, 0);
+                  return (
+                    <Link
+                      key={w.week}
+                      href={`/week/${w.week}`}
+                      data-week={w.week}
+                      style={{ animationDelay: `${i * 60}ms` }}
+                      className="week-card animate-rise group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-surface p-4 shadow-[0_1px_2px_rgba(16,24,20,0.04)] transition hover:-translate-y-0.5 hover:border-accent/70 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+                    >
+                      <span
+                        aria-hidden
+                        className="font-display pointer-events-none absolute -top-1 right-3 text-4xl leading-none font-semibold text-ink/5 select-none"
+                      >
+                        W{String(w.week).padStart(2, "0")}
+                      </span>
+                      <p className="flex flex-wrap items-center gap-1.5 pr-10 text-[10px] font-bold tracking-[0.16em] text-accent uppercase">
+                        Week {w.week} · {w.tasks.length} tasks · {mins}m
+                        <span className="week-now chip chip-emerald hidden">This week</span>
+                      </p>
+                      <h4 className="font-display relative mt-1.5 pr-6 text-base leading-snug font-semibold text-ink">
+                        {w.theme}
+                      </h4>
+                      <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-ink-3">{w.goal}</p>
+                      <div className="mt-auto pt-3">
+                        <WeekProgress
+                          taskIds={w.tasks
+                            .filter((t) => t.type !== "rest" && !t.optional)
+                            .map((t) => t.id)}
+                        />
+                      </div>
+                      <span className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-semibold text-accent">
+                        Open week
+                        <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                      </span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </section>
+          );
+        })}
       </section>
 
       {/* How it works */}

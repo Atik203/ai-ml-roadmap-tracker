@@ -15,8 +15,14 @@ export default function CurrentWeekSpotlight() {
     if (!pos.week) return;
     const el = document.querySelector<HTMLElement>(`[data-week="${pos.week}"]`);
     if (!el) return;
+    const month = Math.floor((pos.week - 1) / 4) + 1;
+    const monthEl = el.closest<HTMLElement>(`[data-month="${month}"]`);
     el.setAttribute("data-current", "true");
-    return () => el.removeAttribute("data-current");
+    monthEl?.setAttribute("data-current", "true");
+    return () => {
+      el.removeAttribute("data-current");
+      monthEl?.removeAttribute("data-current");
+    };
   }, [pos.week, pathname]);
   return null;
 }

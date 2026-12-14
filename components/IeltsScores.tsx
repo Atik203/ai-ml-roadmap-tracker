@@ -5,6 +5,7 @@ import { Calculator, LineChart, Trash2 } from "lucide-react";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import { useSettings } from "@/lib/settings";
 import { EVENTS, STORAGE_KEYS } from "@/lib/storage-keys";
+import { toast } from "sonner";
 
 type ScoreEntry = { week: number; skill: string; band: number; source: string };
 
@@ -349,6 +350,7 @@ export default function IeltsScores() {
     else if (Math.abs(b * 2 - Math.round(b * 2)) > 1e-9) msg = "Bands move in 0.5 steps — use e.g. 6.0 or 6.5, not 6.3.";
     if (msg) {
       setError(msg);
+      toast.error("Score not logged", { description: msg });
       return;
     }
     setError(null);
@@ -376,9 +378,11 @@ export default function IeltsScores() {
           if (error) {
             console.error("ielts score sync failed", error);
             setSyncNote("Saved on this device — cloud sync failed. It will retry next time you sign in.");
+            toast.error("Cloud sync failed", { description: "The band is saved on this device." });
           }
         });
     }
+    toast.success("IELTS score logged", { description: `W${w} · ${skillLabel(skill)} · band ${b.toFixed(1)}` });
     setSaved(true);
     if (savedTimer.current) window.clearTimeout(savedTimer.current);
     savedTimer.current = window.setTimeout(() => setSaved(false), 2000);
@@ -387,6 +391,7 @@ export default function IeltsScores() {
   const remove = (weekNum: number, skillVal: string) => {
     if (!window.confirm(`Delete the Week ${weekNum} ${skillLabel(skillVal)} score?`)) return;
     persist(entries.filter((e) => !(e.week === weekNum && e.skill === skillVal)));
+    toast.success("IELTS score deleted", { description: `Week ${weekNum} · ${skillLabel(skillVal)}` });
     if (isSupabaseConfigured && userId) {
       void createClient()
         .from("ielts_scores")

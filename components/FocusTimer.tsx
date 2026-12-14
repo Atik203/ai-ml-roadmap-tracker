@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play, RotateCcw, Timer } from "lucide-react";
 import { addFocusSeconds } from "@/lib/activity";
+import { toast } from "sonner";
 
 /**
  * Attempt-first focus timer for core tasks: one intent (start → work AI-off →
@@ -51,6 +52,7 @@ export default function FocusTimer({
         if (next === 0) {
           setRunning(false);
           setAnnouncement("Focus timer finished. Take a short break, then log what you verified.");
+          toast.success("Focus timer finished", { description: "Take a short break, then log what you verified." });
         }
         return next;
       });

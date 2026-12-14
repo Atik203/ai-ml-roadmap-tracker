@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import { ArrowUpRight, Copy, FolderOpen, HardDrive, Link2, Play, X } from "lucide-react";
+import { toast } from "sonner";
 import Modal from "./Modal";
 import {
   IELTS_LOCAL_TASK_MAP,
@@ -11,6 +12,7 @@ import {
   downloadTextFile,
   localCourseFileUrl,
   localCoursePath,
+  localIeltsBridgeUrl,
   useLocalIeltsSettings,
 } from "@/lib/local-ielts";
 
@@ -36,12 +38,14 @@ export default function LocalIeltsTaskChip({
 
   const root = settings.root;
   const indexPath = localCoursePath(root, LOCAL_IELTS_INDEX_FILE);
-  const indexUrl = localCourseFileUrl(root, LOCAL_IELTS_INDEX_FILE);
+  const indexFileUrl = localCourseFileUrl(root, LOCAL_IELTS_INDEX_FILE);
+  const indexBridgeUrl = localIeltsBridgeUrl(LOCAL_IELTS_INDEX_FILE);
   const lessonPath = localCoursePath(root, entry.relPath);
-  const lessonUrl = localCourseFileUrl(root, entry.relPath);
+  const lessonFileUrl = localCourseFileUrl(root, entry.relPath);
+  const lessonBridgeUrl = localIeltsBridgeUrl(entry.relPath);
   const folderRel = entry.relPath.split("\\").slice(0, -1).join("\\");
   const folderPath = localCoursePath(root, folderRel);
-  const folderUrl = localCourseFileUrl(root, folderRel);
+  const folderBridgeUrl = `${localIeltsBridgeUrl(folderRel)}/`;
   const ext = (entry.relPath.split(".").pop() ?? "").toLowerCase();
   const format = ext === "pdf" ? "PDF" : ext === "docx" ? "DOCX" : ext === "ts" ? "TS video" : "video";
 
@@ -52,6 +56,7 @@ export default function LocalIeltsTaskChip({
       "application/internet-shortcut",
     );
     setMsg("Shortcut downloaded — double-click it in Downloads to open.");
+    toast.success("Shortcut downloaded", { description: "Double-click it in Downloads." });
   };
 
   return (
@@ -110,9 +115,10 @@ export default function LocalIeltsTaskChip({
 
           <div className="mt-4 grid gap-2 sm:grid-cols-2">
             <a
-              href={lessonUrl}
+              href={lessonBridgeUrl}
               target="_blank"
               rel="noreferrer"
+              title="Opens through the local bridge — start the bridge launcher in Settings first"
               className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-emerald-700 px-4 text-sm font-semibold text-white transition hover:bg-emerald-800 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
             >
               <Play className="size-4" aria-hidden /> Open lesson
@@ -120,7 +126,7 @@ export default function LocalIeltsTaskChip({
             <button
               type="button"
               onClick={() =>
-                downloadShortcut(lessonUrl, `IELTS-Advantage-${taskId}.url`)
+                downloadShortcut(lessonFileUrl, `IELTS-Advantage-${taskId}.url`)
               }
               className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-line-2 bg-surface px-4 text-sm font-semibold text-ink-2 transition hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
             >
@@ -131,13 +137,15 @@ export default function LocalIeltsTaskChip({
               onClick={async () => {
                 const ok = await copyLocalPath(lessonPath);
                 setMsg(ok ? "Lesson path copied ✓" : "Copy failed — select the path above.");
+                if (ok) toast.success("Lesson path copied");
+                else toast.error("Copy failed");
               }}
               className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-line-2 bg-surface px-4 text-sm font-semibold text-ink-2 transition hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
             >
               <Copy className="size-4" aria-hidden /> Copy lesson path
             </button>
             <a
-              href={folderUrl}
+              href={folderBridgeUrl}
               target="_blank"
               rel="noreferrer"
               className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-line-2 bg-surface px-4 text-sm font-semibold text-ink-2 transition hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
@@ -145,7 +153,7 @@ export default function LocalIeltsTaskChip({
               <FolderOpen className="size-4" aria-hidden /> Open module folder
             </a>
             <a
-              href={indexUrl}
+              href={indexBridgeUrl}
               target="_blank"
               rel="noreferrer"
               className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-line-2 bg-surface px-4 text-sm font-semibold text-ink-2 transition hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
@@ -155,7 +163,7 @@ export default function LocalIeltsTaskChip({
             <button
               type="button"
               onClick={() =>
-                downloadShortcut(indexUrl, "IELTS-Advantage-index.url")
+                downloadShortcut(indexFileUrl, "IELTS-Advantage-index.url")
               }
               className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-line-2 bg-surface px-4 text-sm font-semibold text-ink-2 transition hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
             >
@@ -170,10 +178,11 @@ export default function LocalIeltsTaskChip({
           </div>
 
           <p className="mt-3 text-[11px] leading-relaxed text-ink-4">
-            Browsers often block <code>file://</code> links from a website. If “Open” does
-            nothing, double-click the downloaded <strong>.url</strong> shortcut or paste the
-            copied path into Explorer/VLC. The generated <code>{LOCAL_IELTS_INDEX_FILE}</code> lists
-            every lesson and PDF with a search box.
+            “Open” uses the local bridge at <code>127.0.0.1:8765</code>; start the bridge launcher
+            from Settings → IELTS once per session. If it is not running, double-click the
+            downloaded <strong>.url</strong> shortcut or paste the copied path into Explorer/VLC.
+            The generated <code>{LOCAL_IELTS_INDEX_FILE}</code> lists every lesson and PDF with a
+            search box.
           </p>
           {msg && (
             <p role="status" className="mt-2 text-xs font-medium text-accent">

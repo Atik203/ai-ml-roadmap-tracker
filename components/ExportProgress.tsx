@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Download } from "lucide-react";
+import { toast } from "sonner";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
 import { localDateStr } from "@/lib/dates";
 
@@ -51,10 +52,12 @@ export default function ExportProgress() {
       window.setTimeout(() => URL.revokeObjectURL(url), 1000);
       setError(null);
       setMessage("Backup exported ✓");
+      toast.success("Backup exported", { description: "Your JSON backup downloaded." });
       window.setTimeout(() => setMessage(null), 3000);
     } catch {
       setMessage(null);
       setError("Export failed — browser storage could not be read. Nothing was downloaded.");
+      toast.error("Export failed", { description: "Browser storage could not be read. Nothing was downloaded." });
     }
   }
 

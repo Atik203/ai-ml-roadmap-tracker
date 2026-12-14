@@ -8,6 +8,8 @@ export const LOCAL_IELTS_EVENT = "roadmap:local-ielts";
 export const DEFAULT_LOCAL_IELTS_ROOT = "X:\\IELTS Advantage";
 export const LOCAL_IELTS_INDEX_FILE = "course-index.html";
 export const LOCAL_IELTS_GENERATOR_PATH = "scripts/build_local_ielts_index.py";
+export const LOCAL_IELTS_BRIDGE_PORT = 8765;
+export const LOCAL_IELTS_BRIDGE_BASE = `http://127.0.0.1:${LOCAL_IELTS_BRIDGE_PORT}`;
 
 export type LocalIeltsSettings = { enabled: boolean; root: string };
 export type IeltsLocalSkill =
@@ -211,6 +213,36 @@ export function localCoursePath(root: string, relPath?: string): string {
 
 export function localCourseFileUrl(root: string, relPath?: string): string {
   return pathToFileUrl(localCoursePath(root, relPath));
+}
+
+/** URL served by the optional local bridge (`python -m http.server`). */
+export function localIeltsBridgeUrl(relPath?: string): string {
+  const clean = (relPath ?? "").replace(/\\/g, "/").replace(/^\/+/, "").replace(/\/+$/, "");
+  if (!clean) return `${LOCAL_IELTS_BRIDGE_BASE}/`;
+  const encoded = clean.split("/").map((part) => encodeURIComponent(part)).join("/");
+  return `${LOCAL_IELTS_BRIDGE_BASE}/${encoded}`;
+}
+
+/**
+ * A double-clickable Windows launcher that serves the course on loopback and
+ * opens the generated index. The hosted app cannot start processes, so this is
+ * the reliable one-time-per-session step for opening lessons in a browser.
+ */
+export function buildLocalBridgeLauncher(root: string): string {
+  const safeRoot = root.replace(/"/g, '\\"');
+  return [
+    "@echo off",
+    "title IELTS Advantage local bridge",
+    "where python >nul 2>nul",
+    "if errorlevel 1 (",
+    "  echo Python 3 is required. Install it from python.org and try again.",
+    "  pause",
+    "  exit /b 1",
+    ")",
+    `start "IELTS Advantage bridge" cmd /k python -m http.server ${LOCAL_IELTS_BRIDGE_PORT} --bind 127.0.0.1 --directory "${safeRoot}"`,
+    "timeout /t 2 /nobreak >nul",
+    `start "" "${LOCAL_IELTS_BRIDGE_BASE}/${LOCAL_IELTS_INDEX_FILE}"`,
+  ].join("\r\n") + "\r\n";
 }
 
 /** `.url` (Windows Internet Shortcut) text for a local folder/file or the generated index. */

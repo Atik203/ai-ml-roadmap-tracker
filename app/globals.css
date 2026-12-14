@@ -164,6 +164,15 @@ a,
 .week-card[data-current="true"] .week-now {
   display: inline-flex !important;
 }
+.month-chapter[data-current="true"] {
+  border-color: var(--accent-line);
+  background:
+    linear-gradient(135deg, var(--accent-soft), transparent 55%),
+    var(--surface);
+}
+.month-chapter[data-current="true"] .month-now {
+  display: inline-flex !important;
+}
 
 /* ---------------------------------------------------------------------------
    Semantic chips (light + dark)

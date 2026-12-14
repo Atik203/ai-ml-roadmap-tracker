@@ -9,6 +9,7 @@ import {
   type TaskStatus,
 } from "@/lib/progress";
 import Modal from "./Modal";
+import { toast } from "sonner";
 
 const OPTIONS: { value: TaskStatus; label: string; short: string; icon: typeof Circle }[] = [
   { value: "todo", label: "Todo", short: "Todo", icon: Circle },
@@ -89,6 +90,7 @@ export default function StatusToggle({
     const merged = { ...(notes[taskId] ?? {}), known: true, knownEvidence: clean };
     setStatusWithNote(taskId, "skipped", merged);
     if (taskType === "dsa") clearReview(taskId);
+    toast.success("Marked Known", { description: "Evidence saved with this task." });
     setDialog(null);
     focusCurrentStatus();
   };
@@ -100,6 +102,7 @@ export default function StatusToggle({
     const merged = { ...(notes[taskId] ?? {}), attempt: a, verified: v, known: false };
     setStatusWithNote(taskId, "done", merged);
     if (taskType === "dsa") scheduleReview(taskId, title ?? taskId);
+    toast.success("Marked Done", { description: "Attempt + verification saved." });
     setDialog(null);
     focusCurrentStatus();
   };

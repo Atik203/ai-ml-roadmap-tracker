@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { CheckCircle2, Save } from "lucide-react";
 import { useSettings } from "@/lib/settings";
 import { localDateStr, parseYmd } from "@/lib/dates";
+import { toast } from "sonner";
 
 export default function SettingsForm() {
   const { settings, save, ready } = useSettings();
@@ -42,6 +43,7 @@ export default function SettingsForm() {
         setError(null);
         if (startDate && !parseYmd(startDate)) {
           setError("Start date must be a valid calendar date (YYYY-MM-DD).");
+          toast.error("Invalid start date");
           return;
         }
         let wh: number | null = null;
@@ -49,6 +51,7 @@ export default function SettingsForm() {
           wh = Number(weeklyHours);
           if (!Number.isFinite(wh) || !Number.isInteger(wh) || wh < 1 || wh > 60) {
             setError("Weekly hours target must be a whole number between 1 and 60.");
+            toast.error("Invalid weekly hours target");
             return;
           }
         }
@@ -57,10 +60,12 @@ export default function SettingsForm() {
           it = Number(ieltsTarget);
           if (!Number.isFinite(it) || it < 4 || it > 9 || Math.abs(it * 2 - Math.round(it * 2)) > 1e-9) {
             setError("IELTS target must be between 4.0 and 9.0 in 0.5 steps (e.g. 7.0).");
+            toast.error("Invalid IELTS target");
             return;
           }
         }
         save({ startDate: startDate || null, weeklyHours: wh, ieltsTarget: it });
+        toast.success("Settings saved", { description: "Today’s plan and pace projection updated." });
         setDirty(false);
         setSaved(true);
         if (savedTimer.current) window.clearTimeout(savedTimer.current);

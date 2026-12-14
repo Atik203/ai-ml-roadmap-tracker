@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { CheckCircle2, ListChecks, RotateCcw, Timer } from "lucide-react";
 import { loadQuizResults, saveQuizResult, type QuizResult } from "@/lib/quiz";
 import { EVENTS } from "@/lib/storage-keys";
+import { toast } from "sonner";
 
 const QUESTION_SECONDS = 90;
 
@@ -167,6 +168,7 @@ export default function CheckpointQuiz({
     if (idx + 1 >= questions.length) {
       saveQuizResult(week, { recalled: nextRecalled, needs: nextNeeds });
       setResults(loadQuizResults());
+      toast.success("Checkpoint quiz saved", { description: `${nextRecalled.length}/${questions.length} recalled · ${nextNeeds.length} to revisit.` });
       setMode("done");
     } else {
       setIdx(idx + 1);

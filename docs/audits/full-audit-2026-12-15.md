@@ -72,7 +72,9 @@ projection, focus logging, catch-up planner, share card (PNG + summary), weekly 
 journal, timed checkpoint quiz, book chapter trackers with shelf filters, project milestone
 checklists + artifact links, IELTS trend/calculator/writing drill, richer day cards
 (completion ring, planned-time-by-type bar, next task, widened Today card), JSON/Markdown/.ics
-exports, PWA install/offline, dark theme, compact/hide-completed week views.
+exports, PWA install/offline, dark theme, compact/hide-completed week views, a month-chapter
+curriculum map with a 4-up week grid and current month/week spotlight, and sonner toasts
+(success/error/loading) for exports, saves and local-course actions.
 
 ## Content/resource corrections
 
@@ -107,7 +109,9 @@ the page duration, and proposed clip boundaries came from official chapters/desc
 The owner's private **IELTS Advantage VIP 2.0** download (`X:\IELTS Advantage`, 1,978 files,
 ~110 GB) is integrated as an **off-by-default, owner-only** layer: a searchable local index
 generator (`scripts/build_local_ielts_index.py`), VLC playlists, folder/index `.url` shortcuts,
-a Settings card, and an owner-only “IELTS Advantage · local” chip on IELTS task cards. The
+a Settings card, and an owner-only “IELTS Advantage · local” chip on IELTS task cards. A
+downloadable loopback bridge launcher makes module/lesson/index links open in a browser (the
+hosted page cannot open `file://` itself). The
 repo contains no course media/inventory; other users see only the optional card and can
 enable it for their own copy. The generated index lives inside the local course folder and
 links all 1,208 media files + 770 documents; `.ts` playback is documented via VLC/playlist

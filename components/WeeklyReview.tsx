@@ -3,6 +3,7 @@
 import { useEffect, useId, useState } from "react";
 import { NotebookPen, Save } from "lucide-react";
 import { loadWeekReviews, saveWeekReview } from "@/lib/journal";
+import { toast } from "sonner";
 
 /**
  * Weekly retro journal (wins / blockers / one adjustment). Stored locally in
@@ -64,6 +65,7 @@ export default function WeeklyReview({ week }: { week: number }) {
           const entry = saveWeekReview(week, { wins, blockers, next });
           setSavedAt(entry.updatedAt);
           setFlash("Review saved ✓");
+          toast.success("Weekly review saved", { description: `Week ${week} retro stored on this device.` });
           window.setTimeout(() => setFlash(null), 2500);
         }}
       >

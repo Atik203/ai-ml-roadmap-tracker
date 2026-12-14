@@ -5,21 +5,26 @@ import {
   Copy,
   ExternalLink,
   FolderOpen,
+  Globe2,
   HardDrive,
   RefreshCw,
   Video,
 } from "lucide-react";
+import { toast } from "sonner";
 import { GITHUB_REPO } from "@/lib/repo";
 import {
   DEFAULT_LOCAL_IELTS_ROOT,
   IELTS_LOCAL_MODULES,
+  LOCAL_IELTS_BRIDGE_BASE,
   LOCAL_IELTS_GENERATOR_PATH,
   LOCAL_IELTS_INDEX_FILE,
+  buildLocalBridgeLauncher,
   buildUrlShortcut,
   copyLocalPath,
   downloadTextFile,
   localCourseFileUrl,
   localCoursePath,
+  localIeltsBridgeUrl,
   useLocalIeltsSettings,
 } from "@/lib/local-ielts";
 
@@ -32,6 +37,7 @@ export default function LocalIeltsCourseCard() {
   const { settings, ready, update } = useLocalIeltsSettings();
   const [rootDraft, setRootDraft] = useState(settings.root);
   const [msg, setMsg] = useState<string | null>(null);
+  const [bridgeState, setBridgeState] = useState<"unknown" | "checking" | "running" | "offline">("unknown");
   const baseId = useId();
 
   if (!ready) {
@@ -46,17 +52,47 @@ export default function LocalIeltsCourseCard() {
   const root = settings.root;
   const indexPath = localCoursePath(root, LOCAL_IELTS_INDEX_FILE);
   const indexUrl = localCourseFileUrl(root, LOCAL_IELTS_INDEX_FILE);
+  const bridgeIndexUrl = localIeltsBridgeUrl(LOCAL_IELTS_INDEX_FILE);
   const folderUrl = localCourseFileUrl(root);
   const enabled = settings.enabled;
 
   const copy = async (text: string, label: string) => {
     const ok = await copyLocalPath(text);
     setMsg(ok ? `${label} copied ✓` : "Copy failed — select the path manually.");
+    if (ok) toast.success(`${label} copied`);
+    else toast.error("Copy failed", { description: "Select the path and copy it manually." });
   };
 
   const shortcut = (targetUrl: string, filename: string, label: string) => {
     downloadTextFile(filename, buildUrlShortcut(targetUrl), "application/internet-shortcut");
     setMsg(`${label} shortcut downloaded — double-click it in Downloads.`);
+    toast.success(`${label} shortcut downloaded`, { description: "Double-click it in Downloads to open." });
+  };
+
+  const downloadBridgeLauncher = () => {
+    downloadTextFile(
+      "Start-IELTS-Advantage-bridge.bat",
+      buildLocalBridgeLauncher(root),
+      "application/bat",
+    );
+    setMsg("Bridge launcher downloaded — double-click it once.");
+    toast.success("Bridge launcher downloaded", {
+      description: "Double-click the .bat once; Windows may ask for permission.",
+    });
+  };
+
+  const checkBridge = async () => {
+    setBridgeState("checking");
+    try {
+      await fetch(`${LOCAL_IELTS_BRIDGE_BASE}/`, { mode: "no-cors", cache: "no-store" });
+      setBridgeState("running");
+      toast.success("Local bridge is running", { description: "Module and index links will open in this browser." });
+    } catch {
+      setBridgeState("offline");
+      toast.error("Local bridge is not running", {
+        description: "Download the bridge launcher and double-click it once.",
+      });
+    }
   };
 
   return (
@@ -143,6 +179,31 @@ export default function LocalIeltsCourseCard() {
           <div className="mt-4 flex flex-wrap gap-2">
             <button
               type="button"
+              onClick={downloadBridgeLauncher}
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-emerald-700 px-4 text-sm font-semibold text-white transition hover:bg-emerald-800 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+            >
+              <Globe2 className="size-4" aria-hidden /> Bridge launcher (.bat)
+            </button>
+            <a
+              href={bridgeIndexUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line-2 bg-surface px-4 text-sm font-semibold text-ink-2 transition hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+            >
+              <Video className="size-4" aria-hidden /> Open index (bridge)
+            </a>
+            <button
+              type="button"
+              onClick={() => void checkBridge()}
+              disabled={bridgeState === "checking"}
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line-2 bg-surface px-4 text-sm font-semibold text-ink-2 transition hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none disabled:opacity-60"
+            >
+              {bridgeState === "checking" ? "Checking bridge…" : "Check bridge"}
+              {bridgeState === "running" && <span className="size-2 rounded-full bg-emerald-500" aria-label="running" />}
+              {bridgeState === "offline" && <span className="size-2 rounded-full bg-danger" aria-label="not running" />}
+            </button>
+            <button
+              type="button"
               onClick={() => void copy(root, "Course folder path")}
               className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line-2 bg-surface px-4 text-sm font-semibold text-ink-2 transition hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
             >
@@ -160,8 +221,9 @@ export default function LocalIeltsCourseCard() {
               target="_blank"
               rel="noreferrer"
               className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line-2 bg-surface px-4 text-sm font-semibold text-ink-2 transition hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+              title="Direct file link; browsers may block it. Use the bridge or the .url shortcut."
             >
-              <Video className="size-4" aria-hidden /> Open course index
+              <Video className="size-4" aria-hidden /> File index
             </a>
             <button
               type="button"
@@ -182,13 +244,19 @@ export default function LocalIeltsCourseCard() {
           </div>
 
           <p className="mt-3 rounded-2xl border border-dashed border-line-2 bg-surface-2 px-4 py-3 text-[11px] leading-relaxed text-ink-3">
-            <strong className="text-ink-2">One-time setup:</strong> run{" "}
+            <strong className="text-ink-2">Why a bridge?</strong> A hosted HTTPS page cannot
+            open <code>file://</code> paths directly. Download <strong>Bridge launcher (.bat)</strong>,
+            double-click it once per session, then use the bridge links — they serve the course on
+            <code>127.0.0.1</code> only. The <code>.url</code> shortcuts and copy-path buttons keep
+            working without the bridge. The bridge reads local files only; nothing is uploaded.
+          </p>
+
+          <p className="mt-2 rounded-2xl border border-dashed border-line-2 bg-surface-2 px-4 py-3 text-[11px] leading-relaxed text-ink-3">
+            <strong className="text-ink-2">Index setup:</strong> run{" "}
             <code>python scripts/build_local_ielts_index.py --root &quot;{DEFAULT_LOCAL_IELTS_ROOT}&quot;</code>{" "}
-            once. It creates <code>course-index.html</code> and a VLC playlist inside the course
-            folder. Then the index shortcut opens a searchable lesson list with one-click local
-            video/PDF links. Browsers usually block <code>file://</code> links from a hosted page,
-            so the downloaded shortcuts and copy-path buttons are the reliable path. The
-            generator reads local files only; it does not upload anything.
+            once to create the searchable <code>{LOCAL_IELTS_INDEX_FILE}</code> and VLC playlists.
+            If the bridge is running, opening the index uses HTTP; otherwise the file shortcut opens
+            it locally.
           </p>
 
           <div className="mt-5">
@@ -196,7 +264,8 @@ export default function LocalIeltsCourseCard() {
             <ul className="mt-2 divide-y divide-line rounded-2xl border border-line">
               {Object.entries(IELTS_LOCAL_MODULES).map(([key, moduleInfo]) => {
                 const modulePath = localCoursePath(root, moduleInfo.relPath);
-                const moduleUrl = localCourseFileUrl(root, moduleInfo.relPath);
+                const moduleFileUrl = localCourseFileUrl(root, moduleInfo.relPath);
+                const moduleBridgeUrl = `${localIeltsBridgeUrl(moduleInfo.relPath)}/`;
                 return (
                   <li key={key} className="flex flex-wrap items-center gap-2 px-3 py-2.5">
                     <span className="min-w-40 flex-1 text-sm font-medium text-ink-2">{moduleInfo.label}</span>
@@ -208,9 +277,10 @@ export default function LocalIeltsCourseCard() {
                       <Copy className="size-3" aria-hidden /> Copy
                     </button>
                     <a
-                      href={moduleUrl}
+                      href={moduleBridgeUrl}
                       target="_blank"
                       rel="noreferrer"
+                      title="Opens through the local bridge (start the launcher first)"
                       className="inline-flex min-h-9 items-center gap-1 rounded-full border border-line-2 px-3 text-xs font-semibold text-ink-2 transition hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
                     >
                       Open
@@ -218,7 +288,7 @@ export default function LocalIeltsCourseCard() {
                     <button
                       type="button"
                       onClick={() =>
-                        shortcut(moduleUrl, `IELTS-Advantage-${key}.url`, moduleInfo.label)
+                        shortcut(moduleFileUrl, `IELTS-Advantage-${key}.url`, moduleInfo.label)
                       }
                       className="inline-flex min-h-9 items-center gap-1 rounded-full border border-line-2 px-3 text-xs font-semibold text-ink-2 transition hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
                     >

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { FileText } from "lucide-react";
+import { toast } from "sonner";
 import { STORAGE_KEYS, readJson } from "@/lib/storage-keys";
 import { localDateStr, formatDuration, parseYmd } from "@/lib/dates";
 import type { SearchIndex } from "@/lib/search-types";
@@ -50,6 +51,7 @@ export default function ExportMarkdown() {
     setBusy(true);
     setMsg(null);
     setError(null);
+    const toastId = toast.loading("Building study log…");
     try {
       const res = await fetch("/search-index");
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -275,8 +277,10 @@ export default function ExportMarkdown() {
       a.remove();
       window.setTimeout(() => URL.revokeObjectURL(url), 1000);
       setMsg("Study log exported ✓ Open in Obsidian, Notion or any Markdown editor.");
+      toast.success("Study log exported", { id: toastId, description: "Open the .md in Obsidian, Notion or any editor." });
     } catch {
       setError("Could not build the Markdown export right now. Check your connection and retry.");
+      toast.error("Study log export failed", { id: toastId, description: "Check your connection and retry." });
     } finally {
       setBusy(false);
     }

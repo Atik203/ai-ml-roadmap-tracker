@@ -11,6 +11,7 @@
 | Storage | Not used (local-first) | Speaking recordings/artifacts are a possible future addition |
 | UI | Tailwind CSS 4 + semantic CSS-variable theme (warm paper / deep forest dark), no shadcn | Editorial display/body type, mobile-first day view, print styles |
 | Distribution | PWA (manifest + `public/sw.js` offline shell) | Installable; visited pages/assets cached; RSC data requests never intercepted |
+| Feedback | sonner toasts (bottom-right) | Success/error/loading for exports, saves, imports, reviews and local-course actions |
 
 Secrets live only in: local `.env.local` (gitignored), Windows user env
 (`SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD`), Supabase dashboard, Vercel env vars.

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { CalendarPlus } from "lucide-react";
+import { toast } from "sonner";
 import { useSettings } from "@/lib/settings";
 import { useTodayPosition } from "@/lib/today";
 import { parseYmd } from "@/lib/dates";
@@ -26,9 +27,11 @@ export default function CalendarExport() {
     if (!ready) return;
     if (!settings.startDate || !parseYmd(settings.startDate)) {
       setError("Set a valid start date above first — the calendar is built from it.");
+      toast.error("Set a start date first", { description: "The calendar is built from your start date in Settings." });
       return;
     }
     setBusy(true);
+    const toastId = toast.loading("Building calendar…");
     try {
       const res = await fetch("/search-index");
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -61,8 +64,10 @@ export default function CalendarExport() {
       a.remove();
       window.setTimeout(() => URL.revokeObjectURL(url), 1000);
       setMsg(`Calendar exported ✓ ${days.length} all-day study events starting ${settings.startDate}.`);
+      toast.success("Calendar exported", { id: toastId, description: `${days.length} all-day events starting ${settings.startDate}.` });
     } catch {
       setError("Could not build the calendar (.ics) right now. Check your connection and retry.");
+      toast.error("Calendar export failed", { id: toastId, description: "Check your connection and retry." });
     } finally {
       setBusy(false);
     }

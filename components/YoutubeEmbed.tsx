@@ -105,7 +105,6 @@ export default function YoutubeEmbed({
         <button
           type="button"
           onClick={() => setPlaying(true)}
-          aria-label={`Watch here: ${label}`}
           className="group relative block aspect-video w-full cursor-pointer overflow-hidden focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
         >
           {/* eslint-disable-next-line @next/next/no-img-element -- yt thumbnail, lazy by design */}
