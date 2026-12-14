@@ -1,0 +1,1308 @@
+{
+  "week": 29,
+  "month": 8,
+  "theme": "Reliability, drift and cost",
+  "goal": "Production quality is reliability, drift and cost together: load-test the service, inject failures, measure drift, and make a registry promotion or rollback decision on evidence. Mental model: reliability = measured failure behaviour + drift trigger + cost ceiling; test all three before calling the service production-ready.",
+  "weekBudgetMinutes": {
+    "read": 150,
+    "lab": 300,
+    "dsa": 225,
+    "ielts": 210,
+    "software": 90,
+    "core": 90,
+    "review": 120,
+    "buffer": 135,
+    "theoryMathPlanned": 120,
+    "plannedTaskTotal": 1245
+  },
+  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135. Planned tasks match lab/DSA/software/core/review exactly; reading tasks sum to 75 (PDF rows: Domain SLMs Ch 4: 45 + Evidently drift docs: 30), 75 min under the 150 line - the PDF rows govern, the gap is flex/buffer, not invented reading; IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Buffer is not a task. Worked day totals: 245/250/200/200/230/120/0 (Days 1-7). Planned total from tasks: 1245.",
+  "keyModel": "Reliability = measured failure behaviour + drift trigger + cost ceiling. Test all three before calling the service production-ready.",
+  "workedExample": "Load rises from 1 to 50 requests per second; p95 knees at 30. With a 40% cache hit, cost per 1,000 falls by about 35% while quality stays within one point.",
+  "checkpointQuestions": [
+    "Which failures should you inject?",
+    "How do you distinguish input drift from concept drift?",
+    "When do you retrain versus roll back?"
+  ],
+  "labSetup": "A deployed service; a load tool; a drift dataset; a model registry; failure-injection scripts.",
+  "labBaseline": "Single-node happy path with no cache.",
+  "labMetric": "p95, error rate, drift score and cost per 1,000 requests.",
+  "labFailure": "A service that degrades into errors instead of a controlled fallback. (Learn-page failure modes: testing only the happy path, a drift threshold so tight it alerts daily, and a registry with no rollback.)",
+  "productionNote": "Run a game day each quarter and keep the rollback one command away.",
+  "interviewFocus": [
+    {
+      "label": "Explain",
+      "text": "input versus concept drift",
+      "taskIds": [
+        "m8-w29-d3-theory-1.3-drift",
+        "m8-w29-d3-lab-step3-drift-ks-psi",
+        "m8-w29-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Compare",
+      "text": "KS and PSI",
+      "taskIds": [
+        "m8-w29-d3-theory-1.3-drift",
+        "m8-w29-d3-lab-step3-drift-ks-psi",
+        "m8-w29-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Debug",
+      "text": "a p95 spike under load",
+      "taskIds": [
+        "m8-w29-d1-theory-1.1-load-testing",
+        "m8-w29-d1-lab-step1-load-test-knee",
+        "m8-w29-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Measure",
+      "text": "cost per 1,000",
+      "taskIds": [
+        "m8-w29-d2-math-worked-example-load-cost",
+        "m8-w29-d4-lab-step4-cost-breakdown",
+        "m8-w29-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Design",
+      "text": "a rollback decision",
+      "taskIds": [
+        "m8-w29-d5-theory-1.4-model-registry",
+        "m8-w29-d5-lab-step5-registry-decision",
+        "m8-w29-d6-review-mock-checkpoint"
+      ]
+    }
+  ],
+  "artifact": "Load-test, drift and cost report with a model rollback decision.",
+  "minimumViableWeek": "If the week collapses: keep the lab, one DSA problem, one speaking recording and the artifact. Drop the extra reading, not sleep.",
+  "assumptions": [
+    "Budget-value flag (PDF week card vs Months 1-7 prescribed set): weekBudgetMinutes follows the PDF week cards exactly (read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 = 1320 min = 22h); the prescribed set used in Months 1-7 set buffer to 150 (1335 min, 15 over) - set buffer to 150 only if the main merge requires that convention. Buffer is not tasked.",
+    "Reading shortfall (flagged): the PDF Read-and-connect rows sum to 75 min (Domain SLMs Ch 4: 45 + Evidently Docs drift detection: 30) against the uniform 150-min read line; planned reading tasks follow the PDF rows exactly and the gap is flex/buffer, not invented reading.",
+    "Theory is scheduled by lab dependency rather than the card's printed order (1.1 Day 1 -> lab step 1; 1.2 Day 2 -> lab step 2; 1.3 Day 3 -> lab step 3; 1.5 Day 4 -> lab step 4; 1.4 Day 5 -> lab step 5); all five theory items are covered and prerequisites encode the dependencies. The math task sits Day 2 ahead of lab step 4's cost work (cost formula fixed early) - same dependency logic, flagged.",
+    "Domain-Specific Small Language Models Ch 4 (Running inference) is resource-only with no slug: no PDF exists in the Buy folder for buy-table #21 (P2 / After M8), so no audit was performed and no bookRef is attached; the reading task carries the verified official Manning publisher URL (fetched 2026-12-14). Ch 6 was tasked resource-only in Week 25 and is not retasked.",
+    "Evidently drift-docs URL verified by fetch on 2026-12-14 on the official docs.evidentlyai.com domain (Data drift explainer page).",
+    "DSA: Weeks 29-30 carry this month's ONLY new problems - the 10 on practice sheet p.79 in sheet order, 1/focus-day (here problems 1-5: Multiply Strings, Detect Squares, Single Number, Number of 1 Bits, Counting Bits). Pattern/invariant/complexity per problem are derived (sheet p.79 states only the generic instruction: state the invariant before coding, derive complexity from the optimal solution; week pattern Math & Bit Manipulation). LeetCode slugs are derived from the PDF problem names (sheet links are the word 'solve').",
+    "Full-mock/Full-test tasks exceed their 45-min slots whole; timed runs inside the slot follow the subSteps with any remainder as flexible follow-up - flagged partial in coverage-checklist.md. Speaking 'Full mock' runs as its timed speaking section (12 min) inside the slot, as in prior months.",
+    "All bookRef pagePrinted/pagePdf fields are null with note TODO_VERIFY_FROM_BOOK_TOC per the Month 8 brief - no pages invented in week files; verified merge data is in content/books.json (pre-existing slugs) and in docs/books/month-08-index.md + content/books-additions-month-08.json (Month 8 audit). Day labels are cycle days 1-7, not calendar weekdays."
+  ],
+  "tasks": [
+    {
+      "id": "m8-w29-d1-read-domain-slms-ch4",
+      "week": 29,
+      "day": 1,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: Domain-Specific Small Language Models Ch 4 - Running inference",
+      "details": "Read Chapter 4 on running inference for small domain models (the Month 8 governing Domain SLMs chapter; Ch 6 Quantization was tasked resource-only in Week 25 and is not retasked), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it. Resource-only: buy-table #21 (P2 / After M8) has no PDF in the Buy folder and no slug was audited, so no bookRef is attached; the resource is the verified official Manning publisher page (fetched 2026-12-14; the book page itself, not an invented chapter URL).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Read chapter/section",
+          "plannedMinutes": 35
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "local-book",
+          "label": "Domain-Specific Small Language Models Ch 4 - Running inference (Manning book page)",
+          "url": "https://www.manning.com/books/domain-specific-small-language-models",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Reading completed; purpose note written (problem / assumption / what would break it)"
+      ],
+      "checkpoint": [
+        "What problem does it solve, what does it assume, and what would break it?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m8-w29-d1-theory-1.1-load-testing",
+      "week": 29,
+      "day": 1,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1.1: Load testing",
+      "details": "Increase load until latency knees or errors rise. Record throughput, saturation and the bottleneck resource at the knee - the load-test method this week's lab step 1 runs.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain this item in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "Checkpoint Q1 (which failures to inject) is formalised in theory 1.2; here: at what load does p95 knee, and which resource saturates first?"
+      ],
+      "prerequisites": [
+        "m8-w29-d1-read-domain-slms-ch4"
+      ]
+    },
+    {
+      "id": "m8-w29-d1-lab-step1-load-test-knee",
+      "week": 29,
+      "day": 1,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 1: Load test to the knee - record throughput and p95",
+      "details": "Setup: a deployed service; a load tool; a drift dataset; a model registry; failure-injection scripts. Ramp load from 1 toward 50 requests per second (worked-example range) in steps until p95 latency knees or errors rise; record throughput, p95, saturation point and the bottleneck resource for each level. Baseline for the week: a single-node happy path with no cache (recorded here as run-table row 1).",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Load ramp run (1 to 50 rps in steps); throughput + p95 recorded per level",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Saturation point and bottleneck resource identified",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Run table row 1 (baseline: single-node happy path, no cache) recorded",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-08/week-29/01-load-drift-cost.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Throughput/p95 recorded across the load ramp",
+        "Saturation point (knee) and bottleneck resource named",
+        "Baseline configuration recorded as run-table row 1"
+      ],
+      "checkpoint": [
+        "Metric: p95, error rate, drift score and cost per 1,000 requests (drift/cost in labs 3-4).",
+        "Checkpoint: where does p95 knee, and which resource saturates first?"
+      ],
+      "prerequisites": [
+        "m8-w29-d1-theory-1.1-load-testing"
+      ]
+    },
+    {
+      "id": "m8-w29-d1-software-failure-harness",
+      "week": 29,
+      "day": 1,
+      "order": 4,
+      "type": "software",
+      "title": "Software: failure-injection harness scripts",
+      "details": "Build the failure-injection toggles the lab runs (PDF software thread: run the load test and failure injection): kill a worker, force HTTP 429, force HTTP 500, and add artificial latency, each switchable from one script/flag so lab step 2 can verify behaviour repeatably.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Injection script with kill-worker / 429 / 500 / added-latency toggles written",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Each toggle smoke-tested once against the deployed service",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Failure-injection harness exists with four named toggles",
+        "Each toggle demonstrated once"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m8-w29-d1-lab-step1-load-test-knee"
+      ]
+    },
+    {
+      "id": "m8-w29-d1-dsa-multiply-strings",
+      "week": 29,
+      "day": 1,
+      "order": 5,
+      "type": "dsa",
+      "title": "DSA: Multiply Strings",
+      "details": "Solve 'Multiply Strings' (Medium) in Python. Week pattern (p.79): Math & Bit Manipulation. Derived invariant: grade-school positional accumulation - digit products land at position i+j and i+j+1, carries normalised right-to-left. Complexity target: O(m*n) time, O(m+n) space. Before coding write the invariant, target complexity and two edge cases (zero input; large digit counts / leading zeros).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Multiply Strings",
+          "url": "https://leetcode.com/problems/multiply-strings/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Multiply Strings solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant and complexity target without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m8-w29-d1-ielts-writing-t1",
+      "week": 29,
+      "day": 1,
+      "order": 6,
+      "type": "ielts",
+      "title": "IELTS Writing T1: bar chart",
+      "details": "Complete the timed IELTS Writing T1 task 'bar chart' using only the official task time (20 min / 150 words), then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): bar chart",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Official samples with band scores (IELTS.org)",
+          "url": "https://ielts.org/cdn/computer-delivered-sample-tests-academic-writing/ielts-academic-writing-example-responses-to-parts-1-and-2-with-band-scores-and-examiner-comments.pdf",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T1 task completed: bar chart",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with all data trends covered, in four paragraphs, with a 3-minute error check?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m8-w29-d2-read-evidently-drift",
+      "week": 29,
+      "day": 2,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: Evidently Docs - Data drift detection",
+      "details": "Read the Evidently data-drift explainer (reference dataset vs current dataset; statistical tests and drift methods per column type) before lab step 3, then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it. Resource-only docs reading; URL verified by fetch on 2026-12-14 on the official docs.evidentlyai.com domain.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Read chapter/section",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "docs",
+          "label": "Evidently Docs - Data drift explainer",
+          "url": "https://docs.evidentlyai.com/metrics/explainer_drift",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Reading completed; purpose note written (problem / assumption / what would break it)"
+      ],
+      "checkpoint": [
+        "What problem does it solve, what does it assume, and what would break it?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m8-w29-d2-theory-1.2-failure-injection",
+      "week": 29,
+      "day": 2,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1.2: Failure injection",
+      "details": "Kill a worker, force 429 and 500, add latency. Verify retries, timeouts and degradation instead of assuming them - the failures this week's lab step 2 injects.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain this item in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "Which failures should you inject? (kill a worker, forced 429, forced 500, added latency - then verify retries/timeouts/degradation for each)"
+      ],
+      "prerequisites": [
+        "m8-w29-d1-theory-1.1-load-testing"
+      ]
+    },
+    {
+      "id": "m8-w29-d2-math-worked-example-load-cost",
+      "week": 29,
+      "day": 2,
+      "order": 3,
+      "type": "math",
+      "title": "Math: worked example - load knee and cache-hit cost",
+      "details": "Worked example (PDF p.71): load rises from 1 to 50 requests per second and p95 knees at 30; with a 40% cache hit, cost per 1,000 falls by about 35% while quality stays within one point. Recompute the knee position (30 of 50 rps attempted) and the cache arithmetic on your own lab step 1/4 numbers: origin requests = 1,000 x (1 - hit rate); write cost per 1,000 before/after with the quality delta stated, so lab step 4 measures rather than asserts the saving.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Knee recomputed from lab step 1 ramp (rps at knee / max rps)",
+          "plannedMinutes": 7
+        },
+        {
+          "title": "Cache-hit arithmetic: origin share and cost per 1,000 before/after",
+          "plannedMinutes": 7
+        },
+        {
+          "title": "Quality delta recorded next to the cost change (within one point?)",
+          "plannedMinutes": 6
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Worked-example knee/cache arithmetic recomputed and recorded",
+        "Cost formula fixed before lab step 4"
+      ],
+      "checkpoint": [
+        "When do you retrain versus roll back? (formalised in theory 1.4)"
+      ],
+      "prerequisites": [
+        "m8-w29-d2-theory-1.2-failure-injection"
+      ]
+    },
+    {
+      "id": "m8-w29-d2-lab-step2-failure-injection",
+      "week": 29,
+      "day": 2,
+      "order": 4,
+      "type": "lab",
+      "title": "Lab step 2: Inject worker death, 429 and 500 - verify behaviour",
+      "details": "Inject each failure with the Day 1 harness: kill a worker, force 429, force 500, and add latency. For each, verify the actual behaviour - retries (bounded?), timeouts, and controlled degradation/fallback instead of error cascades. Record behaviour per failure; a service that degrades into errors instead of a controlled fallback is this week's named failure mode.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Worker killed; behaviour + recovery recorded",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Forced 429 and forced 500 run; retry/timeout behaviour verified",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Added-latency run; degradation/fallback behaviour recorded",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-08/week-29/01-load-drift-cost.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "All four injections run and behaviour recorded per failure",
+        "Retries/timeouts verified, not assumed",
+        "Controlled fallback confirmed or failure explained"
+      ],
+      "checkpoint": [
+        "Baseline: single-node happy path with no cache (lab step 1).",
+        "Failure: a service that degrades into errors instead of a controlled fallback."
+      ],
+      "prerequisites": [
+        "m8-w29-d2-theory-1.2-failure-injection",
+        "m8-w29-d1-software-failure-harness"
+      ]
+    },
+    {
+      "id": "m8-w29-d2-core-cs-bottleneck-analysis",
+      "week": 29,
+      "day": 2,
+      "order": 5,
+      "type": "core-cs",
+      "title": "Core CS: Bottleneck analysis at the knee",
+      "details": "Core CS for this week (PDF): bottleneck analysis, query plans, caching and capacity. Here: name the bottleneck resource at the lab step 1 knee (CPU, queue, downstream DB/connection pool) from evidence - load-tool metrics, queue depth, error mix - not from intuition.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Knee evidence reviewed; bottleneck resource named with its metric",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "One-line bottleneck statement written for the report",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Bottleneck resource at the knee named from evidence"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m8-w29-d1-lab-step1-load-test-knee",
+        "m8-w29-d2-lab-step2-failure-injection"
+      ]
+    },
+    {
+      "id": "m8-w29-d2-dsa-detect-squares",
+      "week": 29,
+      "day": 2,
+      "order": 6,
+      "type": "dsa",
+      "title": "DSA: Detect Squares",
+      "details": "Solve 'Detect Squares' (Medium) in Python. Week pattern (p.79): Math & Bit Manipulation. Derived invariant: a hash map from point (x,y) to count (plus diagonal counts) makes the fourth-corner check O(1) per candidate. Complexity target: O(1) add; O(1)-per-query aggregated over stored points with the diagonal condition checked. Before coding write the invariant, target complexity and two edge cases (duplicate points; degenerate/zero-area square).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Detect Squares",
+          "url": "https://leetcode.com/problems/detect-squares/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Detect Squares solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant and complexity target without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m8-w29-d2-ielts-listening",
+      "week": 29,
+      "day": 2,
+      "order": 7,
+      "type": "ielts",
+      "title": "IELTS Listening: Full test",
+      "details": "Complete the timed IELTS listening task 'Full test' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet. A full listening test does not fit the 45-min slot whole; run the timed sections inside the slot exactly as timed (30 min) and treat the remainder as flexible follow-up - flagged partial in coverage-checklist.md.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (30 min): Full test",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Review answers; log error types; note band estimate",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Four-skill mocks (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed IELTS LISTENING task completed: Full test",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Were answers produced under official timing, and is a band estimate plus one fix recorded?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m8-w29-d3-theory-1.3-drift",
+      "week": 29,
+      "day": 3,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1.3: Drift",
+      "details": "KS and PSI compare distributions. Input drift is early warning; concept drift changes the input-target relationship - the distinction lab step 3 measures.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain this item in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "How do you distinguish input drift from concept drift? (input distribution shifts vs the input-target relationship changes)"
+      ],
+      "prerequisites": [
+        "m8-w29-d2-read-evidently-drift"
+      ]
+    },
+    {
+      "id": "m8-w29-d3-lab-step3-drift-ks-psi",
+      "week": 29,
+      "day": 3,
+      "order": 2,
+      "type": "lab",
+      "title": "Lab step 3: Compute KS or PSI on a shifted input sample",
+      "details": "Compute KS or PSI between the reference window and a shifted input sample (drift dataset from Setup); record the score, which features move most, and set the drift threshold / retraining trigger with the false-alert trade-off stated (a threshold so tight it alerts daily is a named Learn-page failure mode).",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Shifted sample scored with KS and/or PSI vs reference window",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Top shifted features listed; input-vs-concept drift judged",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Threshold + retraining trigger written with false-alert cost",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-08/week-29/01-load-drift-cost.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Drift score (KS or PSI) computed on the shifted sample",
+        "Input drift vs concept drift distinguished for this sample",
+        "Retraining trigger defined with its false-alert trade-off"
+      ],
+      "checkpoint": [
+        "Metric: drift score.",
+        "Production note: run a game day each quarter and keep the rollback one command away."
+      ],
+      "prerequisites": [
+        "m8-w29-d3-theory-1.3-drift"
+      ]
+    },
+    {
+      "id": "m8-w29-d3-software-drift-report",
+      "week": 29,
+      "day": 3,
+      "order": 3,
+      "type": "software",
+      "title": "Software: drift report tooling",
+      "details": "Produce the drift report section of the artifact (PDF software thread): script the reference-vs-current comparison so the drift score, top shifted features and trigger state regenerate from one command, and save the report table the case study will cite in Week 30.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Drift comparison scripted: reference vs current in one command",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Report table (score, features, trigger state) saved",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Drift report regenerates from one command",
+        "Report table saved for the Week 30 case study"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m8-w29-d3-lab-step3-drift-ks-psi"
+      ]
+    },
+    {
+      "id": "m8-w29-d3-dsa-single-number",
+      "week": 29,
+      "day": 3,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Single Number",
+      "details": "Solve 'Single Number' (Easy) in Python. Week pattern (p.79): Math & Bit Manipulation. Derived invariant: XOR is its own inverse - paired values cancel, leaving the singleton. Complexity target: O(n) time, O(1) space. Before coding write the invariant, target complexity and two edge cases (single element; negative numbers).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Single Number",
+          "url": "https://leetcode.com/problems/single-number/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Single Number solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant and complexity target without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m8-w29-d3-ielts-reading",
+      "week": 29,
+      "day": 3,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Reading: 2 passages timed",
+      "details": "Complete the timed IELTS reading task '2 passages timed' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet. Two/three passages at the official pace cannot fit the 45-min slot whole with review; the timed run inside the slot is 40 min plus 5 min review, and any remainder is flexible follow-up - flagged partial in coverage-checklist.md.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (40 min): 2 passages timed",
+          "plannedMinutes": 40
+        },
+        {
+          "title": "Review answers; log question types and vocabulary gaps; note band estimate",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Reading practice (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/reading",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed IELTS task completed: 2 passages timed",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Were answers produced under official timing, and is a band estimate plus one fix recorded?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m8-w29-d4-theory-1.5-cost-control",
+      "week": 29,
+      "day": 4,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1.5: Cost control",
+      "details": "Caching, routing to a smaller model and quantization reduce cost per 1,000. Measure quality after each change - the cost levers lab step 4 breaks down.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain this item in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "Measure cost per 1,000 after each lever and state the quality delta beside it (interview focus: Measure)."
+      ],
+      "prerequisites": [
+        "m8-w29-d3-theory-1.3-drift"
+      ]
+    },
+    {
+      "id": "m8-w29-d4-lab-step4-cost-breakdown",
+      "week": 29,
+      "day": 4,
+      "order": 2,
+      "type": "lab",
+      "title": "Lab step 4: Cost per 1,000 breakdown - cache, routing, tokens",
+      "details": "Break down cost per 1,000 requests by cache hits, routing (share sent to the smaller model) and tokens (input/output volume at the measured price). Apply one lever at a time from the Day 2 formula and record the quality delta after each change; run-table row 2 is this one-variable change.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Baseline cost per 1,000 decomposed (tokens x price, cache share)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "One lever applied (cache or routing); quality delta recorded",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Second lever / quantization effect recorded; run-table row 2 completed",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-08/week-29/01-load-drift-cost.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Cost per 1,000 broken down by cache, routing and tokens",
+        "Quality measured after each cost change",
+        "Run-table row 2 (change one variable) recorded"
+      ],
+      "checkpoint": [
+        "Metric: cost per 1,000 requests.",
+        "Checkpoint: which lever bought the saving, and what did quality pay?"
+      ],
+      "prerequisites": [
+        "m8-w29-d4-theory-1.5-cost-control",
+        "m8-w29-d2-math-worked-example-load-cost"
+      ]
+    },
+    {
+      "id": "m8-w29-d4-core-cs-query-plans-caching",
+      "week": 29,
+      "day": 4,
+      "order": 3,
+      "type": "core-cs",
+      "title": "Core CS: Query plans, caching and capacity",
+      "details": "Apply the Core CS thread to the lab evidence: read the query plan of the slowest downstream query found at the knee (or state why none exists yet), and tie the caching behaviour measured in lab step 4 to capacity - cache hit rate as headroom at the knee load.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Slowest query plan inspected (or absence recorded with the query it would serve)",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Cache-hit capacity sentence written against the knee load",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Query-plan finding recorded",
+        "Cache-as-capacity statement written against the measured knee"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m8-w29-d4-lab-step4-cost-breakdown"
+      ]
+    },
+    {
+      "id": "m8-w29-d4-dsa-number-of-1-bits",
+      "week": 29,
+      "day": 4,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Number of 1 Bits",
+      "details": "Solve 'Number of 1 Bits' (Easy) in Python. Week pattern (p.79): Math & Bit Manipulation. Derived invariant: Brian Kernighan - n & (n-1) clears the lowest set bit each step, so iterations equal the popcount. Complexity target: O(number of set bits) time, O(1) space. Before coding write the invariant, target complexity and two edge cases (n = 0; all bits set).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Number of 1 Bits",
+          "url": "https://leetcode.com/problems/number-of-1-bits/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Number of 1 Bits solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant and complexity target without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m8-w29-d4-ielts-writing-t2",
+      "week": 29,
+      "day": 4,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Writing T2: problem and solution",
+      "details": "Complete the timed IELTS Writing T2 task 'problem and solution' using only the official task time (40 min / 250 words), then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (40 min): problem and solution",
+          "plannedMinutes": 40
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Band descriptors (IELTS.org)",
+          "url": "https://ielts.org/cdn/Guides/ielts-writing-band-descriptors.pdf",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T2 task completed: problem and solution",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position, in four paragraphs, with a 3-minute error check?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m8-w29-d5-theory-1.4-model-registry",
+      "week": 29,
+      "day": 5,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1.4: Model registry",
+      "details": "Version, stage and roll back. A promoted model must carry its data hash, metrics and approval - the registry record lab step 5's promotion/rollback decision is made from.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain this item in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "When do you retrain versus roll back? (retrain on drift-trigger evidence with a better candidate staged; roll back when the promoted version degrades measured metrics or behaviour)"
+      ],
+      "prerequisites": [
+        "m8-w29-d4-theory-1.5-cost-control"
+      ]
+    },
+    {
+      "id": "m8-w29-d5-lab-step5-registry-decision",
+      "week": 29,
+      "day": 5,
+      "order": 2,
+      "type": "lab",
+      "title": "Lab step 5: Promote or roll back a registry version - report and write-up",
+      "details": "Make the registry decision with evidence: promote the staged version or roll back, citing data hash, metrics (p95, error rate, drift score, cost per 1,000) and approval state carried by the registry record; if drift triggered, state retrain-vs-rollback. Complete run-table row 3 (repeat with a fixed seed / fixed load profile). Write the one-page lab write-up: question and setup; baseline versus changed metric; one failure and its fix; what you would change at 10x. Artifact: load-test, drift and cost report with a model rollback decision.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Promotion/rollback decision recorded with hash/metrics/approval evidence",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Run table completed (row 3: fixed-seed/fixed-profile repeat)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "One-page write-up + artifact saved; fresh-clone/repro check passes",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-08/week-29/01-load-drift-cost.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Artifact saved: load-test, drift and cost report with a model rollback decision",
+        "Baseline and changed metric recorded; one failure explained",
+        "Fresh-clone/repro check passes"
+      ],
+      "checkpoint": [
+        "Production note: run a game day each quarter and keep the rollback one command away.",
+        "Metric: p95, error rate, drift score and cost per 1,000 requests."
+      ],
+      "prerequisites": [
+        "m8-w29-d5-theory-1.4-model-registry",
+        "m8-w29-d2-lab-step2-failure-injection",
+        "m8-w29-d3-lab-step3-drift-ks-psi",
+        "m8-w29-d4-lab-step4-cost-breakdown"
+      ]
+    },
+    {
+      "id": "m8-w29-d5-software-rollback-drill",
+      "week": 29,
+      "day": 5,
+      "order": 3,
+      "type": "software",
+      "title": "Software: one-command rollback drill",
+      "details": "Make the decision executable (PDF production note): keep the rollback one command away - script and rehearse the single rollback command for the registry version in lab step 5, and record its runtime/behaviour so the drill is repeatable quarterly as a game day.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "One-command rollback scripted for the decided registry version",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Rollback rehearsed once; behaviour + runtime recorded",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Rollback is one command and has been rehearsed",
+        "Game-day drill note saved with the report"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m8-w29-d5-lab-step5-registry-decision"
+      ]
+    },
+    {
+      "id": "m8-w29-d5-core-cs-capacity-10x",
+      "week": 29,
+      "day": 5,
+      "order": 4,
+      "type": "core-cs",
+      "title": "Core CS: Capacity at 10x",
+      "details": "Close the Core CS thread (capacity): from the knee, bottleneck and cache evidence, write what changes at 10x load - which resource saturates first, what the query plan and cache would need, and the capacity action that follows. This feeds the write-up's 10x paragraph, not a new build.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "10x saturation order estimated from lab evidence",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Capacity action + query-plan/cache needs written for the report",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "10x capacity statement saved with the report"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m8-w29-d4-lab-step4-cost-breakdown",
+        "m8-w29-d4-core-cs-query-plans-caching"
+      ]
+    },
+    {
+      "id": "m8-w29-d5-dsa-counting-bits",
+      "week": 29,
+      "day": 5,
+      "order": 5,
+      "type": "dsa",
+      "title": "DSA: Counting Bits",
+      "details": "Solve 'Counting Bits' (Easy) in Python. Week pattern (p.79): Math & Bit Manipulation. Derived invariant: bits[i] = bits[i >> 1] + (i & 1) - drop the lowest bit, add it back. Complexity target: O(n) time, O(n) space for the output array. Before coding write the invariant, target complexity and two edge cases (i = 0; power-of-two boundary).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Counting Bits",
+          "url": "https://leetcode.com/problems/counting-bits/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Counting Bits solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant and complexity target without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m8-w29-d5-ielts-speaking",
+      "week": 29,
+      "day": 5,
+      "order": 6,
+      "type": "ielts",
+      "title": "IELTS Speaking: Full mock",
+      "details": "Complete the timed IELTS speaking task 'Full mock' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet. A full speaking mock runs as its timed speaking section (about 12 min) inside the slot, as in Month 4 deload practice; the remaining slot time is review/self-scoring.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (12 min): Full mock",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Self-score recording against fluency/coherence, lexical resource, grammatical range/accuracy, pronunciation; include a 2-minute long turn; fix one repeated error",
+          "plannedMinutes": 33
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Speaking mock (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/speaking",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Speaking recording completed: Full mock",
+        "Self-score against the four criteria recorded; one repeated error fixed (drill noted)"
+      ],
+      "checkpoint": [
+        "Does the recording show fluency/coherence, lexical resource, grammatical range and accuracy, and pronunciation, with one repeated error identified and drilled?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m8-w29-d6-review-dsa-resolve",
+      "week": 29,
+      "day": 6,
+      "order": 1,
+      "type": "review",
+      "title": "Review: DSA re-solve and error log",
+      "details": "Re-solve from memory, timed and explained aloud, one earlier problem: Rotate Image (two weeks earlier) (origin: Week 27 Day 5). Then complete the weekly error log tagged by pattern, and fill the DSA log row (hardest problem, failure mode, re-solve).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Re-solve earlier problem from memory, timed, explaining aloud",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "20-minute error log tagged by pattern (not by problem); fill DSA log row",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Earlier problem re-solved from memory within the block",
+        "Error log entries tagged by pattern; DSA log row for this week completed"
+      ],
+      "checkpoint": [
+        "Name the pattern and invariant of the re-solved problem and the failure mode logged."
+      ],
+      "prerequisites": [
+        "m8-w29-d5-lab-step5-registry-decision"
+      ]
+    },
+    {
+      "id": "m8-w29-d6-review-writing-speaking",
+      "week": 29,
+      "day": 6,
+      "order": 2,
+      "type": "review",
+      "title": "Review: writing rewrite and speaking fix",
+      "details": "Rewrite one paragraph of this week's Writing Task 2 from feedback/checklist errors, listen back to this week's speaking recording, fix one repeated error, and update the weekly 1-9 band sheet for all skills attempted this week.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Rewrite one Task 2 paragraph (or one Task 1 paragraph if Task 2 feedback is unavailable)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Listen to speaking recording; drill the one repeated error",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Update weekly band sheet and note the one fix per skill",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "One writing paragraph rewritten from feedback",
+        "Speaking error drilled; weekly band sheet updated"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m8-w29-d5-ielts-speaking"
+      ]
+    },
+    {
+      "id": "m8-w29-d6-review-mock-checkpoint",
+      "week": 29,
+      "day": 6,
+      "order": 3,
+      "type": "review",
+      "title": "Review: checkpoint questions and interview-focus rehearsal",
+      "details": "Answer this week's checkpoint questions aloud without notes, then rehearse a 90-second outline for each interview-focus item (per the week page: three items in full, the other two are stretch - rehearse all five at outline level; say one aloud in full).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Answer this week's checkpoint questions aloud",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "90-second outline rehearsal per interview-focus item (3 in full, 2 stretch; all five at outline level)",
+          "plannedMinutes": 18
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Checkpoint questions answered aloud without notes",
+        "All five interview-focus items rehearsed at outline level; one aloud in full"
+      ],
+      "checkpoint": [
+        "Which failures should you inject?",
+        "How do you distinguish input drift from concept drift?",
+        "When do you retrain versus roll back?"
+      ],
+      "prerequisites": [
+        "m8-w29-d5-lab-step5-registry-decision"
+      ]
+    },
+    {
+      "id": "m8-w29-d7-rest",
+      "week": 29,
+      "day": 7,
+      "order": 1,
+      "type": "rest",
+      "title": "Rest day",
+      "details": "No study planned. Rest is the task; do not make up missed hours here.",
+      "plannedMinutes": 0,
+      "subSteps": [
+        {
+          "title": "Rest - no study planned",
+          "plannedMinutes": 0
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Rest day taken with no planned study tasks"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    }
+  ]
+}

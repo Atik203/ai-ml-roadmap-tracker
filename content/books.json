@@ -9394,5 +9394,1480 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "fundamentals-software-architecture",
+    "title": "Fundamentals of Software Architecture: A Modern Engineering Approach",
+    "author": "Mark Richards and Neal Ford",
+    "editionExpected": "2e 2025",
+    "editionFound": "Second Edition (2025; copyright 2025 Mark Richards and Neal Ford)",
+    "year": 2025,
+    "isbn": "978-1-098-17551-1",
+    "priority": "P2",
+    "buyMonth": 8,
+    "pdfPageOffset": 24,
+    "offsetConfidence": "high",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Introduction",
+        "printedPageStart": 1,
+        "printedPageEnd": 16,
+        "pdfPageStart": 25,
+        "pdfPageEnd": 40,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 2,
+        "title": "Architectural Thinking",
+        "printedPageStart": 17,
+        "printedPageEnd": 36,
+        "pdfPageStart": 41,
+        "pdfPageEnd": 60,
+        "relevance": "support-m8",
+        "sections": [
+          {
+            "heading": "Architecture Versus Design",
+            "printedPageStart": 17,
+            "pdfPageStart": 41
+          },
+          {
+            "heading": "Strategic Versus Tactical Decisions",
+            "printedPageStart": 18,
+            "pdfPageStart": 42
+          },
+          {
+            "heading": "Level of Effort",
+            "printedPageStart": 19,
+            "pdfPageStart": 43
+          },
+          {
+            "heading": "The Significance of Trade-Offs",
+            "printedPageStart": 19,
+            "pdfPageStart": 43
+          },
+          {
+            "heading": "Technical Breadth",
+            "printedPageStart": 20,
+            "pdfPageStart": 44
+          },
+          {
+            "heading": "The 20-Minute Rule",
+            "printedPageStart": 24,
+            "pdfPageStart": 48
+          },
+          {
+            "heading": "Developing a Personal Radar",
+            "printedPageStart": 25,
+            "pdfPageStart": 49
+          },
+          {
+            "heading": "Analyzing Trade-Offs",
+            "printedPageStart": 30,
+            "pdfPageStart": 54
+          },
+          {
+            "heading": "Understanding Business Drivers",
+            "printedPageStart": 33,
+            "pdfPageStart": 57
+          },
+          {
+            "heading": "Balancing Architecture and Hands-On Coding",
+            "printedPageStart": 33,
+            "pdfPageStart": 57
+          },
+          {
+            "heading": "There’s More to Architectural Thinking",
+            "printedPageStart": 36,
+            "pdfPageStart": 60
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "title": "Modularity",
+        "printedPageStart": 37,
+        "printedPageEnd": 54,
+        "pdfPageStart": 61,
+        "pdfPageEnd": 78,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 4,
+        "title": "Architectural Characteristics Defined",
+        "printedPageStart": 55,
+        "printedPageEnd": 66,
+        "pdfPageStart": 79,
+        "pdfPageEnd": 90,
+        "relevance": "support-m8",
+        "sections": [
+          {
+            "heading": "Architectural Characteristics and System Design",
+            "printedPageStart": 56,
+            "pdfPageStart": 80
+          },
+          {
+            "heading": "Architectural Characteristics (Partially) Listed",
+            "printedPageStart": 59,
+            "pdfPageStart": 83
+          },
+          {
+            "heading": "Operational Architectural Characteristics",
+            "printedPageStart": 59,
+            "pdfPageStart": 83
+          },
+          {
+            "heading": "Structural Architectural Characteristics",
+            "printedPageStart": 60,
+            "pdfPageStart": 84
+          },
+          {
+            "heading": "Cloud Characteristics",
+            "printedPageStart": 60,
+            "pdfPageStart": 84
+          },
+          {
+            "heading": "Cross-Cutting Architectural Characteristics",
+            "printedPageStart": 61,
+            "pdfPageStart": 85
+          },
+          {
+            "heading": "Trade-Offs and Least Worst Architecture",
+            "printedPageStart": 64,
+            "pdfPageStart": 88
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "title": "Identifying Architectural Characteristics",
+        "printedPageStart": 67,
+        "printedPageEnd": 80,
+        "pdfPageStart": 91,
+        "pdfPageEnd": 104,
+        "relevance": "support-m8",
+        "sections": [
+          {
+            "heading": "Extracting Architectural Characteristics from Domain Concerns",
+            "printedPageStart": 67,
+            "pdfPageStart": 91
+          },
+          {
+            "heading": "Composite Architectural Characteristics",
+            "printedPageStart": 68,
+            "pdfPageStart": 92
+          },
+          {
+            "heading": "Extracting Architectural Characteristics",
+            "printedPageStart": 69,
+            "pdfPageStart": 93
+          },
+          {
+            "heading": "Working with Katas",
+            "printedPageStart": 70,
+            "pdfPageStart": 94
+          },
+          {
+            "heading": "Kata: Silicon Sandwiches",
+            "printedPageStart": 71,
+            "pdfPageStart": 95
+          },
+          {
+            "heading": "Explicit Characteristics",
+            "printedPageStart": 72,
+            "pdfPageStart": 96
+          },
+          {
+            "heading": "Implicit Characteristics",
+            "printedPageStart": 75,
+            "pdfPageStart": 99
+          },
+          {
+            "heading": "Limiting and Prioritizing Architectural Characteristics",
+            "printedPageStart": 77,
+            "pdfPageStart": 101
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "title": "Measuring and Governing Architecture Characteristics",
+        "printedPageStart": 81,
+        "printedPageEnd": 94,
+        "pdfPageStart": 105,
+        "pdfPageEnd": 118,
+        "relevance": "support-m8",
+        "sections": [
+          {
+            "heading": "Measuring Architecture Characteristics",
+            "printedPageStart": 81,
+            "pdfPageStart": 105
+          },
+          {
+            "heading": "Operational Measures",
+            "printedPageStart": 82,
+            "pdfPageStart": 106
+          },
+          {
+            "heading": "Structural Measures",
+            "printedPageStart": 83,
+            "pdfPageStart": 107
+          },
+          {
+            "heading": "Process Measures",
+            "printedPageStart": 86,
+            "pdfPageStart": 110
+          },
+          {
+            "heading": "Governance and Fitness Functions",
+            "printedPageStart": 86,
+            "pdfPageStart": 110
+          },
+          {
+            "heading": "Governing Architecture Characteristics",
+            "printedPageStart": 86,
+            "pdfPageStart": 110
+          },
+          {
+            "heading": "Fitness Functions",
+            "printedPageStart": 87,
+            "pdfPageStart": 111
+          }
+        ]
+      },
+      {
+        "number": 7,
+        "title": "The Scope of Architectural Characteristics",
+        "printedPageStart": 95,
+        "printedPageEnd": 106,
+        "pdfPageStart": 119,
+        "pdfPageEnd": 130,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 8,
+        "title": "Component-Based Thinking",
+        "printedPageStart": 107,
+        "printedPageEnd": 130,
+        "pdfPageStart": 131,
+        "pdfPageEnd": 154,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 9,
+        "title": "Foundations",
+        "printedPageStart": 131,
+        "printedPageEnd": 152,
+        "pdfPageStart": 155,
+        "pdfPageEnd": 176,
+        "relevance": "support-m8",
+        "sections": [
+          {
+            "heading": "Styles Versus Patterns",
+            "printedPageStart": 131,
+            "pdfPageStart": 155
+          },
+          {
+            "heading": "Fundamental Patterns",
+            "printedPageStart": 133,
+            "pdfPageStart": 157
+          },
+          {
+            "heading": "Big Ball of Mud",
+            "printedPageStart": 133,
+            "pdfPageStart": 157
+          },
+          {
+            "heading": "Unitary Architecture",
+            "printedPageStart": 134,
+            "pdfPageStart": 158
+          },
+          {
+            "heading": "Client/Server",
+            "printedPageStart": 135,
+            "pdfPageStart": 159
+          },
+          {
+            "heading": "Architecture Partitioning",
+            "printedPageStart": 137,
+            "pdfPageStart": 161
+          },
+          {
+            "heading": "Kata: Silicon Sandwiches—Partitioning",
+            "printedPageStart": 140,
+            "pdfPageStart": 164
+          },
+          {
+            "heading": "Monolithic Versus Distributed Architectures",
+            "printedPageStart": 143,
+            "pdfPageStart": 167
+          },
+          {
+            "heading": "Fallacy #1: The Network Is Reliable",
+            "printedPageStart": 144,
+            "pdfPageStart": 168
+          },
+          {
+            "heading": "Fallacy #2: Latency Is Zero",
+            "printedPageStart": 144,
+            "pdfPageStart": 168
+          },
+          {
+            "heading": "Fallacy #3: Bandwidth Is Infinite",
+            "printedPageStart": 145,
+            "pdfPageStart": 169
+          },
+          {
+            "heading": "Fallacy #4: The Network Is Secure",
+            "printedPageStart": 146,
+            "pdfPageStart": 170
+          },
+          {
+            "heading": "Fallacy #5: The Topology Never Changes",
+            "printedPageStart": 147,
+            "pdfPageStart": 171
+          },
+          {
+            "heading": "Fallacy #6: There Is Only One Administrator",
+            "printedPageStart": 148,
+            "pdfPageStart": 172
+          },
+          {
+            "heading": "Fallacy #7: Transport Cost Is Zero",
+            "printedPageStart": 148,
+            "pdfPageStart": 172
+          },
+          {
+            "heading": "Fallacy #8: The Network Is Homogeneous",
+            "printedPageStart": 149,
+            "pdfPageStart": 173
+          },
+          {
+            "heading": "The Other Fallacies",
+            "printedPageStart": 149,
+            "pdfPageStart": 173
+          },
+          {
+            "heading": "Team Topologies and Architecture",
+            "printedPageStart": 151,
+            "pdfPageStart": 175
+          },
+          {
+            "heading": "On to Specific Styles",
+            "printedPageStart": 152,
+            "pdfPageStart": 176
+          }
+        ]
+      },
+      {
+        "number": 10,
+        "title": "Layered Architecture Style",
+        "printedPageStart": 153,
+        "printedPageEnd": 164,
+        "pdfPageStart": 177,
+        "pdfPageEnd": 188,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 11,
+        "title": "The Modular Monolith Architecture Style",
+        "printedPageStart": 165,
+        "printedPageEnd": 180,
+        "pdfPageStart": 189,
+        "pdfPageEnd": 204,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 12,
+        "title": "Pipeline Architecture Style",
+        "printedPageStart": 181,
+        "printedPageEnd": 192,
+        "pdfPageStart": 205,
+        "pdfPageEnd": 216,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 13,
+        "title": "Microkernel Architecture Style",
+        "printedPageStart": 193,
+        "printedPageEnd": 208,
+        "pdfPageStart": 217,
+        "pdfPageEnd": 232,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 14,
+        "title": "Service-Based Architecture Style",
+        "printedPageStart": 209,
+        "printedPageEnd": 226,
+        "pdfPageStart": 233,
+        "pdfPageEnd": 250,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 15,
+        "title": "Event-Driven Architecture Style",
+        "printedPageStart": 227,
+        "printedPageEnd": 282,
+        "pdfPageStart": 251,
+        "pdfPageEnd": 306,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 16,
+        "title": "Space-Based Architecture Style",
+        "printedPageStart": 283,
+        "printedPageEnd": 314,
+        "pdfPageStart": 307,
+        "pdfPageEnd": 338,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 17,
+        "title": "Orchestration-Driven Service-Oriented Architecture",
+        "printedPageStart": 315,
+        "printedPageEnd": 328,
+        "pdfPageStart": 339,
+        "pdfPageEnd": 352,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 18,
+        "title": "Microservices Architecture",
+        "printedPageStart": 329,
+        "printedPageEnd": 358,
+        "pdfPageStart": 353,
+        "pdfPageEnd": 382,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 19,
+        "title": "Choosing the Appropriate Architecture Style",
+        "printedPageStart": 359,
+        "printedPageEnd": 370,
+        "pdfPageStart": 383,
+        "pdfPageEnd": 394,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 20,
+        "title": "Architectural Patterns",
+        "printedPageStart": 371,
+        "printedPageEnd": 386,
+        "pdfPageStart": 395,
+        "pdfPageEnd": 410,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 21,
+        "title": "Architectural Decisions",
+        "printedPageStart": 387,
+        "printedPageEnd": 404,
+        "pdfPageStart": 411,
+        "pdfPageEnd": 428,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 22,
+        "title": "Analyzing Architecture Risk",
+        "printedPageStart": 405,
+        "printedPageEnd": 422,
+        "pdfPageStart": 429,
+        "pdfPageEnd": 446,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 23,
+        "title": "Diagramming Architecture",
+        "printedPageStart": 423,
+        "printedPageEnd": 432,
+        "pdfPageStart": 447,
+        "pdfPageEnd": 456,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 24,
+        "title": "Making Teams Effective",
+        "printedPageStart": 433,
+        "printedPageEnd": 452,
+        "pdfPageStart": 457,
+        "pdfPageEnd": 476,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 25,
+        "title": "Negotiation and Leadership Skills",
+        "printedPageStart": 453,
+        "printedPageEnd": 468,
+        "pdfPageStart": 477,
+        "pdfPageEnd": 492,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 26,
+        "title": "Architectural Intersections",
+        "printedPageStart": 469,
+        "printedPageEnd": 486,
+        "pdfPageStart": 493,
+        "pdfPageEnd": 510,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 27,
+        "title": "The Laws of Software Architecture, Revisited",
+        "printedPageStart": 487,
+        "printedPageEnd": 496,
+        "pdfPageStart": 511,
+        "pdfPageEnd": 520,
+        "relevance": "reference",
+        "sections": []
+      }
+    ]
+  },
+  {
+    "slug": "ml-system-design-interview",
+    "title": "Machine Learning System Design Interview",
+    "author": "Ali Aminian and Alex Xu",
+    "editionExpected": "2023",
+    "editionFound": "No edition or ISBN statement in front matter (title page PDF p.2, contents PDF p.4, no copyright page in PDF); 2023 per roadmap chapter-map note (p. ix)",
+    "year": 2023,
+    "isbn": null,
+    "priority": "P1",
+    "buyMonth": 8,
+    "pdfPageOffset": 5,
+    "offsetConfidence": "high",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Introduction and Overview",
+        "printedPageStart": 1,
+        "printedPageEnd": 30,
+        "pdfPageStart": 6,
+        "pdfPageEnd": 35,
+        "relevance": "required-m8",
+        "sections": [
+          {
+            "heading": "Clarifying Requirements",
+            "printedPageStart": 2,
+            "pdfPageStart": 7
+          },
+          {
+            "heading": "Frame the Problem as an ML Task",
+            "printedPageStart": 3,
+            "pdfPageStart": 8
+          },
+          {
+            "heading": "Data Preparation",
+            "printedPageStart": 6,
+            "pdfPageStart": 11
+          },
+          {
+            "heading": "Model Development",
+            "printedPageStart": 14,
+            "pdfPageStart": 19
+          },
+          {
+            "heading": "Evaluation",
+            "printedPageStart": 19,
+            "pdfPageStart": 24
+          },
+          {
+            "heading": "Deployment and Serving",
+            "printedPageStart": 21,
+            "pdfPageStart": 26
+          },
+          {
+            "heading": "Monitoring",
+            "printedPageStart": 26,
+            "pdfPageStart": 31
+          },
+          {
+            "heading": "Infrastructure",
+            "printedPageStart": 27,
+            "pdfPageStart": 32
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 27,
+            "pdfPageStart": 32
+          },
+          {
+            "heading": "References",
+            "printedPageStart": 27,
+            "pdfPageStart": 32
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "title": "Visual Search System",
+        "printedPageStart": 31,
+        "printedPageEnd": 52,
+        "pdfPageStart": 36,
+        "pdfPageEnd": 57,
+        "relevance": "required-m8",
+        "sections": [
+          {
+            "heading": "Clarifying Requirements",
+            "printedPageStart": 31,
+            "pdfPageStart": 36
+          },
+          {
+            "heading": "Frame the Problem as an ML Task",
+            "printedPageStart": 32,
+            "pdfPageStart": 37
+          },
+          {
+            "heading": "Data Preparation",
+            "printedPageStart": 35,
+            "pdfPageStart": 40
+          },
+          {
+            "heading": "Model Development",
+            "printedPageStart": 36,
+            "pdfPageStart": 41
+          },
+          {
+            "heading": "Evaluation",
+            "printedPageStart": 41,
+            "pdfPageStart": 46
+          },
+          {
+            "heading": "Serving",
+            "printedPageStart": 46,
+            "pdfPageStart": 51
+          },
+          {
+            "heading": "Other Talking Points",
+            "printedPageStart": 51,
+            "pdfPageStart": 56
+          },
+          {
+            "heading": "References",
+            "printedPageStart": 51,
+            "pdfPageStart": 56
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "title": "Google Street View Blurring System",
+        "printedPageStart": 53,
+        "printedPageEnd": 70,
+        "pdfPageStart": 58,
+        "pdfPageEnd": 75,
+        "relevance": "required-m8",
+        "sections": [
+          {
+            "heading": "Clarifying Requirements",
+            "printedPageStart": 53,
+            "pdfPageStart": 58
+          },
+          {
+            "heading": "Frame the Problem as an ML Task",
+            "printedPageStart": 54,
+            "pdfPageStart": 59
+          },
+          {
+            "heading": "Data Preparation",
+            "printedPageStart": 56,
+            "pdfPageStart": 61
+          },
+          {
+            "heading": "Model Development",
+            "printedPageStart": 60,
+            "pdfPageStart": 65
+          },
+          {
+            "heading": "Evaluation",
+            "printedPageStart": 62,
+            "pdfPageStart": 67
+          },
+          {
+            "heading": "Serving",
+            "printedPageStart": 66,
+            "pdfPageStart": 71
+          },
+          {
+            "heading": "Other Talking Points",
+            "printedPageStart": 68,
+            "pdfPageStart": 73
+          },
+          {
+            "heading": "References",
+            "printedPageStart": 68,
+            "pdfPageStart": 73
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "title": "YouTube Video Search",
+        "printedPageStart": 71,
+        "printedPageEnd": 92,
+        "pdfPageStart": 76,
+        "pdfPageEnd": 97,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 5,
+        "title": "Harmful Content Detection",
+        "printedPageStart": 93,
+        "printedPageEnd": 114,
+        "pdfPageStart": 98,
+        "pdfPageEnd": 119,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 6,
+        "title": "Video Recommendation System",
+        "printedPageStart": 115,
+        "printedPageEnd": 144,
+        "pdfPageStart": 120,
+        "pdfPageEnd": 149,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 7,
+        "title": "Event Recommendation System",
+        "printedPageStart": 145,
+        "printedPageEnd": 170,
+        "pdfPageStart": 150,
+        "pdfPageEnd": 175,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 8,
+        "title": "Ad Click Prediction on Social Platforms",
+        "printedPageStart": 171,
+        "printedPageEnd": 194,
+        "pdfPageStart": 176,
+        "pdfPageEnd": 199,
+        "relevance": "required-m8",
+        "sections": [
+          {
+            "heading": "Introduction",
+            "printedPageStart": 171,
+            "pdfPageStart": 176
+          },
+          {
+            "heading": "Clarifying Requirements",
+            "printedPageStart": 171,
+            "pdfPageStart": 176
+          },
+          {
+            "heading": "Frame the Problem as an ML Task",
+            "printedPageStart": 172,
+            "pdfPageStart": 177
+          },
+          {
+            "heading": "Defining the ML objective",
+            "printedPageStart": 172,
+            "pdfPageStart": 177
+          },
+          {
+            "heading": "Specifying the system’s input and output",
+            "printedPageStart": 173,
+            "pdfPageStart": 178
+          },
+          {
+            "heading": "Choosing the right ML category",
+            "printedPageStart": 173,
+            "pdfPageStart": 178
+          },
+          {
+            "heading": "Data Preparation",
+            "printedPageStart": 174,
+            "pdfPageStart": 179
+          },
+          {
+            "heading": "Data engineering",
+            "printedPageStart": 174,
+            "pdfPageStart": 179
+          },
+          {
+            "heading": "Feature engineering",
+            "printedPageStart": 175,
+            "pdfPageStart": 180
+          },
+          {
+            "heading": "Model Development",
+            "printedPageStart": 178,
+            "pdfPageStart": 183
+          },
+          {
+            "heading": "Model selection",
+            "printedPageStart": 178,
+            "pdfPageStart": 183
+          },
+          {
+            "heading": "Model training",
+            "printedPageStart": 186,
+            "pdfPageStart": 191
+          },
+          {
+            "heading": "Evaluation",
+            "printedPageStart": 187,
+            "pdfPageStart": 192
+          },
+          {
+            "heading": "Offline metrics",
+            "printedPageStart": 187,
+            "pdfPageStart": 192
+          },
+          {
+            "heading": "Online metrics",
+            "printedPageStart": 189,
+            "pdfPageStart": 194
+          },
+          {
+            "heading": "Serving",
+            "printedPageStart": 190,
+            "pdfPageStart": 195
+          },
+          {
+            "heading": "Data preparation pipeline",
+            "printedPageStart": 191,
+            "pdfPageStart": 196
+          },
+          {
+            "heading": "Continual learning pipeline",
+            "printedPageStart": 192,
+            "pdfPageStart": 197
+          },
+          {
+            "heading": "Prediction pipeline",
+            "printedPageStart": 192,
+            "pdfPageStart": 197
+          },
+          {
+            "heading": "Other Talking Points",
+            "printedPageStart": 192,
+            "pdfPageStart": 197
+          },
+          {
+            "heading": "References",
+            "printedPageStart": 193,
+            "pdfPageStart": 198
+          }
+        ]
+      },
+      {
+        "number": 9,
+        "title": "Similar Listings on Vacation Rental Platforms",
+        "printedPageStart": 195,
+        "printedPageEnd": 210,
+        "pdfPageStart": 200,
+        "pdfPageEnd": 215,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 10,
+        "title": "Personalized News Feed",
+        "printedPageStart": 211,
+        "printedPageEnd": 230,
+        "pdfPageStart": 216,
+        "pdfPageEnd": 235,
+        "relevance": "required-m8",
+        "sections": [
+          {
+            "heading": "Introduction",
+            "printedPageStart": 211,
+            "pdfPageStart": 216
+          },
+          {
+            "heading": "Clarifying Requirements",
+            "printedPageStart": 211,
+            "pdfPageStart": 216
+          },
+          {
+            "heading": "Frame the problem as an ML task",
+            "printedPageStart": 212,
+            "pdfPageStart": 217
+          },
+          {
+            "heading": "Data Preparation",
+            "printedPageStart": 215,
+            "pdfPageStart": 220
+          },
+          {
+            "heading": "Model Development",
+            "printedPageStart": 222,
+            "pdfPageStart": 227
+          },
+          {
+            "heading": "Evaluation",
+            "printedPageStart": 226,
+            "pdfPageStart": 231
+          },
+          {
+            "heading": "Serving",
+            "printedPageStart": 227,
+            "pdfPageStart": 232
+          },
+          {
+            "heading": "Other Talking Points",
+            "printedPageStart": 228,
+            "pdfPageStart": 233
+          },
+          {
+            "heading": "References",
+            "printedPageStart": 229,
+            "pdfPageStart": 234
+          }
+        ]
+      },
+      {
+        "number": 11,
+        "title": "People You May Know",
+        "printedPageStart": 231,
+        "printedPageEnd": 250,
+        "pdfPageStart": 236,
+        "pdfPageEnd": 255,
+        "relevance": "reference",
+        "sections": []
+      }
+    ]
+  },
+  {
+    "slug": "system-design-interview",
+    "title": "System Design Interview: An Insider's Guide",
+    "author": "Alex Xu",
+    "editionExpected": "2020 (Vol. 1)",
+    "editionFound": "PDF metadata title states 'Second Edition' (calibre 3.9.0, created 2020-10-16); title/copyright page (PDF p.2) carries no edition or ISBN statement - 2020 Vol. 1 per buy table (p. v), flagged",
+    "year": 2020,
+    "isbn": null,
+    "priority": "P2",
+    "buyMonth": 8,
+    "pdfPageOffset": null,
+    "offsetConfidence": "low",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Scale from Zero to Millions of Users",
+        "printedPageStart": null,
+        "printedPageEnd": null,
+        "pdfPageStart": 5,
+        "pdfPageEnd": 33,
+        "relevance": "required-m8",
+        "sections": [
+          {
+            "heading": "Single server setup",
+            "printedPageStart": null,
+            "pdfPageStart": 6
+          },
+          {
+            "heading": "Database",
+            "printedPageStart": null,
+            "pdfPageStart": 8
+          },
+          {
+            "heading": "Which databases to use?",
+            "printedPageStart": null,
+            "pdfPageStart": 8
+          },
+          {
+            "heading": "Vertical scaling vs horizontal scaling",
+            "printedPageStart": null,
+            "pdfPageStart": 9
+          },
+          {
+            "heading": "Load balancer",
+            "printedPageStart": null,
+            "pdfPageStart": 10
+          },
+          {
+            "heading": "Database replication",
+            "printedPageStart": null,
+            "pdfPageStart": 12
+          },
+          {
+            "heading": "Cache",
+            "printedPageStart": null,
+            "pdfPageStart": 15
+          },
+          {
+            "heading": "Cache tier",
+            "printedPageStart": null,
+            "pdfPageStart": 15
+          },
+          {
+            "heading": "Considerations for using cache",
+            "printedPageStart": null,
+            "pdfPageStart": 15
+          },
+          {
+            "heading": "Content delivery network (CDN)",
+            "printedPageStart": null,
+            "pdfPageStart": 17
+          },
+          {
+            "heading": "Considerations of using a CDN",
+            "printedPageStart": null,
+            "pdfPageStart": 18
+          },
+          {
+            "heading": "Stateless web tier",
+            "printedPageStart": null,
+            "pdfPageStart": 20
+          },
+          {
+            "heading": "Stateful architecture",
+            "printedPageStart": null,
+            "pdfPageStart": 20
+          },
+          {
+            "heading": "Stateless architecture",
+            "printedPageStart": null,
+            "pdfPageStart": 20
+          },
+          {
+            "heading": "Data centers",
+            "printedPageStart": null,
+            "pdfPageStart": 23
+          },
+          {
+            "heading": "Message queue",
+            "printedPageStart": null,
+            "pdfPageStart": 25
+          },
+          {
+            "heading": "Logging, metrics, automation",
+            "printedPageStart": null,
+            "pdfPageStart": 26
+          },
+          {
+            "heading": "Database scaling",
+            "printedPageStart": null,
+            "pdfPageStart": 28
+          },
+          {
+            "heading": "Vertical scaling",
+            "printedPageStart": null,
+            "pdfPageStart": 28
+          },
+          {
+            "heading": "Horizontal scaling",
+            "printedPageStart": null,
+            "pdfPageStart": 28
+          },
+          {
+            "heading": "Millions of users and beyond",
+            "printedPageStart": null,
+            "pdfPageStart": 32
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "title": "Back-of-the-Envelope Estimation",
+        "printedPageStart": null,
+        "printedPageEnd": null,
+        "pdfPageStart": 34,
+        "pdfPageEnd": 41,
+        "relevance": "required-m8",
+        "sections": [
+          {
+            "heading": "Power of two",
+            "printedPageStart": null,
+            "pdfPageStart": 35
+          },
+          {
+            "heading": "Latency numbers every programmer should know",
+            "printedPageStart": null,
+            "pdfPageStart": 36
+          },
+          {
+            "heading": "Availability numbers",
+            "printedPageStart": null,
+            "pdfPageStart": 38
+          },
+          {
+            "heading": "Example: Estimate Twitter QPS and storage requirements",
+            "printedPageStart": null,
+            "pdfPageStart": 39
+          },
+          {
+            "heading": "Tips",
+            "printedPageStart": null,
+            "pdfPageStart": 40
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "title": "A Framework for System Design Interviews",
+        "printedPageStart": null,
+        "printedPageEnd": null,
+        "pdfPageStart": 42,
+        "pdfPageEnd": 50,
+        "relevance": "required-m8",
+        "sections": [
+          {
+            "heading": "A 4-step process for effective system design interview",
+            "printedPageStart": null,
+            "pdfPageStart": 43
+          },
+          {
+            "heading": "Step 1 - Understand the problem and establish design scope",
+            "printedPageStart": null,
+            "pdfPageStart": 43
+          },
+          {
+            "heading": "Step 2 - Propose high-level design and get buy-in",
+            "printedPageStart": null,
+            "pdfPageStart": 44
+          },
+          {
+            "heading": "Step 3 - Design deep dive",
+            "printedPageStart": null,
+            "pdfPageStart": 46
+          },
+          {
+            "heading": "Step 4 - Wrap up",
+            "printedPageStart": null,
+            "pdfPageStart": 49
+          },
+          {
+            "heading": "Time allocation on each step",
+            "printedPageStart": null,
+            "pdfPageStart": 50
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "title": "Design a Rate Limiter",
+        "printedPageStart": null,
+        "printedPageEnd": null,
+        "pdfPageStart": 51,
+        "pdfPageEnd": 70,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 5,
+        "title": "Design Consistent Hashing",
+        "printedPageStart": null,
+        "printedPageEnd": null,
+        "pdfPageStart": 71,
+        "pdfPageEnd": 86,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 6,
+        "title": "Design a Key-Value Store",
+        "printedPageStart": null,
+        "printedPageEnd": null,
+        "pdfPageStart": 87,
+        "pdfPageEnd": 109,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 7,
+        "title": "Design a Unique ID Generator in Distributed Systems",
+        "printedPageStart": null,
+        "printedPageEnd": null,
+        "pdfPageStart": 110,
+        "pdfPageEnd": 118,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 8,
+        "title": "Design a URL Shortener",
+        "printedPageStart": null,
+        "printedPageEnd": null,
+        "pdfPageStart": 119,
+        "pdfPageEnd": 131,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 9,
+        "title": "Design a Web Crawler",
+        "printedPageStart": null,
+        "printedPageEnd": null,
+        "pdfPageStart": 132,
+        "pdfPageEnd": 150,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 10,
+        "title": "Design a Notification System",
+        "printedPageStart": null,
+        "printedPageEnd": null,
+        "pdfPageStart": 151,
+        "pdfPageEnd": 165,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 11,
+        "title": "Design a News Feed System",
+        "printedPageStart": null,
+        "printedPageEnd": null,
+        "pdfPageStart": 166,
+        "pdfPageEnd": 177,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 12,
+        "title": "Design a Chat System",
+        "printedPageStart": null,
+        "printedPageEnd": null,
+        "pdfPageStart": 178,
+        "pdfPageEnd": 199,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 13,
+        "title": "Design a Search Autocomplete System",
+        "printedPageStart": null,
+        "printedPageEnd": null,
+        "pdfPageStart": 200,
+        "pdfPageEnd": 219,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 14,
+        "title": "Design YouTube",
+        "printedPageStart": null,
+        "printedPageEnd": null,
+        "pdfPageStart": 220,
+        "pdfPageEnd": 243,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 15,
+        "title": "Design Google Drive",
+        "printedPageStart": null,
+        "printedPageEnd": null,
+        "pdfPageStart": 244,
+        "pdfPageEnd": 263,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 16,
+        "title": "The Learning Continues",
+        "printedPageStart": null,
+        "printedPageEnd": null,
+        "pdfPageStart": 264,
+        "pdfPageEnd": 268,
+        "relevance": "reference",
+        "sections": []
+      }
+    ]
+  },
+  {
+    "slug": "building-reasoning-model",
+    "title": "Build a Reasoning Model (From Scratch)",
+    "author": "Sebastian Raschka",
+    "editionExpected": "2026",
+    "editionFound": "Copyright 2026 Manning Publications Co. (copyright page PDF p.5); no explicit edition statement extracted",
+    "year": 2026,
+    "isbn": "9781633434677",
+    "priority": "P2",
+    "buyMonth": 9,
+    "pdfPageOffset": 25,
+    "offsetConfidence": "high",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Understanding reasoning models",
+        "printedPageStart": 1,
+        "printedPageEnd": 17,
+        "pdfPageStart": 26,
+        "pdfPageEnd": 42,
+        "relevance": "required-m8",
+        "sections": [
+          {
+            "heading": "1.1 Defining reasoning in the context of LLMs",
+            "printedPageStart": 2,
+            "pdfPageStart": 27
+          },
+          {
+            "heading": "1.2 Understanding the standard LLM training pipeline",
+            "printedPageStart": 5,
+            "pdfPageStart": 30
+          },
+          {
+            "heading": "1.3 Improving LLM reasoning with training and inference techniques",
+            "printedPageStart": 7,
+            "pdfPageStart": 32
+          },
+          {
+            "heading": "1.4 Pattern matching vs. logical reasoning",
+            "printedPageStart": 10,
+            "pdfPageStart": 35
+          },
+          {
+            "heading": "1.5 Simulating reasoning without explicit rules",
+            "printedPageStart": 11,
+            "pdfPageStart": 36
+          },
+          {
+            "heading": "1.6 Why build reasoning models from scratch?",
+            "printedPageStart": 13,
+            "pdfPageStart": 38
+          },
+          {
+            "heading": "1.7 A road map to building reasoning models from scratch",
+            "printedPageStart": 15,
+            "pdfPageStart": 40
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "title": "Generating text with a pretrained LLM",
+        "printedPageStart": 18,
+        "printedPageEnd": 56,
+        "pdfPageStart": 43,
+        "pdfPageEnd": 81,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "2.1 Introducing LLMs for text generation",
+            "printedPageStart": 19,
+            "pdfPageStart": 44
+          },
+          {
+            "heading": "2.2 Setting up the coding environment",
+            "printedPageStart": 20,
+            "pdfPageStart": 45
+          },
+          {
+            "heading": "2.3 Understanding hardware needs and recommendations",
+            "printedPageStart": 23,
+            "pdfPageStart": 48
+          },
+          {
+            "heading": "2.4 Preparing input texts for LLMs",
+            "printedPageStart": 25,
+            "pdfPageStart": 50
+          },
+          {
+            "heading": "2.5 Loading pretrained models",
+            "printedPageStart": 29,
+            "pdfPageStart": 54
+          },
+          {
+            "heading": "2.6 Understanding the sequential LLM text generation process",
+            "printedPageStart": 34,
+            "pdfPageStart": 59
+          },
+          {
+            "heading": "2.7 Coding a minimal text generation function",
+            "printedPageStart": 40,
+            "pdfPageStart": 65
+          },
+          {
+            "heading": "2.8 Faster inference via KV caching",
+            "printedPageStart": 46,
+            "pdfPageStart": 71
+          },
+          {
+            "heading": "2.9 Faster inference via PyTorch model compilation",
+            "printedPageStart": 50,
+            "pdfPageStart": 75
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "title": "Evaluating reasoning models",
+        "printedPageStart": 57,
+        "printedPageEnd": 93,
+        "pdfPageStart": 82,
+        "pdfPageEnd": 118,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 4,
+        "title": "Improving reasoning with inference-time scaling",
+        "printedPageStart": 94,
+        "printedPageEnd": 135,
+        "pdfPageStart": 119,
+        "pdfPageEnd": 160,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 5,
+        "title": "Inference-time scaling via self-refinement",
+        "printedPageStart": 136,
+        "printedPageEnd": 178,
+        "pdfPageStart": 161,
+        "pdfPageEnd": 203,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 6,
+        "title": "Training reasoning models with reinforcement learning",
+        "printedPageStart": 179,
+        "printedPageEnd": 224,
+        "pdfPageStart": 204,
+        "pdfPageEnd": 249,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 7,
+        "title": "Improving GRPO for reinforcement learning",
+        "printedPageStart": 225,
+        "printedPageEnd": 266,
+        "pdfPageStart": 250,
+        "pdfPageEnd": 291,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 8,
+        "title": "Distilling reasoning models for efficient reasoning",
+        "printedPageStart": 267,
+        "printedPageEnd": 304,
+        "pdfPageStart": 292,
+        "pdfPageEnd": 329,
+        "relevance": "reference",
+        "sections": []
+      }
+    ]
   }
 ]

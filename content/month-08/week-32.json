@@ -1,0 +1,1317 @@
+{
+  "week": 32,
+  "month": 8,
+  "theme": "Final review and next-stage plan",
+  "goal": "Evidence audit plus a plan you can actually run: consolidate the capstone, score your skills honestly, run the blameless postmortem, and set the next 90 days. Mental model: next stage = evidence audit -> gaps -> three goals -> weekly cadence -> monthly review. Deload week (PDF p.iv): Days 1-4 focus, Day 5 gate, Days 6-7 rest.",
+  "weekBudgetMinutes": {
+    "read": 150,
+    "lab": 300,
+    "dsa": 225,
+    "ielts": 210,
+    "software": 90,
+    "core": 90,
+    "review": 120,
+    "buffer": 135,
+    "theoryMathPlanned": 120,
+    "plannedTaskTotal": 1215
+  },
+  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135. DELOAD REALISATION (flagged tension): the deload cycle (4 focus days x 5h + 2h gate = 22h before buffer) leaves no room for the buffer line, so planned tasks follow the deload structure: reading tasks sum to 135 (PDF rows: ML SDI Ch 8: 45 + Ch 10: 45 + Reasoning Model Ch 1: 45), 15 min under the read line, absorbed as flex; lab tasks sum to 300 with two labs on Day 3 (deload pattern from Weeks 4/8/12/16/20/24/28); DSA line realised as four timed mixed-set/assessment mock tasks on Days 1-4 (no new problems - Weeks 31-32 are mock weeks, p.ii/p.79) = 180 of the 225 line, the remaining 45 absorbed by the gate block; IELTS = T1 45 + Listening 45 + Reading 45 + T2 45 + Speaking 30 (inside the gate block) = 210 exactly; the review line is realised as the 90-min gate task inside the 120-min Day 5 block (speaking 30 completes the block). Theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Buffer is not a task. Worked day totals: 295/265/260/275/120/0/0 (Days 1-7). Planned total from tasks: 1215.",
+  "keyModel": "Next stage = evidence audit -> gaps -> three goals -> weekly cadence -> monthly review.",
+  "workedExample": "Score eight skills from 1 to 5. Pick the two lowest with the highest job impact, then define one weekly action and one artifact for each over 90 days.",
+  "checkpointQuestions": [
+    "What is your strongest evidence?",
+    "What is your largest gap?",
+    "What are the next three goals?"
+  ],
+  "labSetup": "Portfolio, skills matrix, 90-day calendar, target job descriptions and a reviewer.",
+  "labBaseline": "Current CV and portfolio.",
+  "labMetric": "Skills score, artifacts completed and applications submitted.",
+  "labFailure": "Vague goals, or a plan with no weekly action. (Learn-page failure modes: a plan that is too broad, goals without evidence, and no scheduled review.)",
+  "productionNote": "Review monthly and update the evidence; a roadmap without review becomes a wish list.",
+  "interviewFocus": [
+    {
+      "label": "Explain",
+      "text": "your two-minute story",
+      "taskIds": [
+        "m8-w32-d1-theory-1.1-capstone-review",
+        "m8-w32-d1-lab-step1-audit-artifacts",
+        "m8-w32-d5-gate-month8-review"
+      ]
+    },
+    {
+      "label": "Compare",
+      "text": "two roles you are targeting",
+      "taskIds": [
+        "m8-w32-d4-theory-1.5-job-search",
+        "m8-w32-d4-lab-step5-schedule-review-application",
+        "m8-w32-d5-gate-month8-review"
+      ]
+    },
+    {
+      "label": "Debug",
+      "text": "the weakest part of your portfolio",
+      "taskIds": [
+        "m8-w32-d1-theory-1.2-postmortem",
+        "m8-w32-d1-lab-step1-audit-artifacts",
+        "m8-w32-d5-gate-month8-review"
+      ]
+    },
+    {
+      "label": "Measure",
+      "text": "progress against the 90-day plan",
+      "taskIds": [
+        "m8-w32-d2-math-skills-scoring",
+        "m8-w32-d3-lab-step4-build-90day-plan",
+        "m8-w32-d5-gate-month8-review"
+      ]
+    },
+    {
+      "label": "Design",
+      "text": "your next 90 days",
+      "taskIds": [
+        "m8-w32-d3-theory-1.4-next-90-days",
+        "m8-w32-d3-lab-step4-build-90day-plan",
+        "m8-w32-d5-gate-month8-review"
+      ]
+    }
+  ],
+  "artifact": "Final skills matrix, application tracker and next-stage plan.",
+  "minimumViableWeek": "If the week collapses: keep the lab, one DSA problem, one speaking recording and the artifact. Drop the extra reading, not sleep.",
+  "assumptions": [
+    "DELOAD ASSUMPTION (explicit, PDF p.iv + Month 8 brief): every fourth week is a deload - four focus days, one 2h gate/review block, two rest days; the monthly gate runs in that block. Week 32 therefore has Days 1-4 focus, Day 5 gate (120 min: gate task 90 + IELTS speaking 30; gate = Month-8 evidence audit + skills matrix + postmortem finalisation), Days 6-7 rest. There is no Day 6 review day; the writing-rewrite/speaking-fix and band-sheet update are compressed into the gate task (flagged partial).",
+    "Budget-value flag (PDF week card vs Months 1-7 prescribed set): weekBudgetMinutes follows the PDF week cards exactly (read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 = 1320 min = 22h); the prescribed set used in Months 1-7 set buffer to 150 (1335 min, 15 over) - set buffer to 150 only if the main merge requires that convention. Buffer is not tasked. Week 32 tension in the source (flagged): the week card still budgets 22h including a buffer line, while the deload cycle allows 4x5h + 2h = 22h before buffer; planned tasks follow the deload structure (see budgetReconciliation). Focus-day totals stay at or under the 300-min ceiling; AI/ML sub-blocks stay at or under 150 (145/145/140/125).",
+    "DSA deviation (counted separately, flagged): NO new problems in Week 32. Four type-dsa tasks on Days 1-4 are timed mixed-set/assessment re-solves (Reverse Integer+Power of Two; Missing Number+Counting Bits; Sum of Two Integers; Detect Squares+Multiply Strings), labelled MOCK/assessment in every title/details. The practice-sheet cadence 'every fourth week: mixed set of 10 problems from prior patterns' (p.79) cannot fit a 2h gate alongside the Month-8 gate audit; the gate task samples it (two-weeks-earlier re-solve Power of Two, W30 Day 5, + mixed sample, 10 min) and the full 10-problem set is listed as partially mapped / optional extension in coverage-checklist.md (same treatment as Months 1-7 deloads). Month 8 new-problem count stays 10.",
+    "Theory is scheduled by lab dependency (1.1+1.2 Day 1 -> lab step 1 audit + postmortem draft finalised Day 5; 1.3 Day 2 -> lab step 2 skills matrix; 1.4 Day 3 -> lab steps 3-4 goals/plan; 1.5 Day 4 -> lab step 5 review/application); the math task (skills-scoring worked-example arithmetic) sits Day 2 ahead of lab step 2. Two labs share Day 3 (deload pattern); the Reasoning Ch 1 reading sits Day 4 so no focus day exceeds the 300-min ceiling.",
+    "Core CS line ('Timed DSA and system-design assessment') is realised across tasks, flagged: timed system-design orals Day 1 (ad-click case, Ch 8) and Day 4 (news-feed case, Ch 10) in core-cs tasks, timed DSA assessment sets in the type-dsa tasks, Day 2 core oral refresh. Support ref: Fundamentals of Software Architecture Ch 2 attached only to theory 1.1; no other fundamentals ref in Week 32 - see month-08-index.md.",
+    "Reasoning Model Ch 1 is tasked as assigned (W32); Ch 2 was a Week 12 resource-only reading and is deliberately not retasked. ML SDI Ch 8/Ch 10 titles cross-checked vs the Month 8 audit - match (chapter map p. ix agrees).",
+    "Full-mock/Full-test tasks exceed their 45-min slots whole; timed runs inside the slot follow the subSteps with any remainder as flexible follow-up - flagged partial in coverage-checklist.md. Week 32 Listening/Reading are assigned 'Full mock' (p.80) vs 'Full test' in Weeks 29-31 - tasked as assigned; Speaking sits inside the gate block at 30 min, preserving slot order Writing T1 D1 / Listening D2 / Reading D3 / Writing T2 D4 / Speaking D5.",
+    "All bookRef pagePrinted/pagePdf fields are null with note TODO_VERIFY_FROM_BOOK_TOC per the Month 8 brief - no pages invented in week files; verified merge data is in content/books.json (pre-existing slugs) and in docs/books/month-08-index.md + content/books-additions-month-08.json (Month 8 audit). Day labels are cycle days 1-7, not calendar weekdays."
+  ],
+  "tasks": [
+    {
+      "id": "m8-w32-d1-read-ml-sdi-ch8",
+      "week": 32,
+      "day": 1,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: Machine Learning System Design Interview Ch 8 - Ad click prediction",
+      "details": "Read Chapter 8 (Ad Click Prediction on Social Platforms) - a full ML system-design case to defend Week 32's timed assessment against - then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it. Title cross-checked against the Month 8 audit and chapter map p. ix (Ch 8 -> W32) - match.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Read chapter/section",
+          "plannedMinutes": 35
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "ml-system-design-interview",
+        "chapter": 8,
+        "sectionLabel": "Ad Click Prediction on Social Platforms",
+        "pagePrinted": "pp. 171–194",
+        "pagePdf": "pp. 176–199",
+        "note": "Verified vs purchased copy (No edition or ISBN statement in front matter (title page PDF p.2, contents PDF p.4, no copyright page in PDF); 2023 per roadmap chapter-map note (p. ix)); printed = PDF − 5"
+      },
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "local-book",
+          "label": "Machine Learning System Design Interview Ch 8 (your copy)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Reading completed; purpose note written (problem / assumption / what would break it)"
+      ],
+      "checkpoint": [
+        "What problem does it solve, what does it assume, and what would break it?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m8-w32-d1-theory-1.1-capstone-review",
+      "week": 32,
+      "day": 1,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1.1: Capstone review",
+      "details": "Problem, design, evidence, limits and next step. The review is a defence, not a demo - the audit standard lab step 1 runs every artifact against.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "fundamentals-software-architecture",
+        "chapter": 2,
+        "sectionLabel": "Analyzing Trade-Offs",
+        "pagePrinted": "pp. 17–36",
+        "pagePdf": "pp. 41–60",
+        "note": "Verified vs purchased copy (Second Edition (2025; copyright 2025 Mark Richards and Neal Ford)); printed = PDF − 24"
+      },
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain this item in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "What is your strongest evidence? (the artifact + measured result you would open the defence with)"
+      ],
+      "prerequisites": [
+        "m8-w32-d1-read-ml-sdi-ch8"
+      ]
+    },
+    {
+      "id": "m8-w32-d1-theory-1.2-postmortem",
+      "week": 32,
+      "day": 1,
+      "order": 3,
+      "type": "theory",
+      "title": "Theory 1.2: Blameless postmortem",
+      "details": "Timeline, impact, causes and actions. The output is a system change with an owner and a date - draft the postmortem here (Concept line): it is finalised in the Day 5 gate, per the Month 8 gate brief.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain this item in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "Debug the weakest part of your portfolio: timeline, system causes, owned fix with a date (interview focus)."
+      ],
+      "prerequisites": [
+        "m8-w32-d1-theory-1.1-capstone-review"
+      ]
+    },
+    {
+      "id": "m8-w32-d1-lab-step1-audit-artifacts",
+      "week": 32,
+      "day": 1,
+      "order": 4,
+      "type": "lab",
+      "title": "Lab step 1: Audit every artifact against the monthly gates",
+      "details": "Setup: portfolio, skills matrix, 90-day calendar, target job descriptions and a reviewer. Audit every artifact against the monthly gates (p.81 evidence lines, Months 1-8): present / measured / reproducible per gate, gaps listed. Baseline for the week: current CV and portfolio (run-table row 1). The Day 5 gate re-audits this as the Month 8 gate evidence check - duplication is intentional (lab builds, gate decides).",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Artifact inventory vs monthly gates (p.81) built",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Each gate marked present/measured/reproducible + gaps",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Run-table row 1 (baseline: current CV and portfolio) recorded",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-08/week-32/04-final-review.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Gate-by-gate audit saved with gaps listed",
+        "Baseline (current CV/portfolio) recorded as run-table row 1"
+      ],
+      "checkpoint": [
+        "Metric: artifacts completed per gate.",
+        "Checkpoint: strongest evidence vs largest gap, from the audit."
+      ],
+      "prerequisites": [
+        "m8-w32-d1-theory-1.1-capstone-review",
+        "m8-w32-d1-theory-1.2-postmortem"
+      ]
+    },
+    {
+      "id": "m8-w32-d1-software-final-code-review",
+      "week": 32,
+      "day": 1,
+      "order": 5,
+      "type": "software",
+      "title": "Software: final code review",
+      "details": "Software thread (final code review, CV/portfolio updates and deployment check): run the final code review over the capstone repo - dead code, secrets handling, test coverage of the case-study claims - findings fed to the Day 4 deployment check.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Code review pass over the capstone repo",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Findings listed with fixes or declared limits",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Final code-review findings recorded"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m8-w32-d1-lab-step1-audit-artifacts"
+      ]
+    },
+    {
+      "id": "m8-w32-d1-core-cs-timed-system-design-assessment",
+      "week": 32,
+      "day": 1,
+      "order": 6,
+      "type": "core-cs",
+      "title": "Core CS: Timed system-design assessment (ad-click case)",
+      "details": "Core thread (timed DSA and system-design assessment): timed system-design oral on the Ch 8 ad-click case read today - clarify, frame, data, model, evaluation, serving, monitoring under time, trade-offs aloud. The DSA half of the assessment is the Day 4 DSA task; the second design case is Day 4's core task.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Timed oral run (ad-click case, recorded)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Scored vs the five-layer template; gaps noted",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Timed assessment recorded and scored"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m8-w32-d1-read-ml-sdi-ch8",
+        "m8-w32-d1-lab-step1-audit-artifacts"
+      ]
+    },
+    {
+      "id": "m8-w32-d1-dsa-mock-mixed-set-a",
+      "week": 32,
+      "day": 1,
+      "order": 7,
+      "type": "dsa",
+      "title": "DSA mock (timed mixed set, no new problem): Reverse Integer + Power of Two",
+      "details": "DELOAD/MOCK NOTE (Weeks 31-32 carry no new DSA problems - practice sheet p.79 lists Weeks 29-30 only, p.ii 'two mock weeks'): this is a timed mixed-set/assessment task, NOT a new problem. Timed mixed-set re-solve of Week 30 Day 4 (Reverse Integer) and Day 5 (Power of Two) as deload-week assessment, explaining aloud.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant for the set; write edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Timed mock run: solve the set without hints, explaining aloud",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solutions; log failure modes in one line each",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Reverse Integer",
+          "url": "https://leetcode.com/problems/reverse-integer/",
+          "startSec": null,
+          "endSec": null
+        },
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Power of Two",
+          "url": "https://leetcode.com/problems/power-of-two/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Mock set attempted within the timed block with communication scored (restate, examples, complexity, code)",
+        "Complexity and edge cases stated aloud; failure modes logged"
+      ],
+      "checkpoint": [
+        "State the pattern, invariant and complexity for each re-solved problem without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m8-w32-d1-ielts-writing-t1",
+      "week": 32,
+      "day": 1,
+      "order": 8,
+      "type": "ielts",
+      "title": "IELTS Writing T1: table",
+      "details": "Complete the timed IELTS Writing T1 task 'table' using only the official task time (20 min / 150 words), then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): table",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Write & Improve",
+          "url": "https://writeandimprove.com/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T1 task completed: table",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with all data trends covered, in four paragraphs, with a 3-minute error check?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m8-w32-d2-read-ml-sdi-ch10",
+      "week": 32,
+      "day": 2,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: Machine Learning System Design Interview Ch 10 - Personalized news feed",
+      "details": "Read Chapter 10 (Personalized News Feed) - the second Week 32 design case, defended in Day 4's core assessment - then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it. Title cross-checked against the Month 8 audit and chapter map p. ix (Ch 10 -> W32) - match.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Read chapter/section",
+          "plannedMinutes": 35
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "ml-system-design-interview",
+        "chapter": 10,
+        "sectionLabel": "Personalized News Feed",
+        "pagePrinted": "pp. 211–230",
+        "pagePdf": "pp. 216–235",
+        "note": "Verified vs purchased copy (No edition or ISBN statement in front matter (title page PDF p.2, contents PDF p.4, no copyright page in PDF); 2023 per roadmap chapter-map note (p. ix)); printed = PDF − 5"
+      },
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "local-book",
+          "label": "Machine Learning System Design Interview Ch 10 (your copy)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Reading completed; purpose note written (problem / assumption / what would break it)"
+      ],
+      "checkpoint": [
+        "What problem does it solve, what does it assume, and what would break it?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m8-w32-d2-theory-1.3-skills-matrix",
+      "week": 32,
+      "day": 2,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1.3: Skills matrix",
+      "details": "Score each skill on depth, evidence and recency. A high score without an artifact is a claim, not a skill - the scoring rule lab step 2 applies to eight skills.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain this item in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "What is your largest gap? (lowest depth/evidence/recency score with the highest job impact)"
+      ],
+      "prerequisites": [
+        "m8-w32-d2-read-ml-sdi-ch10"
+      ]
+    },
+    {
+      "id": "m8-w32-d2-math-skills-scoring",
+      "week": 32,
+      "day": 2,
+      "order": 3,
+      "type": "math",
+      "title": "Math: worked example - eight-skill scoring arithmetic",
+      "details": "Worked example (PDF p.77): score eight skills from 1 to 5, pick the two lowest with the highest job impact, then define one weekly action and one artifact for each over 90 days. Arithmetic: per skill take the mean of depth/evidence/recency (theory 1.3), round to the 1-5 scale, rank ascending, then filter by job impact before choosing the two targets - lowest score alone does not win. Compute on your own eight skills from lab step 2's evidence.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Per-skill mean(depth, evidence, recency) computed for 8 skills",
+          "plannedMinutes": 8
+        },
+        {
+          "title": "Ranked ascending; job-impact filter applied",
+          "plannedMinutes": 7
+        },
+        {
+          "title": "Two target skills selected with the rule shown",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Eight-skill scores computed from depth/evidence/recency subscores",
+        "Two target skills chosen by score + job impact, rule recorded"
+      ],
+      "checkpoint": [
+        "Measure progress against the 90-day plan (interview focus: Measure) - starting from these scores."
+      ],
+      "prerequisites": [
+        "m8-w32-d2-theory-1.3-skills-matrix"
+      ]
+    },
+    {
+      "id": "m8-w32-d2-lab-step2-score-eight-skills",
+      "week": 32,
+      "day": 2,
+      "order": 4,
+      "type": "lab",
+      "title": "Lab step 2: Score eight skills on depth, evidence and recency",
+      "details": "Score eight skills (the interview-relevant set: ML modelling, PyTorch, LLM apps/RAG, agents/evals, serving/MLOps, software/API+testing, system design, communication) each on depth, evidence and recency, using the Day 2 arithmetic. Every score above claim level needs its artifact named; a high score without an artifact is scored down to claim level.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Eight skills scored on depth/evidence/recency with artifacts named",
+          "plannedMinutes": 35
+        },
+        {
+          "title": "Scores ranked; two targets selected (lowest x job impact)",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Matrix saved as the skills-matrix artifact draft",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-08/week-32/04-final-review.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Eight skills scored with evidence named per score",
+        "Two lowest/highest-impact targets identified",
+        "Skills matrix draft saved"
+      ],
+      "checkpoint": [
+        "Metric: skills score (per-skill 1-5 with evidence).",
+        "Failure: vague goals, or a plan with no weekly action (lab steps 3-4)."
+      ],
+      "prerequisites": [
+        "m8-w32-d2-theory-1.3-skills-matrix",
+        "m8-w32-d2-math-skills-scoring"
+      ]
+    },
+    {
+      "id": "m8-w32-d2-core-cs-oral-refresh",
+      "week": 32,
+      "day": 2,
+      "order": 5,
+      "type": "core-cs",
+      "title": "Core CS: OS/DBMS/networks/concurrency oral refresh",
+      "details": "Deload core maintenance (the timed-assessment thread continues Day 4): rapid oral refresh across OS, DBMS, networks and concurrency from the Week 31 question bank - gaps from the mock week re-asked once, timings recorded. Drills only; no new content in a deload week.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Week 31 core gaps re-asked under time",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Remaining gaps listed for the skills matrix",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Core gaps re-tested and listed"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m8-w32-d1-core-cs-timed-system-design-assessment"
+      ]
+    },
+    {
+      "id": "m8-w32-d2-dsa-mock-mixed-set-b",
+      "week": 32,
+      "day": 2,
+      "order": 6,
+      "type": "dsa",
+      "title": "DSA mock (timed mixed set, no new problem): Missing Number + Counting Bits",
+      "details": "DELOAD/MOCK NOTE (Weeks 31-32 carry no new DSA problems - practice sheet p.79 lists Weeks 29-30 only, p.ii 'two mock weeks'): this is a timed mixed-set/assessment task, NOT a new problem. Timed mixed-set re-solve of Week 30 Day 2 (Missing Number) and Week 29 Day 5 (Counting Bits), explaining aloud.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant for the set; write edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Timed mock run: solve the set without hints, explaining aloud",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solutions; log failure modes in one line each",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Missing Number",
+          "url": "https://leetcode.com/problems/missing-number/",
+          "startSec": null,
+          "endSec": null
+        },
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Counting Bits",
+          "url": "https://leetcode.com/problems/counting-bits/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Mock set attempted within the timed block with communication scored (restate, examples, complexity, code)",
+        "Complexity and edge cases stated aloud; failure modes logged"
+      ],
+      "checkpoint": [
+        "State the pattern, invariant and complexity for each re-solved problem without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m8-w32-d2-ielts-listening",
+      "week": 32,
+      "day": 2,
+      "order": 7,
+      "type": "ielts",
+      "title": "IELTS Listening: Full mock",
+      "details": "Complete the timed IELTS listening task 'Full mock' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet. A full listening test does not fit the 45-min slot whole; run the timed sections inside the slot exactly as timed (30 min) and treat the remainder as flexible follow-up - flagged partial in coverage-checklist.md.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (30 min): Full mock",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Review answers; log error types; note band estimate",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Four-skill mocks (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed IELTS LISTENING task completed: Full mock",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Were answers produced under official timing, and is a band estimate plus one fix recorded?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m8-w32-d3-theory-1.4-next-90-days",
+      "week": 32,
+      "day": 3,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1.4: Next 90 days",
+      "details": "Three goals, one per month, each with a weekly action and a measurable finish line - the planning rule lab steps 3-4 build the 90-day plan from.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain this item in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "What are the next three goals? (one per month, weekly action + measurable finish line each)"
+      ],
+      "prerequisites": [
+        "m8-w32-d2-theory-1.3-skills-matrix"
+      ]
+    },
+    {
+      "id": "m8-w32-d3-lab-step3-choose-three-goals",
+      "week": 32,
+      "day": 3,
+      "order": 2,
+      "type": "lab",
+      "title": "Lab step 3: Choose three goals with measurable finish lines",
+      "details": "Choose three goals (one per month for 90 days) from the skills-matrix targets: each goal states the artifact it produces and the measurable finish line that proves it. Goals without evidence are rejected by the matrix rule (theory 1.3) - a goal is its artifact.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Three monthly goals chosen from matrix targets",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Finish line + artifact defined per goal",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Goals checked against matrix gaps (no orphan goals)",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-08/week-32/04-final-review.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Three goals saved, one per month",
+        "Each goal has a measurable finish line + named artifact"
+      ],
+      "checkpoint": [
+        "Metric: skills score, artifacts completed (applications in lab step 5).",
+        "Failure: vague goals, or a plan with no weekly action."
+      ],
+      "prerequisites": [
+        "m8-w32-d3-theory-1.4-next-90-days",
+        "m8-w32-d2-lab-step2-score-eight-skills"
+      ]
+    },
+    {
+      "id": "m8-w32-d3-lab-step4-build-90day-plan",
+      "week": 32,
+      "day": 3,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 4: Build a 90-day weekly plan with review points",
+      "details": "Build the 90-day weekly plan: one weekly action per goal per week, review points on the calendar (monthly reviews), and the Month 8 gate repairs from lab step 1 scheduled inside it. Run-table row 2 is this plan vs the baseline CV/portfolio row 1 (one variable changed: the plan exists with actions attached).",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Weekly actions assigned per goal across 13 weeks",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Monthly review points calendared; first review scheduled",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Run-table row 2 recorded (plan vs baseline)",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-08/week-32/04-final-review.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "90-day weekly plan saved with review points",
+        "First monthly review scheduled",
+        "Run-table row 2 recorded"
+      ],
+      "checkpoint": [
+        "Production note: review monthly and update the evidence; a roadmap without review becomes a wish list.",
+        "Checkpoint: measure progress against the 90-day plan."
+      ],
+      "prerequisites": [
+        "m8-w32-d3-lab-step3-choose-three-goals"
+      ]
+    },
+    {
+      "id": "m8-w32-d3-software-cv-portfolio-update",
+      "week": 32,
+      "day": 3,
+      "order": 4,
+      "type": "software",
+      "title": "Software: CV and portfolio update",
+      "details": "Update the CV and portfolio from the audited evidence (software thread): CV lines rewritten as artifact + measured result (Week 30 case study numbers), portfolio links resolved to the sanitized case study, skills matrix and Week 31 scorecard.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "CV lines rewritten as artifact + measured result",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Portfolio links checked end-to-end",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "CV carries measured results with links",
+        "Portfolio resolves from the CV"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m8-w32-d3-lab-step3-choose-three-goals",
+        "m8-w32-d1-lab-step1-audit-artifacts"
+      ]
+    },
+    {
+      "id": "m8-w32-d3-dsa-mock-timed-sum",
+      "week": 32,
+      "day": 3,
+      "order": 5,
+      "type": "dsa",
+      "title": "DSA mock (timed, no new problem): Sum of Two Integers",
+      "details": "DELOAD/MOCK NOTE (Weeks 31-32 carry no new DSA problems - practice sheet p.79 lists Weeks 29-30 only, p.ii 'two mock weeks'): this is a timed mixed-set/assessment task, NOT a new problem. Timed re-solve of Week 30 Day 3 (Sum of Two Integers, Medium) under assessment conditions, explaining aloud - the mixed-set cadence ('every fourth week: mixed set of 10 from prior patterns', p.79) sampled inside the deload structure; the full 10 is flagged in the checklist, not silently dropped.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant for the set; write edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Timed mock run: solve the set without hints, explaining aloud",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solutions; log failure modes in one line each",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Sum of Two Integers",
+          "url": "https://leetcode.com/problems/sum-of-two-integers/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Mock set attempted within the timed block with communication scored (restate, examples, complexity, code)",
+        "Complexity and edge cases stated aloud; failure modes logged"
+      ],
+      "checkpoint": [
+        "State the pattern, invariant and complexity for each re-solved problem without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m8-w32-d3-ielts-reading",
+      "week": 32,
+      "day": 3,
+      "order": 6,
+      "type": "ielts",
+      "title": "IELTS Reading: Full mock",
+      "details": "Complete the timed IELTS reading task 'Full mock' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet. A full reading mock exceeds the 45-min slot whole; the timed run inside the slot is 40 min plus 5 min review, and any remainder is flexible follow-up - flagged partial in coverage-checklist.md.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (40 min): Full mock",
+          "plannedMinutes": 40
+        },
+        {
+          "title": "Review answers; log question types and vocabulary gaps; note band estimate",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Reading practice (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/reading",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed IELTS task completed: Full mock",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Were answers produced under official timing, and is a band estimate plus one fix recorded?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m8-w32-d4-read-reasoning-ch1",
+      "week": 32,
+      "day": 4,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: Build a Reasoning Model (From Scratch) Ch 1 - Understanding reasoning models",
+      "details": "Read Chapter 1 (Understanding reasoning models: defining reasoning for LLMs, the standard training pipeline, training/inference techniques, pattern matching vs logical reasoning), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it. This is the Week 32 assigned chapter; Ch 2 was a Week 12 resource-only reading and is NOT retasked. Title cross-checked against the Month 8 audit (Raschka 2026, buyMonth 9 - After M8) - match.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Read chapter/section",
+          "plannedMinutes": 35
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "building-reasoning-model",
+        "chapter": 1,
+        "sectionLabel": "Understanding reasoning models",
+        "pagePrinted": "pp. 1–17",
+        "pagePdf": "pp. 26–42",
+        "note": "Verified vs purchased copy (Copyright 2026 Manning Publications Co. (copyright page PDF p.5); no explicit edition statement extracted); printed = PDF − 25"
+      },
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "local-book",
+          "label": "Build a Reasoning Model (From Scratch) Ch 1 (your copy)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Reading completed; purpose note written (problem / assumption / what would break it)"
+      ],
+      "checkpoint": [
+        "What problem does it solve, what does it assume, and what would break it?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m8-w32-d4-theory-1.5-job-search",
+      "week": 32,
+      "day": 4,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1.5: Job search",
+      "details": "Target roles, a pipeline of applications, referrals and a weekly review. Treat it as a system, not a mood - the pipeline lab step 5 starts.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain this item in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "Compare two roles you are targeting: evidence each needs vs your matrix (interview focus: Compare)."
+      ],
+      "prerequisites": [
+        "m8-w32-d4-read-reasoning-ch1"
+      ]
+    },
+    {
+      "id": "m8-w32-d4-lab-step5-schedule-review-application",
+      "week": 32,
+      "day": 4,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 5: Schedule the first monthly review and send one application - final write-up",
+      "details": "Schedule the first monthly review (date in calendar, gate-style: demo/record/decide) and send one application (tracker row created with target role, evidence linked, next step dated). Complete run-table row 3 (repeat with fixed seed analogue: the plan re-run against the first week's actions - recorded as the review-point check). Write the one-page lab write-up and save the artifact: final skills matrix, application tracker and next-stage plan. Fresh-clone/repro check sits in the Day 4 software deployment check.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "First monthly review scheduled (date + agenda)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "One application sent; tracker row created",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Write-up + artifact saved (matrix, tracker, plan)",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-08/week-32/04-final-review.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Artifact saved: final skills matrix, application tracker and next-stage plan",
+        "First monthly review scheduled; one application sent",
+        "Baseline and changed metric recorded; one failure explained"
+      ],
+      "checkpoint": [
+        "Production note: review monthly and update the evidence; a roadmap without review becomes a wish list.",
+        "Metric: skills score, artifacts completed and applications submitted."
+      ],
+      "prerequisites": [
+        "m8-w32-d4-theory-1.5-job-search",
+        "m8-w32-d3-lab-step4-build-90day-plan"
+      ]
+    },
+    {
+      "id": "m8-w32-d4-software-deployment-check",
+      "week": 32,
+      "day": 4,
+      "order": 4,
+      "type": "software",
+      "title": "Software: deployment check (clean-checkout smoke)",
+      "details": "Deployment check (software thread close): run the capstone/case-study demo from a fresh clone as the Week 32 repro check - README steps only, evidence links live - and fix anything that only works on this machine before the gate demo.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Fresh-clone demo run from README steps only",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Fixes applied; repro check recorded",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Fresh-clone/repro check passes",
+        "Demo runs from a clean checkout"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m8-w32-d4-lab-step5-schedule-review-application",
+        "m8-w32-d1-software-final-code-review"
+      ]
+    },
+    {
+      "id": "m8-w32-d4-core-cs-timed-newsfeed-assessment",
+      "week": 32,
+      "day": 4,
+      "order": 5,
+      "type": "core-cs",
+      "title": "Core CS: Timed system-design assessment (news-feed case) + DSA assessment close",
+      "details": "Second timed assessment (core thread close): system-design oral on the Ch 10 personalized-news-feed case (Day 2 reading), then close the DSA assessment by reviewing the week's four mock sets against the Week 31 gap list - patterns still failing become 90-day-plan actions. The Day 4 DSA task carries the timed DSA half; this task carries the design half and the assessment close-out.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Timed oral run (news-feed case, recorded) + scored",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "DSA mock sets reviewed vs gap list; plan actions noted",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Second timed assessment recorded and scored",
+        "Remaining DSA/system-design gaps written as plan actions"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m8-w32-d2-read-ml-sdi-ch10",
+        "m8-w32-d4-lab-step5-schedule-review-application"
+      ]
+    },
+    {
+      "id": "m8-w32-d4-dsa-mock-timed-assessment",
+      "week": 32,
+      "day": 4,
+      "order": 6,
+      "type": "dsa",
+      "title": "DSA mock (timed assessment, no new problem): Detect Squares + Multiply Strings",
+      "details": "DELOAD/MOCK NOTE (Weeks 31-32 carry no new DSA problems - practice sheet p.79 lists Weeks 29-30 only, p.ii 'two mock weeks'): this is a timed mixed-set/assessment task, NOT a new problem. Closing timed assessment set: Week 29 Day 2 (Detect Squares) and Day 1 (Multiply Strings) re-solved back-to-back under time, explaining aloud - the hardest of the Month 8 set first, the longest second.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant for the set; write edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Timed mock run: solve the set without hints, explaining aloud",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solutions; log failure modes in one line each",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Detect Squares",
+          "url": "https://leetcode.com/problems/detect-squares/",
+          "startSec": null,
+          "endSec": null
+        },
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Multiply Strings",
+          "url": "https://leetcode.com/problems/multiply-strings/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Mock set attempted within the timed block with communication scored (restate, examples, complexity, code)",
+        "Complexity and edge cases stated aloud; failure modes logged"
+      ],
+      "checkpoint": [
+        "State the pattern, invariant and complexity for each re-solved problem without looking at notes."
+      ],
+      "prerequisites": [
+        "m8-w32-d4-core-cs-timed-newsfeed-assessment"
+      ]
+    },
+    {
+      "id": "m8-w32-d4-ielts-writing-t2",
+      "week": 32,
+      "day": 4,
+      "order": 7,
+      "type": "ielts",
+      "title": "IELTS Writing T2: discussion essay",
+      "details": "Complete the timed IELTS Writing T2 task 'discussion essay' using only the official task time (40 min / 250 words), then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (40 min): discussion essay",
+          "plannedMinutes": 40
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Assessment criteria (IELTS.org)",
+          "url": "https://ielts.org/cdn/Guides/ielts-writing-key-assessment-criteria.pdf",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T2 task completed: discussion essay",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position, in four paragraphs, with a 3-minute error check?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m8-w32-d5-gate-month8-review",
+      "week": 32,
+      "day": 5,
+      "order": 1,
+      "type": "gate",
+      "title": "Month 8 gate review (deload Day 5, 2h block part 1)",
+      "details": "DELOAD ASSUMPTION (PDF p.iv): Week 32 Days 1-4 focus, Day 5 = 2h Month-8 gate/review, Days 6-7 rest. Run the Month 8 gate (evidence p.81: one production case study with test report, incident postmortem and cost/latency evidence, plus a skills matrix and next 90-day plan; tracker: Capstone + interviews): evidence audit of the W29 report, W30 case study package, W31 scorecard/gap list and W32 matrix/plan from a clean checkout, skills matrix finalised, blameless postmortem finalised (system change + owner + date), then pass-or-repair. The normal Day 6 writing-rewrite/speaking-fix and band-sheet update are compressed into the evidence substep (flagged partial).",
+      "plannedMinutes": 90,
+      "subSteps": [
+        {
+          "title": "Clean-checkout demo + evidence audit vs Month 8 gate (W29-W32 artifacts)",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Skills matrix finalised (depth/evidence/recency vs lab step 2 draft)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Postmortem finalised: system change with owner and date",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Pass-or-repair decision on Month 8 gate; evidence/CV/band-sheet update; one rewrite + one speaking fix noted",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Re-solve two-weeks-earlier problem (Power of Two, W30 Day 5) + timed mixed-pattern sample",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Month 8 gate demoed from a clean checkout (case study package + matrix + plan shown)",
+        "Skills matrix and postmortem finalised as gate evidence",
+        "Pass-or-repair decision recorded with a repair list if needed",
+        "Evidence/CV line and band sheet updated; one rewrite + one speaking fix noted"
+      ],
+      "checkpoint": [
+        "Can you show the case study + test report + postmortem + cost/latency evidence, skills matrix and 90-day plan, end to end, from a clean checkout?"
+      ],
+      "prerequisites": [
+        "m8-w32-d4-lab-step5-schedule-review-application",
+        "m8-w32-d2-lab-step2-score-eight-skills"
+      ]
+    },
+    {
+      "id": "m8-w32-d5-ielts-speaking",
+      "week": 32,
+      "day": 5,
+      "order": 2,
+      "type": "ielts",
+      "title": "IELTS Speaking: Full mock",
+      "details": "Complete the timed IELTS speaking task 'Full mock' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet. A full speaking mock runs as its timed speaking section (about 12 min) inside the slot, as in Month 4 deload practice; the remaining slot time is review/self-scoring.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Timed task (12 min): Full mock",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Self-score recording against fluency/coherence, lexical resource, grammatical range/accuracy, pronunciation; include a 2-minute long turn; fix one repeated error",
+          "plannedMinutes": 18
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Speaking mock (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/speaking",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Speaking recording completed: Full mock",
+        "Self-score against the four criteria recorded; one repeated error fixed (drill noted)"
+      ],
+      "checkpoint": [
+        "Does the recording show fluency/coherence, lexical resource, grammatical range and accuracy, and pronunciation, with one repeated error identified and drilled?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m8-w32-d6-rest",
+      "week": 32,
+      "day": 6,
+      "order": 1,
+      "type": "rest",
+      "title": "Rest day",
+      "details": "No study planned. Rest is the task; do not make up missed hours here.",
+      "plannedMinutes": 0,
+      "subSteps": [
+        {
+          "title": "Rest - no study planned",
+          "plannedMinutes": 0
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Rest day taken with no planned study tasks"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    },
+    {
+      "id": "m8-w32-d7-rest",
+      "week": 32,
+      "day": 7,
+      "order": 1,
+      "type": "rest",
+      "title": "Rest day",
+      "details": "No study planned. Rest is the task; do not make up missed hours here.",
+      "plannedMinutes": 0,
+      "subSteps": [
+        {
+          "title": "Rest - no study planned",
+          "plannedMinutes": 0
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Rest day taken with no planned study tasks"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    }
+  ]
+}

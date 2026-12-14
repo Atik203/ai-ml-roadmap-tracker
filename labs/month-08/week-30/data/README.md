@@ -1,0 +1,5 @@
+# Week 30 data
+
+- Nothing dataset-sized is committed in this folder. The evidence packager **reads this repo's existing lab files** (`labs/month-06`, `labs/month-07`, `labs/month-08` reports/notebooks/helpers) and inventories paths/kinds/titles only - it copies nothing, uploads nothing, and makes no external calls. On a tree without the earlier months it emits labelled **template placeholders** (`found=False`) instead of inventing evidence.
+- The test-report rows and the demo incident in the notebook are **synthetic skeletons** (marked DEMO/TODO) demonstrating the renderers; they are not evidence for any system. Your real cases, defects and incident belong in `../reports/week-30.md` with evidence paths/run ids.
+- Record in `../reports/week-30.md`: packager root + per-kind counts, the 10-slide evidence mapping (esp. slides with none), completeness checklist verdicts with paths, test-case/defect totals, postmortem action owners+dates, narrative budgets vs rehearsals, and reviewer-attack notes.

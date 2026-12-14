@@ -1,0 +1,1322 @@
+{
+  "week": 30,
+  "month": 8,
+  "theme": "Production case study",
+  "goal": "One production story you can defend: turn the capstone into a case study, a test report and a blameless postmortem with measured impact and honest limits. Mental model: case study = decision + evidence + failure + trade-off; remove the failure and the story becomes marketing.",
+  "weekBudgetMinutes": {
+    "read": 150,
+    "lab": 300,
+    "dsa": 225,
+    "ielts": 210,
+    "software": 90,
+    "core": 90,
+    "review": 120,
+    "buffer": 135,
+    "theoryMathPlanned": 120,
+    "plannedTaskTotal": 1260
+  },
+  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135. Planned tasks match lab/DSA/software/core/review exactly; reading tasks sum to 90 (PDF rows: Evals Ch 12: 45 + Software Engineering at Google testing/code review: 45), 60 min under the 150 line - the PDF rows govern, the gap is flex/buffer; IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Buffer is not a task. Worked day totals: 265/265/200/200/210/120/0 (Days 1-7). Planned total from tasks: 1260.",
+  "keyModel": "Case study = decision + evidence + failure + trade-off. Remove the failure and the story becomes marketing.",
+  "workedExample": "A ten-slide outline: problem, constraints, architecture, baseline, results, failure, fix, cost, limitations, next step. One graph and one incident timeline carry the evidence.",
+  "checkpointQuestions": [
+    "What makes a production case study credible?",
+    "How do you present a failure without losing trust?",
+    "Which numbers belong on the first slide?"
+  ],
+  "labSetup": "Capstone repository, metrics, incident notes, cost data and a reviewer.",
+  "labBaseline": "A feature list with screenshots.",
+  "labMetric": "Evidence completeness, clarity score and follow-up survival.",
+  "labFailure": "An unsupported claim, or a failure that is mentioned but not analysed. (Learn-page failure modes: no baseline, a hidden failure, vanity metrics, and a claim that cannot be traced to a run.)",
+  "productionNote": "Publish a sanitized version and keep the evidence links in the portfolio.",
+  "interviewFocus": [
+    {
+      "label": "Explain",
+      "text": "the architecture in five minutes",
+      "taskIds": [
+        "m8-w30-d4-theory-1.5-narrative",
+        "m8-w30-d4-lab-step4-rehearse-versions",
+        "m8-w30-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Compare",
+      "text": "two design alternatives",
+      "taskIds": [
+        "m8-w30-d1-theory-1.1-case-study-structure",
+        "m8-w30-d4-core-cs-tradeoffs-security",
+        "m8-w30-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Debug",
+      "text": "the incident timeline",
+      "taskIds": [
+        "m8-w30-d3-theory-1.3-incident-review",
+        "m8-w30-d3-lab-step3-postmortem",
+        "m8-w30-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Measure",
+      "text": "impact and cost",
+      "taskIds": [
+        "m8-w30-d2-math-evidence-arithmetic",
+        "m8-w30-d1-theory-1.4-evidence",
+        "m8-w30-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Design",
+      "text": "the next 10x step",
+      "taskIds": [
+        "m8-w30-d4-core-cs-tradeoffs-security",
+        "m8-w30-d5-lab-step5-reviewer-attack",
+        "m8-w30-d6-review-mock-checkpoint"
+      ]
+    }
+  ],
+  "artifact": "One production case study with test report, incident postmortem and cost/latency evidence.",
+  "minimumViableWeek": "If the week collapses: keep the lab, one DSA problem, one speaking recording and the artifact. Drop the extra reading, not sleep.",
+  "assumptions": [
+    "Budget-value flag (PDF week card vs Months 1-7 prescribed set): weekBudgetMinutes follows the PDF week cards exactly (read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 = 1320 min = 22h); the prescribed set used in Months 1-7 set buffer to 150 (1335 min, 15 over) - set buffer to 150 only if the main merge requires that convention. Buffer is not tasked.",
+    "Reading shortfall (flagged): the PDF Read-and-connect rows sum to 90 min against the uniform 150-min read line; planned reading tasks follow the PDF rows exactly and the gap is flex/buffer, not invented reading.",
+    "Theory is scheduled by lab dependency (1.1+1.4 Day 1 -> lab step 1 case study; 1.2 Day 2 -> lab step 2 test report; 1.3 Day 3 -> lab step 3 postmortem; 1.5 Day 4 -> lab step 4 rehearsals); all five items covered, prerequisites encode the dependencies. Day 1 carries two theory items because lab step 1 needs structure and evidence together; the Day 1 AI/ML sub-block is 145 min (at/under the 150 sub-block).",
+    "Math task (derived, flagged): the card's worked example is a ten-slide outline with no numbers; the math task operationalises theory 1.4 (baseline/metric/sample/cost) on the learner's Week 29 values rather than inventing card numbers.",
+    "Software Engineering at Google reading is resource-only with verified official URLs (abseil.io Ch 11 Testing Overview + Ch 9 Code Review, fetched 2026-12-14); the free-shelf listing (p. vii #5) names Testing, code review, dependency management and scale - only the card's testing/code-review assignment is tasked. Evals Ch 12 heading cross-checked vs books.json ('Improving LLM Agents') - match.",
+    "DSA: problems 6-10 of the Month 8 set (p.79 in sheet order, 1/focus-day): Reverse Bits, Missing Number, Sum of Two Integers, Reverse Integer, Power of Two. Per-problem invariant/complexity are derived (sheet states only the generic instruction; week pattern Bit Manipulation - Reverse Integer is flagged in-task as the week's math edge). Weeks 31-32 add NO new problems (mock tasks only).",
+    "Full-mock/Full-test tasks exceed their 45-min slots whole; timed runs inside the slot follow the subSteps with any remainder as flexible follow-up - flagged partial in coverage-checklist.md. Week 30 Day 6 review re-solves Pow(x, n) (Week 28 Day 5 optional deload problem) as the two-weeks-earlier origin, flagged in the task.",
+    "All bookRef pagePrinted/pagePdf fields are null with note TODO_VERIFY_FROM_BOOK_TOC per the Month 8 brief - no pages invented in week files; verified merge data is in content/books.json (pre-existing slugs) and in docs/books/month-08-index.md + content/books-additions-month-08.json (Month 8 audit). Day labels are cycle days 1-7, not calendar weekdays."
+  ],
+  "tasks": [
+    {
+      "id": "m8-w30-d1-read-evals-ch12",
+      "week": 30,
+      "day": 1,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: Evals for AI Engineers Ch 12 - Improving LLM agents",
+      "details": "Read Chapter 12 on improving LLM agents through evaluation evidence (the Week 30 assigned chapter), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it. Heading cross-checked against books.json ('Improving LLM Agents') - match.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Read chapter/section",
+          "plannedMinutes": 35
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "evals-ai-engineers",
+        "chapter": 12,
+        "sectionLabel": "Improving LLM Agents",
+        "pagePrinted": "pp. 205–223",
+        "pagePdf": "pp. 205–223",
+        "note": "Verified vs purchased copy (First edition (October 2026; copyright 2027)); printed = PDF − 0"
+      },
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "local-book",
+          "label": "Evals for AI Engineers Ch 12 (your copy)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Reading completed; purpose note written (problem / assumption / what would break it)"
+      ],
+      "checkpoint": [
+        "What problem does it solve, what does it assume, and what would break it?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m8-w30-d1-theory-1.1-case-study-structure",
+      "week": 30,
+      "day": 1,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1.1: Case-study structure",
+      "details": "Problem, constraints, design, results, failures and trade-offs. A feature list is not a case study - the structure lab step 1 writes to.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain this item in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "What makes a production case study credible? (decision + evidence + failure + trade-off, every claim traceable to a run)"
+      ],
+      "prerequisites": [
+        "m8-w30-d1-read-evals-ch12"
+      ]
+    },
+    {
+      "id": "m8-w30-d1-theory-1.4-evidence",
+      "week": 30,
+      "day": 1,
+      "order": 3,
+      "type": "theory",
+      "title": "Theory 1.4: Evidence",
+      "details": "Baseline, metric, sample size and cost. One graph with a labelled axis beats ten unlabelled screenshots - the evidence standard for every number the case study opens with.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain this item in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "Which numbers belong on the first slide? (baseline, the one measured result with sample size, and cost/latency - labelled)"
+      ],
+      "prerequisites": [
+        "m8-w30-d1-theory-1.1-case-study-structure"
+      ]
+    },
+    {
+      "id": "m8-w30-d1-lab-step1-case-study",
+      "week": 30,
+      "day": 1,
+      "order": 4,
+      "type": "lab",
+      "title": "Lab step 1: Write the case study with a baseline and one measured result",
+      "details": "Setup: capstone repository, metrics, incident notes, cost data and a reviewer. Write the production case study on the card's ten-slide outline (worked example: problem, constraints, architecture, baseline, results, failure, fix, cost, limitations, next step): one measured result against the named baseline, carried by one labelled graph and one incident timeline. Baseline for the week: a feature list with screenshots (recorded as run-table row 1 - what the case study replaces).",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Ten-slide outline drafted: problem to next step",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Baseline + one measured result written with labelled graph",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Run-table row 1 (baseline: feature list with screenshots) recorded",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-08/week-30/02-production-case-study.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Case study drafted on the ten-slide outline",
+        "One measured result stated against its baseline with sample size/cost",
+        "Baseline (feature list) recorded as run-table row 1"
+      ],
+      "checkpoint": [
+        "Metric: evidence completeness, clarity score and follow-up survival.",
+        "Failure: an unsupported claim, or a failure mentioned but not analysed."
+      ],
+      "prerequisites": [
+        "m8-w30-d1-theory-1.1-case-study-structure",
+        "m8-w30-d1-theory-1.4-evidence"
+      ]
+    },
+    {
+      "id": "m8-w30-d1-software-readme-api-docs",
+      "week": 30,
+      "day": 1,
+      "order": 5,
+      "type": "software",
+      "title": "Software: README and API docs refresh",
+      "details": "Improve the repository front door (PDF software thread): rewrite the README around the case study (what it does, how to run it clean, headline measured result) and refresh the API docs so every endpoint the case study names is documented as built.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "README rewritten around setup/run + headline result",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "API docs refreshed against the built service",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "README runs the artifact from a clean checkout",
+        "API docs match the built service"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m8-w30-d1-lab-step1-case-study"
+      ]
+    },
+    {
+      "id": "m8-w30-d1-dsa-reverse-bits",
+      "week": 30,
+      "day": 1,
+      "order": 6,
+      "type": "dsa",
+      "title": "DSA: Reverse Bits",
+      "details": "Solve 'Reverse Bits' (Easy) in Python. Week pattern (p.79): Bit Manipulation. Derived invariant: build the reversed value bit by bit (shift result left, add lowest bit of n, shift n right). Complexity target: O(1) (32 iterations) time, O(1) space. Before coding write the invariant, target complexity and two edge cases (n = 0; high bit set / unsigned overflow in Python).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Reverse Bits",
+          "url": "https://leetcode.com/problems/reverse-bits/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Reverse Bits solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant and complexity target without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m8-w30-d1-ielts-writing-t1",
+      "week": 30,
+      "day": 1,
+      "order": 7,
+      "type": "ielts",
+      "title": "IELTS Writing T1: line graph",
+      "details": "Complete the timed IELTS Writing T1 task 'line graph' using only the official task time (20 min / 150 words), then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): line graph",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Write & Improve",
+          "url": "https://writeandimprove.com/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T1 task completed: line graph",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with all data trends covered, in four paragraphs, with a 3-minute error check?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m8-w30-d2-read-swe-testing-code-review",
+      "week": 30,
+      "day": 2,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: Software Engineering at Google - Testing (Ch 11) and Code Review (Ch 9)",
+      "details": "Read the Testing chapter overview (Ch 11: why tests, test size/scope, limits of automated testing) and the Code Review chapter (Ch 9) - the card's 'Testing and code review' assignment - then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it. Resource-only (free shelf #5, p. vii; no slug/audit in this month's additions); both URLs verified by fetch on 2026-12-14 on the official abseil.io domain.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Read chapter/section",
+          "plannedMinutes": 35
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "docs",
+          "label": "Software Engineering at Google Ch 11 - Testing Overview (official)",
+          "url": "https://abseil.io/resources/swe-book/html/ch11.html",
+          "startSec": null,
+          "endSec": null
+        },
+        {
+          "kind": "docs",
+          "label": "Software Engineering at Google Ch 9 - Code Review (official)",
+          "url": "https://abseil.io/resources/swe-book/html/ch09.html",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Reading completed; purpose note written (problem / assumption / what would break it)"
+      ],
+      "checkpoint": [
+        "What problem does it solve, what does it assume, and what would break it?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m8-w30-d2-theory-1.2-test-report",
+      "week": 30,
+      "day": 2,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1.2: Test report",
+      "details": "Scope, cases, results, defects and residual risk. State what was not tested - the structure lab step 2 writes the test report to.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain this item in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "What was not tested, and what residual risk does that leave? (stated in the report, not hidden)"
+      ],
+      "prerequisites": [
+        "m8-w30-d2-read-swe-testing-code-review"
+      ]
+    },
+    {
+      "id": "m8-w30-d2-math-evidence-arithmetic",
+      "week": 30,
+      "day": 2,
+      "order": 3,
+      "type": "math",
+      "title": "Math: evidence arithmetic for the first slide",
+      "details": "The card's worked example is an outline, not numbers, so this task operationalises theory 1.4 on your Week 29 report values: percent change vs baseline = (changed - baseline) / baseline x 100; cost per 1,000 from tokens x price at the measured cache/routing mix; sample size n for every rate quoted. Compute the three first-slide numbers (baseline, measured result, cost/latency) from your own runs and keep the arithmetic beside the graph it labels.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Percent change vs baseline computed from Week 29 values",
+          "plannedMinutes": 7
+        },
+        {
+          "title": "Cost per 1,000 recomputed at the measured mix",
+          "plannedMinutes": 7
+        },
+        {
+          "title": "Sample size n recorded for each quoted rate",
+          "plannedMinutes": 6
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "First-slide numbers computed from measured runs with n and cost",
+        "Arithmetic kept beside the labelled graph"
+      ],
+      "checkpoint": [
+        "Which numbers belong on the first slide? (baseline, measured result with n, cost/latency)"
+      ],
+      "prerequisites": [
+        "m8-w30-d2-theory-1.2-test-report",
+        "m8-w30-d1-lab-step1-case-study"
+      ]
+    },
+    {
+      "id": "m8-w30-d2-lab-step2-test-report",
+      "week": 30,
+      "day": 2,
+      "order": 4,
+      "type": "lab",
+      "title": "Lab step 2: Write the test report - including what was not tested",
+      "details": "Write the test report: scope, cases, results, defects and residual risk, explicitly including what was not tested (uncovered paths, untested failure modes, single-run limits). Every case result links to the run that produced it; a claim that cannot be traced to a run is a defect in the report, not a rounding choice.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Test scope + case list written from the capstone repo",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Results + defects recorded with run links",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Not-tested list + residual risk stated",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-08/week-30/02-production-case-study.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Test report saved: scope, cases, results, defects, residual risk",
+        "Not-tested items explicitly listed",
+        "Every headline claim traceable to a run"
+      ],
+      "checkpoint": [
+        "Metric: evidence completeness (claims with run links / claims total).",
+        "Failure: an unsupported claim."
+      ],
+      "prerequisites": [
+        "m8-w30-d2-theory-1.2-test-report"
+      ]
+    },
+    {
+      "id": "m8-w30-d2-core-cs-architecture-diagram",
+      "week": 30,
+      "day": 2,
+      "order": 5,
+      "type": "core-cs",
+      "title": "Core CS: Architecture diagram",
+      "details": "Produce/update the architecture diagram the case study opens with (PDF core thread: architecture diagrams, trade-offs and a security review): components, data flow, trust boundaries and the deploy path as built - the diagram lab step 1's results section refers to.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Diagram updated to the as-built system incl. trust boundaries",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Diagram exports into the case study (labelled, legible)",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Architecture diagram reflects the as-built system",
+        "Diagram embedded in the case study"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m8-w30-d1-lab-step1-case-study"
+      ]
+    },
+    {
+      "id": "m8-w30-d2-dsa-missing-number",
+      "week": 30,
+      "day": 2,
+      "order": 6,
+      "type": "dsa",
+      "title": "DSA: Missing Number",
+      "details": "Solve 'Missing Number' (Easy) in Python. Week pattern (p.79): Bit Manipulation. Derived invariant: XOR of 0..n with the present values cancels pairs, leaving the missing number (equivalently sum 0..n minus present sum). Complexity target: O(n) time, O(1) space. Before coding write the invariant, target complexity and two edge cases (missing = n; missing = 0).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Missing Number",
+          "url": "https://leetcode.com/problems/missing-number/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Missing Number solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant and complexity target without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m8-w30-d2-ielts-listening",
+      "week": 30,
+      "day": 2,
+      "order": 7,
+      "type": "ielts",
+      "title": "IELTS Listening: Full test",
+      "details": "Complete the timed IELTS listening task 'Full test' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet. A full listening test does not fit the 45-min slot whole; run the timed sections inside the slot exactly as timed (30 min) and treat the remainder as flexible follow-up - flagged partial in coverage-checklist.md.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (30 min): Full test",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Review answers; log error types; note band estimate",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Four-skill mocks (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed IELTS LISTENING task completed: Full test",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Were answers produced under official timing, and is a band estimate plus one fix recorded?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m8-w30-d3-theory-1.3-incident-review",
+      "week": 30,
+      "day": 3,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1.3: Incident review",
+      "details": "Timeline, impact, root cause and contributing factors. Blameless means fixing systems, not people - the postmortem structure lab step 3 writes to.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain this item in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "How do you present a failure without losing trust? (timeline + impact + system causes + fixes owned, no person blamed)"
+      ],
+      "prerequisites": [
+        "m8-w30-d2-theory-1.2-test-report"
+      ]
+    },
+    {
+      "id": "m8-w30-d3-lab-step3-postmortem",
+      "week": 30,
+      "day": 3,
+      "order": 2,
+      "type": "lab",
+      "title": "Lab step 3: Write a blameless postmortem for one incident",
+      "details": "Write the postmortem for one real incident from the capstone (Week 29 game-day failures are valid source material): timeline, impact, root cause and contributing factors, ending in system fixes with owners. A failure mentioned but not analysed is the named failure mode - causes must reach a fixable system condition.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Incident timeline + impact reconstructed from notes/logs",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Root cause + contributing factors written (system-level)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Fixes with owners listed; blameless pass done",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-08/week-30/02-production-case-study.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Postmortem saved: timeline, impact, causes, owned fixes",
+        "Failure analysed to a system condition, not merely mentioned"
+      ],
+      "checkpoint": [
+        "Metric: clarity score (reviewer can retell the incident from the document).",
+        "Production note: publish a sanitized version and keep the evidence links in the portfolio."
+      ],
+      "prerequisites": [
+        "m8-w30-d3-theory-1.3-incident-review"
+      ]
+    },
+    {
+      "id": "m8-w30-d3-software-runbook-test-docs",
+      "week": 30,
+      "day": 3,
+      "order": 3,
+      "type": "software",
+      "title": "Software: runbook and test-report docs in the repo",
+      "details": "Finish the documentation set (PDF software thread): write/update the runbook (first actions per alert/failure from the postmortem) and commit the Week 30 test report into the repo docs so the portfolio links resolve from the README.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Runbook written from postmortem actions",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Test report + case study linked from README/docs",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Runbook saved in the repo",
+        "Portfolio links resolve from the README"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m8-w30-d2-lab-step2-test-report",
+        "m8-w30-d3-lab-step3-postmortem"
+      ]
+    },
+    {
+      "id": "m8-w30-d3-dsa-sum-of-two-integers",
+      "week": 30,
+      "day": 3,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Sum of Two Integers",
+      "details": "Solve 'Sum of Two Integers' (Medium) in Python. Week pattern (p.79): Bit Manipulation. Derived invariant: a ^ b gives sum bits without carry, (a & b) << 1 gives the carries; iterate until carries vanish (signed 32-bit semantics handled explicitly). Complexity target: O(number of carry rounds) time, O(1) space. Before coding write the invariant, target complexity and two edge cases (negative operands; overflow at 32-bit edge).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Sum of Two Integers",
+          "url": "https://leetcode.com/problems/sum-of-two-integers/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Sum of Two Integers solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant and complexity target without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m8-w30-d3-ielts-reading",
+      "week": 30,
+      "day": 3,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Reading: 2 passages timed",
+      "details": "Complete the timed IELTS reading task '2 passages timed' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet. Two/three passages at the official pace cannot fit the 45-min slot whole with review; the timed run inside the slot is 40 min plus 5 min review, and any remainder is flexible follow-up - flagged partial in coverage-checklist.md.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (40 min): 2 passages timed",
+          "plannedMinutes": 40
+        },
+        {
+          "title": "Review answers; log question types and vocabulary gaps; note band estimate",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Reading practice (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/reading",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed IELTS task completed: 2 passages timed",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Were answers produced under official timing, and is a band estimate plus one fix recorded?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m8-w30-d4-theory-1.5-narrative",
+      "week": 30,
+      "day": 4,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1.5: Narrative",
+      "details": "Prepare a five-minute version and a fifteen-minute version. Both must survive a follow-up question - the rehearsal standard lab step 4 runs.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain this item in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "Can both versions survive a follow-up question? (rehearse the challenge questions, not only the script)"
+      ],
+      "prerequisites": [
+        "m8-w30-d3-theory-1.3-incident-review"
+      ]
+    },
+    {
+      "id": "m8-w30-d4-lab-step4-rehearse-versions",
+      "week": 30,
+      "day": 4,
+      "order": 2,
+      "type": "lab",
+      "title": "Lab step 4: Rehearse the five-minute and fifteen-minute versions",
+      "details": "Rehearse both case-study versions against a timer (recorded if possible): the five-minute cut (problem, design, headline result, failure, next step) and the fifteen-minute cut (full evidence chain). Note every point where a follow-up question would break the story - those become lab step 5's reviewer targets.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Five-minute version rehearsed and timed",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Fifteen-minute version rehearsed and timed",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Break points vs follow-up questions listed",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-08/week-30/02-production-case-study.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Both versions rehearsed within their time limits",
+        "Follow-up break points listed for the reviewer"
+      ],
+      "checkpoint": [
+        "Metric: follow-up survival (break points fixed or queued for lab step 5)."
+      ],
+      "prerequisites": [
+        "m8-w30-d4-theory-1.5-narrative",
+        "m8-w30-d1-lab-step1-case-study"
+      ]
+    },
+    {
+      "id": "m8-w30-d4-core-cs-tradeoffs-security",
+      "week": 30,
+      "day": 4,
+      "order": 3,
+      "type": "core-cs",
+      "title": "Core CS: Trade-offs table and security review",
+      "details": "Build the trade-offs table the defence will be questioned on (two design alternatives, their costs, the deciding evidence) and run the security review pass (PDF core thread): auth boundaries, inputs, secrets handling, audit logging - findings recorded as case-study limitations or fixes, not hidden.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Trade-offs table: alternatives vs deciding evidence",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Security review checklist run; findings recorded",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Trade-offs table saved in the case study",
+        "Security findings recorded (fixed or declared as limitations)"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m8-w30-d2-core-cs-architecture-diagram",
+        "m8-w30-d2-lab-step2-test-report"
+      ]
+    },
+    {
+      "id": "m8-w30-d4-dsa-reverse-integer",
+      "week": 30,
+      "day": 4,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Reverse Integer",
+      "details": "Solve 'Reverse Integer' (Medium) in Python. Week pattern (p.79): Bit Manipulation (sheet pattern; this problem is the week's math edge). Derived invariant: peel digits with % 10 and rebuild reversed = reversed*10 + digit, guarding the signed 32-bit range before overflow. Complexity target: O(number of digits) time, O(1) space. Before coding write the invariant, target complexity and two edge cases (INT_MIN boundary; trailing zeros).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Reverse Integer",
+          "url": "https://leetcode.com/problems/reverse-integer/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Reverse Integer solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant and complexity target without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m8-w30-d4-ielts-writing-t2",
+      "week": 30,
+      "day": 4,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Writing T2: two-part question",
+      "details": "Complete the timed IELTS Writing T2 task 'two-part question' using only the official task time (40 min / 250 words), then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (40 min): two-part question",
+          "plannedMinutes": 40
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Assessment criteria (IELTS.org)",
+          "url": "https://ielts.org/cdn/Guides/ielts-writing-key-assessment-criteria.pdf",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T2 task completed: two-part question",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position, in four paragraphs, with a 3-minute error check?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m8-w30-d5-lab-step5-reviewer-attack",
+      "week": 30,
+      "day": 5,
+      "order": 1,
+      "type": "lab",
+      "title": "Lab step 5: Reviewer attacks the weakest claim - final write-up",
+      "details": "Ask a reviewer to attack the weakest claim in the case study (lab step 4 break points first): record the challenge, the evidence that answers it or the claim you weaken/remove, and any fix it forces. Complete run-table rows 2-3 (row 2: the Day 4 bounds/rehearsal change; row 3: fixed-version repeat of the attacked claim). Write the one-page lab write-up and save the artifact: one production case study with test report, incident postmortem and cost/latency evidence. Fresh-clone/repro check sits in the Day 5 software demo.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Reviewer challenge recorded; claim answered, weakened or removed",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Run table completed (rows 2-3)",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "One-page write-up + artifact saved",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-08/week-30/02-production-case-study.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Artifact saved: case study + test report + postmortem + cost/latency evidence",
+        "Weakest claim attacked by a reviewer and disposition recorded",
+        "Baseline and changed metric recorded; one failure explained"
+      ],
+      "checkpoint": [
+        "Production note: publish a sanitized version and keep the evidence links in the portfolio.",
+        "Metric: evidence completeness, clarity score and follow-up survival."
+      ],
+      "prerequisites": [
+        "m8-w30-d3-lab-step3-postmortem",
+        "m8-w30-d4-lab-step4-rehearse-versions",
+        "m8-w30-d4-core-cs-tradeoffs-security"
+      ]
+    },
+    {
+      "id": "m8-w30-d5-software-demo-clean-smoke",
+      "week": 30,
+      "day": 5,
+      "order": 2,
+      "type": "software",
+      "title": "Software: demo and clean-checkout smoke",
+      "details": "Close the software thread with the demo (PDF software thread: improve the README, API docs, test report, runbook and demo): run the sanitized demo end-to-end from a fresh clone as the Week 30 repro check, and publish the sanitized case-study version with evidence links into the portfolio (production note).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Fresh-clone run: README steps executed clean",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Sanitized demo + portfolio links published",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Fresh-clone/repro check passes from a clean checkout",
+        "Sanitized case study published with evidence links"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m8-w30-d5-lab-step5-reviewer-attack",
+        "m8-w30-d3-software-runbook-test-docs"
+      ]
+    },
+    {
+      "id": "m8-w30-d5-core-cs-security-signoff",
+      "week": 30,
+      "day": 5,
+      "order": 3,
+      "type": "core-cs",
+      "title": "Core CS: Security review sign-off",
+      "details": "Sign off the core thread: re-check the Day 4 security findings against the final case study - every finding is either fixed and evidenced or declared as a limitation with its risk stated. No silent drops between the review and the published version.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Day 4 findings checked against the final text one by one",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Open findings carried as declared limitations with risk",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "All security findings dispositioned in the published case study"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m8-w30-d4-core-cs-tradeoffs-security",
+        "m8-w30-d5-lab-step5-reviewer-attack"
+      ]
+    },
+    {
+      "id": "m8-w30-d5-dsa-power-of-two",
+      "week": 30,
+      "day": 5,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Power of Two",
+      "details": "Solve 'Power of Two' (Easy) in Python. Week pattern (p.79): Bit Manipulation. Derived invariant: a positive power of two has exactly one set bit, so n & (n-1) == 0 (with n > 0). Complexity target: O(1) time, O(1) space. Before coding write the invariant, target complexity and two edge cases (n = 0; negative n).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Power of Two",
+          "url": "https://leetcode.com/problems/power-of-two/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Power of Two solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant and complexity target without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m8-w30-d5-ielts-speaking",
+      "week": 30,
+      "day": 5,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Speaking: Full mock",
+      "details": "Complete the timed IELTS speaking task 'Full mock' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet. A full speaking mock runs as its timed speaking section (about 12 min) inside the slot, as in Month 4 deload practice; the remaining slot time is review/self-scoring.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (12 min): Full mock",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Self-score recording against fluency/coherence, lexical resource, grammatical range/accuracy, pronunciation; include a 2-minute long turn; fix one repeated error",
+          "plannedMinutes": 33
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Speaking mock (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/speaking",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Speaking recording completed: Full mock",
+        "Self-score against the four criteria recorded; one repeated error fixed (drill noted)"
+      ],
+      "checkpoint": [
+        "Does the recording show fluency/coherence, lexical resource, grammatical range and accuracy, and pronunciation, with one repeated error identified and drilled?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m8-w30-d6-review-dsa-resolve",
+      "week": 30,
+      "day": 6,
+      "order": 1,
+      "type": "review",
+      "title": "Review: DSA re-solve and error log",
+      "details": "Re-solve from memory, timed and explained aloud, one earlier problem: Pow(x, n) (two weeks earlier) (origin: Week 28 Day 5, the optional deload gate-day problem). Then complete the weekly error log tagged by pattern, and fill the DSA log row (hardest problem, failure mode, re-solve).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Re-solve earlier problem from memory, timed, explaining aloud",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "20-minute error log tagged by pattern (not by problem); fill DSA log row",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Earlier problem re-solved from memory within the block",
+        "Error log entries tagged by pattern; DSA log row for this week completed"
+      ],
+      "checkpoint": [
+        "Name the pattern and invariant of the re-solved problem and the failure mode logged."
+      ],
+      "prerequisites": [
+        "m8-w30-d5-lab-step5-reviewer-attack"
+      ]
+    },
+    {
+      "id": "m8-w30-d6-review-writing-speaking",
+      "week": 30,
+      "day": 6,
+      "order": 2,
+      "type": "review",
+      "title": "Review: writing rewrite and speaking fix",
+      "details": "Rewrite one paragraph of this week's Writing Task 2 from feedback/checklist errors, listen back to this week's speaking recording, fix one repeated error, and update the weekly 1-9 band sheet for all skills attempted this week.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Rewrite one Task 2 paragraph (or one Task 1 paragraph if Task 2 feedback is unavailable)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Listen to speaking recording; drill the one repeated error",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Update weekly band sheet and note the one fix per skill",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "One writing paragraph rewritten from feedback",
+        "Speaking error drilled; weekly band sheet updated"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m8-w30-d5-ielts-speaking"
+      ]
+    },
+    {
+      "id": "m8-w30-d6-review-mock-checkpoint",
+      "week": 30,
+      "day": 6,
+      "order": 3,
+      "type": "review",
+      "title": "Review: checkpoint questions and interview-focus rehearsal",
+      "details": "Answer this week's checkpoint questions aloud without notes, then rehearse a 90-second outline for each interview-focus item (per the week page: three items in full, the other two are stretch - rehearse all five at outline level; say one aloud in full).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Answer this week's checkpoint questions aloud",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "90-second outline rehearsal per interview-focus item (3 in full, 2 stretch; all five at outline level)",
+          "plannedMinutes": 18
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Checkpoint questions answered aloud without notes",
+        "All five interview-focus items rehearsed at outline level; one aloud in full"
+      ],
+      "checkpoint": [
+        "What makes a production case study credible?",
+        "How do you present a failure without losing trust?",
+        "Which numbers belong on the first slide?"
+      ],
+      "prerequisites": [
+        "m8-w30-d5-lab-step5-reviewer-attack"
+      ]
+    },
+    {
+      "id": "m8-w30-d7-rest",
+      "week": 30,
+      "day": 7,
+      "order": 1,
+      "type": "rest",
+      "title": "Rest day",
+      "details": "No study planned. Rest is the task; do not make up missed hours here.",
+      "plannedMinutes": 0,
+      "subSteps": [
+        {
+          "title": "Rest - no study planned",
+          "plannedMinutes": 0
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Rest day taken with no planned study tasks"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    }
+  ]
+}

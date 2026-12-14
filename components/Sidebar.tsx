@@ -50,6 +50,10 @@ const WEEK_SHORT_LABELS: Record<number, string> = {
   26: "Async reliability",
   27: "Observability & SLOs",
   28: "Release & canary",
+  29: "Reliability, drift & cost",
+  30: "Production case study",
+  31: "Interview practice",
+  32: "Final review & next 90 days",
 };
 
 function Logo() {

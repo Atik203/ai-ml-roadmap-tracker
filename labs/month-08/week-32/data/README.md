@@ -1,0 +1,5 @@
+# Week 32 data
+
+- Nothing dataset-sized is committed in this folder. The artefact audit **reads this repo's existing weekly report files** (counts/paths only, read-only); the skills matrix, goal validator, 90-day generator, rebuild checklist and application tracker are **pure-Python generators in the notebook** exercised at runtime (seed 42) - no downloads, no external calls, no applications sent, no calendars touched.
+- Demo skills/goals/applications and the demo start date (2026-09-07) are **labelled synthetic skeletons** showing the arithmetic shape; your honest matrix (evidence = repo paths/run ids), real goals, real start date and real tracker rows belong in `../reports/week-32.md`. Application rows you file here must never contain credentials or private recruiter contacts beyond what you would publish.
+- Record in `../reports/week-32.md`: audit counts per month, the eight depth/evidence/recency inputs + scores/caps with evidence paths, priority-gap ranking, the three goals with numeric finish lines, plan start + monthly review dates, rebuild duration/gap log, and application-tracker counts (submitted/in-review) with dates.

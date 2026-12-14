@@ -1,0 +1,5 @@
+# Week 29 data
+
+- Nothing dataset-sized is committed in this folder. Load-ramp requests, failure-injection outcomes, drift samples (seed 42, NumPy) and cost arithmetic are **generated in-notebook at runtime** through `load_harness.py` - no download, no cloud account, no provider endpoint, no GPU. The stub server binds 127.0.0.1 on an ephemeral port only.
+- The 1->50 rps ramp table used for the knee demo is a **labelled synthetic fixture** shaped like the roadmap worked example (p95 knees at 30 rps); it is a teaching shape for the knee finder, never a measurement of any real service. Your own ramp numbers belong in `../reports/week-29.md`, with the service, levels and prompt lengths stated.
+- Record in `../reports/week-29.md`: ramp levels and per-level throughput/p95/error-rate/status counts, knee definition + bottleneck, failure-mode toggle settings and observed statuses (incl. recovery), drift reference/PSI/KS values + trigger decision, cost inputs (token prices, cache/routing/quantization assumptions) and per-lever savings, and the registry metrics dict + decision/reason.
