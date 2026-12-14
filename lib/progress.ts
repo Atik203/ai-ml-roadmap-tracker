@@ -118,7 +118,7 @@ export function useTaskProgress() {
         userIdRef.current = userId;
         if (!userId) return;
         const inFlight = syncInFlight;
-        if (inFlight?.userId === userId) return inFlight.promise;
+        if (inFlight !== null && inFlight.userId === userId) return inFlight.promise;
         const run = (async () => {
 
         // Paginated pull (PostgREST caps a single response; a full 1,059-task
