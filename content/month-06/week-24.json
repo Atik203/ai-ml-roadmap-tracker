@@ -1,0 +1,1302 @@
+{
+  "week": 24,
+  "month": 6,
+  "theme": "Reproducibility and ablations",
+  "goal": "An improvement claim needs an ablation, seed variance and a leakage check: turn a demo into evidence that another engineer can reproduce and challenge. Mental model: Claim = ablation delta + seed variance + leakage check + stated scope; any missing term weakens the result. DELOAD WEEK (see assumptions).",
+  "weekBudgetMinutes": {
+    "read": 150,
+    "lab": 300,
+    "dsa": 225,
+    "ielts": 210,
+    "software": 90,
+    "core": 90,
+    "review": 120,
+    "buffer": 150,
+    "theoryMathPlanned": 120,
+    "plannedTaskTotal": 1200
+  },
+  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 (prescribed set uses buffer 150 - see assumptions). DELOAD REALISATION (flagged tension): the deload cycle (4 focus days x 5h + 2h gate = 22h before buffer) leaves no room for the buffer line, so planned tasks follow the deload structure: reading tasks sum to 75 (PDF rows: Evals Ch 9: 45 + Made With ML evaluation: 30), 75 min under the read line, absorbed as flex; lab/DSA/software/core match their lines; IELTS = T1 45 + Listening 45 + Reading 45 + T2 45 + Speaking 30 (inside the gate block) = 210 exactly; the review line is realised as the 90-min gate task inside the 120-min Day 5 block (speaking 30 completes the block), and DSA problem 5 (45) is optional outside that block. theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Worked day totals: 245/250/280/260 (Day 3 carries two labs, deload pattern; AI/ML sub-block 160 that day, +10 over the 150 sub-block, flagged; Day 5 gate block 120 + optional DSA 45). Buffer is not a task. Planned total from tasks: 1200.",
+  "keyModel": "Claim = ablation delta + seed variance + leakage check + stated scope. Any missing term weakens the result.",
+  "workedExample": "Full system 0.84, minus reranker 0.79, minus hybrid retrieval 0.75. Three-seed standard deviation is 0.01, so the reranker gain is real and the hybrid gain is larger. (Deltas recomputed in the Day 2 math task: 0.05 and 0.09 against SD 0.01.)",
+  "checkpointQuestions": [
+    "What exactly should an ablation remove?",
+    "How many seeds are enough?",
+    "How can leakage hide in a pipeline?"
+  ],
+  "labSetup": "An existing RAG or ML pipeline; three to five seeds; an ablation table; a leakage checklist.",
+  "labBaseline": "Full system with all components.",
+  "labMetric": "Mean and standard deviation of the primary metric, plus delta and cost.",
+  "labFailure": "An ablation that changes two variables, or a leakage-driven score.",
+  "productionNote": "Keep ablation configs and seeds in the repository so the claim can be rerun.",
+  "interviewFocus": [
+    {
+      "label": "Explain",
+      "text": "what an ablation proves",
+      "taskIds": [
+        "m6-w24-d1-theory-1.1-ablation",
+        "m6-w24-d1-lab-step1-ablation-table",
+        "m6-w24-d5-gate-month6-review"
+      ]
+    },
+    {
+      "label": "Compare",
+      "text": "single-seed versus multi-seed results",
+      "taskIds": [
+        "m6-w24-d2-theory-1.2-seed-variance",
+        "m6-w24-d2-lab-step2-multi-seed-runs",
+        "m6-w24-d5-gate-month6-review"
+      ]
+    },
+    {
+      "label": "Debug",
+      "text": "a suspiciously high validation score",
+      "taskIds": [
+        "m6-w24-d3-theory-1.3-leakage",
+        "m6-w24-d3-lab-step3-leakage-audit",
+        "m6-w24-d5-gate-month6-review"
+      ]
+    },
+    {
+      "label": "Measure",
+      "text": "seed variance",
+      "taskIds": [
+        "m6-w24-d2-math-worked-example-ablation-seeds",
+        "m6-w24-d4-lab-step5-result-table-writeup",
+        "m6-w24-d5-gate-month6-review"
+      ]
+    },
+    {
+      "label": "Design",
+      "text": "an ablation study",
+      "taskIds": [
+        "m6-w24-d3-theory-1.4-validity",
+        "m6-w24-d4-lab-step5-result-table-writeup",
+        "m6-w24-d5-gate-month6-review"
+      ]
+    }
+  ],
+  "artifact": "Reproducibility checklist and a methods/results template you can reuse.",
+  "minimumViableWeek": "If the week collapses: keep the lab, one DSA problem, one speaking recording and the artifact. Drop the extra reading, not sleep.",
+  "assumptions": [
+    "DELOAD ASSUMPTION (explicit, PDF p.iv): every fourth week is a deload - four focus days, one 2h gate/review block, two rest days; the monthly gate runs in that block. Week 24 therefore has Days 1-4 focus, Day 5 gate (120 min: gate task 90 + IELTS speaking 30), Days 6-7 rest. There is no Day 6 review day this week; the writing-rewrite/speaking-fix and band-sheet update are compressed into the gate task's evidence substep (flagged partial in coverage-checklist.md).",
+    "Budget-value flag (prescribed set vs PDF): weekBudgetMinutes uses the prescribed set (read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 150), which sums to 1335 min (22.25h) - 15 min over the PDF 22h week line, whose buffer is 135 min (PDF week cards: read 2.5h + lab 5h + DSA 3.75h + IELTS 3.5h + software 1.5h + core 1.5h + review 2h + buffer 2.25h = 22h). Buffer is not tasked; set buffer to 135 for a strict 22h sum (the roadmap rounding noted in Months 1-5).",
+    "Week 24 budget tension in the source (flagged): the week card still budgets 22h including a buffer line, while the deload cycle allows 4x5h + 2h = 22h before buffer. Planned tasks follow the deload structure; reading tasks sum to 75 min (PDF rows: Evals Ch 9: 45 + Made With ML evaluation: 30), 75 min under the read line. Focus-day totals stay at or under the 300-min ceiling (245/250/280/260; Day 5 gate block 120 + optional DSA 45).",
+    "DSA problem 5 (Regular Expression Matching, Hard) sits on gate Day 5 as an OPTIONAL 45-min task outside the 120-min gate block; Days 1-4 carry problems 1-4. IELTS Speaking (Part 3 environment, timed 12 min) sits inside the gate block at 30 min (12 timed + 18 review/self-score), preserving slot order Writing T1 D1 / Listening D2 / Reading D3 / Writing T2 D4 / Speaking D5. Listening 'Full test' runs its timed sections (30 min) inside the 45-min slot (flagged).",
+    "Practice-sheet cadence 'every fourth week: mixed set of 10 problems from prior patterns' cannot fit a 2h gate alongside the Month-6 gate demo and oral/coding assessment; the gate task samples a mixed Months 1-6 pattern set plus the two-weeks-earlier re-solve (10 min inside the gate task) and the full 10-problem set is listed as partially mapped / optional extension in coverage-checklist.md (same treatment as Months 1-5 deloads).",
+    "Theory is scheduled by lab dependency: 1.1 Day 1 -> lab step 1; 1.2 Day 2 -> lab step 2; 1.3+1.4 Day 3 -> lab steps 3-4 (two labs share Day 3, deload pattern from Weeks 4/8/12/16/20); 1.5 Day 4 formalises the negative result evidenced at lab step 4 (dependency stated in its prerequisites) -> lab step 5. Day 3 AI/ML sub-block is 160 min (+10 over the 150 sub-block, flagged); day totals stay <= 300.",
+    "Optional support refs (pages null, TODO_VERIFY_FROM_BOOK_TOC): ai-engineering Ch 4 on theory 1.1 (Evaluate AI Systems - component-wise evaluation design; chapter map p.ix ranges Ch 3 over W21-24 and Ch 4 over W16/W20-24), bruce Ch 2 on theory 1.2 (Data and Sampling Distributions - sampling distribution/standard error for seed variance). No DDIA ref is attached this week (Month-7-governing; the versioning/package threads are governed by the week software/core lines).",
+    "DSA pattern/invariant/complexity are derived per problem (practice sheet p.59 states only the generic instruction: state the invariant before coding, derive complexity from the optimal solution; week pattern only).",
+    "IELTS Listening is assigned 'Full test' by the practice sheet (p.60) in every Month 6 week; a full listening test does not fit the 45-min slot whole, so the timed sections run inside the slot (30 min timed + 15 review, as in Months 4-5 deload practice) and the remainder is flexible follow-up - flagged partial in coverage-checklist.md.",
+    "All book page fields are null pending TODO_VERIFY_FROM_BOOK_TOC - no pages invented; verified merge data for pre-existing slugs is in content/books.json and for DDIA in docs/books/month-06-index.md / content/books-additions-month-06.json (Part A audit, Month 6). Day labels are cycle days 1-7, not calendar weekdays."
+  ],
+  "tasks": [
+    {
+      "id": "m6-w24-d1-read-evals-ch9",
+      "week": 24,
+      "day": 1,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: Evals Ch 9 - Continuous Integration and Deployment for LLM Agents",
+      "details": "Read chapter 9 on continuous integration and deployment for LLM agents (gating changes on reproducible evaluation rather than demos), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it. Chapter number cross-checked against books.json heading 'Continuous Integration and Deployment for LLM Agents' - match, no mismatch. DELOAD WEEK: Days 1-4 focus, Day 5 gate, Days 6-7 rest (see assumptions).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Read chapter",
+          "plannedMinutes": 35
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "evals-ai-engineers",
+        "chapter": 9,
+        "sectionLabel": "Continuous Integration and Deployment for LLM Agents",
+        "pagePrinted": "pp. 164–177",
+        "pagePdf": "pp. 164–177",
+        "note": "Verified vs purchased copy (First edition (October 2026; copyright 2027)); printed = PDF − 0"
+      },
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "local-book",
+          "label": "Evals for AI Engineers Ch 9 (your copy)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Chapter 9 read; purpose note written"
+      ],
+      "checkpoint": [
+        "Checkpoint link: what exactly should an ablation remove? (theory 1.1)"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m6-w24-d1-theory-1.1-ablation",
+      "week": 24,
+      "day": 1,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1.1: Ablation",
+      "details": "Remove one component at a time and keep the budget fixed. An ablation that changes two things explains neither: each row differs from the full system in exactly one component, with everything else (data, budget, seeds) held constant. Optional support: AI Engineering Ch 4 (Evaluate AI Systems - evaluating all components / designing the evaluation pipeline).",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "ai-engineering",
+        "chapter": 4,
+        "sectionLabel": "Evaluate AI Systems",
+        "pagePrinted": "pp. 159–210",
+        "pagePdf": "pp. 183–234",
+        "note": "Verified vs purchased copy (First edition (December 2024; copyright 2025)); printed = PDF − 24"
+      },
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain ablation in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "What exactly should an ablation remove?"
+      ],
+      "prerequisites": [
+        "m6-w24-d1-read-evals-ch9"
+      ]
+    },
+    {
+      "id": "m6-w24-d1-lab-step1-ablation-table",
+      "week": 24,
+      "day": 1,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 1: Define the ablation table before running experiments",
+      "details": "Setup: an existing RAG or ML pipeline; three to five seeds; an ablation table; a leakage checklist. Define the ablation table BEFORE running anything: full-system row plus one row per component removed (exactly one change per row), the primary metric, the fixed budget/seeds and the decision rule for calling a component's contribution real. Baseline for the week: full system with all components (row 1 of the table).",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Ablation rows defined: full system + one-component removals",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Primary metric, fixed budget and seeds frozen per row",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Decision rule for a 'real' delta written before runs",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-06/week-24/04-ablations-reproducibility.ipynb",
+      "resources": [
+        {
+          "kind": "dataset",
+          "label": "Existing RAG or ML pipeline; three to five seeds; ablation table (lab setup)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Ablation table defined and frozen before any experiment ran",
+        "Baseline (full system) and decision rule recorded"
+      ],
+      "checkpoint": [
+        "Baseline: full system with all components (ablation row 1).",
+        "Failure to avoid: a confounded ablation - every row must differ in exactly one component."
+      ],
+      "prerequisites": [
+        "m6-w24-d1-theory-1.1-ablation"
+      ]
+    },
+    {
+      "id": "m6-w24-d1-software-package-layout",
+      "week": 24,
+      "day": 1,
+      "order": 4,
+      "type": "software",
+      "title": "Software: experiment package layout (environment, seeds, config, README)",
+      "details": "Package the experiment skeleton: environment file (locked), seeds file, config per ablation row, and a README skeleton with the one-command run - created before the runs so reproducibility is designed in, not reconstructed afterwards (production note: keep ablation configs and seeds in the repository).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Package layout: env file + seeds + per-row configs + README skeleton",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "One-command run stubbed and documented",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Package layout exists with locked env, seeds and configs in the repo"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m6-w24-d1-lab-step1-ablation-table"
+      ]
+    },
+    {
+      "id": "m6-w24-d1-dsa-longest-increasing-path-in-a-matrix",
+      "week": 24,
+      "day": 1,
+      "order": 5,
+      "type": "dsa",
+      "title": "DSA: Longest Increasing Path in a Matrix",
+      "details": "Solve 'Longest Increasing Path in a Matrix' (Hard) in Python. Pattern: 2-D Dynamic Programming (memoised DFS over the grid DAG). Invariant: The longest increasing path from a cell is 1 + the max over neighbours with larger values (0 if none); values strictly increase along a path, so the state graph is acyclic and memoised DFS resolves each cell once. Complexity target: O(m x n) time, O(m x n) space for memoisation. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Longest Increasing Path in a Matrix",
+          "url": "https://leetcode.com/problems/longest-increasing-path-in-a-matrix/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Longest Increasing Path in a Matrix solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (The longest increasing path from a cell is 1 + the max over neighbours with larger values (0 if none); values strictly increase along a path, so the state graph is acyclic and memoised DFS resolves each cell once.) and complexity target (O(m x n) time, O(m x n) space for memoisation) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m6-w24-d1-ielts-writing-t1",
+      "week": 24,
+      "day": 1,
+      "order": 6,
+      "type": "ielts",
+      "title": "IELTS Writing T1: pie chart",
+      "details": "Complete the timed IELTS Writing T1 task 'pie chart' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): pie chart",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Write & Improve",
+          "url": "https://writeandimprove.com/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T1 task completed: pie chart",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1), in four paragraphs, with a 3-minute error check?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m6-w24-d2-read-mwml-evaluation",
+      "week": 24,
+      "day": 2,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: Made With ML Lessons - Evaluation and monitoring",
+      "details": "Read the Made With ML evaluation lesson (evaluation discipline for ML systems in production, including monitoring width beyond a single validation score), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it. URL verified as the official Made With ML course page by fetch on 2026-12-14.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Read chapter",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "docs",
+          "label": "Made With ML - Evaluating Machine Learning Models (Made With ML by Anyscale)",
+          "url": "https://madewithml.com/courses/mlops/evaluation/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Made With ML evaluation lesson read; purpose note written"
+      ],
+      "checkpoint": [
+        "Checkpoint link: how many seeds are enough? (theory 1.2)"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m6-w24-d2-theory-1.2-seed-variance",
+      "week": 24,
+      "day": 2,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1.2: Seed variance",
+      "details": "Run three to five seeds and report mean and standard deviation. A single lucky run is not an improvement: a delta smaller than seed-to-seed spread is indistinguishable from luck. Optional support: Bruce Ch 2 (Sampling Distribution of a Statistic / Standard Error sections - seed spread is sampling variability of the same kind).",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "bruce",
+        "chapter": 2,
+        "sectionLabel": "Data and Sampling Distributions",
+        "pagePrinted": "pp. 47–86",
+        "pagePdf": "pp. 65–104",
+        "note": "Verified vs purchased copy (Second edition (May 2020)); printed = PDF − 18"
+      },
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain seed variance in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "How many seeds are enough?"
+      ],
+      "prerequisites": [
+        "m6-w24-d1-theory-1.1-ablation"
+      ]
+    },
+    {
+      "id": "m6-w24-d2-math-worked-example-ablation-seeds",
+      "week": 24,
+      "day": 2,
+      "order": 3,
+      "type": "math",
+      "title": "Math: ablation-delta and seed-variance arithmetic (worked example)",
+      "details": "Worked example (PDF p.57): full system 0.84, minus reranker 0.79, minus hybrid retrieval 0.75; three-seed standard deviation is 0.01. Recompute: reranker delta = 0.84-0.79 = 0.05 (5x the 0.01 seed SD - real), hybrid-removal delta = 0.84-0.75 = 0.09 (larger still, per the PDF's reading). Write your lab formulas: per-config mean and SD over seeds, delta vs full system, and the rule 'call it real only if the delta clears seed spread' (formalised at lab step 5 with intervals).",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Deltas recomputed: 0.84-0.79=0.05 (reranker), 0.84-0.75=0.09 (hybrid)",
+          "plannedMinutes": 7
+        },
+        {
+          "title": "Seed SD 0.01 vs deltas: 0.05 and 0.09 both clear it (ratio stated)",
+          "plannedMinutes": 7
+        },
+        {
+          "title": "Lab formulas written: mean/SD over seeds, delta, real-vs-noise rule",
+          "plannedMinutes": 6
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Worked-example deltas and seed-SD comparison recomputed",
+        "Mean/SD/delta formulas fixed before the multi-seed runs"
+      ],
+      "checkpoint": [
+        "How many seeds are enough? (enough that the SD is estimable - 3 to 5 here, theory 1.2)"
+      ],
+      "prerequisites": [
+        "m6-w24-d2-theory-1.2-seed-variance"
+      ]
+    },
+    {
+      "id": "m6-w24-d2-lab-step2-multi-seed-runs",
+      "week": 24,
+      "day": 2,
+      "order": 4,
+      "type": "lab",
+      "title": "Lab step 2: Run each configuration with three seeds and record mean and std",
+      "details": "Run every ablation-table row with three seeds (same seed set for every row) and record the primary metric per run: mean and standard deviation per configuration, plus cost. Run table: 1 baseline = full system (step 1 row 1), 2 change one variable = one-component removals, 3 repeat with fixed seeds (this step). A row whose mean beats the full system by less than seed spread is flagged now, not argued later.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "All ablation rows run x 3 seeds (identical seed set per row)",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Mean + SD + cost recorded per configuration",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Rows flagged where delta < seed spread",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-06/week-24/04-ablations-reproducibility.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Every configuration run with three seeds",
+        "Mean/SD/cost recorded per configuration; noisy rows flagged"
+      ],
+      "checkpoint": [
+        "Metric (partial): mean/SD per config recorded here; deltas/intervals/scope complete it at lab step 5."
+      ],
+      "prerequisites": [
+        "m6-w24-d1-lab-step1-ablation-table",
+        "m6-w24-d2-math-worked-example-ablation-seeds"
+      ]
+    },
+    {
+      "id": "m6-w24-d2-core-cs-versioning-inventory",
+      "week": 24,
+      "day": 2,
+      "order": 5,
+      "type": "core-cs",
+      "title": "Core CS: versioning of data, prompts, model revisions, configuration hashes and environments",
+      "details": "Versioning inventory for the package: dataset snapshot, prompts, model revisions, per-row configs (hashed) and the locked environment - the exact set a second engineer needs to rerun any row (Day 4 audits this).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Inventory: data + prompts + model revisions + config hashes + environment",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Hashes recorded in the package manifest",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Version inventory complete with config hashes"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m6-w24-d1-software-package-layout",
+        "m6-w24-d2-lab-step2-multi-seed-runs"
+      ]
+    },
+    {
+      "id": "m6-w24-d2-dsa-distinct-subsequences",
+      "week": 24,
+      "day": 2,
+      "order": 6,
+      "type": "dsa",
+      "title": "DSA: Distinct Subsequences",
+      "details": "Solve 'Distinct Subsequences' (Hard) in Python. Pattern: 2-D Dynamic Programming. Invariant: dp[j] = number of distinct subsequences of t[:j] in s processed so far: a matching character s[i]==t[j-1] adds dp[j-1] (take it) plus the previous dp[j] (skip it) - iterating j descending per character is what prevents double-counting the same subsequence. Complexity target: O(m x n) time, O(n) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Distinct Subsequences",
+          "url": "https://leetcode.com/problems/distinct-subsequences/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Distinct Subsequences solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (dp[j] = number of distinct subsequences of t[:j] in s processed so far: a matching character s[i]==t[j-1] adds dp[j-1] (take it) plus the previous dp[j] (skip it) - iterating j descending per character is what prevents double-counting the same subsequence.) and complexity target (O(m x n) time, O(n) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m6-w24-d2-ielts-listening",
+      "week": 24,
+      "day": 2,
+      "order": 7,
+      "type": "ielts",
+      "title": "IELTS Listening: Full test",
+      "details": "Complete the timed IELTS Listening task 'Full test' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet. A full listening test does not fit the 45-min slot whole; run the timed sections inside the slot exactly as timed and log the remainder as flexible follow-up (flagged in assumptions).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (30 min): Full test",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Review answers; log error types; note band estimate",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Four-skill mocks (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed listening completed: Full test",
+        "Errors logged by type; band estimate recorded"
+      ],
+      "checkpoint": [
+        "Which error types (spelling, missed instruction, distractor) caused lost marks?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m6-w24-d3-theory-1.3-leakage",
+      "week": 24,
+      "day": 3,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1.3: Leakage",
+      "details": "Check preprocessing (fit on train only), time order (no future rows in training), duplicate rows (same entity in train and test) and target-derived features. Leakage usually raises validation scores first - a suspiciously good score is a leakage symptom until proven innocent.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain leakage in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "How can leakage hide in a pipeline?"
+      ],
+      "prerequisites": [
+        "m6-w24-d2-theory-1.2-seed-variance"
+      ]
+    },
+    {
+      "id": "m6-w24-d3-theory-1.4-validity",
+      "week": 24,
+      "day": 3,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1.4: Validity",
+      "details": "Internal validity is the experiment (did the ablation cause the delta?); external validity is whether it transfers. State the population and the assumptions either way: a delta on this pipeline/dataset/seeds is not a general claim about the component (key model: stated scope).",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain validity in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "Checkpoint link: what population does your ablation delta actually describe?"
+      ],
+      "prerequisites": [
+        "m6-w24-d1-theory-1.1-ablation"
+      ]
+    },
+    {
+      "id": "m6-w24-d3-lab-step3-leakage-audit",
+      "week": 24,
+      "day": 3,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 3: Audit preprocessing, time order and duplicates for leakage",
+      "details": "Run the leakage checklist (lab setup) against the pipeline: preprocessing fit scope, time ordering, duplicate/near-duplicate rows across splits, target-derived or post-outcome features, and test-set reuse count. Record pass/fail per check with evidence; any failure invalidates the affected rows' deltas until rerun clean - a leakage-driven score is a failed experiment, not a result.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Checklist executed: preprocessing / time order / duplicates / target features",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Test-set reuse count audited",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Pass/fail per check recorded with evidence",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-06/week-24/04-ablations-reproducibility.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Leakage checklist executed with per-check evidence",
+        "Affected rows marked invalid where a check fails"
+      ],
+      "checkpoint": [
+        "Failure to avoid: a leakage-driven score - the audit must be able to kill a good-looking number."
+      ],
+      "prerequisites": [
+        "m6-w24-d2-lab-step2-multi-seed-runs",
+        "m6-w24-d3-theory-1.3-leakage"
+      ]
+    },
+    {
+      "id": "m6-w24-d3-lab-step4-negative-result",
+      "week": 24,
+      "day": 3,
+      "order": 4,
+      "type": "lab",
+      "title": "Lab step 4: Report one negative result and what it rules out",
+      "details": "Report one negative result from the runs (a component whose removal does not hurt, or a change that does not help beyond seed noise) and state precisely what it rules out: given the budget, seeds and population, the component/change contributes less than the measured bound. Negative results are reported, not deleted (theory 1.5 formalises this Day 4; the evidence is produced here).",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Negative result selected from the run table (delta within seed noise)",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "What it rules out written with its bound (budget/seeds/population)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Result kept in the package (not deleted)",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-06/week-24/04-ablations-reproducibility.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "One negative result reported with what it rules out",
+        "Negative result preserved in the experiment package"
+      ],
+      "checkpoint": [
+        "Failure to avoid: hiding a null row - an honest search shows its nulls (theory 1.5)."
+      ],
+      "prerequisites": [
+        "m6-w24-d2-lab-step2-multi-seed-runs",
+        "m6-w24-d3-theory-1.4-validity"
+      ]
+    },
+    {
+      "id": "m6-w24-d3-software-configs-in-repo",
+      "week": 24,
+      "day": 3,
+      "order": 5,
+      "type": "software",
+      "title": "Software: ablation configs and seeds kept in the repository (manifest)",
+      "details": "Wire the Day 1 package to the runs: every ablation config, seed, per-run metric and config hash from lab steps 2-3 is committed under the manifest so the claim can be rerun (production note); the README's one-command run now executes the full table.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Configs/seeds/run metrics committed with hashes",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "README one-command run executes the full ablation table",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "All configs/seeds/results in the repo under the manifest; one-command run works"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m6-w24-d1-software-package-layout",
+        "m6-w24-d3-lab-step3-leakage-audit"
+      ]
+    },
+    {
+      "id": "m6-w24-d3-dsa-edit-distance",
+      "week": 24,
+      "day": 3,
+      "order": 6,
+      "type": "dsa",
+      "title": "DSA: Edit Distance",
+      "details": "Solve 'Edit Distance' (Medium) in Python. Pattern: 2-D Dynamic Programming. Invariant: dp[i][j] = edit distance between word1[:i] and word2[:j]: matching last chars carry dp[i-1][j-1]; otherwise 1 + min(insert dp[i][j-1], delete dp[i-1][j], replace dp[i-1][j-1]). Complexity target: O(m x n) time, O(n) space with rolling rows. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Edit Distance",
+          "url": "https://leetcode.com/problems/edit-distance/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Edit Distance solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (dp[i][j] = edit distance between word1[:i] and word2[:j]: matching last chars carry dp[i-1][j-1]; otherwise 1 + min(insert dp[i][j-1], delete dp[i-1][j], replace dp[i-1][j-1]).) and complexity target (O(m x n) time, O(n) space with rolling rows) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m6-w24-d3-ielts-reading",
+      "week": 24,
+      "day": 3,
+      "order": 7,
+      "type": "ielts",
+      "title": "IELTS Reading: P3 mixed",
+      "details": "Complete the timed IELTS Reading task 'P3 mixed' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): P3 mixed",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Review answers; log question types and vocabulary gaps; note band estimate",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Reading practice (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/reading",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed reading completed: P3 mixed",
+        "Question-type errors logged; band estimate recorded"
+      ],
+      "checkpoint": [
+        "Which question types took longest, and were they attempted in timed order?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m6-w24-d4-theory-1.5-negative-results",
+      "week": 24,
+      "day": 4,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1.5: Negative results",
+      "details": "Report what did not work. It prevents repetition and shows the search was honest: a package with only positive rows cannot be distinguished from a cherry-picked one. Pair each negative result with its bound (what size of effect it rules out, at these seeds/budget/population).",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain negative results in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "Checkpoint link: what does your negative result rule out, exactly?"
+      ],
+      "prerequisites": [
+        "m6-w24-d3-lab-step4-negative-result"
+      ]
+    },
+    {
+      "id": "m6-w24-d4-lab-step5-result-table-writeup",
+      "week": 24,
+      "day": 4,
+      "order": 2,
+      "type": "lab",
+      "title": "Lab step 5: Write a result table with deltas, intervals and scope; lab write-up",
+      "details": "Write the final result table: per configuration, mean +/- SD over seeds, delta vs full system, interval for the delta, cost, and the stated scope (population, dataset, budget, seeds - theory 1.4), with leakage-audit verdicts and the negative result included. Then the one-page lab write-up and fresh-clone/repro check. Baseline vs changed: full system (step 1) versus the ablated rows with deltas (here).",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Result table: mean/SD, delta + interval, cost, scope per row",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Leakage verdicts + negative result included in the table",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "One-page write-up + fresh-clone one-command repro check",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-06/week-24/04-ablations-reproducibility.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Artifact saved: Reproducibility checklist and a methods/results template you can reuse",
+        "Baseline and changed metric recorded (full system vs ablated rows)",
+        "One failure explained",
+        "Fresh-clone/repro check passes"
+      ],
+      "checkpoint": [
+        "Metric: mean and standard deviation of the primary metric, plus delta and cost (record actuals).",
+        "Failure modes to avoid: an ablation that changes two variables, a leakage-driven score, a single seed."
+      ],
+      "prerequisites": [
+        "m6-w24-d3-lab-step3-leakage-audit",
+        "m6-w24-d3-lab-step4-negative-result",
+        "m6-w24-d4-theory-1.5-negative-results"
+      ]
+    },
+    {
+      "id": "m6-w24-d4-software-one-command-smoke",
+      "week": 24,
+      "day": 4,
+      "order": 3,
+      "type": "software",
+      "title": "Software: one-command run smoke test (clean checkout)",
+      "details": "Smoke test: from a clean checkout, the README's one command reruns the package (locked env, seeds, configs) and reproduces the result table's headline rows within seed determinism; any mismatch is a blocking defect in the package, fixed before the gate.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Clean-checkout one-command rerun reproduces headline rows",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Mismatch check vs result table (blocking defects fixed)",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Headline rows reproduced from a clean checkout via one command"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m6-w24-d3-software-configs-in-repo",
+        "m6-w24-d4-lab-step5-result-table-writeup"
+      ]
+    },
+    {
+      "id": "m6-w24-d4-core-cs-config-hash-audit",
+      "week": 24,
+      "day": 4,
+      "order": 4,
+      "type": "core-cs",
+      "title": "Core CS: configuration-hash and version audit",
+      "details": "Audit the package against the Day 2 inventory: config hashes, data/prompt/model revisions and environment lockfile all match what the runs used; the ablation configs and seeds in the repo (production note) are the ones that produced the table.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Config/version hashes audited vs Day 2 inventory",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Repo contents verified as the exact run inputs",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Hash/version audit clean; repo inputs match the runs"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m6-w24-d2-core-cs-versioning-inventory",
+        "m6-w24-d4-lab-step5-result-table-writeup"
+      ]
+    },
+    {
+      "id": "m6-w24-d4-core-cs-environment-reproducibility",
+      "week": 24,
+      "day": 4,
+      "order": 5,
+      "type": "core-cs",
+      "title": "Core CS: environment reproducibility (lockfile applied)",
+      "details": "Environment reproducibility check: installing from the locked environment file on a clean machine runs the package without version drift (the Day 1 layout applied); drift found here is recorded with the fix (pin update or code guard), never silently absorbed.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Clean install from lockfile executed",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Version-drift check vs the recorded environment",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Clean install runs the package; any drift recorded with its fix"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m6-w24-d1-software-package-layout",
+        "m6-w24-d4-software-one-command-smoke"
+      ]
+    },
+    {
+      "id": "m6-w24-d4-dsa-burst-balloons",
+      "week": 24,
+      "day": 4,
+      "order": 6,
+      "type": "dsa",
+      "title": "DSA: Burst Balloons",
+      "details": "Solve 'Burst Balloons' (Hard) in Python. Pattern: 2-D Dynamic Programming (interval DP). Invariant: In the open interval (l, r) with boundary values nums[l], nums[r], the LAST balloon burst is some k inside: coins = best(l,k) + best(k,r) + nums[l]*nums[k]*nums[r]; filling intervals by increasing length leaves best(0, n+1) as the answer. Complexity target: O(n^3) time, O(n^2) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Burst Balloons",
+          "url": "https://leetcode.com/problems/burst-balloons/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Burst Balloons solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (In the open interval (l, r) with boundary values nums[l], nums[r], the LAST balloon burst is some k inside: coins = best(l,k) + best(k,r) + nums[l]*nums[k]*nums[r]; filling intervals by increasing length leaves best(0, n+1) as the answer.) and complexity target (O(n^3) time, O(n^2) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m6-w24-d4-ielts-writing-t2",
+      "week": 24,
+      "day": 4,
+      "order": 7,
+      "type": "ielts",
+      "title": "IELTS Writing T2: problem and solution",
+      "details": "Complete the timed IELTS Writing T2 task 'problem and solution' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (40 min): problem and solution",
+          "plannedMinutes": 40
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Assessment criteria (IELTS.org)",
+          "url": "https://ielts.org/cdn/Guides/ielts-writing-key-assessment-criteria.pdf",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T2 task completed: problem and solution",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1), in four paragraphs, with a 3-minute error check?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m6-w24-d5-gate-month6-review",
+      "week": 24,
+      "day": 5,
+      "order": 1,
+      "type": "gate",
+      "title": "Month 6 gate review (deload Day 5, 2h block part 1)",
+      "details": "DELOAD ASSUMPTION: Week 24 Days 1-4 focus, Day 5 = 2h Month-6 gate/review, Days 6-7 rest (PDF p.iv). Run the Month 6 gate (evidence: a metrics notebook, a paired-test report, an error-analysis report, and a reproducibility checklist; gate tracker: Metrics + statistics): demo Weeks 21-24 artifacts from clean checkouts (metrics/calibration notebook with cost-chosen threshold, paired-test synthetic experiment report, error-analysis report with taxonomy/slices/kappa/OOD drop, reproducibility checklist + ablation result table), update evidence and the 1-9 band sheet (including one rewritten writing paragraph / one speaking fix carried from the week), run the oral/coding assessment, decide pass-or-repair, rehearse interview-focus outlines, re-solve Unique Paths from memory (two weeks earlier, Week 22 Day 5) and sample a mixed DSA set from Months 1-6 patterns.",
+      "plannedMinutes": 90,
+      "subSteps": [
+        {
+          "title": "Clean-checkout demo: Weeks 21-24 artifacts end to end (metrics notebook, paired-test report, error analysis, reproducibility checklist)",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Update evidence + band sheet; note one writing rewrite and one speaking fix",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Pass-or-repair decision on the Month 6 gate (Metrics + statistics); repair list if needed",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Oral/coding assessment + 90-second interview-focus outlines (three in full, two stretch)",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Re-solve two-weeks-earlier problem + timed mixed-pattern DSA sample (Months 1-6)",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Month 6 gate evidence demonstrated from clean checkouts (metrics notebook; paired-test report; error-analysis report; reproducibility checklist)",
+        "Gate tracker updated: Metrics + statistics = pass or repair list written; band sheet current (one rewrite, one speaking fix noted)"
+      ],
+      "checkpoint": [
+        "What exactly should an ablation remove?",
+        "How many seeds are enough?",
+        "How can leakage hide in a pipeline?"
+      ],
+      "prerequisites": [
+        "m6-w24-d4-lab-step5-result-table-writeup",
+        "m6-w24-d4-software-one-command-smoke"
+      ]
+    },
+    {
+      "id": "m6-w24-d5-ielts-speaking",
+      "week": 24,
+      "day": 5,
+      "order": 2,
+      "type": "ielts",
+      "title": "IELTS Speaking: Part 3 environment",
+      "details": "Complete the timed IELTS Speaking task 'Part 3 environment' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Timed task (12 min): Part 3 environment",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Self-score recording against fluency/coherence, lexical resource, grammatical range/accuracy, pronunciation; include a 2-minute long turn; fix one repeated error",
+          "plannedMinutes": 18
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Speaking mock (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/speaking",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed speaking recorded: Part 3 environment",
+        "Recording self-scored against the four criteria; one repeated error identified for fixing"
+      ],
+      "checkpoint": [
+        "Record a 2-minute long turn and name one repeated error to fix next session."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m6-w24-d5-dsa-regular-expression-matching",
+      "week": 24,
+      "day": 5,
+      "order": 3,
+      "type": "dsa",
+      "title": "DSA: Regular Expression Matching (optional)",
+      "details": "Solve 'Regular Expression Matching' (Hard) in Python. Pattern: 2-D Dynamic Programming. Invariant: dp[i][j]: does pattern[:j] match text[:i]? A plain char or '.' matches dp[i-1][j-1] when the chars match; 'x*' matches if the star is skipped (dp[i][j-2]) or matches one/more x's (dp[i-1][j] when the char matches x or '.'); empty pattern/text edges are the base cases. Complexity target: O(n x m) time (text x pattern), O(n x m) space (rolling rows reduce space to O(m)). Before coding write the invariant, target complexity and two edge cases. OPTIONAL: this fifth problem sits on gate Day 5 outside the 120-min gate block (see assumptions).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Regular Expression Matching",
+          "url": "https://leetcode.com/problems/regular-expression-matching/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Regular Expression Matching solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (dp[i][j]: does pattern[:j] match text[:i]? A plain char or '.' matches dp[i-1][j-1] when the chars match; 'x*' matches if the star is skipped (dp[i][j-2]) or matches one/more x's (dp[i-1][j] when the char matches x or '.'); empty pattern/text edges are the base cases.) and complexity target (O(n x m) time (text x pattern), O(n x m) space (rolling rows reduce space to O(m))) without looking at notes."
+      ],
+      "prerequisites": [],
+      "optional": true
+    },
+    {
+      "id": "m6-w24-d6-rest",
+      "week": 24,
+      "day": 6,
+      "order": 1,
+      "type": "rest",
+      "title": "Rest day",
+      "details": "No study planned. Rest is the task; do not make up missed hours here.",
+      "plannedMinutes": 0,
+      "subSteps": [
+        {
+          "title": "Rest - no study planned",
+          "plannedMinutes": 0
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Rest day taken with no planned study tasks"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    },
+    {
+      "id": "m6-w24-d7-rest",
+      "week": 24,
+      "day": 7,
+      "order": 1,
+      "type": "rest",
+      "title": "Rest day",
+      "details": "No study planned. Rest is the task; do not make up missed hours here.",
+      "plannedMinutes": 0,
+      "subSteps": [
+        {
+          "title": "Rest - no study planned",
+          "plannedMinutes": 0
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Rest day taken with no planned study tasks"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    }
+  ]
+}

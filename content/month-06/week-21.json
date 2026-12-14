@@ -1,0 +1,1360 @@
+{
+  "week": 21,
+  "month": 6,
+  "theme": "Metrics, calibration and uncertainty",
+  "goal": "A single accuracy number hides the decision: build the metric set from the decision cost, calibrate probabilities, and report uncertainty so a result can survive a review. Mental model: Metric = decision cost; report a point estimate, an interval and the threshold that produced it.",
+  "weekBudgetMinutes": {
+    "read": 150,
+    "lab": 300,
+    "dsa": 225,
+    "ielts": 210,
+    "software": 90,
+    "core": 90,
+    "review": 120,
+    "buffer": 150,
+    "theoryMathPlanned": 120,
+    "plannedTaskTotal": 1245
+  },
+  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 (prescribed set uses buffer 150 - see assumptions). Planned tasks match lab/DSA/software/core/review exactly; reading tasks sum to 75 (PDF rows: Evals Ch 2: 45 + scikit-learn metrics docs: 30), 75 min under the 150 line - absorbed as flex/buffer, not tasked; IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Worked day totals: 245/250/200/200/230/120/0 (AI/ML sub-blocks stay at or under the 150 sub-block). Buffer is not a task. Planned total from tasks: 1245.",
+  "keyModel": "Metric = decision cost. Report a point estimate, an interval and the threshold that produced it.",
+  "workedExample": "TP=40, FP=10, FN=20, TN=930: precision 0.80, recall 0.667, F1 0.727, accuracy 0.970. The high accuracy is driven by the 930 true negatives.",
+  "checkpointQuestions": [
+    "Why can accuracy be high while the model is useless?",
+    "When is PR-AUC the right summary?",
+    "What does ECE miss about calibration?"
+  ],
+  "labSetup": "5,000 rows with 5% positives; time-ordered split; explicit cost matrix; seed 42.",
+  "labBaseline": "0.5 threshold on the uncalibrated model.",
+  "labMetric": "PR-AUC, Brier score, ECE and expected decision cost.",
+  "labFailure": "Leakage through preprocessing, or a threshold chosen after seeing the test set.",
+  "productionNote": "Ship the calibration method and threshold with the model; re-check after every retrain.",
+  "interviewFocus": [
+    {
+      "label": "Explain",
+      "text": "precision and recall",
+      "taskIds": [
+        "m6-w21-d1-theory-1.1-confusion-matrix",
+        "m6-w21-d1-lab-step1-confusion-thresholds",
+        "m6-w21-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Compare",
+      "text": "ROC-AUC versus PR-AUC",
+      "taskIds": [
+        "m6-w21-d2-theory-1.2-roc-versus-pr",
+        "m6-w21-d2-lab-step2-roc-pr-curves",
+        "m6-w21-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Debug",
+      "text": "a miscalibrated model",
+      "taskIds": [
+        "m6-w21-d3-theory-1.3-calibration",
+        "m6-w21-d3-lab-step3-calibrate-platt-isotonic",
+        "m6-w21-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Measure",
+      "text": "a confidence interval",
+      "taskIds": [
+        "m6-w21-d2-math-worked-example-confusion",
+        "m6-w21-d4-lab-step4-bootstrap-interval",
+        "m6-w21-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Design",
+      "text": "a metric set for a business decision",
+      "taskIds": [
+        "m6-w21-d5-theory-1.4-thresholds-cost",
+        "m6-w21-d5-lab-step5-threshold-cost-writeup",
+        "m6-w21-d6-review-mock-checkpoint"
+      ]
+    }
+  ],
+  "artifact": "Metrics notebook on a small dataset, plus a plain-English interpretation of a confidence interval.",
+  "minimumViableWeek": "If the week collapses: keep the lab, one DSA problem, one speaking recording and the artifact. Drop the extra reading, not sleep.",
+  "assumptions": [
+    "Budget-value flag (prescribed set vs PDF): weekBudgetMinutes uses the prescribed set (read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 150), which sums to 1335 min (22.25h) - 15 min over the PDF 22h week line, whose buffer is 135 min (PDF week cards: read 2.5h + lab 5h + DSA 3.75h + IELTS 3.5h + software 1.5h + core 1.5h + review 2h + buffer 2.25h = 22h). Buffer is not tasked; set buffer to 135 for a strict 22h sum (the roadmap rounding noted in Months 1-5).",
+    "Reading shortfall (flagged): the PDF Read-and-connect rows sum to 75 min (Evals Ch 2: 45 + scikit-learn metrics docs: 30) against the uniform 150-min read line; planned reading tasks follow the PDF rows exactly and the gap is flex/buffer, not invented reading. Same treatment as Months 1-5.",
+    "Theory is scheduled by lab dependency rather than strictly numeric order (1.1 Day 1 -> lab step 1; 1.2 Day 2 -> lab step 2; 1.3 Day 3 -> lab step 3; 1.5 Day 4 -> lab step 4 bootstrap; 1.4 Day 5 -> lab step 5 cost threshold); all five theory items are covered and prerequisites encode the dependencies.",
+    "Optional support refs (pages null, TODO_VERIFY_FROM_BOOK_TOC): ai-engineering Ch 3 on theory 1.1 (Evaluation Methodology - metric choice; LLM context, classical metrics govern), bruce Ch 5 on theory 1.2 (Evaluating Classification Models - ROC/AUC sections; heading cross-checked in books.json), bruce Ch 2 on theory 1.5 (Bootstrap/Confidence Intervals), ddia Ch 1 on the Day 2 core task (systems of record vs derived data for immutable artifacts; DDIA is otherwise Month-7-governing - see coverage-checklist.md). Bruce Ch 4 (Regression) was examined and deliberately not attached: no regression thread exists in Weeks 21-24.",
+    "IELTS Listening is assigned 'Full test' by the practice sheet (p.60) in every Month 6 week; a full listening test does not fit the 45-min slot whole, so the timed sections run inside the slot (30 min timed + 15 review, as in Months 4-5 deload practice) and the remainder is flexible follow-up - flagged partial in coverage-checklist.md.",
+    "DSA pattern/invariant/complexity are derived per problem (practice sheet p.59 states only the generic instruction: state the invariant before coding, derive complexity from the optimal solution; week pattern only).",
+    "All book page fields are null pending TODO_VERIFY_FROM_BOOK_TOC - no pages invented; verified merge data for pre-existing slugs is in content/books.json and for DDIA in docs/books/month-06-index.md / content/books-additions-month-06.json (Part A audit, Month 6). Day labels are cycle days 1-7, not calendar weekdays."
+  ],
+  "tasks": [
+    {
+      "id": "m6-w21-d1-read-evals-ch2",
+      "week": 21,
+      "day": 1,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: Evals Ch 2 - LLMs and Evaluation Basics",
+      "details": "Read chapter 2 on LLM evaluation basics (what to measure and how a metric becomes a decision), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it. Chapter number cross-checked against books.json heading 'LLMs and Evaluation Basics' - match, no mismatch. The classical metrics in this week's lab govern the computations; the chapter supplies the measurement framing.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Read chapter",
+          "plannedMinutes": 35
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "evals-ai-engineers",
+        "chapter": 2,
+        "sectionLabel": "LLMs and Evaluation Basics",
+        "pagePrinted": "pp. 29–51",
+        "pagePdf": "pp. 29–51",
+        "note": "Verified vs purchased copy (First edition (October 2026; copyright 2027)); printed = PDF − 0"
+      },
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "local-book",
+          "label": "Evals for AI Engineers Ch 2 (your copy)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Chapter 2 read; purpose note written"
+      ],
+      "checkpoint": [
+        "Why can accuracy be high while the model is useless? (formalised in theory 1.1)"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m6-w21-d1-theory-1.1-confusion-matrix",
+      "week": 21,
+      "day": 1,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1.1: Confusion matrix",
+      "details": "Precision is TP/(TP+FP); recall is TP/(TP+FN); F1 is their harmonic mean. Class imbalance makes accuracy misleading: with rare positives a model that predicts almost everything negative scores high accuracy while finding nothing. Choose metrics from the decision, not from habit. Optional support: AI Engineering Ch 3 (Evaluation Methodology - metric choice and exact evaluation).",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "ai-engineering",
+        "chapter": 3,
+        "sectionLabel": "Evaluation Methodology",
+        "pagePrinted": "pp. 113–158",
+        "pagePdf": "pp. 137–182",
+        "note": "Verified vs purchased copy (First edition (December 2024; copyright 2025)); printed = PDF − 24"
+      },
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain confusion matrix in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "Why can accuracy be high while the model is useless?"
+      ],
+      "prerequisites": [
+        "m6-w21-d1-read-evals-ch2"
+      ]
+    },
+    {
+      "id": "m6-w21-d1-lab-step1-confusion-thresholds",
+      "week": 21,
+      "day": 1,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 1: Compute the confusion matrix at several thresholds",
+      "details": "Setup: 5,000 rows with 5% positives; time-ordered split; explicit cost matrix; seed 42. Compute the confusion matrix at several thresholds (including the 0.5 baseline on the uncalibrated model) and record TP/FP/FN/TN plus precision, recall and F1 per threshold. Fit any preprocessing on train only. Baseline for the week: 0.5 threshold on the uncalibrated model (preserved here for lab step 5).",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Confusion matrices at several thresholds (incl. 0.5 baseline)",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Precision / recall / F1 table per threshold",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Baseline 0.5-threshold row recorded; split/cost matrix noted",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-06/week-21/01-metrics-calibration.ipynb",
+      "resources": [
+        {
+          "kind": "dataset",
+          "label": "5,000 rows with 5% positives; time-ordered split; seed 42 (lab setup)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Confusion matrix computed at several thresholds on the time-ordered split",
+        "Precision/recall/F1 recorded per threshold; 0.5 baseline preserved"
+      ],
+      "checkpoint": [
+        "Baseline: 0.5 threshold on the uncalibrated model (compared at lab step 5).",
+        "Checkpoint: why can accuracy be high while the model is useless? (930-TN worked example, Day 2 math)"
+      ],
+      "prerequisites": [
+        "m6-w21-d1-theory-1.1-confusion-matrix"
+      ]
+    },
+    {
+      "id": "m6-w21-d1-software-results-table-manifest",
+      "week": 21,
+      "day": 1,
+      "order": 4,
+      "type": "software",
+      "title": "Software: results table linked to a run manifest",
+      "details": "Build the results table schema that links every reported number to a run manifest: metric name, threshold, value, run id/hash, data split and seed. No number enters the notebook narrative without a manifest row.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Results-table schema: metric + threshold + value + run id",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Manifest row written for the baseline run",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Results-table schema defined; baseline numbers linked to a manifest row"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m6-w21-d1-lab-step1-confusion-thresholds"
+      ]
+    },
+    {
+      "id": "m6-w21-d1-dsa-house-robber-ii",
+      "week": 21,
+      "day": 1,
+      "order": 5,
+      "type": "dsa",
+      "title": "DSA: House Robber II",
+      "details": "Solve 'House Robber II' (Medium) in Python. Pattern: 1-D Dynamic Programming (linear DP broken into two ranges). Invariant: Breaking the circle into the two linear ranges (exclude first house / exclude last house), the answer is the max over both: within a range, best loot through house i is max(skip i, take i + best through i-2), so two rolling values suffice. Complexity target: O(n) time, O(1) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - House Robber II",
+          "url": "https://leetcode.com/problems/house-robber-ii/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "House Robber II solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Breaking the circle into the two linear ranges (exclude first house / exclude last house), the answer is the max over both: within a range, best loot through house i is max(skip i, take i + best through i-2), so two rolling values suffice.) and complexity target (O(n) time, O(1) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m6-w21-d1-ielts-writing-t1",
+      "week": 21,
+      "day": 1,
+      "order": 6,
+      "type": "ielts",
+      "title": "IELTS Writing T1: mixed charts",
+      "details": "Complete the timed IELTS Writing T1 task 'mixed charts' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): mixed charts",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Official samples with band scores (IELTS.org)",
+          "url": "https://ielts.org/cdn/computer-delivered-sample-tests-academic-writing/ielts-academic-writing-example-responses-to-parts-1-and-2-with-band-scores-and-examiner-comments.pdf",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T1 task completed: mixed charts",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1), in four paragraphs, with a 3-minute error check?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m6-w21-d2-read-sklearn-metrics",
+      "week": 21,
+      "day": 2,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: scikit-learn Docs - Model evaluation metrics",
+      "details": "Read the scikit-learn model evaluation metrics documentation (classification metrics, ROC/PR curves and AUC, probability scoring including Brier score and calibration curves), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it. URL verified as the official scikit-learn documentation page by fetch on 2026-12-14.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Read chapter",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "docs",
+          "label": "scikit-learn - Metrics and scoring: quantifying the quality of predictions (scikit-learn)",
+          "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "scikit-learn metrics docs read; purpose note written"
+      ],
+      "checkpoint": [
+        "When is PR-AUC the right summary? (formalised in theory 1.2)"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m6-w21-d2-theory-1.2-roc-versus-pr",
+      "week": 21,
+      "day": 2,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1.2: ROC versus PR",
+      "details": "ROC-AUC compares ranking across thresholds; PR-AUC focuses on the positive class and is more informative when positives are rare (here 5%). Report both, but let PR-AUC and the cost-driven threshold carry the decision. Optional support: Bruce Ch 5 (Evaluating Classification Models - confusion matrix, precision/recall, ROC curve and AUC sections).",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "bruce",
+        "chapter": 5,
+        "sectionLabel": "Classification",
+        "pagePrinted": "pp. 195–236",
+        "pagePdf": "pp. 213–254",
+        "note": "Verified vs purchased copy (Second edition (May 2020)); printed = PDF − 18"
+      },
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain roc versus pr in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "When is PR-AUC the right summary?"
+      ],
+      "prerequisites": [
+        "m6-w21-d1-theory-1.1-confusion-matrix"
+      ]
+    },
+    {
+      "id": "m6-w21-d2-math-worked-example-confusion",
+      "week": 21,
+      "day": 2,
+      "order": 3,
+      "type": "math",
+      "title": "Math: confusion-matrix arithmetic (worked example)",
+      "details": "Worked example (PDF p.51): TP=40, FP=10, FN=20, TN=930. Precision = 40/(40+10) = 0.80; recall = 40/(40+20) = 0.667; F1 = harmonic mean = 0.727; accuracy = (40+930)/1000 = 0.970, driven by the 930 true negatives. Recompute all four, then write the formulas you will apply to every lab threshold row.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Precision 40/50=0.80, recall 40/60=0.667, F1 harmonic mean 0.727 (recomputed)",
+          "plannedMinutes": 7
+        },
+        {
+          "title": "Accuracy (40+930)/1000=0.970 and why the 930 TN inflate it",
+          "plannedMinutes": 7
+        },
+        {
+          "title": "Lab formulas written: precision/recall/F1/cost per threshold row",
+          "plannedMinutes": 6
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Worked-example arithmetic recomputed and recorded",
+        "Threshold-row formulas fixed before lab step 2"
+      ],
+      "checkpoint": [
+        "Why can accuracy be high while the model is useless? (the 930 TN answer)"
+      ],
+      "prerequisites": [
+        "m6-w21-d2-theory-1.2-roc-versus-pr"
+      ]
+    },
+    {
+      "id": "m6-w21-d2-lab-step2-roc-pr-curves",
+      "week": 21,
+      "day": 2,
+      "order": 4,
+      "type": "lab",
+      "title": "Lab step 2: Plot ROC and PR curves; compute both AUCs",
+      "details": "Plot the ROC and precision-recall curves from the lab step 1 probabilities and compute ROC-AUC and PR-AUC. Compare what each summary hides at 5% positives (run table: 1 baseline = step 1 threshold table, 2 change one variable = curve/AUC view, 3 repeat with fixed seed 42).",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "ROC curve plotted from the same probabilities",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "PR curve plotted; rare positives emphasised",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "ROC-AUC and PR-AUC computed and compared in one line",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-06/week-21/01-metrics-calibration.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "ROC and PR curves plotted",
+        "Both AUCs recorded with a one-line comparison at 5% prevalence"
+      ],
+      "checkpoint": [
+        "Metric (partial): PR-AUC recorded at lab step 2; Brier/ECE/cost complete it at steps 3/5."
+      ],
+      "prerequisites": [
+        "m6-w21-d1-lab-step1-confusion-thresholds",
+        "m6-w21-d2-theory-1.2-roc-versus-pr",
+        "m6-w21-d2-read-sklearn-metrics"
+      ]
+    },
+    {
+      "id": "m6-w21-d2-core-cs-data-integrity-immutable",
+      "week": 21,
+      "day": 2,
+      "order": 5,
+      "type": "core-cs",
+      "title": "Core CS: data integrity, immutable artifacts and reproducibility",
+      "details": "Data integrity for the metrics notebook: immutable versioned artifacts (dataset snapshot, split indices, probabilities, manifest) with hashes, so a reported number can be traced to exactly the rows and model that produced it. Optional support: DDIA Ch 1 (systems of record versus derived data - the manifest/results table are derived data over an immutable record; DDIA is Month-7-governing, attached here only for this framing).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Immutable artifact list with hashes (data, split, probabilities)",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Integrity checks: row counts, disjoint split, fit-on-train only",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "ddia",
+        "chapter": 1,
+        "sectionLabel": "Trade-Offs in Data Systems Architecture",
+        "pagePrinted": "pp. 1–32",
+        "pagePdf": "pp. 25–56",
+        "note": "Verified vs purchased copy (Second edition (February 2026)); printed = PDF − 24"
+      },
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Immutable artifact/hash list recorded; integrity checks pass"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m6-w21-d2-lab-step2-roc-pr-curves"
+      ]
+    },
+    {
+      "id": "m6-w21-d2-dsa-longest-palindromic-substring",
+      "week": 21,
+      "day": 2,
+      "order": 6,
+      "type": "dsa",
+      "title": "DSA: Longest Palindromic Substring",
+      "details": "Solve 'Longest Palindromic Substring' (Medium) in Python. Pattern: 1-D Dynamic Programming week (expand-around-centres is the optimal algorithm). Invariant: Every palindrome has a centre (odd: one char, even: between two chars); expanding each centre while the ends match visits palindromes in increasing length, so the longest interval seen is the answer. Complexity target: O(n^2) time, O(1) extra space (excluding the returned substring). Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Longest Palindromic Substring",
+          "url": "https://leetcode.com/problems/longest-palindromic-substring/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Longest Palindromic Substring solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Every palindrome has a centre (odd: one char, even: between two chars); expanding each centre while the ends match visits palindromes in increasing length, so the longest interval seen is the answer.) and complexity target (O(n^2) time, O(1) extra space (excluding the returned substring)) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m6-w21-d2-ielts-listening",
+      "week": 21,
+      "day": 2,
+      "order": 7,
+      "type": "ielts",
+      "title": "IELTS Listening: Full test",
+      "details": "Complete the timed IELTS Listening task 'Full test' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet. A full listening test does not fit the 45-min slot whole; run the timed sections inside the slot exactly as timed and log the remainder as flexible follow-up (flagged in assumptions).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (30 min): Full test",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Review answers; log error types; note band estimate",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Four-skill mocks (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed listening completed: Full test",
+        "Errors logged by type; band estimate recorded"
+      ],
+      "checkpoint": [
+        "Which error types (spelling, missed instruction, distractor) caused lost marks?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m6-w21-d3-theory-1.3-calibration",
+      "week": 21,
+      "day": 3,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1.3: Calibration",
+      "details": "A reliability diagram compares predicted probability with observed frequency in bins; Brier score and ECE summarise the gap. Calibration is necessary before probabilities can drive a cost threshold. ECE can miss miscalibration inside bins and rewards coarse binning - read the diagram, not only the scalar.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain calibration in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "What does ECE miss about calibration?"
+      ],
+      "prerequisites": [
+        "m6-w21-d2-theory-1.2-roc-versus-pr"
+      ]
+    },
+    {
+      "id": "m6-w21-d3-lab-step3-calibrate-platt-isotonic",
+      "week": 21,
+      "day": 3,
+      "order": 2,
+      "type": "lab",
+      "title": "Lab step 3: Calibrate with isotonic or Platt scaling and recompute Brier and ECE",
+      "details": "Fit one calibration method (isotonic or Platt scaling - state which and why) on the validation split only, never on the test set, then recompute Brier score and ECE and redraw the reliability diagram. This is the week's changed variable against the uncalibrated baseline.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Calibration fitted on validation only (method stated)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Reliability diagram before/after compared",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Brier score and ECE recomputed after calibration",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-06/week-21/01-metrics-calibration.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Calibration method fitted on validation data only",
+        "Brier and ECE recomputed and recorded (changed vs baseline)"
+      ],
+      "checkpoint": [
+        "Failure to avoid: miscalibrated probabilities - and calibrating on the test set, which leaks."
+      ],
+      "prerequisites": [
+        "m6-w21-d2-lab-step2-roc-pr-curves",
+        "m6-w21-d3-theory-1.3-calibration"
+      ]
+    },
+    {
+      "id": "m6-w21-d3-software-plots-provenance",
+      "week": 21,
+      "day": 3,
+      "order": 3,
+      "type": "software",
+      "title": "Software: plots and tables regenerated from manifest-linked results",
+      "details": "Regenerate every reported plot/table (curves, reliability diagram, threshold table) from the manifest-linked results so the notebook contains no hand-copied numbers; each figure caption carries its run id.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Figures regenerated from manifest rows (run id in caption)",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Provenance check: every number traces to a manifest row",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "All figures/tables trace to manifest rows; no hand-copied numbers"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m6-w21-d1-software-results-table-manifest",
+        "m6-w21-d3-lab-step3-calibrate-platt-isotonic"
+      ]
+    },
+    {
+      "id": "m6-w21-d3-dsa-palindromic-substrings",
+      "week": 21,
+      "day": 3,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Palindromic Substrings",
+      "details": "Solve 'Palindromic Substrings' (Medium) in Python. Pattern: 1-D Dynamic Programming week (expand-around-centres is the optimal algorithm). Invariant: Expanding around each centre counts exactly the palindromic substrings centred there (each successful expansion adds one); summing over all centres counts every palindromic substring once. Complexity target: O(n^2) time, O(1) extra space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Palindromic Substrings",
+          "url": "https://leetcode.com/problems/palindromic-substrings/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Palindromic Substrings solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Expanding around each centre counts exactly the palindromic substrings centred there (each successful expansion adds one); summing over all centres counts every palindromic substring once.) and complexity target (O(n^2) time, O(1) extra space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m6-w21-d3-ielts-reading",
+      "week": 21,
+      "day": 3,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Reading: P3 features",
+      "details": "Complete the timed IELTS Reading task 'P3 features' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): P3 features",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Review answers; log question types and vocabulary gaps; note band estimate",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Reading practice (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/reading",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed reading completed: P3 features",
+        "Question-type errors logged; band estimate recorded"
+      ],
+      "checkpoint": [
+        "Which question types took longest, and were they attempted in timed order?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m6-w21-d4-theory-1.5-uncertainty",
+      "week": 21,
+      "day": 4,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1.5: Uncertainty",
+      "details": "Bootstrap intervals quantify sampling noise around the chosen metric. Aleatoric uncertainty is label noise; epistemic uncertainty is model ignorance - the interval covers the first kind and must not be read as covering the second. A confidence interval that ignores dependence between samples understates the noise. Optional support: Bruce Ch 2 (The Bootstrap and Confidence Intervals sections).",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "bruce",
+        "chapter": 2,
+        "sectionLabel": "Data and Sampling Distributions",
+        "pagePrinted": "pp. 47–86",
+        "pagePdf": "pp. 65–104",
+        "note": "Verified vs purchased copy (Second edition (May 2020)); printed = PDF − 18"
+      },
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain uncertainty in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "Checkpoint link: what does a bootstrap interval assume about independence?"
+      ],
+      "prerequisites": [
+        "m6-w21-d3-theory-1.3-calibration"
+      ]
+    },
+    {
+      "id": "m6-w21-d4-lab-step4-bootstrap-interval",
+      "week": 21,
+      "day": 4,
+      "order": 2,
+      "type": "lab",
+      "title": "Lab step 4: Bootstrap a 95% interval for the chosen metric",
+      "details": "Bootstrap-resample the evaluation rows (seed 42, resampling whole rows so features/labels/probabilities stay paired) and take the percentile interval for the chosen metric (PR-AUC). State the dependence assumption explicitly: rows are treated as independent, so clustered/duplicate rows would narrow the interval dishonestly.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Row bootstrap with seed 42 (metric recomputed per resample)",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "95% percentile interval recorded",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Dependence assumption stated in the notebook",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-06/week-21/01-metrics-calibration.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "95% bootstrap interval for the chosen metric recorded with seed/method"
+      ],
+      "checkpoint": [
+        "Metric (partial): interval completes the point-estimate-plus-interval report at lab step 5."
+      ],
+      "prerequisites": [
+        "m6-w21-d3-lab-step3-calibrate-platt-isotonic",
+        "m6-w21-d4-theory-1.5-uncertainty"
+      ]
+    },
+    {
+      "id": "m6-w21-d4-core-cs-reproducibility-manifest",
+      "week": 21,
+      "day": 4,
+      "order": 3,
+      "type": "core-cs",
+      "title": "Core CS: reproducibility of the metrics run (applied)",
+      "details": "Reproducibility check for steps 1-4: the manifest, hashes and seeds from Day 2 must be sufficient to regenerate the curves, calibration and interval from a clean checkout; record any gap as a defect, not a footnote.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Manifest completeness check against steps 1-4 outputs",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Hash/seed sufficiency verified (regeneration inputs listed)",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Manifest sufficient to regenerate steps 1-4; gaps recorded"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m6-w21-d2-core-cs-data-integrity-immutable",
+        "m6-w21-d4-lab-step4-bootstrap-interval"
+      ]
+    },
+    {
+      "id": "m6-w21-d4-dsa-decode-ways",
+      "week": 21,
+      "day": 4,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Decode Ways",
+      "details": "Solve 'Decode Ways' (Medium) in Python. Pattern: 1-D Dynamic Programming. Invariant: Ways to decode the suffix starting at i are the ways from i+1 (single digit, if not '0') plus the ways from i+2 (two-digit code 10-26); a leading zero kills the branch, which is the whole recurrence. Complexity target: O(n) time, O(1) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Decode Ways",
+          "url": "https://leetcode.com/problems/decode-ways/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Decode Ways solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Ways to decode the suffix starting at i are the ways from i+1 (single digit, if not '0') plus the ways from i+2 (two-digit code 10-26); a leading zero kills the branch, which is the whole recurrence.) and complexity target (O(n) time, O(1) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m6-w21-d4-ielts-writing-t2",
+      "week": 21,
+      "day": 4,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Writing T2: opinion essay",
+      "details": "Complete the timed IELTS Writing T2 task 'opinion essay' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (40 min): opinion essay",
+          "plannedMinutes": 40
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Band descriptors (IELTS.org)",
+          "url": "https://ielts.org/cdn/Guides/ielts-writing-band-descriptors.pdf",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T2 task completed: opinion essay",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1), in four paragraphs, with a 3-minute error check?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m6-w21-d5-theory-1.4-thresholds-cost",
+      "week": 21,
+      "day": 5,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1.4: Thresholds",
+      "details": "Choose the threshold from a cost matrix on validation data: expected cost = FP x cost(FP) + FN x cost(FN) (plus TP/TN costs if stated). The default 0.5 is a choice, not a law. Choosing it after seeing the test set is leakage, however small the gain looks.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain thresholds in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "Checkpoint link: where must the threshold be chosen, and on what data?"
+      ],
+      "prerequisites": [
+        "m6-w21-d1-theory-1.1-confusion-matrix",
+        "m6-w21-d4-theory-1.5-uncertainty"
+      ]
+    },
+    {
+      "id": "m6-w21-d5-lab-step5-threshold-cost-writeup",
+      "week": 21,
+      "day": 5,
+      "order": 2,
+      "type": "lab",
+      "title": "Lab step 5: Pick the threshold from the cost matrix and report expected cost; lab write-up",
+      "details": "Pick the operating threshold by expected cost on validation data using the calibrated probabilities, then report it with PR-AUC, Brier, ECE, the bootstrap interval and the expected cost - point estimate, interval and threshold together (key model). Write the one-page lab write-up and run the fresh-clone/repro check. Baseline vs changed: 0.5 threshold on the uncalibrated model (step 1) versus calibrated cost-chosen threshold (here).",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Expected cost per threshold on validation; operating threshold chosen",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Report line: PR-AUC + Brier + ECE + interval + threshold + expected cost",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "One-page write-up + fresh-clone/repro check",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-06/week-21/01-metrics-calibration.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Artifact saved: Metrics notebook on a small dataset, plus a plain-English interpretation of a confidence interval",
+        "Baseline and changed metric recorded (0.5 uncalibrated vs calibrated cost-chosen threshold)",
+        "One failure explained",
+        "Fresh-clone/repro check passes"
+      ],
+      "checkpoint": [
+        "Metric: PR-AUC, Brier score, ECE and expected decision cost (record actuals).",
+        "Failure modes to avoid: leakage through preprocessing, or a threshold chosen after seeing the test set."
+      ],
+      "prerequisites": [
+        "m6-w21-d4-lab-step4-bootstrap-interval",
+        "m6-w21-d5-theory-1.4-thresholds-cost"
+      ]
+    },
+    {
+      "id": "m6-w21-d5-software-results-table-smoke",
+      "week": 21,
+      "day": 5,
+      "order": 3,
+      "type": "software",
+      "title": "Software: results-table smoke test (fixed-seed rerun)",
+      "details": "Smoke test: rerun a fixed-seed slice from a clean checkout through the manifest/results-table path and confirm the reported line (metric, interval, threshold, cost) is reproduced exactly; the production note is honoured by shipping the calibration method and threshold choice with the model record.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Clean-checkout fixed-seed rerun reproduces the reported line",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Calibration method + threshold recorded with the model record",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Reported line reproduced from a clean checkout; calibration/threshold shipped with the record"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m6-w21-d3-software-plots-provenance",
+        "m6-w21-d5-lab-step5-threshold-cost-writeup"
+      ]
+    },
+    {
+      "id": "m6-w21-d5-core-cs-immutable-audit-applied",
+      "week": 21,
+      "day": 5,
+      "order": 4,
+      "type": "core-cs",
+      "title": "Core CS: immutable-artifact audit (applied)",
+      "details": "Audit the Week 21 artifacts against Day 2/Day 4 rules: dataset/split/probabilities/calibration/threshold artifacts are immutable and hashed, and any later change creates a new artifact rather than overwriting evidence.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Artifact inventory vs hashes audited",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Overwrite check: no evidence artifact mutated in place",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Artifact audit clean; any mutation recorded as a new version"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m6-w21-d4-core-cs-reproducibility-manifest",
+        "m6-w21-d5-lab-step5-threshold-cost-writeup"
+      ]
+    },
+    {
+      "id": "m6-w21-d5-dsa-coin-change",
+      "week": 21,
+      "day": 5,
+      "order": 5,
+      "type": "dsa",
+      "title": "DSA: Coin Change",
+      "details": "Solve 'Coin Change' (Medium) in Python. Pattern: 1-D Dynamic Programming. Invariant: Fewest coins for amount a is 1 + the best of (fewest coins for a-c) over coins c <= a, with dp[0]=0 and unreachable amounts at infinity; unlimited coins mean each amount builds only on smaller amounts. Complexity target: O(amount x number of coins) time, O(amount) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Coin Change",
+          "url": "https://leetcode.com/problems/coin-change/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Coin Change solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Fewest coins for amount a is 1 + the best of (fewest coins for a-c) over coins c <= a, with dp[0]=0 and unreachable amounts at infinity; unlimited coins mean each amount builds only on smaller amounts.) and complexity target (O(amount x number of coins) time, O(amount) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m6-w21-d5-ielts-speaking",
+      "week": 21,
+      "day": 5,
+      "order": 6,
+      "type": "ielts",
+      "title": "IELTS Speaking: Part 3 society",
+      "details": "Complete the timed IELTS Speaking task 'Part 3 society' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (12 min): Part 3 society",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Self-score recording against fluency/coherence, lexical resource, grammatical range/accuracy, pronunciation; include a 2-minute long turn; fix one repeated error",
+          "plannedMinutes": 33
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Speaking mock (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/speaking",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed speaking recorded: Part 3 society",
+        "Recording self-scored against the four criteria; one repeated error identified for fixing"
+      ],
+      "checkpoint": [
+        "Record a 2-minute long turn and name one repeated error to fix next session."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m6-w21-d6-review-dsa-resolve",
+      "week": 21,
+      "day": 6,
+      "order": 1,
+      "type": "review",
+      "title": "Review: DSA re-solve and error log",
+      "details": "Re-solve from memory, timed and explained aloud, one earlier problem: Swim in Rising Water (two weeks earlier) (origin: Week 19 Day 5). Then complete the weekly error log tagged by pattern, and fill the DSA log row (hardest problem, failure mode, re-solve).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Re-solve earlier problem from memory, timed, explaining aloud",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "20-minute error log tagged by pattern (not by problem); fill DSA log row",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Earlier problem re-solved from memory within the block",
+        "Error log entries tagged by pattern; DSA log row for this week completed"
+      ],
+      "checkpoint": [
+        "Name the pattern and invariant of the re-solved problem and the failure mode logged."
+      ],
+      "prerequisites": [
+        "m6-w21-d5-lab-step5-threshold-cost-writeup"
+      ]
+    },
+    {
+      "id": "m6-w21-d6-review-writing-speaking",
+      "week": 21,
+      "day": 6,
+      "order": 2,
+      "type": "review",
+      "title": "Review: writing rewrite and speaking fix",
+      "details": "Rewrite one paragraph of this week's Writing Task 2 from feedback/checklist errors, listen back to this week's speaking recording, fix one repeated error, and update the weekly 1-9 band sheet for all skills attempted this week.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Rewrite one Task 2 paragraph (or one Task 1 paragraph if Task 2 feedback is unavailable)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Listen to speaking recording; drill the one repeated error",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Update weekly band sheet and note the one fix per skill",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "One paragraph rewritten",
+        "One speaking error drilled; band sheet updated"
+      ],
+      "checkpoint": [
+        "What is the single fix you will carry into next week's writing and speaking?"
+      ],
+      "prerequisites": [
+        "m6-w21-d5-lab-step5-threshold-cost-writeup"
+      ]
+    },
+    {
+      "id": "m6-w21-d6-review-mock-checkpoint",
+      "week": 21,
+      "day": 6,
+      "order": 3,
+      "type": "review",
+      "title": "Review: checkpoint questions and interview-focus rehearsal",
+      "details": "Answer this week's checkpoint questions aloud without notes, then rehearse a 90-second outline for each interview-focus item (per the week page: three items in full, the other two are stretch - rehearse all five at outline level; say one aloud in full).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Answer this week's checkpoint questions aloud",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "90-second outline rehearsal: Explain precision and recall",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Compare ROC-AUC versus PR-AUC",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Debug a miscalibrated model",
+          "plannedMinutes": 3
+        },
+        {
+          "title": "90-second outline rehearsal: Measure a confidence interval",
+          "plannedMinutes": 3
+        },
+        {
+          "title": "90-second outline rehearsal: Design a metric set for a business decision",
+          "plannedMinutes": 4
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "All checkpoint questions answered in your own words",
+        "A 90-second outline written for every interview-focus item this week"
+      ],
+      "checkpoint": [
+        "Why can accuracy be high while the model is useless?",
+        "When is PR-AUC the right summary?",
+        "What does ECE miss about calibration?"
+      ],
+      "prerequisites": [
+        "m6-w21-d5-lab-step5-threshold-cost-writeup"
+      ]
+    },
+    {
+      "id": "m6-w21-d7-rest",
+      "week": 21,
+      "day": 7,
+      "order": 1,
+      "type": "rest",
+      "title": "Rest day",
+      "details": "No study planned. Rest is the task; do not make up missed hours here.",
+      "plannedMinutes": 0,
+      "subSteps": [
+        {
+          "title": "Rest - no study planned",
+          "plannedMinutes": 0
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Rest day taken with no planned study tasks"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    }
+  ]
+}

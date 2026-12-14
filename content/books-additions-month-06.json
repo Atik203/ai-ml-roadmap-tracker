@@ -1,0 +1,1251 @@
+[
+  {
+    "slug": "ddia",
+    "title": "Designing Data-Intensive Applications",
+    "author": "Martin Kleppmann and Chris Riccomini",
+    "editionExpected": "2e 2026",
+    "editionFound": "Second edition (February 2026)",
+    "year": 2026,
+    "isbn": "978-1-098-11906-5",
+    "priority": "P1",
+    "buyMonth": 6,
+    "pdfPageOffset": 24,
+    "offsetConfidence": "high",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Trade-Offs in Data Systems Architecture",
+        "printedPageStart": 1,
+        "printedPageEnd": 32,
+        "pdfPageStart": 25,
+        "pdfPageEnd": 56,
+        "relevance": "required-later",
+        "sections": [
+          {
+            "heading": "Operational Versus Analytical Systems",
+            "printedPageStart": 3,
+            "pdfPageStart": 27
+          },
+          {
+            "heading": "Characterizing Transaction Processing and Analytics",
+            "printedPageStart": 5,
+            "pdfPageStart": 29
+          },
+          {
+            "heading": "Data Warehousing",
+            "printedPageStart": 7,
+            "pdfPageStart": 31
+          },
+          {
+            "heading": "Systems of Record and Derived Data",
+            "printedPageStart": 10,
+            "pdfPageStart": 34
+          },
+          {
+            "heading": "Cloud Versus Self-Hosting",
+            "printedPageStart": 12,
+            "pdfPageStart": 36
+          },
+          {
+            "heading": "Pros and Cons of Cloud Services",
+            "printedPageStart": 13,
+            "pdfPageStart": 37
+          },
+          {
+            "heading": "Cloud Native System Architecture",
+            "printedPageStart": 14,
+            "pdfPageStart": 38
+          },
+          {
+            "heading": "Operations in the Cloud Era",
+            "printedPageStart": 17,
+            "pdfPageStart": 41
+          },
+          {
+            "heading": "Distributed Versus Single-Node Systems",
+            "printedPageStart": 19,
+            "pdfPageStart": 43
+          },
+          {
+            "heading": "Problems with Distributed Systems",
+            "printedPageStart": 20,
+            "pdfPageStart": 44
+          },
+          {
+            "heading": "Microservices and Serverless",
+            "printedPageStart": 21,
+            "pdfPageStart": 45
+          },
+          {
+            "heading": "Cloud Computing Versus Supercomputing",
+            "printedPageStart": 23,
+            "pdfPageStart": 47
+          },
+          {
+            "heading": "Data Systems, Law, and Society",
+            "printedPageStart": 24,
+            "pdfPageStart": 48
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 25,
+            "pdfPageStart": 49
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "title": "Defining Nonfunctional Requirements",
+        "printedPageStart": 33,
+        "printedPageEnd": 64,
+        "pdfPageStart": 57,
+        "pdfPageEnd": 88,
+        "relevance": "required-later",
+        "sections": [
+          {
+            "heading": "Case Study: Social Network Home Timelines",
+            "printedPageStart": 34,
+            "pdfPageStart": 58
+          },
+          {
+            "heading": "Representing Users, Posts, and Follows",
+            "printedPageStart": 34,
+            "pdfPageStart": 58
+          },
+          {
+            "heading": "Materializing and Updating Timelines",
+            "printedPageStart": 35,
+            "pdfPageStart": 59
+          },
+          {
+            "heading": "Describing Performance",
+            "printedPageStart": 37,
+            "pdfPageStart": 61
+          },
+          {
+            "heading": "Latency and Response Time",
+            "printedPageStart": 38,
+            "pdfPageStart": 62
+          },
+          {
+            "heading": "Average, Median, and Percentiles",
+            "printedPageStart": 40,
+            "pdfPageStart": 64
+          },
+          {
+            "heading": "Use of Response Time Metrics",
+            "printedPageStart": 41,
+            "pdfPageStart": 65
+          },
+          {
+            "heading": "Reliability and Fault Tolerance",
+            "printedPageStart": 43,
+            "pdfPageStart": 67
+          },
+          {
+            "heading": "Fault Tolerance",
+            "printedPageStart": 43,
+            "pdfPageStart": 67
+          },
+          {
+            "heading": "Hardware and Software Faults",
+            "printedPageStart": 44,
+            "pdfPageStart": 68
+          },
+          {
+            "heading": "Humans and Reliability",
+            "printedPageStart": 47,
+            "pdfPageStart": 71
+          },
+          {
+            "heading": "Scalability",
+            "printedPageStart": 49,
+            "pdfPageStart": 73
+          },
+          {
+            "heading": "Understanding Load",
+            "printedPageStart": 50,
+            "pdfPageStart": 74
+          },
+          {
+            "heading": "Shared-Memory, Shared-Disk, and Shared-Nothing Architectures",
+            "printedPageStart": 51,
+            "pdfPageStart": 75
+          },
+          {
+            "heading": "Principles for Scalability",
+            "printedPageStart": 52,
+            "pdfPageStart": 76
+          },
+          {
+            "heading": "Maintainability",
+            "printedPageStart": 52,
+            "pdfPageStart": 76
+          },
+          {
+            "heading": "Operability: Making Life Easy for Operations",
+            "printedPageStart": 53,
+            "pdfPageStart": 77
+          },
+          {
+            "heading": "Simplicity: Managing Complexity",
+            "printedPageStart": 54,
+            "pdfPageStart": 78
+          },
+          {
+            "heading": "Evolvability: Making Change Easy",
+            "printedPageStart": 55,
+            "pdfPageStart": 79
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 56,
+            "pdfPageStart": 80
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "title": "Data Models and Query Languages",
+        "printedPageStart": 65,
+        "printedPageEnd": 114,
+        "pdfPageStart": 89,
+        "pdfPageEnd": 138,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Relational Versus Document Models",
+            "printedPageStart": 67,
+            "pdfPageStart": 91
+          },
+          {
+            "heading": "The Object-Relational Mismatch",
+            "printedPageStart": 68,
+            "pdfPageStart": 92
+          },
+          {
+            "heading": "Normalization, Denormalization, and Joins",
+            "printedPageStart": 72,
+            "pdfPageStart": 96
+          },
+          {
+            "heading": "Many-to-One and Many-to-Many Relationships",
+            "printedPageStart": 75,
+            "pdfPageStart": 99
+          },
+          {
+            "heading": "Stars and Snowflakes: Schemas for Analytics",
+            "printedPageStart": 77,
+            "pdfPageStart": 101
+          },
+          {
+            "heading": "When to Use Which Model",
+            "printedPageStart": 80,
+            "pdfPageStart": 104
+          },
+          {
+            "heading": "Graph-Like Data Models",
+            "printedPageStart": 84,
+            "pdfPageStart": 108
+          },
+          {
+            "heading": "Property Graphs",
+            "printedPageStart": 86,
+            "pdfPageStart": 110
+          },
+          {
+            "heading": "The Cypher Query Language",
+            "printedPageStart": 88,
+            "pdfPageStart": 112
+          },
+          {
+            "heading": "Graph Queries in SQL",
+            "printedPageStart": 90,
+            "pdfPageStart": 114
+          },
+          {
+            "heading": "Triple Stores and SPARQL",
+            "printedPageStart": 92,
+            "pdfPageStart": 116
+          },
+          {
+            "heading": "Datalog: Recursive Relational Queries",
+            "printedPageStart": 96,
+            "pdfPageStart": 120
+          },
+          {
+            "heading": "GraphQL",
+            "printedPageStart": 98,
+            "pdfPageStart": 122
+          },
+          {
+            "heading": "Event Sourcing and CQRS",
+            "printedPageStart": 101,
+            "pdfPageStart": 125
+          },
+          {
+            "heading": "DataFrames, Matrices, and Arrays",
+            "printedPageStart": 105,
+            "pdfPageStart": 129
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 107,
+            "pdfPageStart": 131
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "title": "Storage and Retrieval",
+        "printedPageStart": 115,
+        "printedPageEnd": 160,
+        "pdfPageStart": 139,
+        "pdfPageEnd": 184,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Storage and Indexing for OLTP",
+            "printedPageStart": 116,
+            "pdfPageStart": 140
+          },
+          {
+            "heading": "Log-Structured Storage",
+            "printedPageStart": 118,
+            "pdfPageStart": 142
+          },
+          {
+            "heading": "B-Trees",
+            "printedPageStart": 125,
+            "pdfPageStart": 149
+          },
+          {
+            "heading": "Comparing B-Trees and LSM-Trees",
+            "printedPageStart": 129,
+            "pdfPageStart": 153
+          },
+          {
+            "heading": "Multicolumn and Secondary Indexes",
+            "printedPageStart": 132,
+            "pdfPageStart": 156
+          },
+          {
+            "heading": "Storing Values Within the Index",
+            "printedPageStart": 133,
+            "pdfPageStart": 157
+          },
+          {
+            "heading": "Keeping Everything in Memory",
+            "printedPageStart": 133,
+            "pdfPageStart": 157
+          },
+          {
+            "heading": "Data Storage for Analytics",
+            "printedPageStart": 134,
+            "pdfPageStart": 158
+          },
+          {
+            "heading": "Cloud Data Warehouses",
+            "printedPageStart": 135,
+            "pdfPageStart": 159
+          },
+          {
+            "heading": "Column-Oriented Storage",
+            "printedPageStart": 136,
+            "pdfPageStart": 160
+          },
+          {
+            "heading": "Query Execution: Compilation and Vectorization",
+            "printedPageStart": 142,
+            "pdfPageStart": 166
+          },
+          {
+            "heading": "Materialized Views and Data Cubes",
+            "printedPageStart": 143,
+            "pdfPageStart": 167
+          },
+          {
+            "heading": "Multidimensional and Full-Text Indexes",
+            "printedPageStart": 145,
+            "pdfPageStart": 169
+          },
+          {
+            "heading": "Full-Text Search",
+            "printedPageStart": 146,
+            "pdfPageStart": 170
+          },
+          {
+            "heading": "Vector Embeddings",
+            "printedPageStart": 147,
+            "pdfPageStart": 171
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 150,
+            "pdfPageStart": 174
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "title": "Encoding and Evolution",
+        "printedPageStart": 161,
+        "printedPageEnd": 196,
+        "pdfPageStart": 185,
+        "pdfPageEnd": 220,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Formats for Encoding Data",
+            "printedPageStart": 163,
+            "pdfPageStart": 187
+          },
+          {
+            "heading": "Language-Specific Formats",
+            "printedPageStart": 164,
+            "pdfPageStart": 188
+          },
+          {
+            "heading": "JSON, XML, and Binary Variants",
+            "printedPageStart": 165,
+            "pdfPageStart": 189
+          },
+          {
+            "heading": "Protocol Buffers",
+            "printedPageStart": 169,
+            "pdfPageStart": 193
+          },
+          {
+            "heading": "Avro",
+            "printedPageStart": 172,
+            "pdfPageStart": 196
+          },
+          {
+            "heading": "The Merits of Schemas",
+            "printedPageStart": 177,
+            "pdfPageStart": 201
+          },
+          {
+            "heading": "Modes of Dataflow",
+            "printedPageStart": 178,
+            "pdfPageStart": 202
+          },
+          {
+            "heading": "Dataflow Through Databases",
+            "printedPageStart": 178,
+            "pdfPageStart": 202
+          },
+          {
+            "heading": "Dataflow Through Services: REST and RPC",
+            "printedPageStart": 180,
+            "pdfPageStart": 204
+          },
+          {
+            "heading": "Durable Execution and Workflows",
+            "printedPageStart": 187,
+            "pdfPageStart": 211
+          },
+          {
+            "heading": "Event-Driven Architectures",
+            "printedPageStart": 189,
+            "pdfPageStart": 213
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 191,
+            "pdfPageStart": 215
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "title": "Replication",
+        "printedPageStart": 197,
+        "printedPageEnd": 250,
+        "pdfPageStart": 221,
+        "pdfPageEnd": 274,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Single-Leader Replication",
+            "printedPageStart": 198,
+            "pdfPageStart": 222
+          },
+          {
+            "heading": "Synchronous Versus Asynchronous Replication",
+            "printedPageStart": 200,
+            "pdfPageStart": 224
+          },
+          {
+            "heading": "Setting Up New Followers",
+            "printedPageStart": 201,
+            "pdfPageStart": 225
+          },
+          {
+            "heading": "Handling Node Outages",
+            "printedPageStart": 204,
+            "pdfPageStart": 228
+          },
+          {
+            "heading": "Implementation of Replication Logs",
+            "printedPageStart": 206,
+            "pdfPageStart": 230
+          },
+          {
+            "heading": "Problems with Replication Lag",
+            "printedPageStart": 209,
+            "pdfPageStart": 233
+          },
+          {
+            "heading": "Solutions for Replication Lag",
+            "printedPageStart": 214,
+            "pdfPageStart": 238
+          },
+          {
+            "heading": "Multi-Leader Replication",
+            "printedPageStart": 215,
+            "pdfPageStart": 239
+          },
+          {
+            "heading": "Geographically Distributed Operation",
+            "printedPageStart": 216,
+            "pdfPageStart": 240
+          },
+          {
+            "heading": "Sync Engines and Local-First Software",
+            "printedPageStart": 220,
+            "pdfPageStart": 244
+          },
+          {
+            "heading": "Dealing with Conflicting Writes",
+            "printedPageStart": 222,
+            "pdfPageStart": 246
+          },
+          {
+            "heading": "Leaderless Replication",
+            "printedPageStart": 229,
+            "pdfPageStart": 253
+          },
+          {
+            "heading": "Writing to the Database When a Node Is Down",
+            "printedPageStart": 229,
+            "pdfPageStart": 253
+          },
+          {
+            "heading": "Single-Leader Versus Leaderless Replication Performance",
+            "printedPageStart": 235,
+            "pdfPageStart": 259
+          },
+          {
+            "heading": "Multi-Region Operation",
+            "printedPageStart": 236,
+            "pdfPageStart": 260
+          },
+          {
+            "heading": "Detecting Concurrent Writes",
+            "printedPageStart": 237,
+            "pdfPageStart": 261
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 243,
+            "pdfPageStart": 267
+          }
+        ]
+      },
+      {
+        "number": 7,
+        "title": "Sharding",
+        "printedPageStart": 251,
+        "printedPageEnd": 276,
+        "pdfPageStart": 275,
+        "pdfPageEnd": 300,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Pros and Cons of Sharding",
+            "printedPageStart": 253,
+            "pdfPageStart": 277
+          },
+          {
+            "heading": "Sharding for Multitenancy",
+            "printedPageStart": 254,
+            "pdfPageStart": 278
+          },
+          {
+            "heading": "Sharding of Key-Value Data",
+            "printedPageStart": 255,
+            "pdfPageStart": 279
+          },
+          {
+            "heading": "Sharding by Key Range",
+            "printedPageStart": 256,
+            "pdfPageStart": 280
+          },
+          {
+            "heading": "Sharding by Hash of Key",
+            "printedPageStart": 258,
+            "pdfPageStart": 282
+          },
+          {
+            "heading": "Skewed Workloads and Relieving Hot Spots",
+            "printedPageStart": 263,
+            "pdfPageStart": 287
+          },
+          {
+            "heading": "Operations: Automatic Versus Manual Rebalancing",
+            "printedPageStart": 264,
+            "pdfPageStart": 288
+          },
+          {
+            "heading": "Request Routing",
+            "printedPageStart": 265,
+            "pdfPageStart": 289
+          },
+          {
+            "heading": "Sharding and Secondary Indexes",
+            "printedPageStart": 268,
+            "pdfPageStart": 292
+          },
+          {
+            "heading": "Local Secondary Indexes",
+            "printedPageStart": 268,
+            "pdfPageStart": 292
+          },
+          {
+            "heading": "Global Secondary Indexes",
+            "printedPageStart": 270,
+            "pdfPageStart": 294
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 271,
+            "pdfPageStart": 295
+          }
+        ]
+      },
+      {
+        "number": 8,
+        "title": "Transactions",
+        "printedPageStart": 277,
+        "printedPageEnd": 344,
+        "pdfPageStart": 301,
+        "pdfPageEnd": 368,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "What Exactly Is a Transaction?",
+            "printedPageStart": 278,
+            "pdfPageStart": 302
+          },
+          {
+            "heading": "The Meaning of ACID",
+            "printedPageStart": 279,
+            "pdfPageStart": 303
+          },
+          {
+            "heading": "Single-Object and Multi-Object Operations",
+            "printedPageStart": 284,
+            "pdfPageStart": 308
+          },
+          {
+            "heading": "Weak Isolation Levels",
+            "printedPageStart": 288,
+            "pdfPageStart": 312
+          },
+          {
+            "heading": "Read Committed",
+            "printedPageStart": 290,
+            "pdfPageStart": 314
+          },
+          {
+            "heading": "Snapshot Isolation and Repeatable Read",
+            "printedPageStart": 293,
+            "pdfPageStart": 317
+          },
+          {
+            "heading": "Preventing Lost Updates",
+            "printedPageStart": 299,
+            "pdfPageStart": 323
+          },
+          {
+            "heading": "Write Skew and Phantoms",
+            "printedPageStart": 303,
+            "pdfPageStart": 327
+          },
+          {
+            "heading": "Serializability",
+            "printedPageStart": 308,
+            "pdfPageStart": 332
+          },
+          {
+            "heading": "Actual Serial Execution",
+            "printedPageStart": 309,
+            "pdfPageStart": 333
+          },
+          {
+            "heading": "Two-Phase Locking",
+            "printedPageStart": 313,
+            "pdfPageStart": 337
+          },
+          {
+            "heading": "Serializable Snapshot Isolation",
+            "printedPageStart": 317,
+            "pdfPageStart": 341
+          },
+          {
+            "heading": "Distributed Transactions",
+            "printedPageStart": 323,
+            "pdfPageStart": 347
+          },
+          {
+            "heading": "Two-Phase Commit",
+            "printedPageStart": 324,
+            "pdfPageStart": 348
+          },
+          {
+            "heading": "Distributed Transactions Across Different Systems",
+            "printedPageStart": 328,
+            "pdfPageStart": 352
+          },
+          {
+            "heading": "Database-Internal Distributed Transactions",
+            "printedPageStart": 333,
+            "pdfPageStart": 357
+          },
+          {
+            "heading": "Exactly-Once Message Processing Revisited",
+            "printedPageStart": 334,
+            "pdfPageStart": 358
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 335,
+            "pdfPageStart": 359
+          }
+        ]
+      },
+      {
+        "number": 9,
+        "title": "The Trouble with Distributed Systems",
+        "printedPageStart": 345,
+        "printedPageEnd": 400,
+        "pdfPageStart": 369,
+        "pdfPageEnd": 424,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Faults and Partial Failures",
+            "printedPageStart": 346,
+            "pdfPageStart": 370
+          },
+          {
+            "heading": "Unreliable Networks",
+            "printedPageStart": 347,
+            "pdfPageStart": 371
+          },
+          {
+            "heading": "The Limitations of TCP",
+            "printedPageStart": 348,
+            "pdfPageStart": 372
+          },
+          {
+            "heading": "Network Faults in Practice",
+            "printedPageStart": 350,
+            "pdfPageStart": 374
+          },
+          {
+            "heading": "Fault Detection",
+            "printedPageStart": 351,
+            "pdfPageStart": 375
+          },
+          {
+            "heading": "Timeouts and Unbounded Delays",
+            "printedPageStart": 352,
+            "pdfPageStart": 376
+          },
+          {
+            "heading": "Synchronous Versus Asynchronous Networks",
+            "printedPageStart": 355,
+            "pdfPageStart": 379
+          },
+          {
+            "heading": "Unreliable Clocks",
+            "printedPageStart": 358,
+            "pdfPageStart": 382
+          },
+          {
+            "heading": "Monotonic Versus Time-of-Day Clocks",
+            "printedPageStart": 359,
+            "pdfPageStart": 383
+          },
+          {
+            "heading": "Clock Synchronization and Accuracy",
+            "printedPageStart": 360,
+            "pdfPageStart": 384
+          },
+          {
+            "heading": "Relying on Synchronized Clocks",
+            "printedPageStart": 362,
+            "pdfPageStart": 386
+          },
+          {
+            "heading": "Process Pauses",
+            "printedPageStart": 366,
+            "pdfPageStart": 390
+          },
+          {
+            "heading": "Knowledge, Truth, and Lies",
+            "printedPageStart": 371,
+            "pdfPageStart": 395
+          },
+          {
+            "heading": "The Majority Rules",
+            "printedPageStart": 372,
+            "pdfPageStart": 396
+          },
+          {
+            "heading": "Distributed Locks and Leases",
+            "printedPageStart": 373,
+            "pdfPageStart": 397
+          },
+          {
+            "heading": "Byzantine Faults",
+            "printedPageStart": 377,
+            "pdfPageStart": 401
+          },
+          {
+            "heading": "System Model and Reality",
+            "printedPageStart": 380,
+            "pdfPageStart": 404
+          },
+          {
+            "heading": "Formal Methods and Randomized Testing",
+            "printedPageStart": 384,
+            "pdfPageStart": 408
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 388,
+            "pdfPageStart": 412
+          }
+        ]
+      },
+      {
+        "number": 10,
+        "title": "Consistency and Consensus",
+        "printedPageStart": 401,
+        "printedPageEnd": 450,
+        "pdfPageStart": 425,
+        "pdfPageEnd": 474,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Linearizability",
+            "printedPageStart": 402,
+            "pdfPageStart": 426
+          },
+          {
+            "heading": "What Makes a System Linearizable?",
+            "printedPageStart": 404,
+            "pdfPageStart": 428
+          },
+          {
+            "heading": "Relying on Linearizability",
+            "printedPageStart": 408,
+            "pdfPageStart": 432
+          },
+          {
+            "heading": "Implementing Linearizable Systems",
+            "printedPageStart": 411,
+            "pdfPageStart": 435
+          },
+          {
+            "heading": "The Cost of Linearizability",
+            "printedPageStart": 413,
+            "pdfPageStart": 437
+          },
+          {
+            "heading": "ID Generators and Logical Clocks",
+            "printedPageStart": 417,
+            "pdfPageStart": 441
+          },
+          {
+            "heading": "Logical Clocks",
+            "printedPageStart": 420,
+            "pdfPageStart": 444
+          },
+          {
+            "heading": "Linearizable ID Generators",
+            "printedPageStart": 423,
+            "pdfPageStart": 447
+          },
+          {
+            "heading": "Consensus",
+            "printedPageStart": 425,
+            "pdfPageStart": 449
+          },
+          {
+            "heading": "The Many Faces of Consensus",
+            "printedPageStart": 427,
+            "pdfPageStart": 451
+          },
+          {
+            "heading": "Consensus in Practice",
+            "printedPageStart": 433,
+            "pdfPageStart": 457
+          },
+          {
+            "heading": "Coordination Services",
+            "printedPageStart": 437,
+            "pdfPageStart": 461
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 440,
+            "pdfPageStart": 464
+          }
+        ]
+      },
+      {
+        "number": 11,
+        "title": "Batch Processing",
+        "printedPageStart": 451,
+        "printedPageEnd": 486,
+        "pdfPageStart": 475,
+        "pdfPageEnd": 510,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Batch Processing with Unix Tools",
+            "printedPageStart": 454,
+            "pdfPageStart": 478
+          },
+          {
+            "heading": "Simple Log Analysis",
+            "printedPageStart": 454,
+            "pdfPageStart": 478
+          },
+          {
+            "heading": "Chain of Commands Versus Custom Program",
+            "printedPageStart": 456,
+            "pdfPageStart": 480
+          },
+          {
+            "heading": "Sorting Versus In-Memory Aggregation",
+            "printedPageStart": 456,
+            "pdfPageStart": 480
+          },
+          {
+            "heading": "Batch Processing in Distributed Systems",
+            "printedPageStart": 457,
+            "pdfPageStart": 481
+          },
+          {
+            "heading": "Distributed Filesystems",
+            "printedPageStart": 458,
+            "pdfPageStart": 482
+          },
+          {
+            "heading": "Object Stores",
+            "printedPageStart": 460,
+            "pdfPageStart": 484
+          },
+          {
+            "heading": "Distributed Job Orchestration",
+            "printedPageStart": 461,
+            "pdfPageStart": 485
+          },
+          {
+            "heading": "Batch Processing Models",
+            "printedPageStart": 466,
+            "pdfPageStart": 490
+          },
+          {
+            "heading": "MapReduce",
+            "printedPageStart": 466,
+            "pdfPageStart": 490
+          },
+          {
+            "heading": "Dataflow Engines",
+            "printedPageStart": 468,
+            "pdfPageStart": 492
+          },
+          {
+            "heading": "Shuffling Data",
+            "printedPageStart": 469,
+            "pdfPageStart": 493
+          },
+          {
+            "heading": "Joins and Grouping",
+            "printedPageStart": 471,
+            "pdfPageStart": 495
+          },
+          {
+            "heading": "Query Languages",
+            "printedPageStart": 473,
+            "pdfPageStart": 497
+          },
+          {
+            "heading": "DataFrames",
+            "printedPageStart": 475,
+            "pdfPageStart": 499
+          },
+          {
+            "heading": "Batch Use Cases",
+            "printedPageStart": 476,
+            "pdfPageStart": 500
+          },
+          {
+            "heading": "Extract–Transform–Load",
+            "printedPageStart": 476,
+            "pdfPageStart": 500
+          },
+          {
+            "heading": "Analytics",
+            "printedPageStart": 477,
+            "pdfPageStart": 501
+          },
+          {
+            "heading": "Machine Learning",
+            "printedPageStart": 478,
+            "pdfPageStart": 502
+          },
+          {
+            "heading": "Serving Derived Data",
+            "printedPageStart": 479,
+            "pdfPageStart": 503
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 481,
+            "pdfPageStart": 505
+          }
+        ]
+      },
+      {
+        "number": 12,
+        "title": "Stream Processing",
+        "printedPageStart": 487,
+        "printedPageEnd": 538,
+        "pdfPageStart": 511,
+        "pdfPageEnd": 562,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Transmitting Event Streams",
+            "printedPageStart": 488,
+            "pdfPageStart": 512
+          },
+          {
+            "heading": "Messaging Systems",
+            "printedPageStart": 489,
+            "pdfPageStart": 513
+          },
+          {
+            "heading": "Log-Based Message Brokers",
+            "printedPageStart": 495,
+            "pdfPageStart": 519
+          },
+          {
+            "heading": "Databases and Streams",
+            "printedPageStart": 500,
+            "pdfPageStart": 524
+          },
+          {
+            "heading": "Keeping Systems in Sync",
+            "printedPageStart": 501,
+            "pdfPageStart": 525
+          },
+          {
+            "heading": "Change Data Capture",
+            "printedPageStart": 503,
+            "pdfPageStart": 527
+          },
+          {
+            "heading": "State, Streams, and Immutability",
+            "printedPageStart": 508,
+            "pdfPageStart": 532
+          },
+          {
+            "heading": "Processing Streams",
+            "printedPageStart": 513,
+            "pdfPageStart": 537
+          },
+          {
+            "heading": "Uses of Stream Processing",
+            "printedPageStart": 514,
+            "pdfPageStart": 538
+          },
+          {
+            "heading": "Reasoning About Time",
+            "printedPageStart": 518,
+            "pdfPageStart": 542
+          },
+          {
+            "heading": "Stream Joins",
+            "printedPageStart": 523,
+            "pdfPageStart": 547
+          },
+          {
+            "heading": "Fault Tolerance",
+            "printedPageStart": 526,
+            "pdfPageStart": 550
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 529,
+            "pdfPageStart": 553
+          }
+        ]
+      },
+      {
+        "number": 13,
+        "title": "A Philosophy of Streaming Systems",
+        "printedPageStart": 539,
+        "printedPageEnd": 584,
+        "pdfPageStart": 563,
+        "pdfPageEnd": 608,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Data Integration",
+            "printedPageStart": 539,
+            "pdfPageStart": 563
+          },
+          {
+            "heading": "Combining Specialized Tools by Deriving Data",
+            "printedPageStart": 540,
+            "pdfPageStart": 564
+          },
+          {
+            "heading": "Batch and Stream Processing",
+            "printedPageStart": 544,
+            "pdfPageStart": 568
+          },
+          {
+            "heading": "Unbundling Databases",
+            "printedPageStart": 546,
+            "pdfPageStart": 570
+          },
+          {
+            "heading": "Composing Data Storage Technologies",
+            "printedPageStart": 547,
+            "pdfPageStart": 571
+          },
+          {
+            "heading": "Designing Applications Around Dataflow",
+            "printedPageStart": 551,
+            "pdfPageStart": 575
+          },
+          {
+            "heading": "Observing Derived State",
+            "printedPageStart": 555,
+            "pdfPageStart": 579
+          },
+          {
+            "heading": "Aiming for Correctness",
+            "printedPageStart": 561,
+            "pdfPageStart": 585
+          },
+          {
+            "heading": "The End-to-End Argument for Databases",
+            "printedPageStart": 562,
+            "pdfPageStart": 586
+          },
+          {
+            "heading": "Enforcing Constraints",
+            "printedPageStart": 566,
+            "pdfPageStart": 590
+          },
+          {
+            "heading": "Timeliness and Integrity",
+            "printedPageStart": 571,
+            "pdfPageStart": 595
+          },
+          {
+            "heading": "Trust, but Verify",
+            "printedPageStart": 575,
+            "pdfPageStart": 599
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 579,
+            "pdfPageStart": 603
+          }
+        ]
+      },
+      {
+        "number": 14,
+        "title": "Doing the Right Thing",
+        "printedPageStart": 585,
+        "printedPageEnd": 602,
+        "pdfPageStart": 609,
+        "pdfPageEnd": 626,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Predictive Analytics",
+            "printedPageStart": 586,
+            "pdfPageStart": 610
+          },
+          {
+            "heading": "Bias and Discrimination",
+            "printedPageStart": 586,
+            "pdfPageStart": 610
+          },
+          {
+            "heading": "Responsibility and Accountability",
+            "printedPageStart": 587,
+            "pdfPageStart": 611
+          },
+          {
+            "heading": "Feedback Loops",
+            "printedPageStart": 588,
+            "pdfPageStart": 612
+          },
+          {
+            "heading": "Privacy and Tracking",
+            "printedPageStart": 589,
+            "pdfPageStart": 613
+          },
+          {
+            "heading": "Surveillance",
+            "printedPageStart": 590,
+            "pdfPageStart": 614
+          },
+          {
+            "heading": "Consent and Freedom of Choice",
+            "printedPageStart": 591,
+            "pdfPageStart": 615
+          },
+          {
+            "heading": "Privacy and Use of Data",
+            "printedPageStart": 592,
+            "pdfPageStart": 616
+          },
+          {
+            "heading": "Data as Assets and Power",
+            "printedPageStart": 594,
+            "pdfPageStart": 618
+          },
+          {
+            "heading": "Remembering the Industrial Revolution",
+            "printedPageStart": 595,
+            "pdfPageStart": 619
+          },
+          {
+            "heading": "Legislation and Self-Regulation",
+            "printedPageStart": 596,
+            "pdfPageStart": 620
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 597,
+            "pdfPageStart": 621
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,1348 @@
+{
+  "week": 23,
+  "month": 6,
+  "theme": "Error analysis, annotation and robustness",
+  "goal": "Averages hide the failures that matter: build an error taxonomy, measure slices and label quality, and stress-test the model on data it was not trained for. Mental model: Improve the largest coherent error slice, not the average; measure the slice before and after the fix.",
+  "weekBudgetMinutes": {
+    "read": 150,
+    "lab": 300,
+    "dsa": 225,
+    "ielts": 210,
+    "software": 90,
+    "core": 90,
+    "review": 120,
+    "buffer": 150,
+    "theoryMathPlanned": 120,
+    "plannedTaskTotal": 1235
+  },
+  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 (prescribed set uses buffer 150 - see assumptions). Planned tasks match lab/DSA/software/core/review exactly; reading tasks sum to 65 (PDF rows: Evals Ch 3: 45 + scikit-learn Cohen kappa docs: 20), 85 min under the 150 line - absorbed as flex/buffer, not tasked; IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Worked day totals: 245/240/220/200/210/120/0 (AI/ML sub-blocks stay at or under the 150 sub-block). Buffer is not a task. Planned total from tasks: 1235.",
+  "keyModel": "Improve the largest coherent error slice, not the average. Measure the slice before and after the fix.",
+  "workedExample": "Of 100 errors: 40 retrieval, 30 reasoning, 20 label, 10 ambiguous. Fixing retrieval addresses 40% of failures; retraining on the same data addresses almost none.",
+  "checkpointQuestions": [
+    "How do you build an error taxonomy?",
+    "What does kappa add over raw agreement?",
+    "How do you test out-of-distribution behaviour?"
+  ],
+  "labSetup": "A 200-error sample; two annotators; slice metadata; a stress set held out from all tuning.",
+  "labBaseline": "Overall accuracy on the random test set.",
+  "labMetric": "Worst-slice accuracy, kappa, and OOD performance drop.",
+  "labFailure": "A hidden slice with near-zero performance, or noisy labels treated as ground truth.",
+  "productionNote": "Monitor slice metrics in production, not only the global average.",
+  "interviewFocus": [
+    {
+      "label": "Explain",
+      "text": "error analysis",
+      "taskIds": [
+        "m6-w23-d1-theory-1.1-error-taxonomy",
+        "m6-w23-d1-lab-step1-label-200-errors",
+        "m6-w23-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Compare",
+      "text": "average versus slice metrics",
+      "taskIds": [
+        "m6-w23-d2-theory-1.2-slice-analysis",
+        "m6-w23-d2-lab-step2-slice-metrics",
+        "m6-w23-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Debug",
+      "text": "a model that fails one subgroup",
+      "taskIds": [
+        "m6-w23-d2-theory-1.2-slice-analysis",
+        "m6-w23-d4-lab-step4-stress-set",
+        "m6-w23-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Measure",
+      "text": "Cohen's kappa",
+      "taskIds": [
+        "m6-w23-d2-math-worked-example-slices-kappa",
+        "m6-w23-d3-lab-step3-kappa-adjudication",
+        "m6-w23-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Design",
+      "text": "an annotation rubric",
+      "taskIds": [
+        "m6-w23-d3-theory-1.4-agreement-kappa",
+        "m6-w23-d1-software-annotation-utility",
+        "m6-w23-d6-review-mock-checkpoint"
+      ]
+    }
+  ],
+  "artifact": "Error-analysis report with a taxonomy, slice metrics and stated limitations.",
+  "minimumViableWeek": "If the week collapses: keep the lab, one DSA problem, one speaking recording and the artifact. Drop the extra reading, not sleep.",
+  "assumptions": [
+    "Budget-value flag (prescribed set vs PDF): weekBudgetMinutes uses the prescribed set (read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 150), which sums to 1335 min (22.25h) - 15 min over the PDF 22h week line, whose buffer is 135 min (PDF week cards: read 2.5h + lab 5h + DSA 3.75h + IELTS 3.5h + software 1.5h + core 1.5h + review 2h + buffer 2.25h = 22h). Buffer is not tasked; set buffer to 135 for a strict 22h sum (the roadmap rounding noted in Months 1-5).",
+    "Reading shortfall (flagged): the PDF Read-and-connect rows sum to 65 min (Evals Ch 3: 45 + scikit-learn Cohen kappa docs: 20) against the uniform 150-min read line; planned reading tasks follow the PDF rows exactly and the gap is flex/buffer, not invented reading.",
+    "Theory is scheduled by lab dependency in numeric order with 1.3+1.4 sharing Day 3 (label noise formalised before the kappa/adjudication lab that estimates it); all five theory items are covered and Day 3 AI/ML sub-block is 100 min (within the 150 ceiling).",
+    "Optional support refs (pages null, TODO_VERIFY_FROM_BOOK_TOC): bruce Ch 2 on theory 1.3 (Data and Sampling Distributions - unbiased audit-sample drawing; heading cross-checked in books.json), ai-engineering Ch 3 on theory 1.4 (Evaluation Methodology - AI-as-Judge agreement discipline transfer; kappa computation is scikit-learn's). No Bruce metrics/regression chapter is attached this week: slices and kappa are governed by the Evals/sklearn readings.",
+    "IELTS Listening is assigned 'Full test' by the practice sheet (p.60) in every Month 6 week; a full listening test does not fit the 45-min slot whole, so the timed sections run inside the slot (30 min timed + 15 review, as in Months 4-5 deload practice) and the remainder is flexible follow-up - flagged partial in coverage-checklist.md.",
+    "DSA pattern/invariant/complexity are derived per problem (practice sheet p.59 states only the generic instruction: state the invariant before coding, derive complexity from the optimal solution; week pattern only).",
+    "All book page fields are null pending TODO_VERIFY_FROM_BOOK_TOC - no pages invented; verified merge data for pre-existing slugs is in content/books.json and for DDIA in docs/books/month-06-index.md / content/books-additions-month-06.json (Part A audit, Month 6). Day labels are cycle days 1-7, not calendar weekdays."
+  ],
+  "tasks": [
+    {
+      "id": "m6-w23-d1-read-evals-ch3",
+      "week": 23,
+      "day": 1,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: Evals Ch 3 - Error Analysis",
+      "details": "Read chapter 3 on error analysis (collecting failures, categorising them, and turning the largest coherent cluster into the next fix), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it. Chapter number cross-checked against books.json heading 'Error Analysis' - match, no mismatch.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Read chapter",
+          "plannedMinutes": 35
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "evals-ai-engineers",
+        "chapter": 3,
+        "sectionLabel": "Error Analysis",
+        "pagePrinted": "pp. 52–68",
+        "pagePdf": "pp. 52–68",
+        "note": "Verified vs purchased copy (First edition (October 2026; copyright 2027)); printed = PDF − 0"
+      },
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "local-book",
+          "label": "Evals for AI Engineers Ch 3 (your copy)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Chapter 3 read; purpose note written"
+      ],
+      "checkpoint": [
+        "How do you build an error taxonomy? (formalised in theory 1.1)"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m6-w23-d1-theory-1.1-error-taxonomy",
+      "week": 23,
+      "day": 1,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1.1: Error taxonomy",
+      "details": "Classify errors into data, label, retrieval, reasoning and deployment. A coherent category is more useful than a long list: the taxonomy is built from a first pass over real errors, categories are merged until each is actionable, and every category maps to a different fix. A failure taxonomy is not a causal explanation - it says where failures concentrate, not why (concept, PDF p.55).",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain error taxonomy in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "How do you build an error taxonomy?"
+      ],
+      "prerequisites": [
+        "m6-w23-d1-read-evals-ch3"
+      ]
+    },
+    {
+      "id": "m6-w23-d1-lab-step1-label-200-errors",
+      "week": 23,
+      "day": 1,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 1: Label 200 errors with a small taxonomy",
+      "details": "Setup: a 200-error sample; two annotators; slice metadata; a stress set held out from all tuning. Label all 200 errors with the small taxonomy from theory 1.1 (data/label/retrieval/reasoning/deployment, plus ambiguous) using the annotation utility (Day 1 software). Baseline for the week: overall accuracy on the random test set (computed at lab step 2 - the average this taxonomy must beat as an explanation). Record annotator id per label for the Day 3 agreement computation.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Taxonomy codebook frozen (definitions + examples per category)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "200 errors labelled by two annotators with slice metadata",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Category counts recorded; ambiguous bucket kept honest",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-06/week-23/03-error-analysis.ipynb",
+      "resources": [
+        {
+          "kind": "dataset",
+          "label": "200-error sample; two annotators; slice metadata; held-out stress set (lab setup)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "All 200 errors labelled with the small taxonomy",
+        "Category counts and annotator ids recorded"
+      ],
+      "checkpoint": [
+        "Baseline: overall accuracy on the random test set (quantified at lab step 2).",
+        "Checkpoint: how do you build an error taxonomy? (first pass -> merge -> actionable categories)"
+      ],
+      "prerequisites": [
+        "m6-w23-d1-theory-1.1-error-taxonomy"
+      ]
+    },
+    {
+      "id": "m6-w23-d1-software-annotation-utility",
+      "week": 23,
+      "day": 1,
+      "order": 4,
+      "type": "software",
+      "title": "Software: annotation/export utility (label entry with taxonomy codes)",
+      "details": "Build the small annotation utility slice needed today: error id, predicted/expected output, taxonomy dropdown (codebook-validated values only), slice metadata fields and annotator id, with free-text notes kept separate from the category field.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Utility v1: taxonomy-code entry + slice metadata + annotator id",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Invalid category values rejected at entry",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Utility records taxonomy-coded labels with annotator ids; invalid values rejected"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m6-w23-d1-lab-step1-label-200-errors"
+      ]
+    },
+    {
+      "id": "m6-w23-d1-dsa-longest-common-subsequence",
+      "week": 23,
+      "day": 1,
+      "order": 5,
+      "type": "dsa",
+      "title": "DSA: Longest Common Subsequence",
+      "details": "Solve 'Longest Common Subsequence' (Medium) in Python. Pattern: 2-D Dynamic Programming. Invariant: dp[i][j] is the LCS length of the first i chars of text1 and first j of text2: equal chars extend dp[i-1][j-1]+1, otherwise the answer is max(dp[i-1][j], dp[i][j-1]) - the last character is either used or skipped. Complexity target: O(m x n) time, O(n) space with rolling rows. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Longest Common Subsequence",
+          "url": "https://leetcode.com/problems/longest-common-subsequence/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Longest Common Subsequence solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (dp[i][j] is the LCS length of the first i chars of text1 and first j of text2: equal chars extend dp[i-1][j-1]+1, otherwise the answer is max(dp[i-1][j], dp[i][j-1]) - the last character is either used or skipped.) and complexity target (O(m x n) time, O(n) space with rolling rows) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m6-w23-d1-ielts-writing-t1",
+      "week": 23,
+      "day": 1,
+      "order": 6,
+      "type": "ielts",
+      "title": "IELTS Writing T1: line graph",
+      "details": "Complete the timed IELTS Writing T1 task 'line graph' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): line graph",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Official samples with band scores (IELTS.org)",
+          "url": "https://ielts.org/cdn/computer-delivered-sample-tests-academic-writing/ielts-academic-writing-example-responses-to-parts-1-and-2-with-band-scores-and-examiner-comments.pdf",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T1 task completed: line graph",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1), in four paragraphs, with a 3-minute error check?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m6-w23-d2-read-sklearn-kappa",
+      "week": 23,
+      "day": 2,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: scikit-learn Docs - Cohen's kappa",
+      "details": "Read the scikit-learn cohen_kappa_score documentation (what kappa measures, its inputs and interpretation), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it. URL verified as the official scikit-learn documentation page by fetch on 2026-12-14.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Read chapter",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "docs",
+          "label": "scikit-learn - cohen_kappa_score (scikit-learn)",
+          "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.cohen_kappa_score.html",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "scikit-learn Cohen kappa docs read; purpose note written"
+      ],
+      "checkpoint": [
+        "What does kappa add over raw agreement? (formalised in theory 1.4)"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m6-w23-d2-theory-1.2-slice-analysis",
+      "week": 23,
+      "day": 2,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1.2: Slice analysis",
+      "details": "Measure metrics by subgroup, source, length and difficulty. The worst slice often explains the average: a model at 90% overall can be at 10% on one slice, and the average hides exactly the failures that matter (key model: improve the largest coherent error slice, not the average - measure the slice before and after the fix).",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain slice analysis in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "Checkpoint link: which slice would you inspect first, and why?"
+      ],
+      "prerequisites": [
+        "m6-w23-d1-theory-1.1-error-taxonomy"
+      ]
+    },
+    {
+      "id": "m6-w23-d2-math-worked-example-slices-kappa",
+      "week": 23,
+      "day": 2,
+      "order": 3,
+      "type": "math",
+      "title": "Math: slice-share and kappa arithmetic (worked example)",
+      "details": "Worked example (PDF p.55): of 100 errors, 40 retrieval, 30 reasoning, 20 label, 10 ambiguous - fixing retrieval addresses 40% of failures; retraining on the same data addresses almost none. Recompute the shares (40/30/20/10%), then write your lab formulas: per-slice accuracy from the labelled sample, and Cohen's kappa = (po - pe)/(1 - pe) with po = observed agreement and pe = chance agreement from the annotators' marginals (filled from your labels at lab step 3).",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Taxonomy shares recomputed: 40/30/20/10 of 100",
+          "plannedMinutes": 7
+        },
+        {
+          "title": "Per-slice accuracy formulas written for lab step 2 slices",
+          "plannedMinutes": 7
+        },
+        {
+          "title": "Kappa formula (po-pe)/(1-pe) written with po/pe definitions",
+          "plannedMinutes": 6
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Worked-example shares recomputed",
+        "Slice-accuracy and kappa formulas fixed before lab steps 2-3"
+      ],
+      "checkpoint": [
+        "What does kappa add over raw agreement? (chance correction - theory 1.4)"
+      ],
+      "prerequisites": [
+        "m6-w23-d2-theory-1.2-slice-analysis"
+      ]
+    },
+    {
+      "id": "m6-w23-d2-lab-step2-slice-metrics",
+      "week": 23,
+      "day": 2,
+      "order": 4,
+      "type": "lab",
+      "title": "Lab step 2: Compute overall and per-slice metrics",
+      "details": "Compute overall accuracy on the random test set (the baseline) and per-slice metrics for every slice in the metadata (subgroup/source/length/difficulty as available) plus per-taxonomy-category counts from lab step 1. Rank slices by failure count x severity; the worst coherent slice becomes the improvement target (key model). Run table: 1 baseline = overall random-test accuracy, 2 change one variable = slice view, 3 repeat with fixed seed (stress set stays untouched until lab step 4).",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Overall random-test accuracy computed (baseline)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Per-slice metrics + taxonomy counts computed",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Slices ranked; worst coherent slice named as the target",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-06/week-23/03-error-analysis.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Overall accuracy recorded (baseline)",
+        "Per-slice metrics recorded; worst slice named with its error count"
+      ],
+      "checkpoint": [
+        "Metric (partial): worst-slice accuracy recorded here; kappa/OOD drop complete it at steps 3-4.",
+        "Failure to avoid: an average that hides a failing slice - the ranking must exist before any fix is chosen."
+      ],
+      "prerequisites": [
+        "m6-w23-d1-lab-step1-label-200-errors",
+        "m6-w23-d2-theory-1.2-slice-analysis"
+      ]
+    },
+    {
+      "id": "m6-w23-d2-core-cs-data-validation",
+      "week": 23,
+      "day": 2,
+      "order": 5,
+      "type": "core-cs",
+      "title": "Core CS: data validation for annotations",
+      "details": "Data validation applied to the annotation set: every label references a valid error id and codebook category, slice metadata is complete, and the two annotators' label sets join exactly on the 200 errors (no silent drops or duplicates).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Validation rules enforced (valid ids/categories, complete metadata)",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Join check: both annotators x 200 errors, no drops/duplicates",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Annotation dataset passes validation; join check clean"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m6-w23-d1-software-annotation-utility",
+        "m6-w23-d2-lab-step2-slice-metrics"
+      ]
+    },
+    {
+      "id": "m6-w23-d2-dsa-best-time-to-buy-and-sell-stock-with-cooldown",
+      "week": 23,
+      "day": 2,
+      "order": 6,
+      "type": "dsa",
+      "title": "DSA: Best Time to Buy and Sell Stock with Cooldown",
+      "details": "Solve 'Best Time to Buy and Sell Stock with Cooldown' (Medium) in Python. Pattern: 2-D Dynamic Programming (state DP: holding / sold / resting). Invariant: Three states per day: hold = best profit while holding a stock, sold = best profit just sold today, rest = best profit not holding and free to buy. Transitions: hold = max(prev hold, prev rest - price); sold = prev hold + price; rest = max(prev rest, prev sold) (cooldown forbids buying the day after selling, which the state order enforces); the answer is max(rest, sold) at the end. Complexity target: O(n) time, O(1) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Best Time to Buy and Sell Stock with Cooldown",
+          "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Best Time to Buy and Sell Stock with Cooldown solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Three states per day: hold = best profit while holding a stock, sold = best profit just sold today, rest = best profit not holding and free to buy. Transitions: hold = max(prev hold, prev rest - price); sold = prev hold + price; rest = max(prev rest, prev sold) (cooldown forbids buying the day after selling, which the state order enforces); the answer is max(rest, sold) at the end.) and complexity target (O(n) time, O(1) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m6-w23-d2-ielts-listening",
+      "week": 23,
+      "day": 2,
+      "order": 7,
+      "type": "ielts",
+      "title": "IELTS Listening: Full test",
+      "details": "Complete the timed IELTS Listening task 'Full test' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet. A full listening test does not fit the 45-min slot whole; run the timed sections inside the slot exactly as timed and log the remainder as flexible follow-up (flagged in assumptions).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (30 min): Full test",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Review answers; log error types; note band estimate",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Four-skill mocks (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed listening completed: Full test",
+        "Errors logged by type; band estimate recorded"
+      ],
+      "checkpoint": [
+        "Which error types (spelling, missed instruction, distractor) caused lost marks?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m6-w23-d3-theory-1.3-label-noise",
+      "week": 23,
+      "day": 3,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1.3: Label noise",
+      "details": "Audit a sample of labels, adjudicate disagreements between the two annotators and estimate the noise rate. A noisy label caps every downstream metric: slice accuracies computed against noisy ground truth understate or misdirect the fix. Optional support: Bruce Ch 2 (Random Sampling and Sample Bias / Selection Bias sections - for drawing the audit sample without bias).",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "bruce",
+        "chapter": 2,
+        "sectionLabel": "Data and Sampling Distributions",
+        "pagePrinted": "pp. 47–86",
+        "pagePdf": "pp. 65–104",
+        "note": "Verified vs purchased copy (Second edition (May 2020)); printed = PDF − 18"
+      },
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain label noise in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "Checkpoint link: how does a noisy gold label distort a slice ranking?"
+      ],
+      "prerequisites": [
+        "m6-w23-d2-theory-1.2-slice-analysis"
+      ]
+    },
+    {
+      "id": "m6-w23-d3-theory-1.4-agreement-kappa",
+      "week": 23,
+      "day": 3,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1.4: Agreement (Cohen's kappa)",
+      "details": "Cohen's kappa corrects agreement for chance: kappa = (po - pe)/(1 - pe). Raw agreement of 90% can still be weak evidence if annotators mostly guess the majority class. Report the rubric and annotator instructions with the score, or the number is uninterpretable. Optional support: AI Engineering Ch 3 (AI as a Judge sections - agreement discipline for human/LLM judges; the kappa computation here is scikit-learn's).",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "ai-engineering",
+        "chapter": 3,
+        "sectionLabel": "Evaluation Methodology",
+        "pagePrinted": "pp. 113–158",
+        "pagePdf": "pp. 137–182",
+        "note": "Verified vs purchased copy (First edition (December 2024; copyright 2025)); printed = PDF − 24"
+      },
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain agreement (cohen's kappa) in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "What does kappa add over raw agreement?"
+      ],
+      "prerequisites": [
+        "m6-w23-d1-theory-1.1-error-taxonomy",
+        "m6-w23-d3-theory-1.3-label-noise"
+      ]
+    },
+    {
+      "id": "m6-w23-d3-lab-step3-kappa-adjudication",
+      "week": 23,
+      "day": 3,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 3: Measure inter-annotator agreement with Cohen's kappa; adjudicate disagreements",
+      "details": "Compute Cohen's kappa between the two annotators over the 200 taxonomy labels (scikit-learn cohen_kappa_score), report it with the rubric/instructions version, adjudicate every disagreement into a final gold label (recording adjudicator and rationale), and estimate the label-noise rate from disagreements that remain ambiguous after adjudication. Re-check the lab step 2 slice ranking against adjudicated labels.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Kappa computed on the 200 paired labels (rubric version recorded)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "All disagreements adjudicated; gold labels frozen",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Noise-rate estimate written; slice ranking re-checked",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-06/week-23/03-error-analysis.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Kappa recorded with rubric/instructions version",
+        "Disagreements adjudicated; label-noise rate estimated"
+      ],
+      "checkpoint": [
+        "Failure to avoid: noisy labels treated as ground truth - adjudication must precede the final ranking."
+      ],
+      "prerequisites": [
+        "m6-w23-d2-lab-step2-slice-metrics",
+        "m6-w23-d3-theory-1.4-agreement-kappa"
+      ]
+    },
+    {
+      "id": "m6-w23-d3-software-validation-audit-trail",
+      "week": 23,
+      "day": 3,
+      "order": 4,
+      "type": "software",
+      "title": "Software: validation and audit trail in the annotation utility",
+      "details": "Add the audit trail to the utility: annotator id, timestamp and label history (including adjudication changes) are immutable once written, and export is blocked while validation rules (Day 2 core) fail or disagreements remain unadjudicated.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Immutable label history (annotator, timestamp, adjudication trail)",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Export gate: blocked on validation failures or open disagreements",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Audit trail records every label change; export gate enforced"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m6-w23-d1-software-annotation-utility",
+        "m6-w23-d2-core-cs-data-validation"
+      ]
+    },
+    {
+      "id": "m6-w23-d3-dsa-coin-change-ii",
+      "week": 23,
+      "day": 3,
+      "order": 5,
+      "type": "dsa",
+      "title": "DSA: Coin Change II",
+      "details": "Solve 'Coin Change II' (Medium) in Python. Pattern: 2-D Dynamic Programming (unbounded knapsack over amounts). Invariant: dp[a] = number of combinations (order-independent) summing to a: iterate coins in the outer loop and amounts ascending in the inner loop (unlimited reuse, each combination counted once by coin order), so dp[a] accumulates dp[a-c] for every coin c. Complexity target: O(amount x number of coins) time, O(amount) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Coin Change II",
+          "url": "https://leetcode.com/problems/coin-change-ii/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Coin Change II solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (dp[a] = number of combinations (order-independent) summing to a: iterate coins in the outer loop and amounts ascending in the inner loop (unlimited reuse, each combination counted once by coin order), so dp[a] accumulates dp[a-c] for every coin c.) and complexity target (O(amount x number of coins) time, O(amount) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m6-w23-d3-ielts-reading",
+      "week": 23,
+      "day": 3,
+      "order": 6,
+      "type": "ielts",
+      "title": "IELTS Reading: P3 T/F/NG",
+      "details": "Complete the timed IELTS Reading task 'P3 T/F/NG' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): P3 T/F/NG",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Review answers; log question types and vocabulary gaps; note band estimate",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Reading practice (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/reading",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed reading completed: P3 T/F/NG",
+        "Question-type errors logged; band estimate recorded"
+      ],
+      "checkpoint": [
+        "Which question types took longest, and were they attempted in timed order?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m6-w23-d4-theory-1.5-robustness",
+      "week": 23,
+      "day": 4,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1.5: Robustness",
+      "details": "Out-of-distribution and adversarial sets expose brittle shortcuts. Keep a stress set that is never used for tuning - the moment it influences a fix, it stops measuring robustness and becomes another training signal. Report the performance drop, not only the stress score.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain robustness in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "How do you test out-of-distribution behaviour?"
+      ],
+      "prerequisites": [
+        "m6-w23-d3-theory-1.4-agreement-kappa"
+      ]
+    },
+    {
+      "id": "m6-w23-d4-lab-step4-stress-set",
+      "week": 23,
+      "day": 4,
+      "order": 2,
+      "type": "lab",
+      "title": "Lab step 4: Run the stress set and record the performance drop",
+      "details": "Run the model on the held-out stress set (never used for tuning in any earlier step) and record the OOD performance drop against the lab step 2 random-test baseline, per slice where the stress metadata allows. Classify stress failures into the same taxonomy - a new failure shape gets a new category, not a forced fit.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Stress set executed untouched (no tuning on it)",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "OOD drop computed vs random-test baseline, per slice",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Stress failures classified into the taxonomy",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-06/week-23/03-error-analysis.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Stress set run with zero tuning on it",
+        "OOD performance drop recorded (overall and per slice)"
+      ],
+      "checkpoint": [
+        "Failure to avoid: an OOD set that leaked into training - verify the stress set hash predates all tuning."
+      ],
+      "prerequisites": [
+        "m6-w23-d2-lab-step2-slice-metrics",
+        "m6-w23-d4-theory-1.5-robustness"
+      ]
+    },
+    {
+      "id": "m6-w23-d4-core-cs-audit-trails-secure-keys",
+      "week": 23,
+      "day": 4,
+      "order": 3,
+      "type": "core-cs",
+      "title": "Core CS: audit trails and secure handling of API keys and model endpoints",
+      "details": "Audit trails for the annotation workflow (who labelled/adjudicated/exported what, when) and secure handling rules: API keys and model-endpoint credentials live only in server environment variables, never in the utility, exports, prompts or logs.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Audit-trail review: label/adjudication/export events complete",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Secret-placement check: no key in utility, exports or logs",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Audit trail complete; no secret in any artifact"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m6-w23-d3-software-validation-audit-trail",
+        "m6-w23-d3-lab-step3-kappa-adjudication"
+      ]
+    },
+    {
+      "id": "m6-w23-d4-dsa-target-sum",
+      "week": 23,
+      "day": 4,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Target Sum",
+      "details": "Solve 'Target Sum' (Medium) in Python. Pattern: 2-D Dynamic Programming (subset-sum transform / knapsack counting). Invariant: Assigning + to a subset P and - to the rest gives sum(P) - (total - sum(P)) = target, i.e. sum(P) = (target + total)/2; counting subsets with that sum (amounts descending, or a count map) is the answer, with parity/sign guards first. Complexity target: O(n x sum) time, O(sum) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Target Sum",
+          "url": "https://leetcode.com/problems/target-sum/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Target Sum solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Assigning + to a subset P and - to the rest gives sum(P) - (total - sum(P)) = target, i.e. sum(P) = (target + total)/2; counting subsets with that sum (amounts descending, or a count map) is the answer, with parity/sign guards first.) and complexity target (O(n x sum) time, O(sum) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m6-w23-d4-ielts-writing-t2",
+      "week": 23,
+      "day": 4,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Writing T2: advantages and disadvantages",
+      "details": "Complete the timed IELTS Writing T2 task 'advantages and disadvantages' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (40 min): advantages and disadvantages",
+          "plannedMinutes": 40
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Band descriptors (IELTS.org)",
+          "url": "https://ielts.org/cdn/Guides/ielts-writing-band-descriptors.pdf",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T2 task completed: advantages and disadvantages",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1), in four paragraphs, with a 3-minute error check?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m6-w23-d5-lab-step5-top-fixes-writeup",
+      "week": 23,
+      "day": 5,
+      "order": 1,
+      "type": "lab",
+      "title": "Lab step 5: Write the top three fixes ranked by expected impact; lab write-up",
+      "details": "Rank the top three fixes by expected impact (addressable failure share from lab steps 2-3 x evidence the fix works, discounted by cost/risk), re-measure the target slice after the highest-ranked fix if one is applied (key model: measure the slice before and after), and state limitations honestly (kappa, noise rate, stress-set leakage risk). Follow with the one-page write-up and fresh-clone/repro check. Baseline vs changed: overall random-test accuracy (step 2) versus worst-slice + kappa + OOD-drop report (here).",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Top-three fixes ranked by expected impact (share x evidence / cost)",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Target slice re-measured after fix (where applied); limitations stated",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "One-page write-up + fresh-clone/repro check",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-06/week-23/03-error-analysis.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Artifact saved: Error-analysis report with a taxonomy, slice metrics and stated limitations",
+        "Baseline and changed metric recorded (overall accuracy vs worst-slice/kappa/OOD report)",
+        "One failure explained",
+        "Fresh-clone/repro check passes"
+      ],
+      "checkpoint": [
+        "Metric: worst-slice accuracy, kappa, and OOD performance drop (record actuals).",
+        "Failure modes to avoid: an average hiding a failing slice, annotator bias, an OOD set leaked into training."
+      ],
+      "prerequisites": [
+        "m6-w23-d3-lab-step3-kappa-adjudication",
+        "m6-w23-d4-lab-step4-stress-set"
+      ]
+    },
+    {
+      "id": "m6-w23-d5-software-export-smoke",
+      "week": 23,
+      "day": 5,
+      "order": 2,
+      "type": "software",
+      "title": "Software: annotation export smoke test",
+      "details": "Smoke test the utility end to end: a clean export from a fresh checkout passes Day 2 validation, carries the full audit trail, contains adjudicated gold labels only, and contains no secret (Day 4 core check) - the export is the report's evidence base.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Clean-checkout export passes validation with audit trail intact",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Secret-free export verified (keys/endpoints absent)",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Export reproduced from a clean checkout; validation/audit/secret checks pass"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m6-w23-d3-software-validation-audit-trail",
+        "m6-w23-d5-lab-step5-top-fixes-writeup"
+      ]
+    },
+    {
+      "id": "m6-w23-d5-core-cs-secure-handling-applied",
+      "week": 23,
+      "day": 5,
+      "order": 3,
+      "type": "core-cs",
+      "title": "Core CS: secure handling applied (exports, logs, endpoints)",
+      "details": "Applied audit: the exported dataset, utility logs and any model-endpoint calls from the week contain no API key or credential, keys live only in server environment variables, and the audit trail shows every export/adjudication event.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Exports/logs/endpoints secret-audited",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Audit trail completeness verified for the final export",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "No secret in any export/log/endpoint call; audit trail complete"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m6-w23-d4-core-cs-audit-trails-secure-keys",
+        "m6-w23-d5-lab-step5-top-fixes-writeup"
+      ]
+    },
+    {
+      "id": "m6-w23-d5-dsa-interleaving-string",
+      "week": 23,
+      "day": 5,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Interleaving String",
+      "details": "Solve 'Interleaving String' (Medium) in Python. Pattern: 2-D Dynamic Programming. Invariant: dp[i][j] is true when the first i chars of s1 and first j of s2 interleave into the first i+j chars of s3: the last taken char either matches s3[i+j-1] from s1 (dp[i-1][j]) or from s2 (dp[i][j-1]), with the length guard |s1|+|s2| = |s3| checked first. Complexity target: O(m x n) time, O(n) space with rolling rows. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Interleaving String",
+          "url": "https://leetcode.com/problems/interleaving-string/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Interleaving String solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (dp[i][j] is true when the first i chars of s1 and first j of s2 interleave into the first i+j chars of s3: the last taken char either matches s3[i+j-1] from s1 (dp[i-1][j]) or from s2 (dp[i][j-1]), with the length guard |s1|+|s2| = |s3| checked first.) and complexity target (O(m x n) time, O(n) space with rolling rows) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m6-w23-d5-ielts-speaking",
+      "week": 23,
+      "day": 5,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Speaking: Part 3 technology",
+      "details": "Complete the timed IELTS Speaking task 'Part 3 technology' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (12 min): Part 3 technology",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Self-score recording against fluency/coherence, lexical resource, grammatical range/accuracy, pronunciation; include a 2-minute long turn; fix one repeated error",
+          "plannedMinutes": 33
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Speaking mock (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/speaking",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed speaking recorded: Part 3 technology",
+        "Recording self-scored against the four criteria; one repeated error identified for fixing"
+      ],
+      "checkpoint": [
+        "Record a 2-minute long turn and name one repeated error to fix next session."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m6-w23-d6-review-dsa-resolve",
+      "week": 23,
+      "day": 6,
+      "order": 1,
+      "type": "review",
+      "title": "Review: DSA re-solve and error log",
+      "details": "Re-solve from memory, timed and explained aloud, one earlier problem: Coin Change (two weeks earlier) (origin: Week 21 Day 5). Then complete the weekly error log tagged by pattern, and fill the DSA log row (hardest problem, failure mode, re-solve).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Re-solve earlier problem from memory, timed, explaining aloud",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "20-minute error log tagged by pattern (not by problem); fill DSA log row",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Earlier problem re-solved from memory within the block",
+        "Error log entries tagged by pattern; DSA log row for this week completed"
+      ],
+      "checkpoint": [
+        "Name the pattern and invariant of the re-solved problem and the failure mode logged."
+      ],
+      "prerequisites": [
+        "m6-w23-d5-lab-step5-top-fixes-writeup"
+      ]
+    },
+    {
+      "id": "m6-w23-d6-review-writing-speaking",
+      "week": 23,
+      "day": 6,
+      "order": 2,
+      "type": "review",
+      "title": "Review: writing rewrite and speaking fix",
+      "details": "Rewrite one paragraph of this week's Writing Task 2 from feedback/checklist errors, listen back to this week's speaking recording, fix one repeated error, and update the weekly 1-9 band sheet for all skills attempted this week.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Rewrite one Task 2 paragraph (or one Task 1 paragraph if Task 2 feedback is unavailable)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Listen to speaking recording; drill the one repeated error",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Update weekly band sheet and note the one fix per skill",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "One paragraph rewritten",
+        "One speaking error drilled; band sheet updated"
+      ],
+      "checkpoint": [
+        "What is the single fix you will carry into next week's writing and speaking?"
+      ],
+      "prerequisites": [
+        "m6-w23-d5-lab-step5-top-fixes-writeup"
+      ]
+    },
+    {
+      "id": "m6-w23-d6-review-mock-checkpoint",
+      "week": 23,
+      "day": 6,
+      "order": 3,
+      "type": "review",
+      "title": "Review: checkpoint questions and interview-focus rehearsal",
+      "details": "Answer this week's checkpoint questions aloud without notes, then rehearse a 90-second outline for each interview-focus item (per the week page: three items in full, the other two are stretch - rehearse all five at outline level; say one aloud in full).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Answer this week's checkpoint questions aloud",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "90-second outline rehearsal: Explain error analysis",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Compare average versus slice metrics",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Debug a model that fails one subgroup",
+          "plannedMinutes": 3
+        },
+        {
+          "title": "90-second outline rehearsal: Measure Cohen's kappa",
+          "plannedMinutes": 3
+        },
+        {
+          "title": "90-second outline rehearsal: Design an annotation rubric",
+          "plannedMinutes": 4
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "All checkpoint questions answered in your own words",
+        "A 90-second outline written for every interview-focus item this week"
+      ],
+      "checkpoint": [
+        "How do you build an error taxonomy?",
+        "What does kappa add over raw agreement?",
+        "How do you test out-of-distribution behaviour?"
+      ],
+      "prerequisites": [
+        "m6-w23-d5-lab-step5-top-fixes-writeup"
+      ]
+    },
+    {
+      "id": "m6-w23-d7-rest",
+      "week": 23,
+      "day": 7,
+      "order": 1,
+      "type": "rest",
+      "title": "Rest day",
+      "details": "No study planned. Rest is the task; do not make up missed hours here.",
+      "plannedMinutes": 0,
+      "subSteps": [
+        {
+          "title": "Rest - no study planned",
+          "plannedMinutes": 0
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Rest day taken with no planned study tasks"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    }
+  ]
+}
