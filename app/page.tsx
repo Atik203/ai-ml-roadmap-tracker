@@ -29,7 +29,7 @@ export default function Home() {
 
   const stats = [
     { value: String(totalTasks), label: "day-level tasks" },
-    { value: String(dsaCount), label: "DSA problems" },
+    { value: String(dsaCount), label: "DSA tasks" },
     { value: String(ieltsCount), label: "IELTS tasks" },
     { value: `${Math.round(totalMins / 60)}h`, label: "planned live" },
   ];

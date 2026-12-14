@@ -31,7 +31,7 @@ export default function TodayCard({ weeks }: { weeks: SlimWeek[] }) {
           <h2 className="font-display text-lg font-semibold">Set your start date</h2>
           <p className="text-sm text-neutral-600">
             The dashboard will show exactly which week and day you’re on — and today’s
-            task list — once your Month 1 start date is set.
+            task list — once your start date is set.
           </p>
         </div>
         <Link
