@@ -1,0 +1,5404 @@
+[
+  {
+    "slug": "geron",
+    "title": "Hands-On Machine Learning with Scikit-Learn and PyTorch: Concepts, Tools, and Techniques to Build Intelligent Systems",
+    "author": "Aurélien Géron",
+    "editionExpected": "2025 edition",
+    "editionFound": "First edition of the PyTorch edition (Oct 2025; copyright 2026)",
+    "year": 2025,
+    "isbn": "979-8-341-60798-9",
+    "priority": "P0",
+    "buyMonth": 1,
+    "pdfPageOffset": 30,
+    "offsetConfidence": "high",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "The Machine Learning Landscape",
+        "printedPageStart": 3,
+        "printedPageEnd": 40,
+        "pdfPageStart": 33,
+        "pdfPageEnd": 70,
+        "relevance": "required-m1",
+        "sections": [
+          {
+            "heading": "What Is Machine Learning?",
+            "printedPageStart": 4,
+            "pdfPageStart": 34
+          },
+          {
+            "heading": "Why Use Machine Learning?",
+            "printedPageStart": 5,
+            "pdfPageStart": 35
+          },
+          {
+            "heading": "Examples of Applications",
+            "printedPageStart": 8,
+            "pdfPageStart": 38
+          },
+          {
+            "heading": "Types of Machine Learning Systems",
+            "printedPageStart": 9,
+            "pdfPageStart": 39
+          },
+          {
+            "heading": "Training Supervision",
+            "printedPageStart": 10,
+            "pdfPageStart": 40
+          },
+          {
+            "heading": "Batch Versus Online Learning",
+            "printedPageStart": 17,
+            "pdfPageStart": 47
+          },
+          {
+            "heading": "Instance-Based Versus Model-Based Learning",
+            "printedPageStart": 21,
+            "pdfPageStart": 51
+          },
+          {
+            "heading": "Main Challenges of Machine Learning",
+            "printedPageStart": 27,
+            "pdfPageStart": 57
+          },
+          {
+            "heading": "Insufficient Quantity of Training Data",
+            "printedPageStart": 27,
+            "pdfPageStart": 57
+          },
+          {
+            "heading": "Nonrepresentative Training Data",
+            "printedPageStart": 29,
+            "pdfPageStart": 59
+          },
+          {
+            "heading": "Poor-Quality Data",
+            "printedPageStart": 31,
+            "pdfPageStart": 61
+          },
+          {
+            "heading": "Irrelevant Features",
+            "printedPageStart": 31,
+            "pdfPageStart": 61
+          },
+          {
+            "heading": "Overfitting the Training Data",
+            "printedPageStart": 31,
+            "pdfPageStart": 61
+          },
+          {
+            "heading": "Underfitting the Training Data",
+            "printedPageStart": 34,
+            "pdfPageStart": 64
+          },
+          {
+            "heading": "Deployment Issues",
+            "printedPageStart": 34,
+            "pdfPageStart": 64
+          },
+          {
+            "heading": "Stepping Back",
+            "printedPageStart": 34,
+            "pdfPageStart": 64
+          },
+          {
+            "heading": "Testing and Validating",
+            "printedPageStart": 35,
+            "pdfPageStart": 65
+          },
+          {
+            "heading": "Hyperparameter Tuning and Model Selection",
+            "printedPageStart": 35,
+            "pdfPageStart": 65
+          },
+          {
+            "heading": "Data Mismatch",
+            "printedPageStart": 37,
+            "pdfPageStart": 67
+          },
+          {
+            "heading": "Exercises",
+            "printedPageStart": 39,
+            "pdfPageStart": 69
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "title": "End-to-End Machine Learning Project",
+        "printedPageStart": 41,
+        "printedPageEnd": 106,
+        "pdfPageStart": 71,
+        "pdfPageEnd": 136,
+        "relevance": "required-m1",
+        "sections": [
+          {
+            "heading": "Working with Real Data",
+            "printedPageStart": 41,
+            "pdfPageStart": 71
+          },
+          {
+            "heading": "Look at the Big Picture",
+            "printedPageStart": 43,
+            "pdfPageStart": 73
+          },
+          {
+            "heading": "Frame the Problem",
+            "printedPageStart": 43,
+            "pdfPageStart": 73
+          },
+          {
+            "heading": "Select a Performance Measure",
+            "printedPageStart": 45,
+            "pdfPageStart": 75
+          },
+          {
+            "heading": "Check the Assumptions",
+            "printedPageStart": 47,
+            "pdfPageStart": 77
+          },
+          {
+            "heading": "Get the Data",
+            "printedPageStart": 48,
+            "pdfPageStart": 78
+          },
+          {
+            "heading": "Running the Code Examples Using Google Colab",
+            "printedPageStart": 48,
+            "pdfPageStart": 78
+          },
+          {
+            "heading": "Saving Your Code Changes and Your Data",
+            "printedPageStart": 50,
+            "pdfPageStart": 80
+          },
+          {
+            "heading": "The Power and Danger of Interactivity",
+            "printedPageStart": 51,
+            "pdfPageStart": 81
+          },
+          {
+            "heading": "Book Code Versus Notebook Code",
+            "printedPageStart": 52,
+            "pdfPageStart": 82
+          },
+          {
+            "heading": "Download the Data",
+            "printedPageStart": 52,
+            "pdfPageStart": 82
+          },
+          {
+            "heading": "Take a Quick Look at the Data Structure",
+            "printedPageStart": 54,
+            "pdfPageStart": 84
+          },
+          {
+            "heading": "Create a Test Set",
+            "printedPageStart": 57,
+            "pdfPageStart": 87
+          },
+          {
+            "heading": "Explore and Visualize the Data to Gain Insights",
+            "printedPageStart": 62,
+            "pdfPageStart": 92
+          },
+          {
+            "heading": "Visualizing Geographical Data",
+            "printedPageStart": 63,
+            "pdfPageStart": 93
+          },
+          {
+            "heading": "Look for Correlations",
+            "printedPageStart": 65,
+            "pdfPageStart": 95
+          },
+          {
+            "heading": "Experiment with Attribute Combinations",
+            "printedPageStart": 68,
+            "pdfPageStart": 98
+          },
+          {
+            "heading": "Prepare the Data for Machine Learning Algorithms",
+            "printedPageStart": 69,
+            "pdfPageStart": 99
+          },
+          {
+            "heading": "Clean the Data",
+            "printedPageStart": 70,
+            "pdfPageStart": 100
+          },
+          {
+            "heading": "Handling Text and Categorical Attributes",
+            "printedPageStart": 73,
+            "pdfPageStart": 103
+          },
+          {
+            "heading": "Feature Scaling and Transformation",
+            "printedPageStart": 77,
+            "pdfPageStart": 107
+          },
+          {
+            "heading": "Custom Transformers",
+            "printedPageStart": 81,
+            "pdfPageStart": 111
+          },
+          {
+            "heading": "Transformation Pipelines",
+            "printedPageStart": 86,
+            "pdfPageStart": 116
+          },
+          {
+            "heading": "Select and Train a Model",
+            "printedPageStart": 90,
+            "pdfPageStart": 120
+          },
+          {
+            "heading": "Train and Evaluate on the Training Set",
+            "printedPageStart": 90,
+            "pdfPageStart": 120
+          },
+          {
+            "heading": "Better Evaluation Using Cross-Validation",
+            "printedPageStart": 92,
+            "pdfPageStart": 122
+          },
+          {
+            "heading": "Fine-Tune Your Model",
+            "printedPageStart": 94,
+            "pdfPageStart": 124
+          },
+          {
+            "heading": "Grid Search",
+            "printedPageStart": 94,
+            "pdfPageStart": 124
+          },
+          {
+            "heading": "Randomized Search",
+            "printedPageStart": 96,
+            "pdfPageStart": 126
+          },
+          {
+            "heading": "Ensemble Methods",
+            "printedPageStart": 97,
+            "pdfPageStart": 127
+          },
+          {
+            "heading": "Analyzing the Best Models and Their Errors",
+            "printedPageStart": 98,
+            "pdfPageStart": 128
+          },
+          {
+            "heading": "Evaluate Your System on the Test Set",
+            "printedPageStart": 99,
+            "pdfPageStart": 129
+          },
+          {
+            "heading": "Launch, Monitor, and Maintain Your System",
+            "printedPageStart": 100,
+            "pdfPageStart": 130
+          },
+          {
+            "heading": "Try It Out!",
+            "printedPageStart": 103,
+            "pdfPageStart": 133
+          },
+          {
+            "heading": "Exercises",
+            "printedPageStart": 104,
+            "pdfPageStart": 134
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "title": "Classification",
+        "printedPageStart": 107,
+        "printedPageEnd": 134,
+        "pdfPageStart": 137,
+        "pdfPageEnd": 164,
+        "relevance": "required-m1",
+        "sections": [
+          {
+            "heading": "MNIST",
+            "printedPageStart": 107,
+            "pdfPageStart": 137
+          },
+          {
+            "heading": "Training a Binary Classifier",
+            "printedPageStart": 110,
+            "pdfPageStart": 140
+          },
+          {
+            "heading": "Performance Measures",
+            "printedPageStart": 111,
+            "pdfPageStart": 141
+          },
+          {
+            "heading": "Measuring Accuracy Using Cross-Validation",
+            "printedPageStart": 111,
+            "pdfPageStart": 141
+          },
+          {
+            "heading": "Confusion Matrices",
+            "printedPageStart": 112,
+            "pdfPageStart": 142
+          },
+          {
+            "heading": "Precision and Recall",
+            "printedPageStart": 114,
+            "pdfPageStart": 144
+          },
+          {
+            "heading": "The Precision/Recall Trade-Off",
+            "printedPageStart": 115,
+            "pdfPageStart": 145
+          },
+          {
+            "heading": "The ROC Curve",
+            "printedPageStart": 120,
+            "pdfPageStart": 150
+          },
+          {
+            "heading": "Multiclass Classification",
+            "printedPageStart": 124,
+            "pdfPageStart": 154
+          },
+          {
+            "heading": "Error Analysis",
+            "printedPageStart": 126,
+            "pdfPageStart": 156
+          },
+          {
+            "heading": "Multilabel Classification",
+            "printedPageStart": 130,
+            "pdfPageStart": 160
+          },
+          {
+            "heading": "Multioutput Classification",
+            "printedPageStart": 132,
+            "pdfPageStart": 162
+          },
+          {
+            "heading": "Exercises",
+            "printedPageStart": 133,
+            "pdfPageStart": 163
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "title": "Training Models",
+        "printedPageStart": 135,
+        "printedPageEnd": 178,
+        "pdfPageStart": 165,
+        "pdfPageEnd": 208,
+        "relevance": "required-m1",
+        "sections": [
+          {
+            "heading": "Linear Regression",
+            "printedPageStart": 136,
+            "pdfPageStart": 166
+          },
+          {
+            "heading": "The Normal Equation",
+            "printedPageStart": 138,
+            "pdfPageStart": 168
+          },
+          {
+            "heading": "Computational Complexity",
+            "printedPageStart": 141,
+            "pdfPageStart": 171
+          },
+          {
+            "heading": "Gradient Descent",
+            "printedPageStart": 142,
+            "pdfPageStart": 172
+          },
+          {
+            "heading": "Batch Gradient Descent",
+            "printedPageStart": 145,
+            "pdfPageStart": 175
+          },
+          {
+            "heading": "Stochastic Gradient Descent",
+            "printedPageStart": 148,
+            "pdfPageStart": 178
+          },
+          {
+            "heading": "Mini-Batch Gradient Descent",
+            "printedPageStart": 151,
+            "pdfPageStart": 181
+          },
+          {
+            "heading": "Polynomial Regression",
+            "printedPageStart": 153,
+            "pdfPageStart": 183
+          },
+          {
+            "heading": "Learning Curves",
+            "printedPageStart": 154,
+            "pdfPageStart": 184
+          },
+          {
+            "heading": "Regularized Linear Models",
+            "printedPageStart": 159,
+            "pdfPageStart": 189
+          },
+          {
+            "heading": "Ridge Regression",
+            "printedPageStart": 159,
+            "pdfPageStart": 189
+          },
+          {
+            "heading": "Lasso Regression",
+            "printedPageStart": 162,
+            "pdfPageStart": 192
+          },
+          {
+            "heading": "Elastic Net Regression",
+            "printedPageStart": 165,
+            "pdfPageStart": 195
+          },
+          {
+            "heading": "Early Stopping",
+            "printedPageStart": 166,
+            "pdfPageStart": 196
+          },
+          {
+            "heading": "Logistic Regression",
+            "printedPageStart": 167,
+            "pdfPageStart": 197
+          },
+          {
+            "heading": "Estimating Probabilities",
+            "printedPageStart": 168,
+            "pdfPageStart": 198
+          },
+          {
+            "heading": "Training and Cost Function",
+            "printedPageStart": 169,
+            "pdfPageStart": 199
+          },
+          {
+            "heading": "Decision Boundaries",
+            "printedPageStart": 170,
+            "pdfPageStart": 200
+          },
+          {
+            "heading": "Softmax Regression",
+            "printedPageStart": 174,
+            "pdfPageStart": 204
+          },
+          {
+            "heading": "Exercises",
+            "printedPageStart": 177,
+            "pdfPageStart": 207
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "title": "Decision Trees",
+        "printedPageStart": 179,
+        "printedPageEnd": 194,
+        "pdfPageStart": 209,
+        "pdfPageEnd": 224,
+        "relevance": "required-m1",
+        "sections": [
+          {
+            "heading": "Training and Visualizing a Decision Tree",
+            "printedPageStart": 179,
+            "pdfPageStart": 209
+          },
+          {
+            "heading": "Making Predictions",
+            "printedPageStart": 181,
+            "pdfPageStart": 211
+          },
+          {
+            "heading": "Estimating Class Probabilities",
+            "printedPageStart": 183,
+            "pdfPageStart": 213
+          },
+          {
+            "heading": "The CART Training Algorithm",
+            "printedPageStart": 183,
+            "pdfPageStart": 213
+          },
+          {
+            "heading": "Computational Complexity",
+            "printedPageStart": 185,
+            "pdfPageStart": 215
+          },
+          {
+            "heading": "Gini Impurity or Entropy?",
+            "printedPageStart": 185,
+            "pdfPageStart": 215
+          },
+          {
+            "heading": "Regularization Hyperparameters",
+            "printedPageStart": 186,
+            "pdfPageStart": 216
+          },
+          {
+            "heading": "Regression",
+            "printedPageStart": 188,
+            "pdfPageStart": 218
+          },
+          {
+            "heading": "Sensitivity to Axis Orientation",
+            "printedPageStart": 190,
+            "pdfPageStart": 220
+          },
+          {
+            "heading": "Decision Trees Have a High Variance",
+            "printedPageStart": 192,
+            "pdfPageStart": 222
+          },
+          {
+            "heading": "Exercises",
+            "printedPageStart": 193,
+            "pdfPageStart": 223
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "title": "Ensemble Learning and Random Forests",
+        "printedPageStart": 195,
+        "printedPageEnd": 220,
+        "pdfPageStart": 225,
+        "pdfPageEnd": 250,
+        "relevance": "required-m1",
+        "sections": [
+          {
+            "heading": "Voting Classifiers",
+            "printedPageStart": 196,
+            "pdfPageStart": 226
+          },
+          {
+            "heading": "Bagging and Pasting",
+            "printedPageStart": 199,
+            "pdfPageStart": 229
+          },
+          {
+            "heading": "Bagging and Pasting in Scikit-Learn",
+            "printedPageStart": 201,
+            "pdfPageStart": 231
+          },
+          {
+            "heading": "Out-of-Bag Evaluation",
+            "printedPageStart": 202,
+            "pdfPageStart": 232
+          },
+          {
+            "heading": "Random Patches and Random Subspaces",
+            "printedPageStart": 203,
+            "pdfPageStart": 233
+          },
+          {
+            "heading": "Random Forests",
+            "printedPageStart": 204,
+            "pdfPageStart": 234
+          },
+          {
+            "heading": "Extra-Trees",
+            "printedPageStart": 205,
+            "pdfPageStart": 235
+          },
+          {
+            "heading": "Feature Importance",
+            "printedPageStart": 206,
+            "pdfPageStart": 236
+          },
+          {
+            "heading": "Boosting",
+            "printedPageStart": 207,
+            "pdfPageStart": 237
+          },
+          {
+            "heading": "AdaBoost",
+            "printedPageStart": 207,
+            "pdfPageStart": 237
+          },
+          {
+            "heading": "Gradient Boosting",
+            "printedPageStart": 210,
+            "pdfPageStart": 240
+          },
+          {
+            "heading": "Histogram-Based Gradient Boosting",
+            "printedPageStart": 214,
+            "pdfPageStart": 244
+          },
+          {
+            "heading": "Stacking",
+            "printedPageStart": 215,
+            "pdfPageStart": 245
+          },
+          {
+            "heading": "Exercises",
+            "printedPageStart": 219,
+            "pdfPageStart": 249
+          }
+        ]
+      },
+      {
+        "number": 7,
+        "title": "Dimensionality Reduction",
+        "printedPageStart": 221,
+        "printedPageEnd": 244,
+        "pdfPageStart": 251,
+        "pdfPageEnd": 274,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "The Curse of Dimensionality",
+            "printedPageStart": 222,
+            "pdfPageStart": 252
+          },
+          {
+            "heading": "Main Approaches for Dimensionality Reduction",
+            "printedPageStart": 223,
+            "pdfPageStart": 253
+          },
+          {
+            "heading": "Projection",
+            "printedPageStart": 223,
+            "pdfPageStart": 253
+          },
+          {
+            "heading": "Manifold Learning",
+            "printedPageStart": 225,
+            "pdfPageStart": 255
+          },
+          {
+            "heading": "PCA",
+            "printedPageStart": 227,
+            "pdfPageStart": 257
+          },
+          {
+            "heading": "Preserving the Variance",
+            "printedPageStart": 227,
+            "pdfPageStart": 257
+          },
+          {
+            "heading": "Principal Components",
+            "printedPageStart": 228,
+            "pdfPageStart": 258
+          },
+          {
+            "heading": "Projecting Down to d Dimensions",
+            "printedPageStart": 230,
+            "pdfPageStart": 260
+          },
+          {
+            "heading": "Using Scikit-Learn",
+            "printedPageStart": 230,
+            "pdfPageStart": 260
+          },
+          {
+            "heading": "Explained Variance Ratio",
+            "printedPageStart": 231,
+            "pdfPageStart": 261
+          },
+          {
+            "heading": "Choosing the Right Number of Dimensions",
+            "printedPageStart": 231,
+            "pdfPageStart": 261
+          },
+          {
+            "heading": "PCA for Compression",
+            "printedPageStart": 233,
+            "pdfPageStart": 263
+          },
+          {
+            "heading": "Randomized PCA",
+            "printedPageStart": 234,
+            "pdfPageStart": 264
+          },
+          {
+            "heading": "Incremental PCA",
+            "printedPageStart": 234,
+            "pdfPageStart": 264
+          },
+          {
+            "heading": "Random Projection",
+            "printedPageStart": 236,
+            "pdfPageStart": 266
+          },
+          {
+            "heading": "LLE",
+            "printedPageStart": 239,
+            "pdfPageStart": 269
+          },
+          {
+            "heading": "Other Dimensionality Reduction Techniques",
+            "printedPageStart": 241,
+            "pdfPageStart": 271
+          },
+          {
+            "heading": "Exercises",
+            "printedPageStart": 242,
+            "pdfPageStart": 272
+          }
+        ]
+      },
+      {
+        "number": 8,
+        "title": "Unsupervised Learning Techniques",
+        "printedPageStart": 245,
+        "printedPageEnd": 284,
+        "pdfPageStart": 275,
+        "pdfPageEnd": 314,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Clustering Algorithms: k-means and DBSCAN",
+            "printedPageStart": 246,
+            "pdfPageStart": 276
+          },
+          {
+            "heading": "k-Means Clustering",
+            "printedPageStart": 249,
+            "pdfPageStart": 279
+          },
+          {
+            "heading": "Limits of k-Means",
+            "printedPageStart": 258,
+            "pdfPageStart": 288
+          },
+          {
+            "heading": "Using Clustering for Image Segmentation",
+            "printedPageStart": 259,
+            "pdfPageStart": 289
+          },
+          {
+            "heading": "Using Clustering for Semi-Supervised Learning",
+            "printedPageStart": 261,
+            "pdfPageStart": 291
+          },
+          {
+            "heading": "DBSCAN",
+            "printedPageStart": 265,
+            "pdfPageStart": 295
+          },
+          {
+            "heading": "Other Clustering Algorithms",
+            "printedPageStart": 267,
+            "pdfPageStart": 297
+          },
+          {
+            "heading": "Gaussian Mixtures",
+            "printedPageStart": 269,
+            "pdfPageStart": 299
+          },
+          {
+            "heading": "Using Gaussian Mixtures for Anomaly Detection",
+            "printedPageStart": 274,
+            "pdfPageStart": 304
+          },
+          {
+            "heading": "Selecting the Number of Clusters",
+            "printedPageStart": 275,
+            "pdfPageStart": 305
+          },
+          {
+            "heading": "Bayesian Gaussian Mixture Models",
+            "printedPageStart": 278,
+            "pdfPageStart": 308
+          },
+          {
+            "heading": "Other Algorithms for Anomaly and Novelty Detection",
+            "printedPageStart": 279,
+            "pdfPageStart": 309
+          },
+          {
+            "heading": "Exercises",
+            "printedPageStart": 280,
+            "pdfPageStart": 310
+          }
+        ]
+      },
+      {
+        "number": 9,
+        "title": "Introduction to Artificial Neural Networks",
+        "printedPageStart": 285,
+        "printedPageEnd": 316,
+        "pdfPageStart": 315,
+        "pdfPageEnd": 346,
+        "relevance": "required-m1",
+        "sections": [
+          {
+            "heading": "From Biological to Artificial Neurons",
+            "printedPageStart": 286,
+            "pdfPageStart": 316
+          },
+          {
+            "heading": "Biological Neurons",
+            "printedPageStart": 287,
+            "pdfPageStart": 317
+          },
+          {
+            "heading": "Logical Computations with Neurons",
+            "printedPageStart": 289,
+            "pdfPageStart": 319
+          },
+          {
+            "heading": "The Perceptron",
+            "printedPageStart": 290,
+            "pdfPageStart": 320
+          },
+          {
+            "heading": "The Multilayer Perceptron and Backpropagation",
+            "printedPageStart": 294,
+            "pdfPageStart": 324
+          },
+          {
+            "heading": "Building and Training MLPs with Scikit-Learn",
+            "printedPageStart": 300,
+            "pdfPageStart": 330
+          },
+          {
+            "heading": "Regression MLPs",
+            "printedPageStart": 300,
+            "pdfPageStart": 330
+          },
+          {
+            "heading": "Classification MLPs",
+            "printedPageStart": 303,
+            "pdfPageStart": 333
+          },
+          {
+            "heading": "Hyperparameter Tuning Guidelines",
+            "printedPageStart": 308,
+            "pdfPageStart": 338
+          },
+          {
+            "heading": "Number of Hidden Layers",
+            "printedPageStart": 308,
+            "pdfPageStart": 338
+          },
+          {
+            "heading": "Number of Neurons per Hidden Layer",
+            "printedPageStart": 309,
+            "pdfPageStart": 339
+          },
+          {
+            "heading": "Learning Rate",
+            "printedPageStart": 310,
+            "pdfPageStart": 340
+          },
+          {
+            "heading": "Batch Size",
+            "printedPageStart": 311,
+            "pdfPageStart": 341
+          },
+          {
+            "heading": "Other Hyperparameters",
+            "printedPageStart": 312,
+            "pdfPageStart": 342
+          },
+          {
+            "heading": "Exercises",
+            "printedPageStart": 313,
+            "pdfPageStart": 343
+          }
+        ]
+      },
+      {
+        "number": 10,
+        "title": "Building Neural Networks with PyTorch",
+        "printedPageStart": 317,
+        "printedPageEnd": 362,
+        "pdfPageStart": 347,
+        "pdfPageEnd": 392,
+        "relevance": "required-later",
+        "sections": [
+          {
+            "heading": "PyTorch Fundamentals",
+            "printedPageStart": 318,
+            "pdfPageStart": 348
+          },
+          {
+            "heading": "PyTorch Tensors",
+            "printedPageStart": 318,
+            "pdfPageStart": 348
+          },
+          {
+            "heading": "Hardware Acceleration",
+            "printedPageStart": 321,
+            "pdfPageStart": 351
+          },
+          {
+            "heading": "Autograd",
+            "printedPageStart": 323,
+            "pdfPageStart": 353
+          },
+          {
+            "heading": "Implementing Linear Regression",
+            "printedPageStart": 327,
+            "pdfPageStart": 357
+          },
+          {
+            "heading": "Linear Regression Using Tensors and Autograd",
+            "printedPageStart": 328,
+            "pdfPageStart": 358
+          },
+          {
+            "heading": "Linear Regression Using PyTorch’s High-Level API",
+            "printedPageStart": 330,
+            "pdfPageStart": 360
+          },
+          {
+            "heading": "Implementing a Regression MLP",
+            "printedPageStart": 334,
+            "pdfPageStart": 364
+          },
+          {
+            "heading": "Implementing Mini-Batch Gradient Descent Using DataLoaders",
+            "printedPageStart": 335,
+            "pdfPageStart": 365
+          },
+          {
+            "heading": "Model Evaluation",
+            "printedPageStart": 337,
+            "pdfPageStart": 367
+          },
+          {
+            "heading": "Building Nonsequential Models Using Custom Modules",
+            "printedPageStart": 340,
+            "pdfPageStart": 370
+          },
+          {
+            "heading": "Building Models with Multiple Inputs",
+            "printedPageStart": 342,
+            "pdfPageStart": 372
+          },
+          {
+            "heading": "Building Models with Multiple Outputs",
+            "printedPageStart": 344,
+            "pdfPageStart": 374
+          },
+          {
+            "heading": "Building an Image Classifier with PyTorch",
+            "printedPageStart": 346,
+            "pdfPageStart": 376
+          },
+          {
+            "heading": "Using TorchVision to Load the Dataset",
+            "printedPageStart": 346,
+            "pdfPageStart": 376
+          },
+          {
+            "heading": "Building the Classifier",
+            "printedPageStart": 348,
+            "pdfPageStart": 378
+          },
+          {
+            "heading": "Fine-Tuning Neural Network Hyperparameters with Optuna",
+            "printedPageStart": 352,
+            "pdfPageStart": 382
+          },
+          {
+            "heading": "Saving and Loading PyTorch Models",
+            "printedPageStart": 356,
+            "pdfPageStart": 386
+          },
+          {
+            "heading": "Compiling and Optimizing a PyTorch Model",
+            "printedPageStart": 358,
+            "pdfPageStart": 388
+          },
+          {
+            "heading": "Exercises",
+            "printedPageStart": 360,
+            "pdfPageStart": 390
+          }
+        ]
+      },
+      {
+        "number": 11,
+        "title": "Training Deep Neural Networks",
+        "printedPageStart": 363,
+        "printedPageEnd": 416,
+        "pdfPageStart": 393,
+        "pdfPageEnd": 446,
+        "relevance": "required-later",
+        "sections": [
+          {
+            "heading": "The Vanishing/Exploding Gradients Problems",
+            "printedPageStart": 364,
+            "pdfPageStart": 394
+          },
+          {
+            "heading": "Glorot Initialization and He Initialization",
+            "printedPageStart": 365,
+            "pdfPageStart": 395
+          },
+          {
+            "heading": "Better Activation Functions",
+            "printedPageStart": 368,
+            "pdfPageStart": 398
+          },
+          {
+            "heading": "Batch Normalization",
+            "printedPageStart": 375,
+            "pdfPageStart": 405
+          },
+          {
+            "heading": "Layer Normalization",
+            "printedPageStart": 381,
+            "pdfPageStart": 411
+          },
+          {
+            "heading": "Gradient Clipping",
+            "printedPageStart": 382,
+            "pdfPageStart": 412
+          },
+          {
+            "heading": "Reusing Pretrained Layers",
+            "printedPageStart": 383,
+            "pdfPageStart": 413
+          },
+          {
+            "heading": "Transfer Learning with PyTorch",
+            "printedPageStart": 384,
+            "pdfPageStart": 414
+          },
+          {
+            "heading": "Unsupervised Pretraining",
+            "printedPageStart": 386,
+            "pdfPageStart": 416
+          },
+          {
+            "heading": "Pretraining on an Auxiliary Task",
+            "printedPageStart": 388,
+            "pdfPageStart": 418
+          },
+          {
+            "heading": "Faster Optimizers",
+            "printedPageStart": 389,
+            "pdfPageStart": 419
+          },
+          {
+            "heading": "Momentum",
+            "printedPageStart": 389,
+            "pdfPageStart": 419
+          },
+          {
+            "heading": "Nesterov Accelerated Gradient",
+            "printedPageStart": 390,
+            "pdfPageStart": 420
+          },
+          {
+            "heading": "AdaGrad",
+            "printedPageStart": 392,
+            "pdfPageStart": 422
+          },
+          {
+            "heading": "RMSProp",
+            "printedPageStart": 393,
+            "pdfPageStart": 423
+          },
+          {
+            "heading": "Adam",
+            "printedPageStart": 394,
+            "pdfPageStart": 424
+          },
+          {
+            "heading": "AdaMax",
+            "printedPageStart": 395,
+            "pdfPageStart": 425
+          },
+          {
+            "heading": "NAdam",
+            "printedPageStart": 395,
+            "pdfPageStart": 425
+          },
+          {
+            "heading": "AdamW",
+            "printedPageStart": 396,
+            "pdfPageStart": 426
+          },
+          {
+            "heading": "Learning Rate Scheduling",
+            "printedPageStart": 398,
+            "pdfPageStart": 428
+          },
+          {
+            "heading": "Exponential Scheduling",
+            "printedPageStart": 399,
+            "pdfPageStart": 429
+          },
+          {
+            "heading": "Cosine Annealing",
+            "printedPageStart": 400,
+            "pdfPageStart": 430
+          },
+          {
+            "heading": "Performance Scheduling",
+            "printedPageStart": 401,
+            "pdfPageStart": 431
+          },
+          {
+            "heading": "Warming Up the Learning Rate",
+            "printedPageStart": 401,
+            "pdfPageStart": 431
+          },
+          {
+            "heading": "Cosine Annealing with Warm Restarts",
+            "printedPageStart": 403,
+            "pdfPageStart": 433
+          },
+          {
+            "heading": "1cycle Scheduling",
+            "printedPageStart": 404,
+            "pdfPageStart": 434
+          },
+          {
+            "heading": "Avoiding Overfitting Through Regularization",
+            "printedPageStart": 405,
+            "pdfPageStart": 435
+          },
+          {
+            "heading": "ℓ1 and ℓ2 Regularization",
+            "printedPageStart": 405,
+            "pdfPageStart": 435
+          },
+          {
+            "heading": "Dropout",
+            "printedPageStart": 407,
+            "pdfPageStart": 437
+          },
+          {
+            "heading": "Monte Carlo Dropout",
+            "printedPageStart": 410,
+            "pdfPageStart": 440
+          },
+          {
+            "heading": "Max-Norm Regularization",
+            "printedPageStart": 412,
+            "pdfPageStart": 442
+          },
+          {
+            "heading": "Practical Guidelines",
+            "printedPageStart": 413,
+            "pdfPageStart": 443
+          },
+          {
+            "heading": "Exercises",
+            "printedPageStart": 414,
+            "pdfPageStart": 444
+          }
+        ]
+      },
+      {
+        "number": 12,
+        "title": "Deep Computer Vision Using Convolutional Neural Networks",
+        "printedPageStart": 417,
+        "printedPageEnd": 482,
+        "pdfPageStart": 447,
+        "pdfPageEnd": 512,
+        "relevance": "required-later",
+        "sections": [
+          {
+            "heading": "The Architecture of the Visual Cortex",
+            "printedPageStart": 418,
+            "pdfPageStart": 448
+          },
+          {
+            "heading": "Convolutional Layers",
+            "printedPageStart": 419,
+            "pdfPageStart": 449
+          },
+          {
+            "heading": "Filters",
+            "printedPageStart": 422,
+            "pdfPageStart": 452
+          },
+          {
+            "heading": "Stacking Multiple Feature Maps",
+            "printedPageStart": 423,
+            "pdfPageStart": 453
+          },
+          {
+            "heading": "Implementing Convolutional Layers with PyTorch",
+            "printedPageStart": 425,
+            "pdfPageStart": 455
+          },
+          {
+            "heading": "Pooling Layers",
+            "printedPageStart": 429,
+            "pdfPageStart": 459
+          },
+          {
+            "heading": "Implementing Pooling Layers with PyTorch",
+            "printedPageStart": 431,
+            "pdfPageStart": 461
+          },
+          {
+            "heading": "CNN Architectures",
+            "printedPageStart": 433,
+            "pdfPageStart": 463
+          },
+          {
+            "heading": "LeNet-5",
+            "printedPageStart": 437,
+            "pdfPageStart": 467
+          },
+          {
+            "heading": "AlexNet",
+            "printedPageStart": 437,
+            "pdfPageStart": 467
+          },
+          {
+            "heading": "GoogLeNet",
+            "printedPageStart": 440,
+            "pdfPageStart": 470
+          },
+          {
+            "heading": "ResNet",
+            "printedPageStart": 443,
+            "pdfPageStart": 473
+          },
+          {
+            "heading": "Xception",
+            "printedPageStart": 447,
+            "pdfPageStart": 477
+          },
+          {
+            "heading": "SENet",
+            "printedPageStart": 449,
+            "pdfPageStart": 479
+          },
+          {
+            "heading": "Other Noteworthy Architectures",
+            "printedPageStart": 451,
+            "pdfPageStart": 481
+          },
+          {
+            "heading": "Choosing the Right CNN Architecture",
+            "printedPageStart": 453,
+            "pdfPageStart": 483
+          },
+          {
+            "heading": "GPU RAM Requirements: Inference Versus Training",
+            "printedPageStart": 454,
+            "pdfPageStart": 484
+          },
+          {
+            "heading": "Reversible Residual Networks (RevNets)",
+            "printedPageStart": 456,
+            "pdfPageStart": 486
+          },
+          {
+            "heading": "Implementing a ResNet-34 CNN Using PyTorch",
+            "printedPageStart": 457,
+            "pdfPageStart": 487
+          },
+          {
+            "heading": "Using TorchVision’s Pretrained Models",
+            "printedPageStart": 458,
+            "pdfPageStart": 488
+          },
+          {
+            "heading": "Pretrained Models for Transfer Learning",
+            "printedPageStart": 460,
+            "pdfPageStart": 490
+          },
+          {
+            "heading": "Classification and Localization",
+            "printedPageStart": 464,
+            "pdfPageStart": 494
+          },
+          {
+            "heading": "Object Detection",
+            "printedPageStart": 468,
+            "pdfPageStart": 498
+          },
+          {
+            "heading": "Fully Convolutional Networks",
+            "printedPageStart": 470,
+            "pdfPageStart": 500
+          },
+          {
+            "heading": "You Only Look Once",
+            "printedPageStart": 472,
+            "pdfPageStart": 502
+          },
+          {
+            "heading": "Object Tracking",
+            "printedPageStart": 476,
+            "pdfPageStart": 506
+          },
+          {
+            "heading": "Semantic Segmentation",
+            "printedPageStart": 477,
+            "pdfPageStart": 507
+          },
+          {
+            "heading": "Exercises",
+            "printedPageStart": 481,
+            "pdfPageStart": 511
+          }
+        ]
+      },
+      {
+        "number": 13,
+        "title": "Processing Sequences Using RNNs and CNNs",
+        "printedPageStart": 483,
+        "printedPageEnd": 524,
+        "pdfPageStart": 513,
+        "pdfPageEnd": 554,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Recurrent Neurons and Layers",
+            "printedPageStart": 484,
+            "pdfPageStart": 514
+          },
+          {
+            "heading": "Memory Cells",
+            "printedPageStart": 486,
+            "pdfPageStart": 516
+          },
+          {
+            "heading": "Input and Output Sequences",
+            "printedPageStart": 487,
+            "pdfPageStart": 517
+          },
+          {
+            "heading": "Training RNNs",
+            "printedPageStart": 489,
+            "pdfPageStart": 519
+          },
+          {
+            "heading": "Forecasting a Time Series",
+            "printedPageStart": 490,
+            "pdfPageStart": 520
+          },
+          {
+            "heading": "The ARMA Model Family",
+            "printedPageStart": 495,
+            "pdfPageStart": 525
+          },
+          {
+            "heading": "Preparing the Data for Machine Learning Models",
+            "printedPageStart": 498,
+            "pdfPageStart": 528
+          },
+          {
+            "heading": "Forecasting Using a Linear Model",
+            "printedPageStart": 500,
+            "pdfPageStart": 530
+          },
+          {
+            "heading": "Forecasting Using a Simple RNN",
+            "printedPageStart": 501,
+            "pdfPageStart": 531
+          },
+          {
+            "heading": "Forecasting Using a Deep RNN",
+            "printedPageStart": 504,
+            "pdfPageStart": 534
+          },
+          {
+            "heading": "Forecasting Multivariate Time Series",
+            "printedPageStart": 505,
+            "pdfPageStart": 535
+          },
+          {
+            "heading": "Forecasting Several Time Steps Ahead",
+            "printedPageStart": 506,
+            "pdfPageStart": 536
+          },
+          {
+            "heading": "Forecasting Using a Sequence-to-Sequence Model",
+            "printedPageStart": 509,
+            "pdfPageStart": 539
+          },
+          {
+            "heading": "Handling Long Sequences",
+            "printedPageStart": 511,
+            "pdfPageStart": 541
+          },
+          {
+            "heading": "Fighting the Unstable Gradients Problem",
+            "printedPageStart": 512,
+            "pdfPageStart": 542
+          },
+          {
+            "heading": "Tackling the Short-Term Memory Problem",
+            "printedPageStart": 513,
+            "pdfPageStart": 543
+          },
+          {
+            "heading": "Exercises",
+            "printedPageStart": 523,
+            "pdfPageStart": 553
+          }
+        ]
+      },
+      {
+        "number": 14,
+        "title": "Natural Language Processing with RNNs and Attention",
+        "printedPageStart": 525,
+        "printedPageEnd": 576,
+        "pdfPageStart": 555,
+        "pdfPageEnd": 606,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Generating Shakespearean Text Using a Character RNN",
+            "printedPageStart": 526,
+            "pdfPageStart": 556
+          },
+          {
+            "heading": "Creating the Training Dataset",
+            "printedPageStart": 527,
+            "pdfPageStart": 557
+          },
+          {
+            "heading": "Embeddings",
+            "printedPageStart": 530,
+            "pdfPageStart": 560
+          },
+          {
+            "heading": "Building and Training the Char-RNN Model",
+            "printedPageStart": 533,
+            "pdfPageStart": 563
+          },
+          {
+            "heading": "Generating Fake Shakespearean Text",
+            "printedPageStart": 535,
+            "pdfPageStart": 565
+          },
+          {
+            "heading": "Sentiment Analysis Using Hugging Face Libraries",
+            "printedPageStart": 537,
+            "pdfPageStart": 567
+          },
+          {
+            "heading": "Tokenization Using the Hugging Face Tokenizers Library",
+            "printedPageStart": 538,
+            "pdfPageStart": 568
+          },
+          {
+            "heading": "Reusing Pretrained Tokenizers",
+            "printedPageStart": 544,
+            "pdfPageStart": 574
+          },
+          {
+            "heading": "Building and Training a Sentiment Analysis Model",
+            "printedPageStart": 546,
+            "pdfPageStart": 576
+          },
+          {
+            "heading": "Bidirectional RNNs",
+            "printedPageStart": 549,
+            "pdfPageStart": 579
+          },
+          {
+            "heading": "Reusing Pretrained Embeddings and Language Models",
+            "printedPageStart": 551,
+            "pdfPageStart": 581
+          },
+          {
+            "heading": "Task-Specific Classes",
+            "printedPageStart": 553,
+            "pdfPageStart": 583
+          },
+          {
+            "heading": "The Trainer API",
+            "printedPageStart": 555,
+            "pdfPageStart": 585
+          },
+          {
+            "heading": "Hugging Face Pipelines",
+            "printedPageStart": 557,
+            "pdfPageStart": 587
+          },
+          {
+            "heading": "An Encoder-Decoder Network for Neural Machine Translation",
+            "printedPageStart": 560,
+            "pdfPageStart": 590
+          },
+          {
+            "heading": "Beam Search",
+            "printedPageStart": 567,
+            "pdfPageStart": 597
+          },
+          {
+            "heading": "Attention Mechanisms",
+            "printedPageStart": 569,
+            "pdfPageStart": 599
+          },
+          {
+            "heading": "Exercises",
+            "printedPageStart": 575,
+            "pdfPageStart": 605
+          }
+        ]
+      },
+      {
+        "number": 15,
+        "title": "Transformers for Natural Language Processing and Chatbots",
+        "printedPageStart": 577,
+        "printedPageEnd": 642,
+        "pdfPageStart": 607,
+        "pdfPageEnd": 672,
+        "relevance": "required-later",
+        "sections": [
+          {
+            "heading": "Attention Is All You Need: The Original Transformer Architecture",
+            "printedPageStart": 581,
+            "pdfPageStart": 611
+          },
+          {
+            "heading": "Positional Encodings",
+            "printedPageStart": 584,
+            "pdfPageStart": 614
+          },
+          {
+            "heading": "Multi-Head Attention",
+            "printedPageStart": 585,
+            "pdfPageStart": 615
+          },
+          {
+            "heading": "Building the Rest of the Transformer",
+            "printedPageStart": 590,
+            "pdfPageStart": 620
+          },
+          {
+            "heading": "Building an English-to-Spanish Transformer",
+            "printedPageStart": 592,
+            "pdfPageStart": 622
+          },
+          {
+            "heading": "Encoder-Only Transformers for Natural Language Understanding",
+            "printedPageStart": 594,
+            "pdfPageStart": 624
+          },
+          {
+            "heading": "BERT’s Architecture",
+            "printedPageStart": 595,
+            "pdfPageStart": 625
+          },
+          {
+            "heading": "BERT Pretraining",
+            "printedPageStart": 595,
+            "pdfPageStart": 625
+          },
+          {
+            "heading": "BERT Fine-Tuning",
+            "printedPageStart": 598,
+            "pdfPageStart": 628
+          },
+          {
+            "heading": "Other Encoder-Only Models",
+            "printedPageStart": 603,
+            "pdfPageStart": 633
+          },
+          {
+            "heading": "Decoder-Only Transformers",
+            "printedPageStart": 609,
+            "pdfPageStart": 639
+          },
+          {
+            "heading": "GPT-1 Architecture and Generative Pretraining",
+            "printedPageStart": 610,
+            "pdfPageStart": 640
+          },
+          {
+            "heading": "GPT-2 and Zero-Shot Learning",
+            "printedPageStart": 612,
+            "pdfPageStart": 642
+          },
+          {
+            "heading": "GPT-3, In-Context Learning, One-Shot Learning, and Few-Shot Learning",
+            "printedPageStart": 613,
+            "pdfPageStart": 643
+          },
+          {
+            "heading": "Using GPT-2 to Generate Text",
+            "printedPageStart": 614,
+            "pdfPageStart": 644
+          },
+          {
+            "heading": "Using GPT-2 for Question Answering",
+            "printedPageStart": 616,
+            "pdfPageStart": 646
+          },
+          {
+            "heading": "Downloading and Running an Even Larger Model: Mistral-7B",
+            "printedPageStart": 617,
+            "pdfPageStart": 647
+          },
+          {
+            "heading": "Turning a Large Language Model into a Chatbot",
+            "printedPageStart": 621,
+            "pdfPageStart": 651
+          },
+          {
+            "heading": "Fine-Tuning a Model for Chatting and Following Instructions Using SFT and RLHF",
+            "printedPageStart": 626,
+            "pdfPageStart": 656
+          },
+          {
+            "heading": "Direct Preference Optimization (DPO)",
+            "printedPageStart": 627,
+            "pdfPageStart": 657
+          },
+          {
+            "heading": "Fine-Tuning a Model Using the TRL Library",
+            "printedPageStart": 631,
+            "pdfPageStart": 661
+          },
+          {
+            "heading": "From a Chatbot Model to a Full Chatbot System",
+            "printedPageStart": 633,
+            "pdfPageStart": 663
+          },
+          {
+            "heading": "Model Context Protocol",
+            "printedPageStart": 636,
+            "pdfPageStart": 666
+          },
+          {
+            "heading": "Libraries and Tools",
+            "printedPageStart": 638,
+            "pdfPageStart": 668
+          },
+          {
+            "heading": "Encoder-Decoder Models",
+            "printedPageStart": 639,
+            "pdfPageStart": 669
+          },
+          {
+            "heading": "Exercises",
+            "printedPageStart": 641,
+            "pdfPageStart": 671
+          }
+        ]
+      },
+      {
+        "number": 16,
+        "title": "Vision and Multimodal Transformers",
+        "printedPageStart": 643,
+        "printedPageEnd": 692,
+        "pdfPageStart": 673,
+        "pdfPageEnd": 722,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Vision Transformers",
+            "printedPageStart": 645,
+            "pdfPageStart": 675
+          },
+          {
+            "heading": "RNNs with Visual Attention",
+            "printedPageStart": 645,
+            "pdfPageStart": 675
+          },
+          {
+            "heading": "DETR: A CNN-Transformer Hybrid for Object Detection",
+            "printedPageStart": 646,
+            "pdfPageStart": 676
+          },
+          {
+            "heading": "The Original ViT",
+            "printedPageStart": 647,
+            "pdfPageStart": 677
+          },
+          {
+            "heading": "Data-Efficient Image Transformer",
+            "printedPageStart": 652,
+            "pdfPageStart": 682
+          },
+          {
+            "heading": "Pyramid Vision Transformer for Dense Prediction Tasks",
+            "printedPageStart": 653,
+            "pdfPageStart": 683
+          },
+          {
+            "heading": "The Swin Transformer: A Fast and Versatile ViT",
+            "printedPageStart": 655,
+            "pdfPageStart": 685
+          },
+          {
+            "heading": "DINO: Self-Supervised Visual Representation Learning",
+            "printedPageStart": 657,
+            "pdfPageStart": 687
+          },
+          {
+            "heading": "Other Major Vision Models and Techniques",
+            "printedPageStart": 660,
+            "pdfPageStart": 690
+          },
+          {
+            "heading": "Multimodal Transformers",
+            "printedPageStart": 663,
+            "pdfPageStart": 693
+          },
+          {
+            "heading": "VideoBERT: A BERT Variant for Text plus Video",
+            "printedPageStart": 664,
+            "pdfPageStart": 694
+          },
+          {
+            "heading": "ViLBERT: A Dual-Stream Transformer for Text plus Image",
+            "printedPageStart": 667,
+            "pdfPageStart": 697
+          },
+          {
+            "heading": "CLIP: A Dual-Encoder Text plus Image Model Trained with Contrastive Pretraining",
+            "printedPageStart": 670,
+            "pdfPageStart": 700
+          },
+          {
+            "heading": "DALL·E: Generating Images from Text Prompts",
+            "printedPageStart": 675,
+            "pdfPageStart": 705
+          },
+          {
+            "heading": "Perceiver: Bridging High-Resolution Modalities with Latent Spaces",
+            "printedPageStart": 676,
+            "pdfPageStart": 706
+          },
+          {
+            "heading": "Perceiver IO: A Flexible Output Mechanism for the Perceiver",
+            "printedPageStart": 680,
+            "pdfPageStart": 710
+          },
+          {
+            "heading": "Flamingo: Open-Ended Visual Dialogue",
+            "printedPageStart": 682,
+            "pdfPageStart": 712
+          },
+          {
+            "heading": "BLIP and BLIP-2",
+            "printedPageStart": 684,
+            "pdfPageStart": 714
+          },
+          {
+            "heading": "Other Multimodal Models",
+            "printedPageStart": 689,
+            "pdfPageStart": 719
+          },
+          {
+            "heading": "Exercises",
+            "printedPageStart": 691,
+            "pdfPageStart": 721
+          }
+        ]
+      },
+      {
+        "number": 17,
+        "title": "Speeding Up Transformers",
+        "printedPageStart": 693,
+        "printedPageEnd": 694,
+        "pdfPageStart": 723,
+        "pdfPageEnd": 724,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 18,
+        "title": "Autoencoders, GANs, and Diffusion Models",
+        "printedPageStart": 695,
+        "printedPageEnd": 740,
+        "pdfPageStart": 725,
+        "pdfPageEnd": 770,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Efficient Data Representations",
+            "printedPageStart": 697,
+            "pdfPageStart": 727
+          },
+          {
+            "heading": "Performing PCA with an Undercomplete Linear Autoencoder",
+            "printedPageStart": 699,
+            "pdfPageStart": 729
+          },
+          {
+            "heading": "Stacked Autoencoders",
+            "printedPageStart": 700,
+            "pdfPageStart": 730
+          },
+          {
+            "heading": "Implementing a Stacked Autoencoder Using PyTorch",
+            "printedPageStart": 701,
+            "pdfPageStart": 731
+          },
+          {
+            "heading": "Visualizing the Reconstructions",
+            "printedPageStart": 702,
+            "pdfPageStart": 732
+          },
+          {
+            "heading": "Anomaly Detection Using Autoencoders",
+            "printedPageStart": 703,
+            "pdfPageStart": 733
+          },
+          {
+            "heading": "Visualizing the Fashion MNIST Dataset",
+            "printedPageStart": 704,
+            "pdfPageStart": 734
+          },
+          {
+            "heading": "Unsupervised Pretraining Using Stacked Autoencoders",
+            "printedPageStart": 705,
+            "pdfPageStart": 735
+          },
+          {
+            "heading": "Tying Weights",
+            "printedPageStart": 706,
+            "pdfPageStart": 736
+          },
+          {
+            "heading": "Training One Autoencoder at a Time",
+            "printedPageStart": 707,
+            "pdfPageStart": 737
+          },
+          {
+            "heading": "Convolutional Autoencoders",
+            "printedPageStart": 708,
+            "pdfPageStart": 738
+          },
+          {
+            "heading": "Denoising Autoencoders",
+            "printedPageStart": 710,
+            "pdfPageStart": 740
+          },
+          {
+            "heading": "Sparse Autoencoders",
+            "printedPageStart": 711,
+            "pdfPageStart": 741
+          },
+          {
+            "heading": "Variational Autoencoders",
+            "printedPageStart": 715,
+            "pdfPageStart": 745
+          },
+          {
+            "heading": "Generating Fashion MNIST Images",
+            "printedPageStart": 719,
+            "pdfPageStart": 749
+          },
+          {
+            "heading": "Discrete Variational Autoencoders",
+            "printedPageStart": 720,
+            "pdfPageStart": 750
+          },
+          {
+            "heading": "Generative Adversarial Networks",
+            "printedPageStart": 724,
+            "pdfPageStart": 754
+          },
+          {
+            "heading": "The Difficulties of Training GANs",
+            "printedPageStart": 728,
+            "pdfPageStart": 758
+          },
+          {
+            "heading": "Diffusion Models",
+            "printedPageStart": 730,
+            "pdfPageStart": 760
+          },
+          {
+            "heading": "Exercises",
+            "printedPageStart": 739,
+            "pdfPageStart": 769
+          }
+        ]
+      },
+      {
+        "number": 19,
+        "title": "Reinforcement Learning",
+        "printedPageStart": 741,
+        "printedPageEnd": 786,
+        "pdfPageStart": 771,
+        "pdfPageEnd": 816,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "What Is Reinforcement Learning?",
+            "printedPageStart": 742,
+            "pdfPageStart": 772
+          },
+          {
+            "heading": "Policy Gradients",
+            "printedPageStart": 744,
+            "pdfPageStart": 774
+          },
+          {
+            "heading": "Introduction to the Gymnasium Library",
+            "printedPageStart": 746,
+            "pdfPageStart": 776
+          },
+          {
+            "heading": "Neural Network Policies",
+            "printedPageStart": 749,
+            "pdfPageStart": 779
+          },
+          {
+            "heading": "Evaluating Actions: The Credit Assignment Problem",
+            "printedPageStart": 752,
+            "pdfPageStart": 782
+          },
+          {
+            "heading": "Solving the CartPole Using Policy Gradients",
+            "printedPageStart": 753,
+            "pdfPageStart": 783
+          },
+          {
+            "heading": "Value-Based Methods",
+            "printedPageStart": 756,
+            "pdfPageStart": 786
+          },
+          {
+            "heading": "Markov Decision Processes",
+            "printedPageStart": 756,
+            "pdfPageStart": 786
+          },
+          {
+            "heading": "Temporal Difference Learning",
+            "printedPageStart": 761,
+            "pdfPageStart": 791
+          },
+          {
+            "heading": "Q-Learning",
+            "printedPageStart": 762,
+            "pdfPageStart": 792
+          },
+          {
+            "heading": "Exploration Policies",
+            "printedPageStart": 764,
+            "pdfPageStart": 794
+          },
+          {
+            "heading": "Approximate Q-Learning and Deep Q-Learning",
+            "printedPageStart": 765,
+            "pdfPageStart": 795
+          },
+          {
+            "heading": "Implementing Deep Q-Learning",
+            "printedPageStart": 766,
+            "pdfPageStart": 796
+          },
+          {
+            "heading": "DQN Improvements",
+            "printedPageStart": 771,
+            "pdfPageStart": 801
+          },
+          {
+            "heading": "Actor-Critic Algorithms",
+            "printedPageStart": 773,
+            "pdfPageStart": 803
+          },
+          {
+            "heading": "Mastering Atari Breakout Using the Stable-Baselines3 PPO Implementation",
+            "printedPageStart": 778,
+            "pdfPageStart": 808
+          },
+          {
+            "heading": "Overview of Some Popular RL Algorithms",
+            "printedPageStart": 782,
+            "pdfPageStart": 812
+          },
+          {
+            "heading": "Exercises",
+            "printedPageStart": 785,
+            "pdfPageStart": 815
+          },
+          {
+            "heading": "Thank You!",
+            "printedPageStart": 785,
+            "pdfPageStart": 815
+          }
+        ]
+      },
+      {
+        "number": "A",
+        "title": "Autodiff",
+        "printedPageStart": 787,
+        "printedPageEnd": 794,
+        "pdfPageStart": 817,
+        "pdfPageEnd": 824,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Manual Differentiation",
+            "printedPageStart": 787,
+            "pdfPageStart": 817
+          },
+          {
+            "heading": "Finite Difference Approximation",
+            "printedPageStart": 788,
+            "pdfPageStart": 818
+          },
+          {
+            "heading": "Forward-Mode Autodiff",
+            "printedPageStart": 789,
+            "pdfPageStart": 819
+          },
+          {
+            "heading": "Reverse-Mode Autodiff",
+            "printedPageStart": 792,
+            "pdfPageStart": 822
+          }
+        ]
+      },
+      {
+        "number": "B",
+        "title": "Mixed Precision and Quantization",
+        "printedPageStart": 795,
+        "printedPageEnd": 814,
+        "pdfPageStart": 825,
+        "pdfPageEnd": 844,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Common Number Representations",
+            "printedPageStart": 796,
+            "pdfPageStart": 826
+          },
+          {
+            "heading": "Reduced Precision Models",
+            "printedPageStart": 798,
+            "pdfPageStart": 828
+          },
+          {
+            "heading": "Mixed-Precision Training",
+            "printedPageStart": 799,
+            "pdfPageStart": 829
+          },
+          {
+            "heading": "Quantization",
+            "printedPageStart": 802,
+            "pdfPageStart": 832
+          },
+          {
+            "heading": "Linear Quantization",
+            "printedPageStart": 802,
+            "pdfPageStart": 832
+          },
+          {
+            "heading": "Post-Training Quantization Using torch.ao.quantization",
+            "printedPageStart": 805,
+            "pdfPageStart": 835
+          },
+          {
+            "heading": "Quantization-Aware Training (QAT)",
+            "printedPageStart": 809,
+            "pdfPageStart": 839
+          },
+          {
+            "heading": "Quantizing LLMs Using the bitsandbytes Library",
+            "printedPageStart": 810,
+            "pdfPageStart": 840
+          },
+          {
+            "heading": "Using Pre-Quantized Models",
+            "printedPageStart": 812,
+            "pdfPageStart": 842
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "nield",
+    "title": "Essential Math for Data Science: Take Control of Your Data with Fundamental Linear Algebra, Probability, and Statistics",
+    "author": "Thomas Nield",
+    "editionExpected": "2022",
+    "editionFound": "First edition (Jun 2022)",
+    "year": 2022,
+    "isbn": "978-1-098-10293-7",
+    "priority": "P0",
+    "buyMonth": 2,
+    "pdfPageOffset": 16,
+    "offsetConfidence": "high",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Basic Math and Calculus Review",
+        "printedPageStart": 1,
+        "printedPageEnd": 40,
+        "pdfPageStart": 17,
+        "pdfPageEnd": 56,
+        "relevance": "support",
+        "sections": [
+          {
+            "heading": "Number Theory",
+            "printedPageStart": 2,
+            "pdfPageStart": 18
+          },
+          {
+            "heading": "Order of Operations",
+            "printedPageStart": 3,
+            "pdfPageStart": 19
+          },
+          {
+            "heading": "Variables",
+            "printedPageStart": 5,
+            "pdfPageStart": 21
+          },
+          {
+            "heading": "Functions",
+            "printedPageStart": 6,
+            "pdfPageStart": 22
+          },
+          {
+            "heading": "Summations",
+            "printedPageStart": 11,
+            "pdfPageStart": 27
+          },
+          {
+            "heading": "Exponents",
+            "printedPageStart": 13,
+            "pdfPageStart": 29
+          },
+          {
+            "heading": "Logarithms",
+            "printedPageStart": 16,
+            "pdfPageStart": 32
+          },
+          {
+            "heading": "Euler’s Number and Natural Logarithms",
+            "printedPageStart": 18,
+            "pdfPageStart": 34
+          },
+          {
+            "heading": "Euler’s Number",
+            "printedPageStart": 18,
+            "pdfPageStart": 34
+          },
+          {
+            "heading": "Natural Logarithms",
+            "printedPageStart": 21,
+            "pdfPageStart": 37
+          },
+          {
+            "heading": "Limits",
+            "printedPageStart": 22,
+            "pdfPageStart": 38
+          },
+          {
+            "heading": "Derivatives",
+            "printedPageStart": 24,
+            "pdfPageStart": 40
+          },
+          {
+            "heading": "Partial Derivatives",
+            "printedPageStart": 28,
+            "pdfPageStart": 44
+          },
+          {
+            "heading": "The Chain Rule",
+            "printedPageStart": 31,
+            "pdfPageStart": 47
+          },
+          {
+            "heading": "Integrals",
+            "printedPageStart": 33,
+            "pdfPageStart": 49
+          },
+          {
+            "heading": "Conclusion",
+            "printedPageStart": 39,
+            "pdfPageStart": 55
+          },
+          {
+            "heading": "Exercises",
+            "printedPageStart": 39,
+            "pdfPageStart": 55
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "title": "Probability",
+        "printedPageStart": 41,
+        "printedPageEnd": 62,
+        "pdfPageStart": 57,
+        "pdfPageEnd": 78,
+        "relevance": "support",
+        "sections": [
+          {
+            "heading": "Understanding Probability",
+            "printedPageStart": 42,
+            "pdfPageStart": 58
+          },
+          {
+            "heading": "Probability Versus Statistics",
+            "printedPageStart": 43,
+            "pdfPageStart": 59
+          },
+          {
+            "heading": "Probability Math",
+            "printedPageStart": 44,
+            "pdfPageStart": 60
+          },
+          {
+            "heading": "Joint Probabilities",
+            "printedPageStart": 44,
+            "pdfPageStart": 60
+          },
+          {
+            "heading": "Union Probabilities",
+            "printedPageStart": 45,
+            "pdfPageStart": 61
+          },
+          {
+            "heading": "Conditional Probability and Bayes’ Theorem",
+            "printedPageStart": 47,
+            "pdfPageStart": 63
+          },
+          {
+            "heading": "Joint and Union Conditional Probabilities",
+            "printedPageStart": 49,
+            "pdfPageStart": 65
+          },
+          {
+            "heading": "Binomial Distribution",
+            "printedPageStart": 51,
+            "pdfPageStart": 67
+          },
+          {
+            "heading": "Beta Distribution",
+            "printedPageStart": 53,
+            "pdfPageStart": 69
+          },
+          {
+            "heading": "Conclusion",
+            "printedPageStart": 60,
+            "pdfPageStart": 76
+          },
+          {
+            "heading": "Exercises",
+            "printedPageStart": 61,
+            "pdfPageStart": 77
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "title": "Descriptive and Inferential Statistics",
+        "printedPageStart": 63,
+        "printedPageEnd": 108,
+        "pdfPageStart": 79,
+        "pdfPageEnd": 124,
+        "relevance": "support",
+        "sections": [
+          {
+            "heading": "What Is Data?",
+            "printedPageStart": 63,
+            "pdfPageStart": 79
+          },
+          {
+            "heading": "Descriptive Versus Inferential Statistics",
+            "printedPageStart": 65,
+            "pdfPageStart": 81
+          },
+          {
+            "heading": "Populations, Samples, and Bias",
+            "printedPageStart": 66,
+            "pdfPageStart": 82
+          },
+          {
+            "heading": "Descriptive Statistics",
+            "printedPageStart": 69,
+            "pdfPageStart": 85
+          },
+          {
+            "heading": "Mean and Weighted Mean",
+            "printedPageStart": 70,
+            "pdfPageStart": 86
+          },
+          {
+            "heading": "Median",
+            "printedPageStart": 71,
+            "pdfPageStart": 87
+          },
+          {
+            "heading": "Mode",
+            "printedPageStart": 73,
+            "pdfPageStart": 89
+          },
+          {
+            "heading": "Variance and Standard Deviation",
+            "printedPageStart": 73,
+            "pdfPageStart": 89
+          },
+          {
+            "heading": "The Normal Distribution",
+            "printedPageStart": 78,
+            "pdfPageStart": 94
+          },
+          {
+            "heading": "The Inverse CDF",
+            "printedPageStart": 85,
+            "pdfPageStart": 101
+          },
+          {
+            "heading": "Z-Scores",
+            "printedPageStart": 87,
+            "pdfPageStart": 103
+          },
+          {
+            "heading": "Inferential Statistics",
+            "printedPageStart": 89,
+            "pdfPageStart": 105
+          },
+          {
+            "heading": "The Central Limit Theorem",
+            "printedPageStart": 89,
+            "pdfPageStart": 105
+          },
+          {
+            "heading": "Confidence Intervals",
+            "printedPageStart": 92,
+            "pdfPageStart": 108
+          },
+          {
+            "heading": "Understanding P-Values",
+            "printedPageStart": 95,
+            "pdfPageStart": 111
+          },
+          {
+            "heading": "Hypothesis Testing",
+            "printedPageStart": 96,
+            "pdfPageStart": 112
+          },
+          {
+            "heading": "The T-Distribution: Dealing with Small Samples",
+            "printedPageStart": 104,
+            "pdfPageStart": 120
+          },
+          {
+            "heading": "Big Data Considerations and the Texas Sharpshooter Fallacy",
+            "printedPageStart": 105,
+            "pdfPageStart": 121
+          },
+          {
+            "heading": "Conclusion",
+            "printedPageStart": 107,
+            "pdfPageStart": 123
+          },
+          {
+            "heading": "Exercises",
+            "printedPageStart": 107,
+            "pdfPageStart": 123
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "title": "Linear Algebra",
+        "printedPageStart": 109,
+        "printedPageEnd": 146,
+        "pdfPageStart": 125,
+        "pdfPageEnd": 162,
+        "relevance": "support",
+        "sections": [
+          {
+            "heading": "What Is a Vector?",
+            "printedPageStart": 110,
+            "pdfPageStart": 126
+          },
+          {
+            "heading": "Adding and Combining Vectors",
+            "printedPageStart": 114,
+            "pdfPageStart": 130
+          },
+          {
+            "heading": "Scaling Vectors",
+            "printedPageStart": 116,
+            "pdfPageStart": 132
+          },
+          {
+            "heading": "Span and Linear Dependence",
+            "printedPageStart": 119,
+            "pdfPageStart": 135
+          },
+          {
+            "heading": "Linear Transformations",
+            "printedPageStart": 121,
+            "pdfPageStart": 137
+          },
+          {
+            "heading": "Basis Vectors",
+            "printedPageStart": 121,
+            "pdfPageStart": 137
+          },
+          {
+            "heading": "Matrix Vector Multiplication",
+            "printedPageStart": 124,
+            "pdfPageStart": 140
+          },
+          {
+            "heading": "Matrix Multiplication",
+            "printedPageStart": 129,
+            "pdfPageStart": 145
+          },
+          {
+            "heading": "Determinants",
+            "printedPageStart": 131,
+            "pdfPageStart": 147
+          },
+          {
+            "heading": "Special Types of Matrices",
+            "printedPageStart": 136,
+            "pdfPageStart": 152
+          },
+          {
+            "heading": "Square Matrix",
+            "printedPageStart": 136,
+            "pdfPageStart": 152
+          },
+          {
+            "heading": "Identity Matrix",
+            "printedPageStart": 136,
+            "pdfPageStart": 152
+          },
+          {
+            "heading": "Inverse Matrix",
+            "printedPageStart": 136,
+            "pdfPageStart": 152
+          },
+          {
+            "heading": "Diagonal Matrix",
+            "printedPageStart": 137,
+            "pdfPageStart": 153
+          },
+          {
+            "heading": "Triangular Matrix",
+            "printedPageStart": 137,
+            "pdfPageStart": 153
+          },
+          {
+            "heading": "Sparse Matrix",
+            "printedPageStart": 138,
+            "pdfPageStart": 154
+          },
+          {
+            "heading": "Systems of Equations and Inverse Matrices",
+            "printedPageStart": 138,
+            "pdfPageStart": 154
+          },
+          {
+            "heading": "Eigenvectors and Eigenvalues",
+            "printedPageStart": 142,
+            "pdfPageStart": 158
+          },
+          {
+            "heading": "Conclusion",
+            "printedPageStart": 145,
+            "pdfPageStart": 161
+          },
+          {
+            "heading": "Exercises",
+            "printedPageStart": 146,
+            "pdfPageStart": 162
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "title": "Linear Regression",
+        "printedPageStart": 147,
+        "printedPageEnd": 192,
+        "pdfPageStart": 163,
+        "pdfPageEnd": 208,
+        "relevance": "support",
+        "sections": [
+          {
+            "heading": "A Basic Linear Regression",
+            "printedPageStart": 149,
+            "pdfPageStart": 165
+          },
+          {
+            "heading": "Residuals and Squared Errors",
+            "printedPageStart": 153,
+            "pdfPageStart": 169
+          },
+          {
+            "heading": "Finding the Best Fit Line",
+            "printedPageStart": 157,
+            "pdfPageStart": 173
+          },
+          {
+            "heading": "Closed Form Equation",
+            "printedPageStart": 157,
+            "pdfPageStart": 173
+          },
+          {
+            "heading": "Inverse Matrix Techniques",
+            "printedPageStart": 158,
+            "pdfPageStart": 174
+          },
+          {
+            "heading": "Gradient Descent",
+            "printedPageStart": 161,
+            "pdfPageStart": 177
+          },
+          {
+            "heading": "Overfitting and Variance",
+            "printedPageStart": 167,
+            "pdfPageStart": 183
+          },
+          {
+            "heading": "Stochastic Gradient Descent",
+            "printedPageStart": 169,
+            "pdfPageStart": 185
+          },
+          {
+            "heading": "The Correlation Coefficient",
+            "printedPageStart": 171,
+            "pdfPageStart": 187
+          },
+          {
+            "heading": "Statistical Significance",
+            "printedPageStart": 174,
+            "pdfPageStart": 190
+          },
+          {
+            "heading": "Coefficient of Determination",
+            "printedPageStart": 179,
+            "pdfPageStart": 195
+          },
+          {
+            "heading": "Standard Error of the Estimate",
+            "printedPageStart": 180,
+            "pdfPageStart": 196
+          },
+          {
+            "heading": "Prediction Intervals",
+            "printedPageStart": 181,
+            "pdfPageStart": 197
+          },
+          {
+            "heading": "Train/Test Splits",
+            "printedPageStart": 185,
+            "pdfPageStart": 201
+          },
+          {
+            "heading": "Multiple Linear Regression",
+            "printedPageStart": 191,
+            "pdfPageStart": 207
+          },
+          {
+            "heading": "Conclusion",
+            "printedPageStart": 191,
+            "pdfPageStart": 207
+          },
+          {
+            "heading": "Exercises",
+            "printedPageStart": 192,
+            "pdfPageStart": 208
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "title": "Logistic Regression and Classification",
+        "printedPageStart": 193,
+        "printedPageEnd": 226,
+        "pdfPageStart": 209,
+        "pdfPageEnd": 242,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Understanding Logistic Regression",
+            "printedPageStart": 193,
+            "pdfPageStart": 209
+          },
+          {
+            "heading": "Performing a Logistic Regression",
+            "printedPageStart": 196,
+            "pdfPageStart": 212
+          },
+          {
+            "heading": "Logistic Function",
+            "printedPageStart": 196,
+            "pdfPageStart": 212
+          },
+          {
+            "heading": "Fitting the Logistic Curve",
+            "printedPageStart": 198,
+            "pdfPageStart": 214
+          },
+          {
+            "heading": "Multivariable Logistic Regression",
+            "printedPageStart": 204,
+            "pdfPageStart": 220
+          },
+          {
+            "heading": "Understanding the Log-Odds",
+            "printedPageStart": 208,
+            "pdfPageStart": 224
+          },
+          {
+            "heading": "R-Squared",
+            "printedPageStart": 211,
+            "pdfPageStart": 227
+          },
+          {
+            "heading": "P-Values",
+            "printedPageStart": 216,
+            "pdfPageStart": 232
+          },
+          {
+            "heading": "Train/Test Splits",
+            "printedPageStart": 218,
+            "pdfPageStart": 234
+          },
+          {
+            "heading": "Confusion Matrices",
+            "printedPageStart": 219,
+            "pdfPageStart": 235
+          },
+          {
+            "heading": "Bayes’ Theorem and Classification",
+            "printedPageStart": 222,
+            "pdfPageStart": 238
+          },
+          {
+            "heading": "Receiver Operator Characteristics/Area Under Curve",
+            "printedPageStart": 223,
+            "pdfPageStart": 239
+          },
+          {
+            "heading": "Class Imbalance",
+            "printedPageStart": 225,
+            "pdfPageStart": 241
+          },
+          {
+            "heading": "Conclusion",
+            "printedPageStart": 226,
+            "pdfPageStart": 242
+          },
+          {
+            "heading": "Exercises",
+            "printedPageStart": 226,
+            "pdfPageStart": 242
+          }
+        ]
+      },
+      {
+        "number": 7,
+        "title": "Neural Networks",
+        "printedPageStart": 227,
+        "printedPageEnd": 256,
+        "pdfPageStart": 243,
+        "pdfPageEnd": 272,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "When to Use Neural Networks and Deep Learning",
+            "printedPageStart": 228,
+            "pdfPageStart": 244
+          },
+          {
+            "heading": "A Simple Neural Network",
+            "printedPageStart": 229,
+            "pdfPageStart": 245
+          },
+          {
+            "heading": "Activation Functions",
+            "printedPageStart": 231,
+            "pdfPageStart": 247
+          },
+          {
+            "heading": "Forward Propagation",
+            "printedPageStart": 237,
+            "pdfPageStart": 253
+          },
+          {
+            "heading": "Backpropagation",
+            "printedPageStart": 243,
+            "pdfPageStart": 259
+          },
+          {
+            "heading": "Calculating the Weight and Bias Derivatives",
+            "printedPageStart": 243,
+            "pdfPageStart": 259
+          },
+          {
+            "heading": "Stochastic Gradient Descent",
+            "printedPageStart": 248,
+            "pdfPageStart": 264
+          },
+          {
+            "heading": "Using scikit-learn",
+            "printedPageStart": 251,
+            "pdfPageStart": 267
+          },
+          {
+            "heading": "Limitations of Neural Networks and Deep Learning",
+            "printedPageStart": 253,
+            "pdfPageStart": 269
+          },
+          {
+            "heading": "Conclusion",
+            "printedPageStart": 256,
+            "pdfPageStart": 272
+          },
+          {
+            "heading": "Exercise",
+            "printedPageStart": 256,
+            "pdfPageStart": 272
+          }
+        ]
+      },
+      {
+        "number": 8,
+        "title": "Career Advice and the Path Forward",
+        "printedPageStart": 257,
+        "printedPageEnd": 286,
+        "pdfPageStart": 273,
+        "pdfPageEnd": 302,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Redefining Data Science",
+            "printedPageStart": 258,
+            "pdfPageStart": 274
+          },
+          {
+            "heading": "A Brief History of Data Science",
+            "printedPageStart": 260,
+            "pdfPageStart": 276
+          },
+          {
+            "heading": "Finding Your Edge",
+            "printedPageStart": 263,
+            "pdfPageStart": 279
+          },
+          {
+            "heading": "SQL Proficiency",
+            "printedPageStart": 263,
+            "pdfPageStart": 279
+          },
+          {
+            "heading": "Programming Proficiency",
+            "printedPageStart": 266,
+            "pdfPageStart": 282
+          },
+          {
+            "heading": "Data Visualization",
+            "printedPageStart": 269,
+            "pdfPageStart": 285
+          },
+          {
+            "heading": "Knowing Your Industry",
+            "printedPageStart": 270,
+            "pdfPageStart": 286
+          },
+          {
+            "heading": "Productive Learning",
+            "printedPageStart": 272,
+            "pdfPageStart": 288
+          },
+          {
+            "heading": "Practitioner Versus Advisor",
+            "printedPageStart": 272,
+            "pdfPageStart": 288
+          },
+          {
+            "heading": "What to Watch Out For in Data Science Jobs",
+            "printedPageStart": 275,
+            "pdfPageStart": 291
+          },
+          {
+            "heading": "Role Definition",
+            "printedPageStart": 275,
+            "pdfPageStart": 291
+          },
+          {
+            "heading": "Organizational Focus and Buy-In",
+            "printedPageStart": 276,
+            "pdfPageStart": 292
+          },
+          {
+            "heading": "Adequate Resources",
+            "printedPageStart": 278,
+            "pdfPageStart": 294
+          },
+          {
+            "heading": "Reasonable Objectives",
+            "printedPageStart": 279,
+            "pdfPageStart": 295
+          },
+          {
+            "heading": "Competing with Existing Systems",
+            "printedPageStart": 280,
+            "pdfPageStart": 296
+          },
+          {
+            "heading": "A Role Is Not What You Expected",
+            "printedPageStart": 282,
+            "pdfPageStart": 298
+          },
+          {
+            "heading": "Does Your Dream Job Not Exist?",
+            "printedPageStart": 283,
+            "pdfPageStart": 299
+          },
+          {
+            "heading": "Where Do I Go Now?",
+            "printedPageStart": 284,
+            "pdfPageStart": 300
+          },
+          {
+            "heading": "Conclusion",
+            "printedPageStart": 285,
+            "pdfPageStart": 301
+          }
+        ]
+      },
+      {
+        "number": "A",
+        "title": "Supplemental Topics",
+        "printedPageStart": 287,
+        "printedPageEnd": 308,
+        "pdfPageStart": 303,
+        "pdfPageEnd": 324,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Using LaTeX Rendering with SymPy",
+            "printedPageStart": 287,
+            "pdfPageStart": 303
+          },
+          {
+            "heading": "Binomial Distribution from Scratch",
+            "printedPageStart": 289,
+            "pdfPageStart": 305
+          },
+          {
+            "heading": "Beta Distribution from Scratch",
+            "printedPageStart": 290,
+            "pdfPageStart": 306
+          },
+          {
+            "heading": "Deriving Bayes’ Theorem",
+            "printedPageStart": 291,
+            "pdfPageStart": 307
+          },
+          {
+            "heading": "CDF and Inverse CDF from Scratch",
+            "printedPageStart": 293,
+            "pdfPageStart": 309
+          },
+          {
+            "heading": "Use e to Predict Event Probability Over Time",
+            "printedPageStart": 295,
+            "pdfPageStart": 311
+          },
+          {
+            "heading": "Hill Climbing and Linear Regression",
+            "printedPageStart": 296,
+            "pdfPageStart": 312
+          },
+          {
+            "heading": "Hill Climbing and Logistic Regression",
+            "printedPageStart": 299,
+            "pdfPageStart": 315
+          },
+          {
+            "heading": "A Brief Intro to Linear Programming",
+            "printedPageStart": 300,
+            "pdfPageStart": 316
+          },
+          {
+            "heading": "MNIST Classifier Using scikit-learn",
+            "printedPageStart": 306,
+            "pdfPageStart": 322
+          }
+        ]
+      },
+      {
+        "number": "B",
+        "title": "Exercise Answers",
+        "printedPageStart": 309,
+        "printedPageEnd": 322,
+        "pdfPageStart": 325,
+        "pdfPageEnd": 338,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Chapter 1",
+            "printedPageStart": 309,
+            "pdfPageStart": 325
+          },
+          {
+            "heading": "Chapter 2",
+            "printedPageStart": 310,
+            "pdfPageStart": 326
+          },
+          {
+            "heading": "Chapter 3",
+            "printedPageStart": 311,
+            "pdfPageStart": 327
+          },
+          {
+            "heading": "Chapter 4",
+            "printedPageStart": 313,
+            "pdfPageStart": 329
+          },
+          {
+            "heading": "Chapter 5",
+            "printedPageStart": 315,
+            "pdfPageStart": 331
+          },
+          {
+            "heading": "Chapter 6",
+            "printedPageStart": 318,
+            "pdfPageStart": 334
+          },
+          {
+            "heading": "Chapter 7",
+            "printedPageStart": 320,
+            "pdfPageStart": 336
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "beck",
+    "title": "Tidy First?: A Personal Exercise in Empirical Software Design",
+    "author": "Kent Beck",
+    "editionExpected": "2023",
+    "editionFound": "First edition (Oct 2023; copyright 2024)",
+    "year": 2023,
+    "isbn": "978-1-098-15124-9",
+    "priority": "P1",
+    "buyMonth": 2,
+    "pdfPageOffset": 24,
+    "offsetConfidence": "high",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Guard Clauses",
+        "printedPageStart": 3,
+        "printedPageEnd": 4,
+        "pdfPageStart": 27,
+        "pdfPageEnd": 28,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 2,
+        "title": "Dead Code",
+        "printedPageStart": 5,
+        "printedPageEnd": 6,
+        "pdfPageStart": 29,
+        "pdfPageEnd": 30,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 3,
+        "title": "Normalize Symmetries",
+        "printedPageStart": 7,
+        "printedPageEnd": 8,
+        "pdfPageStart": 31,
+        "pdfPageEnd": 32,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 4,
+        "title": "New Interface, Old Implementation",
+        "printedPageStart": 9,
+        "printedPageEnd": 10,
+        "pdfPageStart": 33,
+        "pdfPageEnd": 34,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 5,
+        "title": "Reading Order",
+        "printedPageStart": 11,
+        "printedPageEnd": 12,
+        "pdfPageStart": 35,
+        "pdfPageEnd": 36,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 6,
+        "title": "Cohesion Order",
+        "printedPageStart": 13,
+        "printedPageEnd": 14,
+        "pdfPageStart": 37,
+        "pdfPageEnd": 38,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 7,
+        "title": "Move Declaration and Initialization Together",
+        "printedPageStart": 15,
+        "printedPageEnd": 16,
+        "pdfPageStart": 39,
+        "pdfPageEnd": 40,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 8,
+        "title": "Explaining Variables",
+        "printedPageStart": 17,
+        "printedPageEnd": 18,
+        "pdfPageStart": 41,
+        "pdfPageEnd": 42,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 9,
+        "title": "Explaining Constants",
+        "printedPageStart": 19,
+        "printedPageEnd": 20,
+        "pdfPageStart": 43,
+        "pdfPageEnd": 44,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 10,
+        "title": "Explicit Parameters",
+        "printedPageStart": 21,
+        "printedPageEnd": 22,
+        "pdfPageStart": 45,
+        "pdfPageEnd": 46,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 11,
+        "title": "Chunk Statements",
+        "printedPageStart": 23,
+        "printedPageEnd": 24,
+        "pdfPageStart": 47,
+        "pdfPageEnd": 48,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 12,
+        "title": "Extract Helper",
+        "printedPageStart": 25,
+        "printedPageEnd": 26,
+        "pdfPageStart": 49,
+        "pdfPageEnd": 50,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 13,
+        "title": "One Pile",
+        "printedPageStart": 27,
+        "printedPageEnd": 28,
+        "pdfPageStart": 51,
+        "pdfPageEnd": 52,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 14,
+        "title": "Explaining Comments",
+        "printedPageStart": 29,
+        "printedPageEnd": 30,
+        "pdfPageStart": 53,
+        "pdfPageEnd": 54,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 15,
+        "title": "Delete Redundant Comments",
+        "printedPageStart": 31,
+        "printedPageEnd": 34,
+        "pdfPageStart": 55,
+        "pdfPageEnd": 58,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 16,
+        "title": "Separate Tidying",
+        "printedPageStart": 35,
+        "printedPageEnd": 38,
+        "pdfPageStart": 59,
+        "pdfPageEnd": 62,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 17,
+        "title": "Chaining",
+        "printedPageStart": 39,
+        "printedPageEnd": 42,
+        "pdfPageStart": 63,
+        "pdfPageEnd": 66,
+        "relevance": "support",
+        "sections": [
+          {
+            "heading": "Conclusion",
+            "printedPageStart": 41,
+            "pdfPageStart": 65
+          }
+        ]
+      },
+      {
+        "number": 18,
+        "title": "Batch Sizes",
+        "printedPageStart": 43,
+        "printedPageEnd": 46,
+        "pdfPageStart": 67,
+        "pdfPageEnd": 70,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 19,
+        "title": "Rhythm",
+        "printedPageStart": 47,
+        "printedPageEnd": 48,
+        "pdfPageStart": 71,
+        "pdfPageEnd": 72,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 20,
+        "title": "Getting Untangled",
+        "printedPageStart": 49,
+        "printedPageEnd": 50,
+        "pdfPageStart": 73,
+        "pdfPageEnd": 74,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 21,
+        "title": "First, After, Later, Never",
+        "printedPageStart": 51,
+        "printedPageEnd": 56,
+        "pdfPageStart": 75,
+        "pdfPageEnd": 80,
+        "relevance": "support",
+        "sections": [
+          {
+            "heading": "Never",
+            "printedPageStart": 51,
+            "pdfPageStart": 75
+          },
+          {
+            "heading": "Later",
+            "printedPageStart": 51,
+            "pdfPageStart": 75
+          },
+          {
+            "heading": "After",
+            "printedPageStart": 53,
+            "pdfPageStart": 77
+          },
+          {
+            "heading": "First",
+            "printedPageStart": 53,
+            "pdfPageStart": 77
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 54,
+            "pdfPageStart": 78
+          }
+        ]
+      },
+      {
+        "number": 22,
+        "title": "Beneficially Relating Elements",
+        "printedPageStart": 57,
+        "printedPageEnd": 60,
+        "pdfPageStart": 81,
+        "pdfPageEnd": 84,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Elements",
+            "printedPageStart": 57,
+            "pdfPageStart": 81
+          },
+          {
+            "heading": "Relating",
+            "printedPageStart": 58,
+            "pdfPageStart": 82
+          },
+          {
+            "heading": "Beneficially",
+            "printedPageStart": 58,
+            "pdfPageStart": 82
+          },
+          {
+            "heading": "Beneficially Relating Elements",
+            "printedPageStart": 58,
+            "pdfPageStart": 82
+          }
+        ]
+      },
+      {
+        "number": 23,
+        "title": "Structure and Behavior",
+        "printedPageStart": 61,
+        "printedPageEnd": 64,
+        "pdfPageStart": 85,
+        "pdfPageEnd": 88,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 24,
+        "title": "Economics: Time Value and Optionality",
+        "printedPageStart": 65,
+        "printedPageEnd": 66,
+        "pdfPageStart": 89,
+        "pdfPageEnd": 90,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 25,
+        "title": "A Dollar Today > A Dollar Tomorrow",
+        "printedPageStart": 67,
+        "printedPageEnd": 68,
+        "pdfPageStart": 91,
+        "pdfPageEnd": 92,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 26,
+        "title": "Options",
+        "printedPageStart": 69,
+        "printedPageEnd": 72,
+        "pdfPageStart": 93,
+        "pdfPageEnd": 96,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 27,
+        "title": "Options Versus Cash Flows",
+        "printedPageStart": 73,
+        "printedPageEnd": 74,
+        "pdfPageStart": 97,
+        "pdfPageEnd": 98,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 28,
+        "title": "Reversible Structure Changes",
+        "printedPageStart": 75,
+        "printedPageEnd": 76,
+        "pdfPageStart": 99,
+        "pdfPageEnd": 100,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 29,
+        "title": "Coupling",
+        "printedPageStart": 77,
+        "printedPageEnd": 80,
+        "pdfPageStart": 101,
+        "pdfPageEnd": 104,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 30,
+        "title": "Constantine’s Equivalence",
+        "printedPageStart": 81,
+        "printedPageEnd": 84,
+        "pdfPageStart": 105,
+        "pdfPageEnd": 108,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 31,
+        "title": "Coupling Versus Decoupling",
+        "printedPageStart": 85,
+        "printedPageEnd": 88,
+        "pdfPageStart": 109,
+        "pdfPageEnd": 112,
+        "relevance": "support",
+        "sections": []
+      },
+      {
+        "number": 32,
+        "title": "Cohesion",
+        "printedPageStart": 89,
+        "printedPageEnd": 90,
+        "pdfPageStart": 113,
+        "pdfPageEnd": 114,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 33,
+        "title": "Conclusion",
+        "printedPageStart": 91,
+        "printedPageEnd": 92,
+        "pdfPageStart": 115,
+        "pdfPageEnd": 116,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": "A",
+        "title": "Annotated Reading List and References",
+        "printedPageStart": 93,
+        "printedPageEnd": 96,
+        "pdfPageStart": 117,
+        "pdfPageEnd": 120,
+        "relevance": "reference",
+        "sections": []
+      }
+    ]
+  },
+  {
+    "slug": "raschka",
+    "title": "Build a Large Language Model (From Scratch)",
+    "author": "Sebastian Raschka",
+    "editionExpected": "2024",
+    "editionFound": "First edition (copyright 2025)",
+    "year": 2025,
+    "isbn": "9781633437166",
+    "priority": "P0",
+    "buyMonth": 3,
+    "pdfPageOffset": 22,
+    "offsetConfidence": "high",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Understanding large language models",
+        "printedPageStart": 1,
+        "printedPageEnd": 16,
+        "pdfPageStart": 23,
+        "pdfPageEnd": 38,
+        "relevance": "required-later",
+        "sections": [
+          {
+            "heading": "1.1 What is an LLM?",
+            "printedPageStart": 2,
+            "pdfPageStart": 24
+          },
+          {
+            "heading": "1.2 Applications of LLMs",
+            "printedPageStart": 4,
+            "pdfPageStart": 26
+          },
+          {
+            "heading": "1.3 Stages of building and using LLMs",
+            "printedPageStart": 5,
+            "pdfPageStart": 27
+          },
+          {
+            "heading": "1.4 Introducing the transformer architecture",
+            "printedPageStart": 7,
+            "pdfPageStart": 29
+          },
+          {
+            "heading": "1.5 Utilizing large datasets",
+            "printedPageStart": 10,
+            "pdfPageStart": 32
+          },
+          {
+            "heading": "1.6 A closer look at the GPT architecture",
+            "printedPageStart": 12,
+            "pdfPageStart": 34
+          },
+          {
+            "heading": "1.7 Building a large language model",
+            "printedPageStart": 14,
+            "pdfPageStart": 36
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 15,
+            "pdfPageStart": 37
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "title": "Working with text data",
+        "printedPageStart": 17,
+        "printedPageEnd": 49,
+        "pdfPageStart": 39,
+        "pdfPageEnd": 71,
+        "relevance": "required-later",
+        "sections": [
+          {
+            "heading": "2.1 Understanding word embeddings",
+            "printedPageStart": 18,
+            "pdfPageStart": 40
+          },
+          {
+            "heading": "2.2 Tokenizing text",
+            "printedPageStart": 21,
+            "pdfPageStart": 43
+          },
+          {
+            "heading": "2.3 Converting tokens into token IDs",
+            "printedPageStart": 24,
+            "pdfPageStart": 46
+          },
+          {
+            "heading": "2.4 Adding special context tokens",
+            "printedPageStart": 29,
+            "pdfPageStart": 51
+          },
+          {
+            "heading": "2.5 Byte pair encoding",
+            "printedPageStart": 33,
+            "pdfPageStart": 55
+          },
+          {
+            "heading": "2.6 Data sampling with a sliding window",
+            "printedPageStart": 35,
+            "pdfPageStart": 57
+          },
+          {
+            "heading": "2.7 Creating token embeddings",
+            "printedPageStart": 41,
+            "pdfPageStart": 63
+          },
+          {
+            "heading": "2.8 Encoding word positions",
+            "printedPageStart": 43,
+            "pdfPageStart": 65
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 48,
+            "pdfPageStart": 70
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "title": "Coding attention mechanisms",
+        "printedPageStart": 50,
+        "printedPageEnd": 91,
+        "pdfPageStart": 72,
+        "pdfPageEnd": 113,
+        "relevance": "required-later",
+        "sections": [
+          {
+            "heading": "3.1 The problem with modeling long sequences",
+            "printedPageStart": 52,
+            "pdfPageStart": 74
+          },
+          {
+            "heading": "3.2 Capturing data dependencies with attention mechanisms",
+            "printedPageStart": 54,
+            "pdfPageStart": 76
+          },
+          {
+            "heading": "3.3 Attending to different parts of the input with self-attention",
+            "printedPageStart": 55,
+            "pdfPageStart": 77
+          },
+          {
+            "heading": "3.3.1 A simple self-attention mechanism without trainable weights",
+            "printedPageStart": 56,
+            "pdfPageStart": 78
+          },
+          {
+            "heading": "3.3.2 Computing attention weights for all input tokens",
+            "printedPageStart": 61,
+            "pdfPageStart": 83
+          },
+          {
+            "heading": "3.4 Implementing self-attention with trainable weights",
+            "printedPageStart": 64,
+            "pdfPageStart": 86
+          },
+          {
+            "heading": "3.4.1 Computing the attention weights step by step",
+            "printedPageStart": 65,
+            "pdfPageStart": 87
+          },
+          {
+            "heading": "3.4.2 Implementing a compact self-attention Python class",
+            "printedPageStart": 70,
+            "pdfPageStart": 92
+          },
+          {
+            "heading": "3.5 Hiding future words with causal attention",
+            "printedPageStart": 74,
+            "pdfPageStart": 96
+          },
+          {
+            "heading": "3.5.1 Applying a causal attention mask",
+            "printedPageStart": 75,
+            "pdfPageStart": 97
+          },
+          {
+            "heading": "3.5.2 Masking additional attention weights with dropout",
+            "printedPageStart": 78,
+            "pdfPageStart": 100
+          },
+          {
+            "heading": "3.5.3 Implementing a compact causal attention class",
+            "printedPageStart": 80,
+            "pdfPageStart": 102
+          },
+          {
+            "heading": "3.6 Extending single-head attention to multi-head attention",
+            "printedPageStart": 82,
+            "pdfPageStart": 104
+          },
+          {
+            "heading": "3.6.1 Stacking multiple single-head attention layers",
+            "printedPageStart": 82,
+            "pdfPageStart": 104
+          },
+          {
+            "heading": "3.6.2 Implementing multi-head attention with weight splits",
+            "printedPageStart": 86,
+            "pdfPageStart": 108
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 91,
+            "pdfPageStart": 113
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "title": "Implementing a GPT model from scratch to generate text",
+        "printedPageStart": 92,
+        "printedPageEnd": 127,
+        "pdfPageStart": 114,
+        "pdfPageEnd": 149,
+        "relevance": "required-later",
+        "sections": [
+          {
+            "heading": "4.1 Coding an LLM architecture",
+            "printedPageStart": 93,
+            "pdfPageStart": 115
+          },
+          {
+            "heading": "4.2 Normalizing activations with layer normalization",
+            "printedPageStart": 99,
+            "pdfPageStart": 121
+          },
+          {
+            "heading": "4.3 Implementing a feed forward network with GELU activations",
+            "printedPageStart": 105,
+            "pdfPageStart": 127
+          },
+          {
+            "heading": "4.4 Adding shortcut connections",
+            "printedPageStart": 109,
+            "pdfPageStart": 131
+          },
+          {
+            "heading": "4.5 Connecting attention and linear layers in a transformer block",
+            "printedPageStart": 113,
+            "pdfPageStart": 135
+          },
+          {
+            "heading": "4.6 Coding the GPT model",
+            "printedPageStart": 117,
+            "pdfPageStart": 139
+          },
+          {
+            "heading": "4.7 Generating text",
+            "printedPageStart": 122,
+            "pdfPageStart": 144
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 127,
+            "pdfPageStart": 149
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "title": "Pretraining on unlabeled data",
+        "printedPageStart": 128,
+        "printedPageEnd": 168,
+        "pdfPageStart": 150,
+        "pdfPageEnd": 190,
+        "relevance": "required-later",
+        "sections": [
+          {
+            "heading": "5.1 Evaluating generative text models",
+            "printedPageStart": 129,
+            "pdfPageStart": 151
+          },
+          {
+            "heading": "5.1.1 Using GPT to generate text",
+            "printedPageStart": 130,
+            "pdfPageStart": 152
+          },
+          {
+            "heading": "5.1.2 Calculating the text generation loss",
+            "printedPageStart": 132,
+            "pdfPageStart": 154
+          },
+          {
+            "heading": "5.1.3 Calculating the training and validation set losses",
+            "printedPageStart": 140,
+            "pdfPageStart": 162
+          },
+          {
+            "heading": "5.2 Training an LLM",
+            "printedPageStart": 146,
+            "pdfPageStart": 168
+          },
+          {
+            "heading": "5.3 Decoding strategies to control randomness",
+            "printedPageStart": 151,
+            "pdfPageStart": 173
+          },
+          {
+            "heading": "5.3.1 Temperature scaling",
+            "printedPageStart": 152,
+            "pdfPageStart": 174
+          },
+          {
+            "heading": "5.3.2 Top-k sampling",
+            "printedPageStart": 155,
+            "pdfPageStart": 177
+          },
+          {
+            "heading": "5.3.3 Modifying the text generation function",
+            "printedPageStart": 157,
+            "pdfPageStart": 179
+          },
+          {
+            "heading": "5.4 Loading and saving model weights in PyTorch",
+            "printedPageStart": 159,
+            "pdfPageStart": 181
+          },
+          {
+            "heading": "5.5 Loading pretrained weights from OpenAI",
+            "printedPageStart": 160,
+            "pdfPageStart": 182
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 167,
+            "pdfPageStart": 189
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "title": "Fine-tuning for classification",
+        "printedPageStart": 169,
+        "printedPageEnd": 203,
+        "pdfPageStart": 191,
+        "pdfPageEnd": 225,
+        "relevance": "required-later",
+        "sections": [
+          {
+            "heading": "6.1 Different categories of fine-tuning",
+            "printedPageStart": 170,
+            "pdfPageStart": 192
+          },
+          {
+            "heading": "6.2 Preparing the dataset",
+            "printedPageStart": 172,
+            "pdfPageStart": 194
+          },
+          {
+            "heading": "6.3 Creating data loaders",
+            "printedPageStart": 175,
+            "pdfPageStart": 197
+          },
+          {
+            "heading": "6.4 Initializing a model with pretrained weights",
+            "printedPageStart": 181,
+            "pdfPageStart": 203
+          },
+          {
+            "heading": "6.5 Adding a classification head",
+            "printedPageStart": 183,
+            "pdfPageStart": 205
+          },
+          {
+            "heading": "6.6 Calculating the classification loss and accuracy",
+            "printedPageStart": 190,
+            "pdfPageStart": 212
+          },
+          {
+            "heading": "6.7 Fine-tuning the model on supervised data",
+            "printedPageStart": 195,
+            "pdfPageStart": 217
+          },
+          {
+            "heading": "6.8 Using the LLM as a spam classifier",
+            "printedPageStart": 200,
+            "pdfPageStart": 222
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 202,
+            "pdfPageStart": 224
+          }
+        ]
+      },
+      {
+        "number": 7,
+        "title": "Fine-tuning to follow instructions",
+        "printedPageStart": 204,
+        "printedPageEnd": 250,
+        "pdfPageStart": 226,
+        "pdfPageEnd": 272,
+        "relevance": "required-later",
+        "sections": [
+          {
+            "heading": "7.1 Introduction to instruction fine-tuning",
+            "printedPageStart": 205,
+            "pdfPageStart": 227
+          },
+          {
+            "heading": "7.2 Preparing a dataset for supervised instruction fine-tuning",
+            "printedPageStart": 207,
+            "pdfPageStart": 229
+          },
+          {
+            "heading": "7.3 Organizing data into training batches",
+            "printedPageStart": 211,
+            "pdfPageStart": 233
+          },
+          {
+            "heading": "7.4 Creating data loaders for an instruction dataset",
+            "printedPageStart": 223,
+            "pdfPageStart": 245
+          },
+          {
+            "heading": "7.5 Loading a pretrained LLM",
+            "printedPageStart": 226,
+            "pdfPageStart": 248
+          },
+          {
+            "heading": "7.6 Fine-tuning the LLM on instruction data",
+            "printedPageStart": 229,
+            "pdfPageStart": 251
+          },
+          {
+            "heading": "7.7 Extracting and saving responses",
+            "printedPageStart": 233,
+            "pdfPageStart": 255
+          },
+          {
+            "heading": "7.8 Evaluating the fine-tuned LLM",
+            "printedPageStart": 238,
+            "pdfPageStart": 260
+          },
+          {
+            "heading": "7.9 Conclusions",
+            "printedPageStart": 247,
+            "pdfPageStart": 269
+          },
+          {
+            "heading": "7.9.1 What’s next?",
+            "printedPageStart": 247,
+            "pdfPageStart": 269
+          },
+          {
+            "heading": "7.9.2 Staying up to date in a fast-moving field",
+            "printedPageStart": 248,
+            "pdfPageStart": 270
+          },
+          {
+            "heading": "7.9.3 Final words",
+            "printedPageStart": 248,
+            "pdfPageStart": 270
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 249,
+            "pdfPageStart": 271
+          }
+        ]
+      },
+      {
+        "number": "A",
+        "title": "Introduction to PyTorch",
+        "printedPageStart": 251,
+        "printedPageEnd": 288,
+        "pdfPageStart": 273,
+        "pdfPageEnd": 310,
+        "relevance": "support",
+        "sections": [
+          {
+            "heading": "A.1 What is PyTorch?",
+            "printedPageStart": 251,
+            "pdfPageStart": 273
+          },
+          {
+            "heading": "A.1.1 The three core components of PyTorch",
+            "printedPageStart": 252,
+            "pdfPageStart": 274
+          },
+          {
+            "heading": "A.1.2 Defining deep learning",
+            "printedPageStart": 252,
+            "pdfPageStart": 274
+          },
+          {
+            "heading": "A.1.3 Installing PyTorch",
+            "printedPageStart": 254,
+            "pdfPageStart": 276
+          },
+          {
+            "heading": "A.2 Understanding tensors",
+            "printedPageStart": 258,
+            "pdfPageStart": 280
+          },
+          {
+            "heading": "A.2.1 Scalars, vectors, matrices, and tensors",
+            "printedPageStart": 258,
+            "pdfPageStart": 280
+          },
+          {
+            "heading": "A.2.2 Tensor data types",
+            "printedPageStart": 259,
+            "pdfPageStart": 281
+          },
+          {
+            "heading": "A.2.3 Common PyTorch tensor operations",
+            "printedPageStart": 260,
+            "pdfPageStart": 282
+          },
+          {
+            "heading": "A.3 Seeing models as computation graphs",
+            "printedPageStart": 261,
+            "pdfPageStart": 283
+          },
+          {
+            "heading": "A.4 Automatic differentiation made easy",
+            "printedPageStart": 263,
+            "pdfPageStart": 285
+          },
+          {
+            "heading": "A.5 Implementing multilayer neural networks",
+            "printedPageStart": 265,
+            "pdfPageStart": 287
+          },
+          {
+            "heading": "A.6 Setting up efficient data loaders",
+            "printedPageStart": 270,
+            "pdfPageStart": 292
+          },
+          {
+            "heading": "A.7 A typical training loop",
+            "printedPageStart": 274,
+            "pdfPageStart": 296
+          },
+          {
+            "heading": "A.8 Saving and loading models",
+            "printedPageStart": 278,
+            "pdfPageStart": 300
+          },
+          {
+            "heading": "A.9 Optimizing training performance with GPUs",
+            "printedPageStart": 279,
+            "pdfPageStart": 301
+          },
+          {
+            "heading": "A.9.1 PyTorch computations on GPU devices",
+            "printedPageStart": 279,
+            "pdfPageStart": 301
+          },
+          {
+            "heading": "A.9.2 Single-GPU training",
+            "printedPageStart": 280,
+            "pdfPageStart": 302
+          },
+          {
+            "heading": "A.9.3 Training with multiple GPUs",
+            "printedPageStart": 282,
+            "pdfPageStart": 304
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 288,
+            "pdfPageStart": 310
+          }
+        ]
+      },
+      {
+        "number": "B",
+        "title": "References and further reading",
+        "printedPageStart": 289,
+        "printedPageEnd": 299,
+        "pdfPageStart": 311,
+        "pdfPageEnd": 321,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Chapter 1",
+            "printedPageStart": 289,
+            "pdfPageStart": 311
+          },
+          {
+            "heading": "Chapter 2",
+            "printedPageStart": 290,
+            "pdfPageStart": 312
+          },
+          {
+            "heading": "Chapter 3",
+            "printedPageStart": 291,
+            "pdfPageStart": 313
+          },
+          {
+            "heading": "Chapter 4",
+            "printedPageStart": 292,
+            "pdfPageStart": 314
+          },
+          {
+            "heading": "Chapter 5",
+            "printedPageStart": 293,
+            "pdfPageStart": 315
+          },
+          {
+            "heading": "Chapter 6",
+            "printedPageStart": 295,
+            "pdfPageStart": 317
+          },
+          {
+            "heading": "Chapter 7",
+            "printedPageStart": 296,
+            "pdfPageStart": 318
+          },
+          {
+            "heading": "Appendix A",
+            "printedPageStart": 298,
+            "pdfPageStart": 320
+          }
+        ]
+      },
+      {
+        "number": "C",
+        "title": "Exercise solutions",
+        "printedPageStart": 300,
+        "printedPageEnd": 312,
+        "pdfPageStart": 322,
+        "pdfPageEnd": 334,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Chapter 2",
+            "printedPageStart": 300,
+            "pdfPageStart": 322
+          },
+          {
+            "heading": "Chapter 3",
+            "printedPageStart": 301,
+            "pdfPageStart": 323
+          },
+          {
+            "heading": "Chapter 4",
+            "printedPageStart": 302,
+            "pdfPageStart": 324
+          },
+          {
+            "heading": "Chapter 5",
+            "printedPageStart": 304,
+            "pdfPageStart": 326
+          },
+          {
+            "heading": "Chapter 6",
+            "printedPageStart": 306,
+            "pdfPageStart": 328
+          },
+          {
+            "heading": "Chapter 7",
+            "printedPageStart": 307,
+            "pdfPageStart": 329
+          },
+          {
+            "heading": "Appendix A",
+            "printedPageStart": 310,
+            "pdfPageStart": 332
+          }
+        ]
+      },
+      {
+        "number": "D",
+        "title": "Adding bells and whistles to the training loop",
+        "printedPageStart": 313,
+        "printedPageEnd": 321,
+        "pdfPageStart": 335,
+        "pdfPageEnd": 343,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "D.1 Learning rate warmup",
+            "printedPageStart": 314,
+            "pdfPageStart": 336
+          },
+          {
+            "heading": "D.2 Cosine decay",
+            "printedPageStart": 316,
+            "pdfPageStart": 338
+          },
+          {
+            "heading": "D.3 Gradient clipping",
+            "printedPageStart": 317,
+            "pdfPageStart": 339
+          },
+          {
+            "heading": "D.4 The modified training function",
+            "printedPageStart": 319,
+            "pdfPageStart": 341
+          }
+        ]
+      },
+      {
+        "number": "E",
+        "title": "Parameter-efficient fine-tuning with LoRA",
+        "printedPageStart": 322,
+        "printedPageEnd": 336,
+        "pdfPageStart": 344,
+        "pdfPageEnd": 358,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "E.1 Introduction to LoRA",
+            "printedPageStart": 322,
+            "pdfPageStart": 344
+          },
+          {
+            "heading": "E.2 Preparing the dataset",
+            "printedPageStart": 324,
+            "pdfPageStart": 346
+          },
+          {
+            "heading": "E.3 Initializing the model",
+            "printedPageStart": 326,
+            "pdfPageStart": 348
+          },
+          {
+            "heading": "E.4 Parameter-efficient fine-tuning with LoRA",
+            "printedPageStart": 328,
+            "pdfPageStart": 350
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "bruce",
+    "title": "Practical Statistics for Data Scientists: 50+ Essential Concepts Using R and Python",
+    "author": "Peter Bruce, Andrew Bruce, and Peter Gedeck",
+    "editionExpected": "2e 2020",
+    "editionFound": "Second edition (May 2020)",
+    "year": 2020,
+    "isbn": "978-1-492-07294-2",
+    "priority": "P0",
+    "buyMonth": 3,
+    "pdfPageOffset": 18,
+    "offsetConfidence": "high",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Exploratory Data Analysis",
+        "printedPageStart": 1,
+        "printedPageEnd": 46,
+        "pdfPageStart": 19,
+        "pdfPageEnd": 64,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Elements of Structured Data",
+            "printedPageStart": 2,
+            "pdfPageStart": 20
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 4,
+            "pdfPageStart": 22
+          },
+          {
+            "heading": "Rectangular Data",
+            "printedPageStart": 4,
+            "pdfPageStart": 22
+          },
+          {
+            "heading": "Data Frames and Indexes",
+            "printedPageStart": 6,
+            "pdfPageStart": 24
+          },
+          {
+            "heading": "Nonrectangular Data Structures",
+            "printedPageStart": 6,
+            "pdfPageStart": 24
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 7,
+            "pdfPageStart": 25
+          },
+          {
+            "heading": "Estimates of Location",
+            "printedPageStart": 7,
+            "pdfPageStart": 25
+          },
+          {
+            "heading": "Mean",
+            "printedPageStart": 9,
+            "pdfPageStart": 27
+          },
+          {
+            "heading": "Median and Robust Estimates",
+            "printedPageStart": 10,
+            "pdfPageStart": 28
+          },
+          {
+            "heading": "Example: Location Estimates of Population and Murder Rates",
+            "printedPageStart": 12,
+            "pdfPageStart": 30
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 13,
+            "pdfPageStart": 31
+          },
+          {
+            "heading": "Estimates of Variability",
+            "printedPageStart": 13,
+            "pdfPageStart": 31
+          },
+          {
+            "heading": "Standard Deviation and Related Estimates",
+            "printedPageStart": 14,
+            "pdfPageStart": 32
+          },
+          {
+            "heading": "Estimates Based on Percentiles",
+            "printedPageStart": 16,
+            "pdfPageStart": 34
+          },
+          {
+            "heading": "Example: Variability Estimates of State Population",
+            "printedPageStart": 18,
+            "pdfPageStart": 36
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 19,
+            "pdfPageStart": 37
+          },
+          {
+            "heading": "Exploring the Data Distribution",
+            "printedPageStart": 19,
+            "pdfPageStart": 37
+          },
+          {
+            "heading": "Percentiles and Boxplots",
+            "printedPageStart": 20,
+            "pdfPageStart": 38
+          },
+          {
+            "heading": "Frequency Tables and Histograms",
+            "printedPageStart": 22,
+            "pdfPageStart": 40
+          },
+          {
+            "heading": "Density Plots and Estimates",
+            "printedPageStart": 24,
+            "pdfPageStart": 42
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 26,
+            "pdfPageStart": 44
+          },
+          {
+            "heading": "Exploring Binary and Categorical Data",
+            "printedPageStart": 27,
+            "pdfPageStart": 45
+          },
+          {
+            "heading": "Mode",
+            "printedPageStart": 29,
+            "pdfPageStart": 47
+          },
+          {
+            "heading": "Expected Value",
+            "printedPageStart": 29,
+            "pdfPageStart": 47
+          },
+          {
+            "heading": "Probability",
+            "printedPageStart": 30,
+            "pdfPageStart": 48
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 30,
+            "pdfPageStart": 48
+          },
+          {
+            "heading": "Correlation",
+            "printedPageStart": 30,
+            "pdfPageStart": 48
+          },
+          {
+            "heading": "Scatterplots",
+            "printedPageStart": 34,
+            "pdfPageStart": 52
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 36,
+            "pdfPageStart": 54
+          },
+          {
+            "heading": "Exploring Two or More Variables",
+            "printedPageStart": 36,
+            "pdfPageStart": 54
+          },
+          {
+            "heading": "Hexagonal Binning and Contours (Plotting Numeric Versus Numeric Data)",
+            "printedPageStart": 36,
+            "pdfPageStart": 54
+          },
+          {
+            "heading": "Two Categorical Variables",
+            "printedPageStart": 39,
+            "pdfPageStart": 57
+          },
+          {
+            "heading": "Categorical and Numeric Data",
+            "printedPageStart": 41,
+            "pdfPageStart": 59
+          },
+          {
+            "heading": "Visualizing Multiple Variables",
+            "printedPageStart": 43,
+            "pdfPageStart": 61
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 46,
+            "pdfPageStart": 64
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 46,
+            "pdfPageStart": 64
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "title": "Data and Sampling Distributions",
+        "printedPageStart": 47,
+        "printedPageEnd": 86,
+        "pdfPageStart": 65,
+        "pdfPageEnd": 104,
+        "relevance": "support",
+        "sections": [
+          {
+            "heading": "Random Sampling and Sample Bias",
+            "printedPageStart": 48,
+            "pdfPageStart": 66
+          },
+          {
+            "heading": "Bias",
+            "printedPageStart": 50,
+            "pdfPageStart": 68
+          },
+          {
+            "heading": "Random Selection",
+            "printedPageStart": 51,
+            "pdfPageStart": 69
+          },
+          {
+            "heading": "Size Versus Quality: When Does Size Matter?",
+            "printedPageStart": 52,
+            "pdfPageStart": 70
+          },
+          {
+            "heading": "Sample Mean Versus Population Mean",
+            "printedPageStart": 53,
+            "pdfPageStart": 71
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 53,
+            "pdfPageStart": 71
+          },
+          {
+            "heading": "Selection Bias",
+            "printedPageStart": 54,
+            "pdfPageStart": 72
+          },
+          {
+            "heading": "Regression to the Mean",
+            "printedPageStart": 55,
+            "pdfPageStart": 73
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 57,
+            "pdfPageStart": 75
+          },
+          {
+            "heading": "Sampling Distribution of a Statistic",
+            "printedPageStart": 57,
+            "pdfPageStart": 75
+          },
+          {
+            "heading": "Central Limit Theorem",
+            "printedPageStart": 60,
+            "pdfPageStart": 78
+          },
+          {
+            "heading": "Standard Error",
+            "printedPageStart": 60,
+            "pdfPageStart": 78
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 61,
+            "pdfPageStart": 79
+          },
+          {
+            "heading": "The Bootstrap",
+            "printedPageStart": 61,
+            "pdfPageStart": 79
+          },
+          {
+            "heading": "Resampling Versus Bootstrapping",
+            "printedPageStart": 65,
+            "pdfPageStart": 83
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 65,
+            "pdfPageStart": 83
+          },
+          {
+            "heading": "Confidence Intervals",
+            "printedPageStart": 65,
+            "pdfPageStart": 83
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 68,
+            "pdfPageStart": 86
+          },
+          {
+            "heading": "Normal Distribution",
+            "printedPageStart": 69,
+            "pdfPageStart": 87
+          },
+          {
+            "heading": "Standard Normal and QQ-Plots",
+            "printedPageStart": 71,
+            "pdfPageStart": 89
+          },
+          {
+            "heading": "Long-Tailed Distributions",
+            "printedPageStart": 73,
+            "pdfPageStart": 91
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 75,
+            "pdfPageStart": 93
+          },
+          {
+            "heading": "Student’s t-Distribution",
+            "printedPageStart": 75,
+            "pdfPageStart": 93
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 78,
+            "pdfPageStart": 96
+          },
+          {
+            "heading": "Binomial Distribution",
+            "printedPageStart": 78,
+            "pdfPageStart": 96
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 80,
+            "pdfPageStart": 98
+          },
+          {
+            "heading": "Chi-Square Distribution",
+            "printedPageStart": 80,
+            "pdfPageStart": 98
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 81,
+            "pdfPageStart": 99
+          },
+          {
+            "heading": "F-Distribution",
+            "printedPageStart": 82,
+            "pdfPageStart": 100
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 82,
+            "pdfPageStart": 100
+          },
+          {
+            "heading": "Poisson and Related Distributions",
+            "printedPageStart": 82,
+            "pdfPageStart": 100
+          },
+          {
+            "heading": "Poisson Distributions",
+            "printedPageStart": 83,
+            "pdfPageStart": 101
+          },
+          {
+            "heading": "Exponential Distribution",
+            "printedPageStart": 84,
+            "pdfPageStart": 102
+          },
+          {
+            "heading": "Estimating the Failure Rate",
+            "printedPageStart": 84,
+            "pdfPageStart": 102
+          },
+          {
+            "heading": "Weibull Distribution",
+            "printedPageStart": 85,
+            "pdfPageStart": 103
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 86,
+            "pdfPageStart": 104
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 86,
+            "pdfPageStart": 104
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "title": "Statistical Experiments and Significance Testing",
+        "printedPageStart": 87,
+        "printedPageEnd": 140,
+        "pdfPageStart": 105,
+        "pdfPageEnd": 158,
+        "relevance": "support",
+        "sections": [
+          {
+            "heading": "A/B Testing",
+            "printedPageStart": 88,
+            "pdfPageStart": 106
+          },
+          {
+            "heading": "Why Have a Control Group?",
+            "printedPageStart": 90,
+            "pdfPageStart": 108
+          },
+          {
+            "heading": "Why Just A/B? Why Not C, D,…?",
+            "printedPageStart": 91,
+            "pdfPageStart": 109
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 92,
+            "pdfPageStart": 110
+          },
+          {
+            "heading": "Hypothesis Tests",
+            "printedPageStart": 93,
+            "pdfPageStart": 111
+          },
+          {
+            "heading": "The Null Hypothesis",
+            "printedPageStart": 94,
+            "pdfPageStart": 112
+          },
+          {
+            "heading": "Alternative Hypothesis",
+            "printedPageStart": 95,
+            "pdfPageStart": 113
+          },
+          {
+            "heading": "One-Way Versus Two-Way Hypothesis Tests",
+            "printedPageStart": 95,
+            "pdfPageStart": 113
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 96,
+            "pdfPageStart": 114
+          },
+          {
+            "heading": "Resampling",
+            "printedPageStart": 96,
+            "pdfPageStart": 114
+          },
+          {
+            "heading": "Permutation Test",
+            "printedPageStart": 97,
+            "pdfPageStart": 115
+          },
+          {
+            "heading": "Example: Web Stickiness",
+            "printedPageStart": 98,
+            "pdfPageStart": 116
+          },
+          {
+            "heading": "Exhaustive and Bootstrap Permutation Tests",
+            "printedPageStart": 102,
+            "pdfPageStart": 120
+          },
+          {
+            "heading": "Permutation Tests: The Bottom Line for Data Science",
+            "printedPageStart": 102,
+            "pdfPageStart": 120
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 103,
+            "pdfPageStart": 121
+          },
+          {
+            "heading": "Statistical Significance and p-Values",
+            "printedPageStart": 103,
+            "pdfPageStart": 121
+          },
+          {
+            "heading": "p-Value",
+            "printedPageStart": 106,
+            "pdfPageStart": 124
+          },
+          {
+            "heading": "Alpha",
+            "printedPageStart": 107,
+            "pdfPageStart": 125
+          },
+          {
+            "heading": "Type 1 and Type 2 Errors",
+            "printedPageStart": 109,
+            "pdfPageStart": 127
+          },
+          {
+            "heading": "Data Science and p-Values",
+            "printedPageStart": 109,
+            "pdfPageStart": 127
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 110,
+            "pdfPageStart": 128
+          },
+          {
+            "heading": "t-Tests",
+            "printedPageStart": 110,
+            "pdfPageStart": 128
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 112,
+            "pdfPageStart": 130
+          },
+          {
+            "heading": "Multiple Testing",
+            "printedPageStart": 112,
+            "pdfPageStart": 130
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 116,
+            "pdfPageStart": 134
+          },
+          {
+            "heading": "Degrees of Freedom",
+            "printedPageStart": 116,
+            "pdfPageStart": 134
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 118,
+            "pdfPageStart": 136
+          },
+          {
+            "heading": "ANOVA",
+            "printedPageStart": 118,
+            "pdfPageStart": 136
+          },
+          {
+            "heading": "F-Statistic",
+            "printedPageStart": 121,
+            "pdfPageStart": 139
+          },
+          {
+            "heading": "Two-Way ANOVA",
+            "printedPageStart": 123,
+            "pdfPageStart": 141
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 124,
+            "pdfPageStart": 142
+          },
+          {
+            "heading": "Chi-Square Test",
+            "printedPageStart": 124,
+            "pdfPageStart": 142
+          },
+          {
+            "heading": "Chi-Square Test: A Resampling Approach",
+            "printedPageStart": 124,
+            "pdfPageStart": 142
+          },
+          {
+            "heading": "Chi-Square Test: Statistical Theory",
+            "printedPageStart": 127,
+            "pdfPageStart": 145
+          },
+          {
+            "heading": "Fisher’s Exact Test",
+            "printedPageStart": 128,
+            "pdfPageStart": 146
+          },
+          {
+            "heading": "Relevance for Data Science",
+            "printedPageStart": 130,
+            "pdfPageStart": 148
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 131,
+            "pdfPageStart": 149
+          },
+          {
+            "heading": "Multi-Arm Bandit Algorithm",
+            "printedPageStart": 131,
+            "pdfPageStart": 149
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 134,
+            "pdfPageStart": 152
+          },
+          {
+            "heading": "Power and Sample Size",
+            "printedPageStart": 135,
+            "pdfPageStart": 153
+          },
+          {
+            "heading": "Sample Size",
+            "printedPageStart": 136,
+            "pdfPageStart": 154
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 138,
+            "pdfPageStart": 156
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 139,
+            "pdfPageStart": 157
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "title": "Regression and Prediction",
+        "printedPageStart": 141,
+        "printedPageEnd": 194,
+        "pdfPageStart": 159,
+        "pdfPageEnd": 212,
+        "relevance": "support",
+        "sections": [
+          {
+            "heading": "Simple Linear Regression",
+            "printedPageStart": 141,
+            "pdfPageStart": 159
+          },
+          {
+            "heading": "The Regression Equation",
+            "printedPageStart": 143,
+            "pdfPageStart": 161
+          },
+          {
+            "heading": "Fitted Values and Residuals",
+            "printedPageStart": 146,
+            "pdfPageStart": 164
+          },
+          {
+            "heading": "Least Squares",
+            "printedPageStart": 148,
+            "pdfPageStart": 166
+          },
+          {
+            "heading": "Prediction Versus Explanation (Profiling)",
+            "printedPageStart": 149,
+            "pdfPageStart": 167
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 150,
+            "pdfPageStart": 168
+          },
+          {
+            "heading": "Multiple Linear Regression",
+            "printedPageStart": 150,
+            "pdfPageStart": 168
+          },
+          {
+            "heading": "Example: King County Housing Data",
+            "printedPageStart": 151,
+            "pdfPageStart": 169
+          },
+          {
+            "heading": "Assessing the Model",
+            "printedPageStart": 153,
+            "pdfPageStart": 171
+          },
+          {
+            "heading": "Cross-Validation",
+            "printedPageStart": 155,
+            "pdfPageStart": 173
+          },
+          {
+            "heading": "Model Selection and Stepwise Regression",
+            "printedPageStart": 156,
+            "pdfPageStart": 174
+          },
+          {
+            "heading": "Weighted Regression",
+            "printedPageStart": 159,
+            "pdfPageStart": 177
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 161,
+            "pdfPageStart": 179
+          },
+          {
+            "heading": "Prediction Using Regression",
+            "printedPageStart": 161,
+            "pdfPageStart": 179
+          },
+          {
+            "heading": "The Dangers of Extrapolation",
+            "printedPageStart": 161,
+            "pdfPageStart": 179
+          },
+          {
+            "heading": "Confidence and Prediction Intervals",
+            "printedPageStart": 161,
+            "pdfPageStart": 179
+          },
+          {
+            "heading": "Factor Variables in Regression",
+            "printedPageStart": 163,
+            "pdfPageStart": 181
+          },
+          {
+            "heading": "Dummy Variables Representation",
+            "printedPageStart": 164,
+            "pdfPageStart": 182
+          },
+          {
+            "heading": "Factor Variables with Many Levels",
+            "printedPageStart": 167,
+            "pdfPageStart": 185
+          },
+          {
+            "heading": "Ordered Factor Variables",
+            "printedPageStart": 169,
+            "pdfPageStart": 187
+          },
+          {
+            "heading": "Interpreting the Regression Equation",
+            "printedPageStart": 169,
+            "pdfPageStart": 187
+          },
+          {
+            "heading": "Correlated Predictors",
+            "printedPageStart": 170,
+            "pdfPageStart": 188
+          },
+          {
+            "heading": "Multicollinearity",
+            "printedPageStart": 172,
+            "pdfPageStart": 190
+          },
+          {
+            "heading": "Confounding Variables",
+            "printedPageStart": 172,
+            "pdfPageStart": 190
+          },
+          {
+            "heading": "Interactions and Main Effects",
+            "printedPageStart": 174,
+            "pdfPageStart": 192
+          },
+          {
+            "heading": "Regression Diagnostics",
+            "printedPageStart": 176,
+            "pdfPageStart": 194
+          },
+          {
+            "heading": "Outliers",
+            "printedPageStart": 177,
+            "pdfPageStart": 195
+          },
+          {
+            "heading": "Influential Values",
+            "printedPageStart": 179,
+            "pdfPageStart": 197
+          },
+          {
+            "heading": "Heteroskedasticity, Non-Normality, and Correlated Errors",
+            "printedPageStart": 182,
+            "pdfPageStart": 200
+          },
+          {
+            "heading": "Partial Residual Plots and Nonlinearity",
+            "printedPageStart": 185,
+            "pdfPageStart": 203
+          },
+          {
+            "heading": "Polynomial and Spline Regression",
+            "printedPageStart": 187,
+            "pdfPageStart": 205
+          },
+          {
+            "heading": "Polynomial",
+            "printedPageStart": 188,
+            "pdfPageStart": 206
+          },
+          {
+            "heading": "Splines",
+            "printedPageStart": 189,
+            "pdfPageStart": 207
+          },
+          {
+            "heading": "Generalized Additive Models",
+            "printedPageStart": 192,
+            "pdfPageStart": 210
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 193,
+            "pdfPageStart": 211
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 194,
+            "pdfPageStart": 212
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "title": "Classification",
+        "printedPageStart": 195,
+        "printedPageEnd": 236,
+        "pdfPageStart": 213,
+        "pdfPageEnd": 254,
+        "relevance": "support",
+        "sections": [
+          {
+            "heading": "Naive Bayes",
+            "printedPageStart": 196,
+            "pdfPageStart": 214
+          },
+          {
+            "heading": "Why Exact Bayesian Classification Is Impractical",
+            "printedPageStart": 197,
+            "pdfPageStart": 215
+          },
+          {
+            "heading": "The Naive Solution",
+            "printedPageStart": 198,
+            "pdfPageStart": 216
+          },
+          {
+            "heading": "Numeric Predictor Variables",
+            "printedPageStart": 200,
+            "pdfPageStart": 218
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 201,
+            "pdfPageStart": 219
+          },
+          {
+            "heading": "Discriminant Analysis",
+            "printedPageStart": 201,
+            "pdfPageStart": 219
+          },
+          {
+            "heading": "Covariance Matrix",
+            "printedPageStart": 202,
+            "pdfPageStart": 220
+          },
+          {
+            "heading": "Fisher’s Linear Discriminant",
+            "printedPageStart": 203,
+            "pdfPageStart": 221
+          },
+          {
+            "heading": "A Simple Example",
+            "printedPageStart": 204,
+            "pdfPageStart": 222
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 207,
+            "pdfPageStart": 225
+          },
+          {
+            "heading": "Logistic Regression",
+            "printedPageStart": 208,
+            "pdfPageStart": 226
+          },
+          {
+            "heading": "Logistic Response Function and Logit",
+            "printedPageStart": 208,
+            "pdfPageStart": 226
+          },
+          {
+            "heading": "Logistic Regression and the GLM",
+            "printedPageStart": 210,
+            "pdfPageStart": 228
+          },
+          {
+            "heading": "Generalized Linear Models",
+            "printedPageStart": 212,
+            "pdfPageStart": 230
+          },
+          {
+            "heading": "Predicted Values from Logistic Regression",
+            "printedPageStart": 212,
+            "pdfPageStart": 230
+          },
+          {
+            "heading": "Interpreting the Coefficients and Odds Ratios",
+            "printedPageStart": 213,
+            "pdfPageStart": 231
+          },
+          {
+            "heading": "Linear and Logistic Regression: Similarities and Differences",
+            "printedPageStart": 214,
+            "pdfPageStart": 232
+          },
+          {
+            "heading": "Assessing the Model",
+            "printedPageStart": 216,
+            "pdfPageStart": 234
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 219,
+            "pdfPageStart": 237
+          },
+          {
+            "heading": "Evaluating Classification Models",
+            "printedPageStart": 219,
+            "pdfPageStart": 237
+          },
+          {
+            "heading": "Confusion Matrix",
+            "printedPageStart": 221,
+            "pdfPageStart": 239
+          },
+          {
+            "heading": "The Rare Class Problem",
+            "printedPageStart": 223,
+            "pdfPageStart": 241
+          },
+          {
+            "heading": "Precision, Recall, and Specificity",
+            "printedPageStart": 223,
+            "pdfPageStart": 241
+          },
+          {
+            "heading": "ROC Curve",
+            "printedPageStart": 224,
+            "pdfPageStart": 242
+          },
+          {
+            "heading": "AUC",
+            "printedPageStart": 226,
+            "pdfPageStart": 244
+          },
+          {
+            "heading": "Lift",
+            "printedPageStart": 228,
+            "pdfPageStart": 246
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 229,
+            "pdfPageStart": 247
+          },
+          {
+            "heading": "Strategies for Imbalanced Data",
+            "printedPageStart": 230,
+            "pdfPageStart": 248
+          },
+          {
+            "heading": "Undersampling",
+            "printedPageStart": 231,
+            "pdfPageStart": 249
+          },
+          {
+            "heading": "Oversampling and Up/Down Weighting",
+            "printedPageStart": 232,
+            "pdfPageStart": 250
+          },
+          {
+            "heading": "Data Generation",
+            "printedPageStart": 233,
+            "pdfPageStart": 251
+          },
+          {
+            "heading": "Cost-Based Classification",
+            "printedPageStart": 234,
+            "pdfPageStart": 252
+          },
+          {
+            "heading": "Exploring the Predictions",
+            "printedPageStart": 234,
+            "pdfPageStart": 252
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 236,
+            "pdfPageStart": 254
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 236,
+            "pdfPageStart": 254
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "title": "Statistical Machine Learning",
+        "printedPageStart": 237,
+        "printedPageEnd": 282,
+        "pdfPageStart": 255,
+        "pdfPageEnd": 300,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "K-Nearest Neighbors",
+            "printedPageStart": 238,
+            "pdfPageStart": 256
+          },
+          {
+            "heading": "A Small Example: Predicting Loan Default",
+            "printedPageStart": 239,
+            "pdfPageStart": 257
+          },
+          {
+            "heading": "Distance Metrics",
+            "printedPageStart": 241,
+            "pdfPageStart": 259
+          },
+          {
+            "heading": "One Hot Encoder",
+            "printedPageStart": 242,
+            "pdfPageStart": 260
+          },
+          {
+            "heading": "Standardization (Normalization, z-Scores)",
+            "printedPageStart": 243,
+            "pdfPageStart": 261
+          },
+          {
+            "heading": "Choosing K",
+            "printedPageStart": 246,
+            "pdfPageStart": 264
+          },
+          {
+            "heading": "KNN as a Feature Engine",
+            "printedPageStart": 247,
+            "pdfPageStart": 265
+          },
+          {
+            "heading": "Tree Models",
+            "printedPageStart": 249,
+            "pdfPageStart": 267
+          },
+          {
+            "heading": "A Simple Example",
+            "printedPageStart": 250,
+            "pdfPageStart": 268
+          },
+          {
+            "heading": "The Recursive Partitioning Algorithm",
+            "printedPageStart": 252,
+            "pdfPageStart": 270
+          },
+          {
+            "heading": "Measuring Homogeneity or Impurity",
+            "printedPageStart": 254,
+            "pdfPageStart": 272
+          },
+          {
+            "heading": "Stopping the Tree from Growing",
+            "printedPageStart": 256,
+            "pdfPageStart": 274
+          },
+          {
+            "heading": "Predicting a Continuous Value",
+            "printedPageStart": 257,
+            "pdfPageStart": 275
+          },
+          {
+            "heading": "How Trees Are Used",
+            "printedPageStart": 258,
+            "pdfPageStart": 276
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 259,
+            "pdfPageStart": 277
+          },
+          {
+            "heading": "Bagging and the Random Forest",
+            "printedPageStart": 259,
+            "pdfPageStart": 277
+          },
+          {
+            "heading": "Bagging",
+            "printedPageStart": 260,
+            "pdfPageStart": 278
+          },
+          {
+            "heading": "Random Forest",
+            "printedPageStart": 261,
+            "pdfPageStart": 279
+          },
+          {
+            "heading": "Variable Importance",
+            "printedPageStart": 265,
+            "pdfPageStart": 283
+          },
+          {
+            "heading": "Hyperparameters",
+            "printedPageStart": 269,
+            "pdfPageStart": 287
+          },
+          {
+            "heading": "Boosting",
+            "printedPageStart": 270,
+            "pdfPageStart": 288
+          },
+          {
+            "heading": "The Boosting Algorithm",
+            "printedPageStart": 271,
+            "pdfPageStart": 289
+          },
+          {
+            "heading": "XGBoost",
+            "printedPageStart": 272,
+            "pdfPageStart": 290
+          },
+          {
+            "heading": "Regularization: Avoiding Overfitting",
+            "printedPageStart": 274,
+            "pdfPageStart": 292
+          },
+          {
+            "heading": "Hyperparameters and Cross-Validation",
+            "printedPageStart": 279,
+            "pdfPageStart": 297
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 282,
+            "pdfPageStart": 300
+          }
+        ]
+      },
+      {
+        "number": 7,
+        "title": "Unsupervised Learning",
+        "printedPageStart": 283,
+        "printedPageEnd": 326,
+        "pdfPageStart": 301,
+        "pdfPageEnd": 344,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Principal Components Analysis",
+            "printedPageStart": 284,
+            "pdfPageStart": 302
+          },
+          {
+            "heading": "A Simple Example",
+            "printedPageStart": 285,
+            "pdfPageStart": 303
+          },
+          {
+            "heading": "Computing the Principal Components",
+            "printedPageStart": 288,
+            "pdfPageStart": 306
+          },
+          {
+            "heading": "Interpreting Principal Components",
+            "printedPageStart": 289,
+            "pdfPageStart": 307
+          },
+          {
+            "heading": "Correspondence Analysis",
+            "printedPageStart": 292,
+            "pdfPageStart": 310
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 294,
+            "pdfPageStart": 312
+          },
+          {
+            "heading": "K-Means Clustering",
+            "printedPageStart": 294,
+            "pdfPageStart": 312
+          },
+          {
+            "heading": "A Simple Example",
+            "printedPageStart": 295,
+            "pdfPageStart": 313
+          },
+          {
+            "heading": "K-Means Algorithm",
+            "printedPageStart": 298,
+            "pdfPageStart": 316
+          },
+          {
+            "heading": "Interpreting the Clusters",
+            "printedPageStart": 299,
+            "pdfPageStart": 317
+          },
+          {
+            "heading": "Selecting the Number of Clusters",
+            "printedPageStart": 302,
+            "pdfPageStart": 320
+          },
+          {
+            "heading": "Hierarchical Clustering",
+            "printedPageStart": 304,
+            "pdfPageStart": 322
+          },
+          {
+            "heading": "A Simple Example",
+            "printedPageStart": 305,
+            "pdfPageStart": 323
+          },
+          {
+            "heading": "The Dendrogram",
+            "printedPageStart": 306,
+            "pdfPageStart": 324
+          },
+          {
+            "heading": "The Agglomerative Algorithm",
+            "printedPageStart": 308,
+            "pdfPageStart": 326
+          },
+          {
+            "heading": "Measures of Dissimilarity",
+            "printedPageStart": 309,
+            "pdfPageStart": 327
+          },
+          {
+            "heading": "Model-Based Clustering",
+            "printedPageStart": 311,
+            "pdfPageStart": 329
+          },
+          {
+            "heading": "Multivariate Normal Distribution",
+            "printedPageStart": 311,
+            "pdfPageStart": 329
+          },
+          {
+            "heading": "Mixtures of Normals",
+            "printedPageStart": 312,
+            "pdfPageStart": 330
+          },
+          {
+            "heading": "Selecting the Number of Clusters",
+            "printedPageStart": 315,
+            "pdfPageStart": 333
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 318,
+            "pdfPageStart": 336
+          },
+          {
+            "heading": "Scaling and Categorical Variables",
+            "printedPageStart": 318,
+            "pdfPageStart": 336
+          },
+          {
+            "heading": "Scaling the Variables",
+            "printedPageStart": 319,
+            "pdfPageStart": 337
+          },
+          {
+            "heading": "Dominant Variables",
+            "printedPageStart": 321,
+            "pdfPageStart": 339
+          },
+          {
+            "heading": "Categorical Data and Gower’s Distance",
+            "printedPageStart": 322,
+            "pdfPageStart": 340
+          },
+          {
+            "heading": "Problems with Clustering Mixed Data",
+            "printedPageStart": 325,
+            "pdfPageStart": 343
+          },
+          {
+            "heading": "Summary",
+            "printedPageStart": 326,
+            "pdfPageStart": 344
+          }
+        ]
+      }
+    ]
+  }
+]
