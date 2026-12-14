@@ -3,6 +3,9 @@ import { join } from "node:path";
 import Link from "next/link";
 import { ArrowRight, Award, Hammer } from "lucide-react";
 import StatusToggle from "@/components/StatusToggle";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Tier projects" };
 
 type Tier1 = {
   id: string;

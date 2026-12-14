@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import {
   ArrowLeft,
   ArrowRight,
@@ -21,6 +22,21 @@ import {
 
 export function generateStaticParams() {
   return getAvailableWeeks().map((w) => ({ week: String(w.week) }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ week: string }>;
+}): Promise<Metadata> {
+  const { week: weekParam } = await params;
+  const week = Number(weekParam);
+  try {
+    const data = getWeek(week);
+    return { title: `Week ${week}: ${data.theme}` };
+  } catch {
+    return { title: "Week not found" };
+  }
 }
 
 export default async function WeekPage({

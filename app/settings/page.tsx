@@ -1,5 +1,8 @@
 import ExportProgress from "@/components/ExportProgress";
 import SettingsForm from "@/components/SettingsForm";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Settings & backup" };
 
 export default function SettingsPage() {
   return (

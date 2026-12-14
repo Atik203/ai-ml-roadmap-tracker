@@ -160,7 +160,7 @@ export default function TaskCard({ task }: { task: Task }) {
                 rel="noreferrer"
                 className="inline-flex min-h-11 items-center gap-1 rounded-full border border-neutral-300 px-3 py-1 text-xs font-medium text-neutral-700 transition hover:border-emerald-600 hover:text-emerald-700 focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:outline-none"
               >
-                {r.label} <span className="hidden font-normal text-neutral-400 sm:inline">· {new URL(r.url).hostname.replace(/^www\./, "")}</span> <span className="sr-only">(opens in new tab)</span> <ArrowUpRight className="size-3" aria-hidden />
+                {r.label} <span className="hidden font-normal text-neutral-600 sm:inline">· {new URL(r.url).hostname.replace(/^www\./, "")}</span> <span className="sr-only">(opens in new tab)</span> <ArrowUpRight className="size-3" aria-hidden />
               </a>
             ) : (
               <span
