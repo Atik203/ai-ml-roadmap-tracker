@@ -119,7 +119,10 @@ document.
    bleed) and a visible sync-status/retry queue.
 2. **Supabase dashboard**: disable public sign-up / Auth Hook so the allowlist also holds at
    the provider layer (callback enforcement landed; provider toggle is a dashboard step).
-3. **Fluent Python pages** still pending a purchased-copy TOC audit (only unfilled bookRef).
+3. ~~Fluent Python pages pending~~ — **resolved 2026-12-14:** the 2nd-edition PDF was
+   added to `Books/Ref` and indexed (Ch.1: printed pp.3–20 = PDF pp.33–50, offset 30
+   (9/9 folio samples), 11 sections, ISBN 9781492056355 from the copyright page).
+   All 78 bookRefs are now page-filled.
 4. **GPT-attention lecture timestamps** still author-to-pin (chapter-marker note added).
 5. **Torch execution**: Month-02 notebooks and torch branches of Month-03 remain
    compile/inspection-verified only — needs one real Colab smoke run (new bootstrap cells make

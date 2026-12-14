@@ -83,7 +83,7 @@
     "Week 8 budget tension in the source (flagged): the week card still budgets 22h including a 2.25h buffer line, while the deload cycle allows 4x5h + 2h = 22h before buffer. Planned tasks follow the deload structure; reading tasks sum to 55 min (PDF rows) against the 150-min read line. Focus-day totals stay at or under the 300-min ceiling (255/250/230/280); no buffer is tasked.",
     "DSA problem 5 (Add Two Numbers, Medium) sits on gate Day 5 as an OPTIONAL 45-min task outside the 120-min gate block, per brief; Days 1-4 carry problems 1-4. IELTS Speaking (Part 1 town, timed 12 min) sits inside the gate block at 30 min (12 timed + 18 review/self-score), preserving slot order Writing T1 D1 / Listening D2 / Reading D3 / Writing T2 D4 / Speaking D5.",
     "Practice-sheet cadence 'every fourth week: mixed set of 10 problems from prior patterns' cannot fit a 2h gate alongside the Month 2 gate demo; the gate task samples a mixed Months 1-2 pattern set (10 min) and the full 10-problem set is listed as partially mapped / optional extension in coverage-checklist.md (same treatment as Month 1 Week 4).",
-    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Sole exception: Fluent Python Ch.1 pending purchased-copy audit — no pages invented."
+    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Fluent Python Ch.1 indexed from the local Books/Ref copy (2026-12-14); all 78 bookRefs now page-filled."
   ],
   "tasks": [
     {

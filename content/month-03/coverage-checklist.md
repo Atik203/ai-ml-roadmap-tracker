@@ -26,7 +26,7 @@ book chapter map (p. ix), Month 3 gate (p. 81).
   generic “state the invariant before coding / derive from the optimal solution”; see §P8).
 - **IELTS:** 1/focus day in slot order (Writing T1 D1 · Listening D2 · Reading D3 · Writing T2 D4 ·
   Speaking D5), official minutes + review to fill the 45-min slot (Week 12 Speaking = 30 in gate block).
-- Pages: merged from books.json (printed + PDF verified against purchased copies); sole exception Fluent Python Ch.1 pending purchased-copy audit.
+- Pages: merged from books.json (printed + PDF verified against purchased/local copies, incl. Fluent Python from Books/Ref).
   (per brief; verified pages to be merged from `books.json` by the main agent). Assigned refs:
   raschka Ch 2 (W9), Ch 3 (W10), Ch 4 (W11), Ch 5 (W12); geron Ch 15 (W11). No nield/beck/bruce refs are
   tasked this month (no defensible assignment in the brief; theory/math `bookRef`s are null otherwise).
@@ -311,7 +311,7 @@ standard O(n·m) worst-case match (serialization/KMP improves it; either is acce
 sheet's “derive from the optimal solution” instruction, and the task states its target explicitly).
 
 **P9 — Book-ref scope.** Only the assigned refs are attached (raschka Ch 2/3/4/5, geron Ch 15), all
-- Pages: merged from books.json (printed + PDF verified against purchased copies); sole exception Fluent Python Ch.1 pending purchased-copy audit.
+- Pages: merged from books.json (printed + PDF verified against purchased/local copies, incl. Fluent Python from Books/Ref).
 Reasoning Model Ch 2 has no slug in `books.json` (slugs: geron, nield, beck, raschka, bruce), so its
 `bookRef` is null and it is carried as a verified Manning LiveBook resource only. Raschka Appendix A
 (Introduction to PyTorch) is mapped to W5 per p. ix and the brief — not tasked in Month 3 (belongs to
@@ -321,6 +321,6 @@ No other Weeks 9-12 or Month-3 practice-sheet item was found unmapped.
 
 **Resolution (main agent, 2026-12-14):** U1 (Raschka Ch. 1, chapter map p.ix -> W9) is now tasked
 as optional task `m3-w9-d1-read-raschka-ch1` (20m skim, Day 1 total 310m = documented 10m flex
-- Pages: merged from books.json (printed + PDF verified against purchased copies); sole exception Fluent Python Ch.1 pending purchased-copy audit.
+- Pages: merged from books.json (printed + PDF verified against purchased/local copies, incl. Fluent Python from Books/Ref).
 `books.json` (21 of 22 refs filled; Fluent Python Ch. 1 deliberately pending). The 22h-vs-22.25h
 budget-line tension is the roadmap's own rounding (buffer is untasked either way).

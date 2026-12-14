@@ -10938,25 +10938,81 @@
     "slug": "fluent-python-2e-ramalho",
     "title": "Fluent Python",
     "author": "Luciano Ramalho",
-    "editionExpected": "Catalogue entry — no local copy indexed (no page data)",
-    "editionFound": "Catalogue entry — no local copy indexed (no page data)",
+    "editionExpected": "Second Edition",
+    "editionFound": "Second edition (2022) — local copy in Books/Ref indexed 2026-12-14",
     "year": 2022,
-    "isbn": null,
+    "isbn": "9781492056355",
     "priority": "P2",
-    "buyMonth": 9,
+    "buyMonth": 1,
     "category": "tech",
-    "pdfPageOffset": null,
-    "offsetConfidence": "low",
+    "pdfPageOffset": 30,
+    "offsetConfidence": "high",
     "chapters": [
       {
         "number": 1,
         "title": "The Python Data Model",
-        "printedPageStart": null,
-        "printedPageEnd": null,
-        "pdfPageStart": null,
-        "pdfPageEnd": null,
-        "relevance": "required-later",
-        "sections": []
+        "printedPageStart": 3,
+        "printedPageEnd": 20,
+        "pdfPageStart": 33,
+        "pdfPageEnd": 50,
+        "relevance": "required",
+        "sections": [
+          {
+            "heading": "What’s New in This Chapter",
+            "printedPageStart": 4,
+            "pdfPageStart": 34
+          },
+          {
+            "heading": "A Pythonic Card Deck",
+            "printedPageStart": 5,
+            "pdfPageStart": 35
+          },
+          {
+            "heading": "How Special Methods Are Used",
+            "printedPageStart": 8,
+            "pdfPageStart": 38
+          },
+          {
+            "heading": "Emulating Numeric Types",
+            "printedPageStart": 9,
+            "pdfPageStart": 39
+          },
+          {
+            "heading": "String Representation",
+            "printedPageStart": 12,
+            "pdfPageStart": 42
+          },
+          {
+            "heading": "Boolean Value of a Custom Type",
+            "printedPageStart": 13,
+            "pdfPageStart": 43
+          },
+          {
+            "heading": "Collection API",
+            "printedPageStart": 14,
+            "pdfPageStart": 44
+          },
+          {
+            "heading": "Overview of Special Methods",
+            "printedPageStart": 15,
+            "pdfPageStart": 45
+          },
+          {
+            "heading": "Why len Is Not a Method",
+            "printedPageStart": 17,
+            "pdfPageStart": 47
+          },
+          {
+            "heading": "Chapter Summary",
+            "printedPageStart": 18,
+            "pdfPageStart": 48
+          },
+          {
+            "heading": "Further Reading",
+            "printedPageStart": 18,
+            "pdfPageStart": 48
+          }
+        ]
       }
     ],
     "url": "https://www.oreilly.com/library/view/fluent-python-2nd/9781492056348/"

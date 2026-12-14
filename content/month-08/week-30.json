@@ -85,7 +85,7 @@
     "Software Engineering at Google reading is resource-only with verified official URLs (abseil.io Ch 11 Testing Overview + Ch 9 Code Review, fetched 2026-12-14); the free-shelf listing (p. vii #5) names Testing, code review, dependency management and scale - only the card's testing/code-review assignment is tasked. Evals Ch 12 heading cross-checked vs books.json ('Improving LLM Agents') - match.",
     "DSA: problems 6-10 of the Month 8 set (p.79 in sheet order, 1/focus-day): Reverse Bits, Missing Number, Sum of Two Integers, Reverse Integer, Power of Two. Per-problem invariant/complexity are derived (sheet states only the generic instruction; week pattern Bit Manipulation - Reverse Integer is flagged in-task as the week's math edge). Weeks 31-32 add NO new problems (mock tasks only).",
     "Full-mock/Full-test tasks exceed their 45-min slots whole; timed runs inside the slot follow the subSteps with any remainder as flexible follow-up - flagged partial in coverage-checklist.md. Week 30 Day 6 review re-solves Pow(x, n) (Week 28 Day 5 optional deload problem) as the two-weeks-earlier origin, flagged in the task.",
-    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Sole exception: Fluent Python Ch.1 pending purchased-copy audit — no pages invented."
+    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Fluent Python Ch.1 indexed from the local Books/Ref copy (2026-12-14); all 78 bookRefs now page-filled."
   ],
   "tasks": [
     {

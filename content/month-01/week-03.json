@@ -79,7 +79,7 @@
     "Best Time to Buy and Sell Stock is grouped under Week 3 'Two Pointers' in the PDF practice sheet, but the standard solution is a running-minimum scan, not a two-pointer pair. Placed Day 5 in PDF order as instructed; the pattern mismatch is flagged here and in the task rather than silently re-teaching it as two pointers.",
     "Theory-to-lab table offsets: 1.2 CV+splits -> 'Step 4 time/group split' is realised by lab step 1's chronological split + audit; 1.1 -> 'Step 1/4 learning curves' is realised in the Day 6/week report discussion via step 3-4 metrics (learning-curve plotting itself is a Week 2 lab skill, revisited in the interview rehearsal). Mapped by content.",
     "roadmap.json Week 3 conflicts with the PDF (sliding-window DSA set, role-evidence track, speaking-only IELTS). PDF governs; roadmap.json-only items listed as unmapped in coverage-checklist.md.",
-    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Sole exception: Fluent Python Ch.1 pending purchased-copy audit — no pages invented."
+    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Fluent Python Ch.1 indexed from the local Books/Ref copy (2026-12-14); all 78 bookRefs now page-filled."
   ],
   "tasks": [
     {

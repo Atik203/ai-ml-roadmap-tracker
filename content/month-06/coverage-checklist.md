@@ -28,7 +28,7 @@ audit: `docs/books/month-06-index.md` + `content/books-additions-month-06.json`.
 - **IELTS:** 1/focus day in slot order (Writing T1 D1 · Listening D2 · Reading D3 · Writing T2 D4 ·
   Speaking D5), official minutes + review to fill the 45-min slot (Week 24 Speaking = 30 in gate
   block). Listening is assigned "Full test" in all four weeks — see §P7.
-- Pages: merged from books.json (printed + PDF verified against purchased copies); sole exception Fluent Python Ch.1 pending purchased-copy audit.
+- Pages: merged from books.json (printed + PDF verified against purchased/local copies, incl. Fluent Python from Books/Ref).
   (per brief; verified merge data is in `content/books.json` for pre-existing slugs and in
   `docs/books/month-06-index.md` / `content/books-additions-month-06.json` for DDIA). Assigned refs:
   evals-ai-engineers Ch 2 (W21), Ch 11 (W22), Ch 3 (W23), Ch 9 (W24). Optional support only:
@@ -323,7 +323,7 @@ rolling-row space reduction noted. LeetCode slugs are derived from the PDF probl
 links are the word “solve”).
 
 **P9 — Book-ref scope, page merge data, DDIA scope, and support-only titles.** Only the assigned +
-- Pages: merged from books.json (printed + PDF verified against purchased copies); sole exception Fluent Python Ch.1 pending purchased-copy audit.
+- Pages: merged from books.json (printed + PDF verified against purchased/local copies, incl. Fluent Python from Books/Ref).
 for the main agent's merge. **Evals cross-check: no mismatch** — `books.json` stores Ch 2
 "LLMs and Evaluation Basics" (29–51), Ch 11 "Data Analysis for Traces" (198–204), Ch 3 "Error Analysis"
 (52–68), Ch 9 "Continuous Integration and Deployment for LLM Agents" (164–177), exactly the

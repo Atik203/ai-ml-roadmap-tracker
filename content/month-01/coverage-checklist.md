@@ -23,7 +23,7 @@ buy list (p. v), book chapter map (p. ix), Month 1 gate (p. 81).
   5 compare + log failure).
 - **IELTS:** 1/focus day in slot order (Writing T1 D1 · Listening D2 · Reading D3 · Writing T2 D4 ·
   Speaking D5), official ladder minutes + review to fill the 45-min slot (exceptions above).
-- Pages: merged from books.json (printed + PDF verified against purchased copies); sole exception Fluent Python Ch.1 pending purchased-copy audit.
+- Pages: merged from books.json (printed + PDF verified against purchased/local copies, incl. Fluent Python from Books/Ref).
   YouTube `url` = null (no guessed video IDs); LeetCode URLs use the PDF practice-sheet slugs
   (e.g. Two Sum II → `two-sum-ii-input-array-is-sorted`).
 - **Week-budget reconciliation:** `reading`/`lab`/`dsa`/`software`/`core-cs`/Day-6 `review` sums match

@@ -26,7 +26,7 @@ book chapter map (p. ix), buy table (p. v), Month 4 gate (p. 81). Book edition/o
   generic “state the invariant before coding / derive from the optimal solution”; see §P8).
 - **IELTS:** 1/focus day in slot order (Writing T1 D1 · Listening D2 · Reading D3 · Writing T2 D4 ·
   Speaking D5), official minutes + review to fill the 45-min slot (Week 16 Speaking = 30 in gate block).
-- Pages: merged from books.json (printed + PDF verified against purchased copies); sole exception Fluent Python Ch.1 pending purchased-copy audit.
+- Pages: merged from books.json (printed + PDF verified against purchased/local copies, incl. Fluent Python from Books/Ref).
   (per brief; verified pages were computed in the Part A audit and are listed in §P9 for the main
   agent's merge from `books-additions-month-04.json`). Assigned refs: ai-engineering Ch 1–2 + Ch 5 (W13),
   Ch 6 (W14), Ch 3–4 (W15), Ch 3–4 second pass (W16); evals-ai-engineers Ch 7 (W15), Ch 5 (W16).
@@ -318,7 +318,7 @@ bound; Word Search II states the trie-pruned worst case explicitly.
 
 **P9 — Book-ref scope, page merge data, and support-only titles.** Only the assigned refs are attached
 (ai-engineering Ch 1–2, Ch 5, Ch 6, Ch 3–4 ×2; evals-ai-engineers Ch 7, Ch 5), all with null page fields
-- Pages: merged from books.json (printed + PDF verified against purchased copies); sole exception Fluent Python Ch.1 pending purchased-copy audit.
+- Pages: merged from books.json (printed + PDF verified against purchased/local copies, incl. Fluent Python from Books/Ref).
 (`docs/books/month-04-index.md`, `content/books-additions-month-04.json`) for that merge:
 ai-engineering offset 24 high (Ch 1 printed 1–48/PDF 25–72; Ch 2 49–112/73–136; Ch 3 113–158/137–182;
 Ch 4 159–210/183–234; Ch 5 211–252/235–276; Ch 6 253–306/277–330 — the `"1-2"` and `"3-4"` range refs

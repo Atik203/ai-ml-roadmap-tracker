@@ -80,7 +80,7 @@
     "roadmap.json Week 2 conflicts with the PDF (two-pointer DSA set, postings-reading role evidence, speaking-only IELTS). PDF governs; roadmap.json-only items listed as unmapped in coverage-checklist.md.",
     "Lab step 1 text emphasises loss/gradient/mini-batch GD; the theory-to-lab table adds 'closed form' to step 1 - included in lab step 1 substeps.",
     "Core threads are split across three 30-min tasks (normalization/B-tree, ACID/isolation, applied consolidation) to fit the 30-min core block; all source topics are covered.",
-    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Sole exception: Fluent Python Ch.1 pending purchased-copy audit — no pages invented."
+    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Fluent Python Ch.1 indexed from the local Books/Ref copy (2026-12-14); all 78 bookRefs now page-filled."
   ],
   "tasks": [
     {

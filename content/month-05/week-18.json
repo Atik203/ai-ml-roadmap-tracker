@@ -84,7 +84,7 @@
     "Chapter-map note (p.ix): the map lists AI Engineering Ch 6 for 'W14-18, W20'; per the brief it is attached only as optional support in W17/W20, not W18, where the assigned readings are Illustrated Guide Ch 4+6. Optional support attached here: building-ml-apps Ch 10 on theory 1.4 (DAGs/life-cycle management for checkpointed graphs).",
     "IELTS Listening 'Full test' does not fit the 45-min slot whole (30 min timed + 15 review inside the slot; remainder flexible) - flagged partial in coverage-checklist.md.",
     "DSA pattern/invariant/complexity are derived per problem (practice sheet p.49 states only the generic instruction: state the invariant before coding, derive complexity from the optimal solution; week pattern only).",
-    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Sole exception: Fluent Python Ch.1 pending purchased-copy audit — no pages invented."
+    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Fluent Python Ch.1 indexed from the local Books/Ref copy (2026-12-14); all 78 bookRefs now page-filled."
   ],
   "tasks": [
     {

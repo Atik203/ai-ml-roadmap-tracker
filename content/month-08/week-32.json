@@ -86,7 +86,7 @@
     "Core CS line ('Timed DSA and system-design assessment') is realised across tasks, flagged: timed system-design orals Day 1 (ad-click case, Ch 8) and Day 4 (news-feed case, Ch 10) in core-cs tasks, timed DSA assessment sets in the type-dsa tasks, Day 2 core oral refresh. Support ref: Fundamentals of Software Architecture Ch 2 attached only to theory 1.1; no other fundamentals ref in Week 32 - see month-08-index.md.",
     "Reasoning Model Ch 1 is tasked as assigned (W32); Ch 2 was a Week 12 resource-only reading and is deliberately not retasked. ML SDI Ch 8/Ch 10 titles cross-checked vs the Month 8 audit - match (chapter map p. ix agrees).",
     "Full-mock/Full-test tasks exceed their 45-min slots whole; timed runs inside the slot follow the subSteps with any remainder as flexible follow-up - flagged partial in coverage-checklist.md. Week 32 Listening/Reading are assigned 'Full mock' (p.80) vs 'Full test' in Weeks 29-31 - tasked as assigned; Speaking sits inside the gate block at 30 min, preserving slot order Writing T1 D1 / Listening D2 / Reading D3 / Writing T2 D4 / Speaking D5.",
-    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Sole exception: Fluent Python Ch.1 pending purchased-copy audit — no pages invented."
+    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Fluent Python Ch.1 indexed from the local Books/Ref copy (2026-12-14); all 78 bookRefs now page-filled."
   ],
   "tasks": [
     {

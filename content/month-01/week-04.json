@@ -84,7 +84,7 @@
     "IELTS Writing T2 (Day 4) and Speaking (Day 5, inside the gate block) preserve the normal slot order Writing T1 D1 / Listening D2 / Reading D3 / Writing T2 D4 / Speaking D5. Reading full 3-passage set is officially 60 min and overruns the 45-min slot by 15 min on Day 3 (flagged in the task).",
     "DSA problem 5 (Sliding Window Maximum, Hard) sits on gate Day 5 as an OPTIONAL 45-min task outside the 120-min gate block, per brief; Days 1-4 carry problems 1-4.",
     "Practice-sheet cadence 'every fourth week: mixed set of 10 problems from prior patterns' cannot fit a 2h gate alongside the Month 1 gate demo; the gate task samples a mixed Month-1-pattern set (10 min) and the full 10-problem set is listed as partially mapped / optional extension in coverage-checklist.md.",
-    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Sole exception: Fluent Python Ch.1 pending purchased-copy audit — no pages invented."
+    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Fluent Python Ch.1 indexed from the local Books/Ref copy (2026-12-14); all 78 bookRefs now page-filled."
   ],
   "tasks": [
     {

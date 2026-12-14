@@ -88,7 +88,7 @@
     "SOURCE INCONSISTENCY (flagged, PDF p.47 worked example): '2 attempts trigger an unsafe tool' cannot yield the stated safety rate 18/30 = 0.60 (that implies 12 unsafe runs; 2 unsafe of 30 would be 28/30 = 0.93). The Day 2 math task follows the PDF's stated rates and conclusion (pass@3 0.70, safety 0.60, fix before launch) while requiring all lab rates to be recomputed from logged counts.",
     "Illustrated Guide chapter cross-check: PDF assigns Ch 7 'Evaluating agents'; books.json stores Ch 7 'Evaluating Agents' - match, no mismatch. Optional support refs (pages null): ai-engineering Ch 6 on theory 1.2 (agent failure modes/evaluation), building-ml-apps Ch 8 on theory 1.5 (adversaries/abuse). OWASP reading is resource-only (official owasp.org project URL verified by fetch 2026-12-14), no bookRef.",
     "DSA pattern/invariant/complexity are derived per problem (practice sheet p.49 states only the generic instruction: state the invariant before coding, derive complexity from the optimal solution; week pattern only).",
-    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Sole exception: Fluent Python Ch.1 pending purchased-copy audit — no pages invented."
+    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Fluent Python Ch.1 indexed from the local Books/Ref copy (2026-12-14); all 78 bookRefs now page-filled."
   ],
   "tasks": [
     {

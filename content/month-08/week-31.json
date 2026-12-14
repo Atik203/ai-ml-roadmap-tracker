@@ -86,7 +86,7 @@
     "Math task (derived, flagged): the card gives no numbers; the math task operationalises the Setup's five-dimension rubric and the Metric line ('improvement between rounds') as rubric arithmetic. Support ref: Fundamentals of Software Architecture Ch 4 attached only to theory 1.2 (characteristics/trade-offs framing for the design mock); no other fundamentals ref is attached in Week 31 - see month-08-index.md.",
     "Done-When item 4 ('Fresh-clone/repro check passes') is adapted for a mock week: recordings + scorecard filed in the portfolio and re-scorable (lab step 5) - there is no code artifact to clone this week. Flagged partial in coverage-checklist.md.",
     "Full-mock/Full-test tasks exceed their 45-min slots whole; timed runs inside the slot follow the subSteps with any remainder as flexible follow-up - flagged partial in coverage-checklist.md. Week 31 Reading is the 3-passage set (40+5 in slot).",
-    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Sole exception: Fluent Python Ch.1 pending purchased-copy audit — no pages invented."
+    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Fluent Python Ch.1 indexed from the local Books/Ref copy (2026-12-14); all 78 bookRefs now page-filled."
   ],
   "tasks": [
     {

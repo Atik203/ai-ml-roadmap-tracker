@@ -66,7 +66,7 @@
     "roadmap.json Month 1 blocks conflict with the PDF (e.g. only 3 DSA problems/week, speaking-only IELTS, TrustCal/ScholarFlow research-status and role-evidence tracks). The PDF weeks + Month 1 practice sheets govern this file per the task brief (DSA in PDF order, 5/week); roadmap.json-only items are listed as unmapped in coverage-checklist.md.",
     "weeks_content.py holds Weeks 5-32 only; it contains no Month 1 content to reuse.",
     "Focus-day blocks are ceilings (PDF p.ii): planned task minutes per day are at or under the 5h block structure where the week budget allows; remaining block time is unfilled flex/buffer, not tasked. Day 6 re-solve uses this week's hardest problem because no problem from two weeks earlier exists inside Month 1 yet.",
-    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Sole exception: Fluent Python Ch.1 pending purchased-copy audit — no pages invented."
+    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Fluent Python Ch.1 indexed from the local Books/Ref copy (2026-12-14); all 78 bookRefs now page-filled."
   ],
   "tasks": [
     {
@@ -848,7 +848,7 @@
       "order": 1,
       "type": "reading",
       "title": "Read: Fluent Python Ch 1 - The Python Data Model",
-      "details": "Read Fluent Python chapter 1 on the Python data model. Write the read-with-purpose note. Flagged conflict: see week assumptions (buy list places this book after Month 8).",
+      "details": "Read Fluent Python chapter 1 on the Python data model. Write the read-with-purpose note. Local copy in Books/Ref (2nd Edition). Read with purpose: note which special methods your own code will actually use.",
       "plannedMinutes": 30,
       "subSteps": [
         {
@@ -864,9 +864,9 @@
         "bookSlug": "fluent-python-2e-ramalho",
         "chapter": 1,
         "sectionLabel": "The Python Data Model",
-        "pagePrinted": null,
-        "pagePdf": null,
-        "note": "TODO_VERIFY_FROM_BOOK_TOC"
+        "pagePrinted": "pp. 3–20",
+        "pagePdf": "pp. 33–50",
+        "note": "Verified vs local copy (Books/Ref; 2nd Edition ©2022); printed = PDF − 30"
       },
       "labPath": null,
       "resources": [

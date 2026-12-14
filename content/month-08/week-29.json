@@ -85,7 +85,7 @@
     "Evidently drift-docs URL verified by fetch on 2026-12-14 on the official docs.evidentlyai.com domain (Data drift explainer page).",
     "DSA: Weeks 29-30 carry this month's ONLY new problems - the 10 on practice sheet p.79 in sheet order, 1/focus-day (here problems 1-5: Multiply Strings, Detect Squares, Single Number, Number of 1 Bits, Counting Bits). Pattern/invariant/complexity per problem are derived (sheet p.79 states only the generic instruction: state the invariant before coding, derive complexity from the optimal solution; week pattern Math & Bit Manipulation). LeetCode slugs are derived from the PDF problem names (sheet links are the word 'solve').",
     "Full-mock/Full-test tasks exceed their 45-min slots whole; timed runs inside the slot follow the subSteps with any remainder as flexible follow-up - flagged partial in coverage-checklist.md. Speaking 'Full mock' runs as its timed speaking section (12 min) inside the slot, as in prior months.",
-    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Sole exception: Fluent Python Ch.1 pending purchased-copy audit — no pages invented."
+    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Fluent Python Ch.1 indexed from the local Books/Ref copy (2026-12-14); all 78 bookRefs now page-filled."
   ],
   "tasks": [
     {

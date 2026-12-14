@@ -31,7 +31,7 @@ audit: `docs/books/month-07-index.md` + `content/books-additions-month-07.json`.
   Speaking D5), official minutes + review to fill the 45-min slot (Week 28 Speaking = 30 in gate
   block). Listening is assigned "Full test" and Reading is assigned multi-passage sets in all four
   weeks - see ¶P7.
-- Pages: merged from books.json (printed + PDF verified against purchased copies); sole exception Fluent Python Ch.1 pending purchased-copy audit.
+- Pages: merged from books.json (printed + PDF verified against purchased/local copies, incl. Fluent Python from Books/Ref).
   (per brief; verified merge data is in `content/books.json` for pre-existing slugs and in
   `docs/books/month-07-index.md` / `content/books-additions-month-07.json` for Release It!). Assigned refs:
   ai-engineering Ch 9 (W25), ddia chapter range "1-2" (W26), evals-ai-engineers Ch 11 (W27),
@@ -345,7 +345,7 @@ x=0 edges. LeetCode slugs are derived from the PDF problem names (sheet links ar
 
 **P9 — Book-ref scope, page merge data, label mismatches, and resource-only titles.** Only the
 assigned + defensible Week 26 support refs are attached, all with null page fields pending
-- Pages: merged from books.json (printed + PDF verified against purchased copies); sole exception Fluent Python Ch.1 pending purchased-copy audit.
+- Pages: merged from books.json (printed + PDF verified against purchased/local copies, incl. Fluent Python from Books/Ref).
 Ch 9 "Inference Optimization" (printed 405-448/PDF 429-472, offset 24 high) matches the W25 page
 and p. ix map - **match**; evals-ai-engineers Ch 11 "Data Analysis for Traces" (printed 198-204,
 offset 0) matches W27 - **match**; ddia range "1-2" (Ch 1 printed 1-32/PDF 25-56, Ch 2 printed

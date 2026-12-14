@@ -81,7 +81,7 @@
     "Reading shortfall (flagged): PDF reading rows sum to 135 min (Geron Ch 11: 75 + Karpathy makemore 2 first 60 min: 60) against the 150-min read line; the 15-min gap is flex/buffer, not tasked.",
     "Karpathy URL verified by web search/fetch (2026-12-14): 'Building makemore Part 2: MLP' by Andrej Karpathy, https://www.youtube.com/watch?v=TCH_1BHY58I (duration 1:15:39); resource covers 0-3600s exactly as assigned ('first 60 min').",
     "AI/ML sub-block overruns (flagged): Day 1 = Geron 75 + theory 1.1/1.2 40 + lab 1 60 = 175 (+25 over the 150 sub-block); Day 2 = Karpathy 60 + theory 1.3 20 + math 20 + lab 2 60 = 160 (+10). Day block totals (295/280) stay at or under the 300-min ceiling; theory is scheduled by lab dependency (1.5 Optimizers Day 3 before 1.4 Initialization Day 4, because lab step 3 trains optimizers and lab step 4 swaps activations/initialization).",
-    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Sole exception: Fluent Python Ch.1 pending purchased-copy audit — no pages invented."
+    "Book page numbers merged from books.json chapter/section index (printed + PDF pages verified against purchased copies, see docs/books/). Fluent Python Ch.1 indexed from the local Books/Ref copy (2026-12-14); all 78 bookRefs now page-filled."
   ],
   "tasks": [
     {
