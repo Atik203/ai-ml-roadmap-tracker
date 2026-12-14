@@ -6,8 +6,9 @@ Personal study/execution site for the 32-week AI/ML Engineer roadmap
 - **Frontend:** Next.js (TypeScript) on Vercel — Month → Week → Day → Task views,
   every task markable **Todo / In Progress / Done**, direct links to GitHub lab
   notebooks, videos, LeetCode, docs and book sections.
-- **Backend/DB:** Supabase Postgres (project `ai-ml-roadmap-tracker`, `ap-southeast-1`)
-  accessed via Prisma ORM; Supabase Auth (GitHub login, owner-only) + Storage.
+- **Backend/DB:** Supabase Postgres (project `ai-ml-roadmap-tracker`, `ap-southeast-1`) —
+  Prisma schema/migrations applied via Supabase CLI, runtime access via Supabase JS + RLS;
+  Supabase Auth (GitHub login, owner-only) + Storage.
 - **Content:** versioned JSON in `content/` (books, months/weeks/days/tasks),
   seeded into Postgres. User progress/notes/scores live only in the database.
 - **Labs:** `labs/month-01/week-01…04/` notebooks/scripts/reports, linked from each task.

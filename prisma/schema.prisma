@@ -2,15 +2,14 @@
 // generate SQL migration, apply via Supabase CLI `db push`).
 // Content (books/weeks/days/tasks) lives in content/*.json and is seeded;
 // this schema holds only per-user generated data.
+// DB columns are snake_case via @map (Supabase/PostgREST convention).
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider  = "postgresql"
-  url       = env("DATABASE_URL") // Supabase transaction pooler (app traffic)
-  directUrl = env("DIRECT_URL") // Supabase session pooler / direct (migrations)
+  provider = "postgresql"
 }
 
 enum TaskStatus {
@@ -24,9 +23,9 @@ enum TaskStatus {
 model AppUser {
   id           String   @id @db.Uuid // Supabase auth.users id (managed by Supabase Auth)
   email        String?
-  displayName  String?
-  githubLogin  String?
-  createdAt    DateTime @default(now())
+  displayName  String?  @map("display_name")
+  githubLogin  String?  @map("github_login")
+  createdAt    DateTime @default(now()) @map("created_at")
 
   progress  TaskProgress[]
   dailyLogs DailyLog[]
@@ -41,15 +40,15 @@ model AppUser {
 
 model TaskProgress {
   id            String     @id @default(cuid())
-  userId        String     @db.Uuid
+  userId        String     @db.Uuid @map("user_id")
   user          AppUser    @relation(fields: [userId], references: [id], onDelete: Cascade)
-  taskId        String // stable content slug, e.g. m1-w1-d1-read-geron-ch1
+  taskId        String     @map("task_id") // stable content slug, e.g. m1-w1-d1-read-geron-ch1
   status        TaskStatus @default(todo)
-  actualMinutes Int?
+  actualMinutes Int?       @map("actual_minutes")
   note          String?
-  completedAt   DateTime?
-  updatedAt     DateTime   @updatedAt
-  createdAt     DateTime   @default(now())
+  completedAt   DateTime?  @map("completed_at")
+  updatedAt     DateTime   @updatedAt @map("updated_at")
+  createdAt     DateTime   @default(now()) @map("created_at")
 
   @@unique([userId, taskId])
   @@index([userId, status])
@@ -58,12 +57,12 @@ model TaskProgress {
 
 model DailyLog {
   id        String   @id @default(cuid())
-  userId    String   @db.Uuid
+  userId    String   @db.Uuid @map("user_id")
   user      AppUser  @relation(fields: [userId], references: [id], onDelete: Cascade)
   date      DateTime @db.Date
   reflection String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   @@unique([userId, date])
   @@map("daily_logs")
@@ -71,15 +70,15 @@ model DailyLog {
 
 model DsaAttempt {
   id         String   @id @default(cuid())
-  userId     String   @db.Uuid
+  userId     String   @db.Uuid @map("user_id")
   user       AppUser  @relation(fields: [userId], references: [id], onDelete: Cascade)
-  problemSlug String
+  problemSlug String  @map("problem_slug")
   status     TaskStatus @default(todo)
   confidence Int?
-  failureMode String?
-  nextReview DateTime?
-  updatedAt  DateTime @updatedAt
-  createdAt  DateTime @default(now())
+  failureMode String? @map("failure_mode")
+  nextReview DateTime? @map("next_review")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+  createdAt  DateTime @default(now()) @map("created_at")
 
   @@unique([userId, problemSlug])
   @@map("dsa_attempts")
@@ -87,13 +86,13 @@ model DsaAttempt {
 
 model IeltsScore {
   id        String   @id @default(cuid())
-  userId    String   @db.Uuid
+  userId    String   @db.Uuid @map("user_id")
   user      AppUser  @relation(fields: [userId], references: [id], onDelete: Cascade)
   week      Int
   skill     String // writing_t1 | writing_t2 | listening | reading | speaking
   band      Float?
   fix       String?
-  createdAt DateTime @default(now())
+  createdAt DateTime @default(now()) @map("created_at")
 
   @@unique([userId, week, skill])
   @@map("ielts_scores")
@@ -101,26 +100,26 @@ model IeltsScore {
 
 model LabRun {
   id        String   @id @default(cuid())
-  userId    String   @db.Uuid
+  userId    String   @db.Uuid @map("user_id")
   user      AppUser  @relation(fields: [userId], references: [id], onDelete: Cascade)
-  taskId    String
-  runLabel  String // baseline | change-one-variable | fixed-seed
+  taskId    String   @map("task_id")
+  runLabel  String   @map("run_label") // baseline | change-one-variable | fixed-seed
   config    String?
   metric    String?
   note      String?
-  createdAt DateTime @default(now())
+  createdAt DateTime @default(now()) @map("created_at")
 
   @@map("lab_runs")
 }
 
 model MonthlyGate {
   id        String   @id @default(cuid())
-  userId    String   @db.Uuid
+  userId    String   @db.Uuid @map("user_id")
   user      AppUser  @relation(fields: [userId], references: [id], onDelete: Cascade)
   month     Int
   passed    Boolean?
-  repairNote String?
-  updatedAt DateTime @updatedAt
+  repairNote String? @map("repair_note")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   @@unique([userId, month])
   @@map("monthly_gates")
@@ -128,11 +127,11 @@ model MonthlyGate {
 
 model UserSettings {
   id        String   @id @default(cuid())
-  userId    String   @unique @db.Uuid
+  userId    String   @unique @db.Uuid @map("user_id")
   user      AppUser  @relation(fields: [userId], references: [id], onDelete: Cascade)
-  startDate DateTime?
+  startDate DateTime? @map("start_date")
   schedule  Json? // per-weekday template overrides (Day1-7 cycle mapping)
-  updatedAt DateTime @updatedAt
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   @@map("user_settings")
 }

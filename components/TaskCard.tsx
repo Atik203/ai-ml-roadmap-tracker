@@ -1,76 +1,113 @@
+import {
+  ArrowUpRight,
+  BookOpen,
+  CheckCircle2,
+  Clock3,
+  Code,
+  Cpu,
+  Flag,
+  FlaskConical,
+  GraduationCap,
+  HelpCircle,
+  Languages,
+  Moon,
+  NotebookPen,
+  RotateCcw,
+  Sigma,
+  Trophy,
+  type LucideIcon,
+} from "lucide-react";
 import { GITHUB_REPO, type Task } from "@/lib/content";
 import StatusToggle from "./StatusToggle";
 
-const TYPE_LABEL: Record<string, string> = {
-  theory: "Theory",
-  reading: "Reading",
-  lab: "Lab",
-  math: "Math",
-  software: "Software",
-  "core-cs": "Core CS",
-  dsa: "DSA",
-  ielts: "IELTS",
-  review: "Review",
-  gate: "Month Gate",
-  rest: "Rest",
+const TYPE_STYLES: Record<string, { label: string; icon: LucideIcon; chip: string; bar: string }> = {
+  theory: { label: "Theory", icon: GraduationCap, chip: "bg-sky-50 text-sky-700 ring-sky-200", bar: "bg-sky-500" },
+  reading: { label: "Reading", icon: BookOpen, chip: "bg-amber-50 text-amber-700 ring-amber-200", bar: "bg-amber-500" },
+  lab: { label: "Lab", icon: FlaskConical, chip: "bg-emerald-50 text-emerald-700 ring-emerald-200", bar: "bg-emerald-500" },
+  math: { label: "Math", icon: Sigma, chip: "bg-violet-50 text-violet-700 ring-violet-200", bar: "bg-violet-500" },
+  software: { label: "Software", icon: Code, chip: "bg-orange-50 text-orange-700 ring-orange-200", bar: "bg-orange-500" },
+  "core-cs": { label: "Core CS", icon: Cpu, chip: "bg-teal-50 text-teal-700 ring-teal-200", bar: "bg-teal-500" },
+  dsa: { label: "DSA", icon: Trophy, chip: "bg-rose-50 text-rose-700 ring-rose-200", bar: "bg-rose-500" },
+  ielts: { label: "IELTS", icon: Languages, chip: "bg-cyan-50 text-cyan-700 ring-cyan-200", bar: "bg-cyan-500" },
+  review: { label: "Review", icon: RotateCcw, chip: "bg-neutral-100 text-neutral-600 ring-neutral-200", bar: "bg-neutral-400" },
+  gate: { label: "Month Gate", icon: Flag, chip: "bg-lime-50 text-lime-800 ring-lime-300", bar: "bg-lime-500" },
+  rest: { label: "Rest", icon: Moon, chip: "bg-neutral-100 text-neutral-500 ring-neutral-200", bar: "bg-neutral-300" },
 };
 
 export default function TaskCard({ task }: { task: Task }) {
+  const style = TYPE_STYLES[task.type] ?? TYPE_STYLES.review;
+  const Icon = style.icon;
   const ref = task.bookRef;
+
   return (
-    <article className="rounded-2xl border border-neutral-200 bg-white p-4 shadow-sm">
+    <article className="group relative overflow-hidden rounded-2xl border border-neutral-200/90 bg-white p-4 pl-5 shadow-[0_1px_2px_rgba(16,24,20,0.05)] transition hover:shadow-md sm:p-5 sm:pl-6">
+      <span className={`absolute inset-y-0 left-0 w-1.5 ${style.bar}`} aria-hidden />
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0">
-          <p className="text-[11px] font-semibold tracking-wide text-neutral-500 uppercase">
-            {TYPE_LABEL[task.type] ?? task.type} · {task.plannedMinutes}m
-          </p>
-          <h3 className="mt-1 font-semibold text-neutral-900">{task.title}</h3>
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-bold ring-1 ${style.chip}`}>
+              <Icon className="size-3.5" aria-hidden />
+              {style.label}
+            </span>
+            <span className="inline-flex items-center gap-1 text-xs font-medium text-neutral-400">
+              <Clock3 className="size-3.5" aria-hidden /> {task.plannedMinutes}m
+            </span>
+          </div>
+          <h3 className="mt-2 leading-snug font-semibold text-neutral-900">{task.title}</h3>
         </div>
         {task.type !== "rest" && <StatusToggle taskId={task.id} />}
       </div>
 
-      {task.details && <p className="mt-2 text-sm text-neutral-600">{task.details}</p>}
+      {task.details && <p className="mt-2 text-sm leading-relaxed text-neutral-600">{task.details}</p>}
 
       {ref && (
-        <p className="mt-3 rounded-lg bg-neutral-50 px-3 py-2 text-xs text-neutral-700">
-          <span className="font-semibold">Exact to study:</span> Ch. {ref.chapter}
-          {ref.sectionLabel ? ` — ${ref.sectionLabel}` : ""}
-          {ref.pagePrinted ? ` · printed ${ref.pagePrinted}` : ""}
-          {ref.pagePdf ? ` · PDF ${ref.pagePdf}` : ""}
-          {ref.note && !ref.note.startsWith("TODO") ? ` · ${ref.note}` : " · pages pending book audit"}
+        <p className="mt-3 flex gap-2 rounded-xl border border-emerald-100 bg-emerald-50/70 px-3 py-2.5 text-xs leading-relaxed text-emerald-950">
+          <BookOpen className="mt-0.5 size-4 shrink-0 text-emerald-700" aria-hidden />
+          <span>
+            <span className="font-bold">Exact to study:</span> Ch. {ref.chapter}
+            {ref.sectionLabel ? ` — ${ref.sectionLabel}` : ""}
+            {ref.pagePrinted ? ` · printed ${ref.pagePrinted}` : ""}
+            {ref.pagePdf ? ` · PDF ${ref.pagePdf}` : ""}
+            {ref.note && !ref.note.startsWith("TODO") ? ` · ${ref.note}` : " · pages pending book audit"}
+          </span>
         </p>
       )}
 
       {task.subSteps && task.subSteps.length > 0 && (
-        <ul className="mt-3 space-y-1 text-sm text-neutral-700">
+        <ol className="mt-3 space-y-1.5">
           {task.subSteps.map((s, i) => (
-            <li key={i} className="flex justify-between gap-3">
-              <span>{s.title}</span>
-              <span className="shrink-0 text-neutral-400">{s.plannedMinutes}m</span>
+            <li key={i} className="flex items-center gap-2.5 text-sm text-neutral-700">
+              <span className="grid size-5 shrink-0 place-items-center rounded-full bg-neutral-100 text-[10px] font-bold text-neutral-500">
+                {i + 1}
+              </span>
+              <span className="flex-1">{s.title}</span>
+              <span className="shrink-0 text-xs font-medium text-neutral-400">{s.plannedMinutes}m</span>
             </li>
           ))}
-        </ul>
+        </ol>
       )}
 
       {task.labPath && (
-        <p className="mt-3 text-xs">
+        <div className="mt-4 flex flex-wrap items-center gap-2 rounded-xl bg-[#0b130f] px-3.5 py-2.5">
+          <NotebookPen className="size-4 text-emerald-400" aria-hidden />
           <a
-            className="font-medium text-emerald-700 underline-offset-2 hover:underline"
+            className="text-xs font-semibold text-white underline-offset-2 hover:underline"
             href={`${GITHUB_REPO}/blob/main/${task.labPath}`}
             target="_blank"
             rel="noreferrer"
           >
-            📓 Lab file on GitHub: {task.labPath}
-          </a>{" "}
+            Notebook on GitHub
+          </a>
+          <span className="hidden text-[11px] text-white/40 sm:inline">{task.labPath}</span>
           <a
-            className="text-neutral-500 underline-offset-2 hover:underline"
+            className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-emerald-300 hover:text-emerald-200"
             href={`https://colab.research.google.com/github/Atik203/ai-ml-roadmap-tracker/blob/main/${task.labPath}`}
             target="_blank"
             rel="noreferrer"
           >
-            Open in Colab ↗
+            Open in Colab <ArrowUpRight className="size-3.5" aria-hidden />
           </a>
-        </p>
+        </div>
       )}
 
       {task.resources && task.resources.length > 0 && (
@@ -82,32 +119,40 @@ export default function TaskCard({ task }: { task: Task }) {
                 href={r.url}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-full border border-neutral-300 px-3 py-1 text-xs font-medium text-neutral-700 hover:bg-neutral-50"
+                className="inline-flex items-center gap-1 rounded-full border border-neutral-300 px-3 py-1 text-xs font-medium text-neutral-700 transition hover:border-emerald-600 hover:text-emerald-700 focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:outline-none"
               >
-                {r.label} ↗
+                {r.label} <ArrowUpRight className="size-3" aria-hidden />
               </a>
             ) : (
               <span
                 key={i}
                 className="rounded-full border border-dashed border-neutral-300 px-3 py-1 text-xs text-neutral-400"
               >
-                {r.label} (link pending)
+                {r.label} · link pending
               </span>
             ),
           )}
         </div>
       )}
 
-      {task.doneWhen && task.doneWhen.length > 0 && (
-        <div className="mt-3 text-xs text-neutral-600">
-          <span className="font-semibold text-neutral-800">Done when:</span>{" "}
-          {task.doneWhen.join(" · ")}
-        </div>
-      )}
-      {task.checkpoint && task.checkpoint.length > 0 && (
-        <div className="mt-1 text-xs text-neutral-600">
-          <span className="font-semibold text-neutral-800">Checkpoint:</span>{" "}
-          {task.checkpoint.join(" · ")}
+      {(task.doneWhen?.length || task.checkpoint?.length) && (
+        <div className="mt-4 grid gap-2 border-t border-dashed border-neutral-200 pt-3 text-xs leading-relaxed text-neutral-600 sm:grid-cols-2">
+          {task.doneWhen && task.doneWhen.length > 0 && (
+            <p className="flex gap-1.5">
+              <CheckCircle2 className="mt-0.5 size-3.5 shrink-0 text-emerald-600" aria-hidden />
+              <span>
+                <span className="font-semibold text-neutral-800">Done when:</span> {task.doneWhen.join(" · ")}
+              </span>
+            </p>
+          )}
+          {task.checkpoint && task.checkpoint.length > 0 && (
+            <p className="flex gap-1.5">
+              <HelpCircle className="mt-0.5 size-3.5 shrink-0 text-amber-600" aria-hidden />
+              <span>
+                <span className="font-semibold text-neutral-800">Checkpoint:</span> {task.checkpoint.join(" · ")}
+              </span>
+            </p>
+          )}
         </div>
       )}
     </article>

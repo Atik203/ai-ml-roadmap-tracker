@@ -1,0 +1,64 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { LogIn, LogOut } from "lucide-react";
+import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
+
+export default function AuthButton() {
+  const [email, setEmail] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!isSupabaseConfigured) return;
+    const supabase = createClient();
+    const sync = async () => {
+      const { data } = await supabase.auth.getSession();
+      setEmail(data.session?.user?.email ?? null);
+    };
+    void sync();
+    const sub = supabase.auth.onAuthStateChange(
+      (_e: string, session: { user?: { email?: string } } | null) =>
+        setEmail(session?.user?.email ?? null),
+    ).data.subscription;
+    return () => sub.unsubscribe();
+  }, []);
+
+  if (!isSupabaseConfigured) {
+    return (
+      <span className="inline-flex cursor-not-allowed items-center gap-2 rounded-full border border-white/15 px-3 py-1.5 text-xs text-white/50">
+        <LogIn className="size-3.5" aria-hidden /> Login · setup pending
+      </span>
+    );
+  }
+
+  if (email) {
+    return (
+      <span className="inline-flex items-center gap-2">
+        <span className="max-w-36 truncate text-xs text-white/70" title={email}>
+          {email}
+        </span>
+        <button
+          type="button"
+          onClick={() => void createClient().auth.signOut()}
+          className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
+        >
+          <LogOut className="size-3.5" aria-hidden /> Sign out
+        </button>
+      </span>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={() =>
+        void createClient().auth.signInWithOAuth({
+          provider: "github",
+          options: { redirectTo: `${window.location.origin}/auth/callback` },
+        })
+      }
+      className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-3.5 py-1.5 text-xs font-semibold text-emerald-950 transition hover:bg-emerald-400 focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:outline-none"
+    >
+      <LogIn className="size-3.5" aria-hidden /> Continue with GitHub
+    </button>
+  );
+}

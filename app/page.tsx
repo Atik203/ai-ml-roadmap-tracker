@@ -1,67 +1,162 @@
 import Link from "next/link";
+import { ArrowRight, BookOpen, CalendarRange, CloudUpload, Trophy } from "lucide-react";
+import WeekProgress from "@/components/WeekProgress";
 import { getBooks, getMonth1Weeks } from "@/lib/content";
 
 export default function Home() {
   const weeks = getMonth1Weeks();
   const books = getBooks();
   const totalTasks = weeks.reduce((n, w) => n + w.tasks.length, 0);
+  const totalMins = weeks.reduce(
+    (n, w) => n + w.tasks.reduce((m, t) => m + t.plannedMinutes, 0),
+    0,
+  );
+
+  const stats = [
+    { value: String(totalTasks), label: "day-level tasks" },
+    { value: "20", label: "DSA problems" },
+    { value: "20", label: "IELTS tasks" },
+    { value: `${Math.round(totalMins / 60)}h`, label: "planned Month 1" },
+  ];
 
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 py-10">
-      <p className="text-xs font-semibold tracking-widest text-emerald-700 uppercase">
-        AI/ML Engineer Roadmap · 32 Weeks
-      </p>
-      <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
-        Study tracker — Month 1 pilot
-      </h1>
-      <p className="mt-3 max-w-2xl text-neutral-600">
-        Day-by-day tasks for Month 1 (Foundations): theory, exact book sections with page
-        numbers, labs linked to GitHub notebooks, DSA and IELTS — mark each task Todo,
-        In Progress, or Done. Progress currently saves in this browser; Supabase sync
-        arrives with login in the next phase.
-      </p>
-
-      <section className="mt-8 grid gap-4 sm:grid-cols-2">
-        {weeks.map((w) => {
-          const mins = w.tasks.reduce((n, t) => n + t.plannedMinutes, 0);
-          return (
-            <Link
-              key={w.week}
-              href={`/week/${w.week}`}
-              className="rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm transition hover:border-emerald-600 hover:shadow"
-            >
-              <p className="text-xs font-semibold tracking-wide text-neutral-500 uppercase">
-                Week {w.week} · {w.tasks.length} tasks · {mins}m
-              </p>
-              <h2 className="mt-1 text-lg font-semibold">{w.theme}</h2>
-              <p className="mt-2 line-clamp-3 text-sm text-neutral-600">{w.goal}</p>
-              <p className="mt-3 text-sm font-medium text-emerald-700">Open week →</p>
-            </Link>
-          );
-        })}
+    <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+      {/* Hero */}
+      <section className="animate-rise relative overflow-hidden rounded-[28px] bg-[#0b130f] px-6 py-10 text-[#f3efe4] sm:px-10 sm:py-12">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -top-32 -right-24 size-80 rounded-full bg-emerald-500/20 blur-3xl"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -bottom-40 left-1/3 size-80 rounded-full bg-amber-400/10 blur-3xl"
+        />
+        <div className="relative">
+          <p className="text-[11px] font-bold tracking-[0.22em] text-emerald-300 uppercase">
+            Month 1 · Foundations
+          </p>
+          <h1 className="font-display mt-3 max-w-2xl text-4xl leading-[1.05] font-semibold text-balance sm:text-5xl">
+            Know where you stand. Then move, day by day.
+          </h1>
+          <p className="mt-4 max-w-2xl leading-relaxed text-white/65">
+            Every roadmap item broken into timed daily tasks — theory, exact book sections
+            with page numbers, labs linked to GitHub notebooks, DSA and IELTS. Mark each
+            task <span className="text-white/90">Todo</span>,{" "}
+            <span className="text-amber-300">In Progress</span> or{" "}
+            <span className="text-emerald-300">Done</span>; after GitHub login your
+            progress syncs across devices.
+          </p>
+          <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/10 ring-1 ring-white/10 sm:grid-cols-4">
+            {stats.map((s) => (
+              <div key={s.label} className="bg-white/[0.04] px-4 py-4">
+                <dt className="order-2 mt-0.5 block text-[11px] font-medium tracking-wide text-white/50 uppercase">
+                  {s.label}
+                </dt>
+                <dd className="font-display order-1 text-2xl font-semibold">{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <a
+            href="#weeks"
+            className="mt-8 inline-flex items-center gap-2 rounded-full bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-emerald-950 transition hover:bg-emerald-400 focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:outline-none"
+          >
+            Start Week 1 <ArrowRight className="size-4" aria-hidden />
+          </a>
+        </div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="text-xl font-semibold">Month 1 at a glance</h2>
-        <p className="mt-1 text-sm text-neutral-600">
-          {totalTasks} day-level tasks across 4 weeks · DSA 20 problems · IELTS 20 tasks ·
-          gates at the end of Week 4.
-        </p>
+      {/* Weeks */}
+      <section id="weeks" className="mt-12 scroll-mt-24">
+        <div className="flex items-baseline justify-between gap-4">
+          <h2 className="font-display text-2xl font-semibold">The four weeks</h2>
+          <span className="hidden text-sm text-neutral-500 sm:block">Tap a week to open its day plan</span>
+        </div>
+        <div className="mt-5 grid gap-4 md:grid-cols-2">
+          {weeks.map((w, i) => {
+            const mins = w.tasks.reduce((n, t) => n + t.plannedMinutes, 0);
+            return (
+              <Link
+                key={w.week}
+                href={`/week/${w.week}`}
+                style={{ animationDelay: `${i * 70}ms` }}
+                className="animate-rise group relative overflow-hidden rounded-3xl border border-neutral-200/90 bg-white p-6 shadow-[0_1px_2px_rgba(16,24,20,0.05)] transition hover:-translate-y-0.5 hover:border-emerald-600/50 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:outline-none"
+              >
+                <span
+                  aria-hidden
+                  className="font-display pointer-events-none absolute -top-4 right-3 text-[88px] leading-none font-semibold text-neutral-900/4 select-none"
+                >
+                  {w.week}
+                </span>
+                <p className="text-[11px] font-bold tracking-[0.18em] text-emerald-700 uppercase">
+                  Week {w.week} · {w.tasks.length} tasks · {mins}m
+                </p>
+                <h3 className="font-display relative mt-2 text-xl font-semibold">{w.theme}</h3>
+                <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-neutral-600">{w.goal}</p>
+                <div className="mt-5">
+                  <WeekProgress taskIds={w.tasks.map((t) => t.id)} />
+                </div>
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700">
+                  Open day plan
+                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                </span>
+              </Link>
+            );
+          })}
+        </div>
       </section>
 
-      <section className="mt-8">
-        <h2 className="text-xl font-semibold">Books in play</h2>
-        <ul className="mt-3 divide-y divide-neutral-200 rounded-2xl border border-neutral-200 bg-white">
+      {/* How it works */}
+      <section className="mt-12 grid gap-4 sm:grid-cols-3">
+        {[
+          {
+            icon: CalendarRange,
+            title: "Timed day plans",
+            text: "Each focus day is a 5-hour block split into theory, lab, DSA, IELTS, software and core CS — with sub-steps down to 5-minute increments.",
+          },
+          {
+            icon: BookOpen,
+            title: "Exact pages to study",
+            text: "Reading tasks name the chapter, section and printed + PDF page ranges verified against your purchased copies — no guessing, no cover-to-cover traps.",
+          },
+          {
+            icon: CloudUpload,
+            title: "Syncs after login",
+            text: "Continue with GitHub (sidebar) and every Todo / In Progress / Done moves to Supabase, so phone and laptop stay in step.",
+          },
+        ].map((c) => (
+          <div
+            key={c.title}
+            className="rounded-3xl border border-neutral-200/90 bg-white p-5 shadow-[0_1px_2px_rgba(16,24,20,0.05)]"
+          >
+            <c.icon className="size-5 text-emerald-700" aria-hidden />
+            <h3 className="mt-3 font-semibold">{c.title}</h3>
+            <p className="mt-1.5 text-sm leading-relaxed text-neutral-600">{c.text}</p>
+          </div>
+        ))}
+      </section>
+
+      {/* Books */}
+      <section className="mt-12">
+        <div className="flex items-center gap-2.5">
+          <Trophy className="size-5 text-emerald-700" aria-hidden />
+          <h2 className="font-display text-2xl font-semibold">Books in play</h2>
+        </div>
+        <ul className="mt-4 divide-y divide-neutral-100 overflow-hidden rounded-3xl border border-neutral-200/90 bg-white shadow-[0_1px_2px_rgba(16,24,20,0.05)]">
           {books.map((b) => (
-            <li key={b.slug} className="flex flex-wrap items-baseline justify-between gap-2 px-4 py-3">
-              <span>
-                <span className="font-medium">{b.title}</span>{" "}
-                <span className="text-sm text-neutral-500">
-                  — {b.author} · {b.editionFound}
+            <li key={b.slug} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-4">
+              <span className="min-w-0">
+                <span className="font-medium">{b.title}</span>
+                <span className="block truncate text-sm text-neutral-500">
+                  {b.author} · {b.editionFound}
                 </span>
               </span>
-              <span className="text-xs text-neutral-500">
-                {b.priority} · Buy Month {b.buyMonth}
+              <span className="flex gap-2">
+                <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700 ring-1 ring-emerald-200">
+                  {b.priority}
+                </span>
+                <span className="rounded-full bg-neutral-100 px-2.5 py-1 text-[11px] font-medium text-neutral-600">
+                  Buy Month {b.buyMonth}
+                </span>
               </span>
             </li>
           ))}

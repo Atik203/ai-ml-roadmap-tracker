@@ -1,0 +1,220 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+  CheckCircle2,
+  ExternalLink,
+  LayoutDashboard,
+  Lock,
+  Menu,
+  Route,
+  X,
+} from "lucide-react";
+import { countByStatus, useTaskProgress } from "@/lib/progress";
+import AuthButton from "./AuthButton";
+import ProgressBar from "./ProgressBar";
+
+export type WeekNavItem = { week: number; theme: string; taskIds: string[] };
+
+const FUTURE_MONTHS = [
+  { month: 2, label: "Deep Learning & PyTorch" },
+  { month: 3, label: "NLP & LLM Internals" },
+  { month: 4, label: "LLM Apps & RAG" },
+  { month: 5, label: "Agentic AI" },
+  { month: 6, label: "Evaluation & Statistics" },
+  { month: 7, label: "Production AI / MLOps" },
+  { month: 8, label: "Portfolio & Interviews" },
+];
+
+function Logo() {
+  return (
+    <Link href="/" className="flex items-center gap-3 focus-visible:outline-none">
+      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-emerald-500 text-emerald-950 shadow-lg shadow-emerald-500/20">
+        <Route className="size-5" aria-hidden />
+      </span>
+      <span className="leading-tight">
+        <span className="font-display block text-lg font-semibold text-white">Roadmap</span>
+        <span className="block text-[10px] font-medium tracking-[0.18em] text-white/50 uppercase">
+          AI/ML Engineer · 32 weeks
+        </span>
+      </span>
+    </Link>
+  );
+}
+
+export function SidebarNav({ weeks }: { weeks: WeekNavItem[] }) {
+  const pathname = usePathname();
+  const { map } = useTaskProgress();
+  const allIds = weeks.flatMap((w) => w.taskIds);
+  const overall = countByStatus(map, allIds);
+
+  return (
+    <div className="flex h-full flex-col">
+      <div className="px-5 pt-6 pb-2">
+        <Logo />
+      </div>
+
+      <nav aria-label="Primary" className="flex-1 overflow-y-auto px-3 pt-4 pb-4">
+        <Link
+          href="/"
+          aria-current={pathname === "/" ? "page" : undefined}
+          className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
+            pathname === "/"
+              ? "bg-emerald-500/15 text-emerald-300"
+              : "text-white/70 hover:bg-white/5 hover:text-white"
+          }`}
+        >
+          <LayoutDashboard className="size-4" aria-hidden /> Dashboard
+        </Link>
+
+        <p className="px-3 pt-6 pb-2 text-[10px] font-semibold tracking-[0.18em] text-white/40 uppercase">
+          Month 1 · Foundations
+        </p>
+        <ul className="space-y-1">
+          {weeks.map((w) => {
+            const counts = countByStatus(map, w.taskIds);
+            const active = pathname === `/week/${w.week}`;
+            return (
+              <li key={w.week}>
+                <Link
+                  href={`/week/${w.week}`}
+                  aria-current={active ? "page" : undefined}
+                  className={`group block rounded-xl px-3 py-2.5 transition ${
+                    active ? "bg-emerald-500/15" : "hover:bg-white/5"
+                  }`}
+                >
+                  <span className="flex items-center gap-2.5">
+                    <span
+                      className={`grid size-6 shrink-0 place-items-center rounded-md text-[11px] font-bold ${
+                        active ? "bg-emerald-500 text-emerald-950" : "bg-white/10 text-white/70 group-hover:text-white"
+                      }`}
+                    >
+                      {w.week}
+                    </span>
+                    <span className={`flex-1 truncate text-sm font-medium ${active ? "text-emerald-200" : "text-white/75 group-hover:text-white"}`}>
+                      {w.theme}
+                    </span>
+                    {counts.done === w.taskIds.length && w.taskIds.length > 0 && (
+                      <CheckCircle2 className="size-4 shrink-0 text-emerald-400" aria-label="Week complete" />
+                    )}
+                  </span>
+                  <span className="mt-2 flex items-center gap-2 pl-8.5">
+                    <ProgressBar
+                      done={counts.done}
+                      total={w.taskIds.length}
+                      className="h-1 flex-1 bg-white/10"
+                      barClassName="bg-emerald-400"
+                    />
+                    <span className="text-[11px] text-white/40">
+                      {counts.done}/{w.taskIds.length}
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+
+        <p className="px-3 pt-6 pb-2 text-[10px] font-semibold tracking-[0.18em] text-white/40 uppercase">
+          Coming next
+        </p>
+        <ul className="space-y-0.5">
+          {FUTURE_MONTHS.map((m) => (
+            <li
+              key={m.month}
+              className="flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-[13px] text-white/35"
+              aria-disabled
+            >
+              <Lock className="size-3.5 shrink-0" aria-hidden />
+              <span className="truncate">
+                Month {m.month} · {m.label}
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        <div className="px-3 pt-6">
+          <a
+            href="https://github.com/Atik203/ai-ml-roadmap-tracker"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-white/50 transition hover:text-emerald-300"
+          >
+            GitHub repo <ExternalLink className="size-3.5" aria-hidden />
+          </a>
+        </div>
+      </nav>
+
+      <div className="border-t border-white/10 px-5 py-4">
+        <p className="text-xs font-medium text-white/60">
+          Month 1 ·{" "}
+          <span className="text-white">
+            {overall.done}/{allIds.length} done
+          </span>
+          {overall.in_progress > 0 && <span className="text-amber-300"> · {overall.in_progress} doing</span>}
+        </p>
+        <ProgressBar done={overall.done} total={allIds.length} className="mt-2 bg-white/10" barClassName="bg-emerald-400" />
+        <div className="mt-4">
+          <AuthButton />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function DesktopSidebar({ weeks }: { weeks: WeekNavItem[] }) {
+  return (
+    <aside className="sticky top-0 hidden h-screen w-72 shrink-0 bg-[#0b130f] lg:block">
+      <SidebarNav weeks={weeks} />
+    </aside>
+  );
+}
+
+export function MobileHeader({ weeks }: { weeks: WeekNavItem[] }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <header className="sticky top-0 z-40 flex items-center justify-between border-b border-white/10 bg-[#0b130f] px-4 py-3 lg:hidden">
+        <span className="flex items-center gap-2.5">
+          <span className="grid size-8 place-items-center rounded-lg bg-emerald-500 text-emerald-950">
+            <Route className="size-4" aria-hidden />
+          </span>
+          <span className="font-display text-white">Roadmap</span>
+        </span>
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label="Open navigation"
+          className="grid size-9 place-items-center rounded-lg text-white/80 transition hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
+        >
+          <Menu className="size-5" aria-hidden />
+        </button>
+      </header>
+      {open && (
+        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation">
+          <button
+            type="button"
+            aria-label="Close navigation"
+            onClick={() => setOpen(false)}
+            className="absolute inset-0 bg-black/60 backdrop-blur-[2px]"
+          />
+          <div className="absolute inset-y-0 left-0 w-72 max-w-[85vw] bg-[#0b130f] shadow-2xl">
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label="Close navigation"
+              className="absolute top-4 right-4 z-10 grid size-8 place-items-center rounded-lg text-white/70 hover:bg-white/10"
+            >
+              <X className="size-5" aria-hidden />
+            </button>
+            <div onClick={() => setOpen(false)}>
+              <SidebarNav weeks={weeks} />
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}

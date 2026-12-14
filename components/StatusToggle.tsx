@@ -1,56 +1,43 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Check, Circle, LoaderCircle } from "lucide-react";
+import { useTaskProgress, type TaskStatus } from "@/lib/progress";
 
-export type TaskStatus = "todo" | "in_progress" | "done";
+const OPTIONS: { value: TaskStatus; label: string; icon: typeof Circle }[] = [
+  { value: "todo", label: "Todo", icon: Circle },
+  { value: "in_progress", label: "In Progress", icon: LoaderCircle },
+  { value: "done", label: "Done", icon: Check },
+];
 
-const KEY = "roadmap-progress-v1";
-const LABELS: Record<TaskStatus, string> = {
-  todo: "Todo",
-  in_progress: "In Progress",
-  done: "Done",
-};
 const ACTIVE: Record<TaskStatus, string> = {
   todo: "bg-neutral-200 text-neutral-800",
-  in_progress: "bg-amber-400 text-neutral-900",
+  in_progress: "bg-amber-400 text-amber-950",
   done: "bg-emerald-600 text-white",
 };
 
-function loadAll(): Record<string, TaskStatus> {
-  try {
-    return JSON.parse(localStorage.getItem(KEY) ?? "{}") as Record<string, TaskStatus>;
-  } catch {
-    return {};
-  }
-}
-
 export default function StatusToggle({ taskId }: { taskId: string }) {
-  const [status, setStatus] = useState<TaskStatus>("todo");
-
-  useEffect(() => {
-    setStatus(loadAll()[taskId] ?? "todo");
-  }, [taskId]);
-
-  function change(next: TaskStatus) {
-    setStatus(next);
-    const all = loadAll();
-    all[taskId] = next;
-    localStorage.setItem(KEY, JSON.stringify(all));
-  }
+  const { map, setStatus } = useTaskProgress();
+  const status = map[taskId] ?? "todo";
 
   return (
-    <div className="inline-flex overflow-hidden rounded-full border border-neutral-300 text-xs font-medium">
-      {(Object.keys(LABELS) as TaskStatus[]).map((s) => (
+    <div
+      role="group"
+      aria-label="Task status"
+      className="inline-flex shrink-0 overflow-hidden rounded-full border border-neutral-300 bg-white shadow-sm"
+    >
+      {OPTIONS.map(({ value, label, icon: Icon }) => (
         <button
-          key={s}
+          key={value}
           type="button"
-          onClick={() => change(s)}
-          aria-pressed={status === s}
-          className={`px-3 py-1.5 transition ${
-            status === s ? ACTIVE[s] : "bg-white text-neutral-600 hover:bg-neutral-100"
+          aria-pressed={status === value}
+          onClick={() => setStatus(taskId, value)}
+          className={`flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-semibold whitespace-nowrap transition focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:outline-none sm:px-3 sm:text-xs ${
+            status === value ? ACTIVE[value] : "text-neutral-500 hover:bg-neutral-100 hover:text-neutral-800"
           }`}
         >
-          {LABELS[s]}
+          <Icon className="size-3.5" aria-hidden />
+          <span className="hidden sm:inline">{label}</span>
+          <span className="sm:hidden">{label === "In Progress" ? "Doing" : label}</span>
         </button>
       ))}
     </div>
