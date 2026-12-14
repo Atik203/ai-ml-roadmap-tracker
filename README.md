@@ -27,7 +27,7 @@ Structure:
 ```text
 content/   books.json, month-01/week-01..04.json (day-by-day tasks)
 labs/      month-01/week-01..04/ notebooks, scripts, reports/
-supabase/  config.toml, migrations/ (CLI-managed, linked project)
+supabase/  config.jsonc, migrations/ (CLI-managed, linked project)
 docs/      ARCHITECTURE.md, books/
 apps/web/  (or repo root) Next.js app — Phase 1
 ```
