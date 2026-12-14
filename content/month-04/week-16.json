@@ -175,7 +175,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 1: Build an eval harness running retrieval and answer metrics together",
-      "details": "Setup: 50-100 labelled questions; gold passages; a judge rubric; a CI job; a frozen baseline report. Build the harness that runs the Week 15 pipeline over the labelled set and emits both layers together: retrieval metrics (evidence present/ranked) and answer metrics (correctness/faithfulness), per question, with prompt/model versions logged. Freeze the baseline report before changing anything.",
+      "details": "Setup: 50-100 labelled questions; gold passages; a judge rubric; a CI job; a frozen baseline report. Build the harness that runs the Week 15 pipeline over the labelled set and emits both layers together: retrieval metrics (evidence present/ranked) and answer metrics (correctness/faithfulness), per question, with prompt/model versions logged. Freeze the baseline report before changing anything. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -452,7 +452,7 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 2: Compute Recall@5, MRR, answer accuracy and faithfulness",
-      "details": "Compute Recall@5, MRR, answer accuracy and faithfulness from the Day 1 harness output on the frozen set, and split every failure into retrieval miss vs generation error (the Day 2 math, on your numbers). The manual review of ten answers is the baseline run - compare the harness verdicts against it before trusting the judge.",
+      "details": "Compute Recall@5, MRR, answer accuracy and faithfulness from the Day 1 harness output on the frozen set, and split every failure into retrieval miss vs generation error (the Day 2 math, on your numbers). The manual review of ten answers is the baseline run - compare the harness verdicts against it before trusting the judge. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -676,7 +676,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 3: Contract tests for schema, refusal, citations and latency",
-      "details": "Implement the Day 1 contract tests against the Week 15 pipeline: output schema validates, unanswerable questions get the abstain/refusal response, every factual claim carries a resolvable citation, and latency stays inside the Week 13 budget shape (p95 recorded). A provider-side change must be able to fail these tests.",
+      "details": "Implement the Day 1 contract tests against the Week 15 pipeline: output schema validates, unanswerable questions get the abstain/refusal response, every factual claim carries a resolvable citation, and latency stays inside the Week 13 budget shape (p95 recorded). A provider-side change must be able to fail these tests. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -718,7 +718,7 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 4: Run the suite in CI; fail on a regression above 2%",
-      "details": "Wire the harness + contract tests into a CI job against the frozen baseline report: fail the build on a regression above 2% (state the metric and the 2% rule in the job). Run it once green on the frozen baseline and once against a deliberately perturbed prompt/model setting to prove the gate bites. Record p95 latency and cost per 1,000 from the CI run.",
+      "details": "Wire the harness + contract tests into a CI job against the frozen baseline report: fail the build on a regression above 2% (state the metric and the 2% rule in the job). Run it once green on the frozen baseline and once against a deliberately perturbed prompt/model setting to prove the gate bites. Record p95 latency and cost per 1,000 from the CI run. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -910,7 +910,7 @@
       "order": 2,
       "type": "lab",
       "title": "Lab step 5: Error report (top three failure categories); lab write-up",
-      "details": "Write the error report with the top three failure categories from the frozen-set run (retrieval miss / generation / judge-or-test artifact), each with counts and one example. One-page lab write-up (baseline vs changed, one failure and fix, what at 10x) + fresh-clone/repro check of harness, contracts and CI config.",
+      "details": "Write the error report with the top three failure categories from the frozen-set run (retrieval miss / generation / judge-or-test artifact), each with counts and one example. One-page lab write-up (baseline vs changed, one failure and fix, what at 10x) + fresh-clone/repro check of harness, contracts and CI config. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -1140,7 +1140,7 @@
       "order": 1,
       "type": "gate",
       "title": "Month 4 gate review (deload Day 5, 2h block part 1)",
-      "details": "DELOAD ASSUMPTION: Week 16 Days 1-4 focus, Day 5 = 2h Month-4 gate/review, Days 6-7 rest (PDF p.iv). Run the Month 4 gate (evidence: a RAG lab with a small evaluation set, retrieval metrics, cited answers, and an early deployment; gate tracker: RAG evaluation + deployment): demo Weeks 13-16 artifacts from a clean checkout (prompt/model notebook, semantic-search baseline, cited RAG pipeline, eval report + contract tests), run the oral/coding assessment (explain RAG evaluation, compare retrieval vs answer metrics, re-derive the failure split), update evidence and the 1-9 band sheet (including one rewritten writing paragraph / one speaking fix carried from the week), submit/log the first practice applications, decide pass-or-repair, rehearse interview-focus outlines, re-solve Subsets from memory (two weeks earlier, Week 14 Day 5) and sample a mixed DSA set from Months 1-4 patterns.",
+      "details": "DELOAD ASSUMPTION: Week 16 Days 1-4 focus, Day 5 = 2h Month-4 gate/review, Days 6-7 rest (PDF p.iv). Run the Month 4 gate (evidence: a RAG lab with a small evaluation set, retrieval metrics, cited answers, and an early deployment; gate tracker: RAG evaluation + deployment): demo Weeks 13-16 artifacts from a clean checkout (prompt/model notebook, semantic-search baseline, cited RAG pipeline, eval report + contract tests), run the oral/coding assessment (explain RAG evaluation, compare retrieval vs answer metrics, re-derive the failure split), update evidence and the 1-9 band sheet (including one rewritten writing paragraph / one speaking fix carried from the week), submit/log the first practice applications, decide pass-or-repair, rehearse interview-focus outlines, re-solve Subsets from memory (two weeks earlier, Week 14 Day 5) and sample a mixed DSA set from Months 1-4 patterns. Scored viva (inside this gate): explain one design decision and one failure aloud in 3 minutes, log confidence 1-5. One distributed mock per quarter from Month 4 — interview readiness is practised all year, not crammed in Month 8.",
       "plannedMinutes": 90,
       "subSteps": [
         {

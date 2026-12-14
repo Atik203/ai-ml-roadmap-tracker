@@ -180,7 +180,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 1: Compute the confusion matrix at several thresholds",
-      "details": "Setup: 5,000 rows with 5% positives; time-ordered split; explicit cost matrix; seed 42. Compute the confusion matrix at several thresholds (including the 0.5 baseline on the uncalibrated model) and record TP/FP/FN/TN plus precision, recall and F1 per threshold. Fit any preprocessing on train only. Baseline for the week: 0.5 threshold on the uncalibrated model (preserved here for lab step 5).",
+      "details": "Setup: 5,000 rows with 5% positives; time-ordered split; explicit cost matrix; seed 42. Compute the confusion matrix at several thresholds (including the 0.5 baseline on the uncalibrated model) and record TP/FP/FN/TN plus precision, recall and F1 per threshold. Fit any preprocessing on train only. Baseline for the week: 0.5 threshold on the uncalibrated model (preserved here for lab step 5). Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -463,7 +463,7 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 2: Plot ROC and PR curves; compute both AUCs",
-      "details": "Plot the ROC and precision-recall curves from the lab step 1 probabilities and compute ROC-AUC and PR-AUC. Compare what each summary hides at 5% positives (run table: 1 baseline = step 1 threshold table, 2 change one variable = curve/AUC view, 3 repeat with fixed seed 42).",
+      "details": "Plot the ROC and precision-recall curves from the lab step 1 probabilities and compute ROC-AUC and PR-AUC. Compare what each summary hides at 5% positives (run table: 1 baseline = step 1 threshold table, 2 change one variable = curve/AUC view, 3 repeat with fixed seed 42). Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -662,7 +662,7 @@
       "order": 2,
       "type": "lab",
       "title": "Lab step 3: Calibrate with isotonic or Platt scaling and recompute Brier and ECE",
-      "details": "Re-analysis week: apply Month 6 paired tests to your own Week 3 and Week 15 artifacts first, then this week's synthetic set. Fit one calibration method (isotonic or Platt scaling - state which and why) on the validation split only, never on the test set, then recompute Brier score and ECE and redraw the reliability diagram. This is the week's changed variable against the uncalibrated baseline. Capstone rule: land this week's artifact in your capstone repo (corpus + primary metric frozen in Week 1) — each month's lab must feed the Tier 1 spine, not a throwaway dataset.",
+      "details": "Re-analysis week: apply Month 6 paired tests to your own Week 3 and Week 15 artifacts first, then this week's synthetic set. Fit one calibration method (isotonic or Platt scaling - state which and why) on the validation split only, never on the test set, then recompute Brier score and ECE and redraw the reliability diagram. This is the week's changed variable against the uncalibrated baseline. Capstone rule: land this week's artifact in your capstone repo (corpus + primary metric frozen in Week 1) — each month's lab must feed the Tier 1 spine, not a throwaway dataset. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -861,7 +861,7 @@
       "order": 2,
       "type": "lab",
       "title": "Lab step 4: Bootstrap a 95% interval for the chosen metric",
-      "details": "Bootstrap-resample the evaluation rows (seed 42, resampling whole rows so features/labels/probabilities stay paired) and take the percentile interval for the chosen metric (PR-AUC). State the dependence assumption explicitly: rows are treated as independent, so clustered/duplicate rows would narrow the interval dishonestly.",
+      "details": "Bootstrap-resample the evaluation rows (seed 42, resampling whole rows so features/labels/probabilities stay paired) and take the percentile interval for the chosen metric (PR-AUC). State the dependence assumption explicitly: rows are treated as independent, so clustered/duplicate rows would narrow the interval dishonestly. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -1060,7 +1060,7 @@
       "order": 2,
       "type": "lab",
       "title": "Lab step 5: Pick the threshold from the cost matrix and report expected cost; lab write-up",
-      "details": "Pick the operating threshold by expected cost on validation data using the calibrated probabilities, then report it with PR-AUC, Brier, ECE, the bootstrap interval and the expected cost - point estimate, interval and threshold together (key model). Write the one-page lab write-up and run the fresh-clone/repro check. Baseline vs changed: 0.5 threshold on the uncalibrated model (step 1) versus calibrated cost-chosen threshold (here).",
+      "details": "Pick the operating threshold by expected cost on validation data using the calibrated probabilities, then report it with PR-AUC, Brier, ECE, the bootstrap interval and the expected cost - point estimate, interval and threshold together (key model). Write the one-page lab write-up and run the fresh-clone/repro check. Baseline vs changed: 0.5 threshold on the uncalibrated model (step 1) versus calibrated cost-chosen threshold (here). Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {

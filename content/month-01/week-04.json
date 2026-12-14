@@ -627,7 +627,7 @@
       "order": 1,
       "type": "reading",
       "title": "Watch: Karpathy micrograd (value/graph and MLP segments)",
-      "details": "Watch the assigned micrograd segments: value/graph segment (0:00-0:40) and MLP segment (1:20-1:59). Pause to hand-trace one backward pass, then write the read-with-purpose note (problem / assumption / what would break it).",
+      "details": "Watch the assigned micrograd segments: value/graph segment (0:00:00–0:40:00) and MLP segment (1:20:00–1:59:00). Pause to hand-trace one backward pass, then write the read-with-purpose note (problem / assumption / what would break it).",
       "plannedMinutes": 90,
       "subSteps": [
         {

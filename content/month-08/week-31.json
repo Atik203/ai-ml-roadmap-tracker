@@ -175,7 +175,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 1: Coding mock - score correctness, complexity and communication",
-      "details": "Run a coding mock (partner, recorded; solo fallback: timed recording with self-scoring). Score correctness, complexity and communication on the five-dimension rubric (Setup). Baseline for the week: this first unscored-then-scored mock - every later round is measured against it. The Day 1 DSA task is a separate solo timed mixed set; this mock is scored on interview communication, so the two do not double-count.",
+      "details": "Run a coding mock (partner, recorded; solo fallback: timed recording with self-scoring). Score correctness, complexity and communication on the five-dimension rubric (Setup). Baseline for the week: this first unscored-then-scored mock - every later round is measured against it. The Day 1 DSA task is a separate solo timed mixed set; this mock is scored on interview communication, so the two do not double-count. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -421,7 +421,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 2: ML fundamentals mock - fix one weak topic",
-      "details": "Run an ML fundamentals mock (oral, recorded): bias-variance, regularization, metrics, transformers, evaluation - each answer must land a concrete example. Score each topic; pick the single weakest topic and fix it (targeted re-study + one re-asked question) before lab step 5.",
+      "details": "Run an ML fundamentals mock (oral, recorded): bias-variance, regularization, metrics, transformers, evaluation - each answer must land a concrete example. Score each topic; pick the single weakest topic and fix it (targeted re-study + one re-asked question) before lab step 5. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -675,7 +675,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 3: System design mock with a five-layer template",
-      "details": "Run a system design mock (one ML case per session; worked-example case: 'design a RAG assistant' - clarify users and corpus, sketch ingestion and retrieval, choose a model, define offline and online metrics, then cover latency, cost and failure modes in five layers). Score against the rubric, especially metrics named before modelling and trade-offs stated aloud.",
+      "details": "Run a system design mock (one ML case per session; worked-example case: 'design a RAG assistant' - clarify users and corpus, sketch ingestion and retrieval, choose a model, define offline and online metrics, then cover latency, cost and failure modes in five layers). Score against the rubric, especially metrics named before modelling and trade-offs stated aloud. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -876,7 +876,7 @@
       "order": 2,
       "type": "lab",
       "title": "Lab step 4: Behavioural mock with three STAR stories",
-      "details": "Run a behavioural mock (recorded): three STAR stories (conflict, failure, influence/ambiguity) told to time, each ending in a measured result. Score structure and ownership - blaming teammates is a named failure mode. Keep the story bank: it is refreshed after every project (production note).",
+      "details": "Run a behavioural mock (recorded): three STAR stories (conflict, failure, influence/ambiguity) told to time, each ending in a measured result. Score structure and ownership - blaming teammates is a named failure mode. Keep the story bank: it is refreshed after every project (production note). Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -1002,7 +1002,7 @@
       "order": 5,
       "type": "ielts",
       "title": "IELTS Writing T2: opinion essay",
-      "details": "Complete the timed IELTS Writing T2 task 'opinion essay' using only the official task time (40 min / 250 words), then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "details": "Complete the timed IELTS Writing T2 task 'opinion essay' using only the official task time (40 min / 250 words), then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet. Peak-week flex: if ML load spikes this week, hold IELTS at maintenance volume (timed core only, keep speaking) and restore full volume next week — consistency over heroics.",
       "plannedMinutes": 45,
       "subSteps": [
         {
@@ -1121,7 +1121,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 5: Review recordings - fix the single largest weakness + scorecard",
-      "details": "Review all four recordings; using the Day 5 rubric totals, fix the single largest weakness (one drilled re-run of the failing segment). Complete run-table rows 2-3 (row 2: one changed variable = the drilled fix; row 3: repeat with fixed conditions = re-scored segment). Write the one-page write-up adapted to mocks (question/setup = mock format; baseline vs changed = rubric totals; one failure + fix; what you would change at 10x = next mock loop). Artifact: mock interview scorecard and prioritized gap list. The generic fresh-clone item is realised here as recordings+scorecard filed and re-scorable from the portfolio (flagged adaptation, no code artifact this week).",
+      "details": "Review all four recordings; using the Day 5 rubric totals, fix the single largest weakness (one drilled re-run of the failing segment). Complete run-table rows 2-3 (row 2: one changed variable = the drilled fix; row 3: repeat with fixed conditions = re-scored segment). Write the one-page write-up adapted to mocks (question/setup = mock format; baseline vs changed = rubric totals; one failure + fix; what you would change at 10x = next mock loop). Artifact: mock interview scorecard and prioritized gap list. The generic fresh-clone item is realised here as recordings+scorecard filed and re-scorable from the portfolio (flagged adaptation, no code artifact this week). Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {

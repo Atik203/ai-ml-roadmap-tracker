@@ -165,7 +165,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 1: Central seed control and deterministic flags; run twice and compare",
-      "details": "Setup: small dataset; local MLflow store; DVC with a local remote; pytest; one GPU or CPU; a clean virtual environment. Add central seed control and deterministic flags; run the same experiment twice (unseeded baseline run 1, seeded run 2) and diff the metrics. This is the run table: baseline / changed / fixed-seed repeat.",
+      "details": "Setup: small dataset; local MLflow store; DVC with a local remote; pytest; one GPU or CPU; a clean virtual environment. Add central seed control and deterministic flags; run the same experiment twice (unseeded baseline run 1, seeded run 2) and diff the metrics. This is the run table: baseline / changed / fixed-seed repeat. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -471,7 +471,7 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 2: Save and reload a checkpoint; assert identical logits on a fixed batch",
-      "details": "Save a full checkpoint (model state_dict, optimizer and scheduler state, epoch, config), reload it into a fresh model/optimizer, and assert identical logits on a fixed batch. Resume training from the checkpoint and confirm the loss continues.",
+      "details": "Save a full checkpoint (model state_dict, optimizer and scheduler state, epoch, config), reload it into a fresh model/optimizer, and assert identical logits on a fixed batch. Resume training from the checkpoint and confirm the loss continues. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -671,7 +671,7 @@
       "order": 2,
       "type": "lab",
       "title": "Lab step 3: Log one MLflow run with params, metrics and the model artifact",
-      "details": "Log one MLflow run (local store) with params, metrics and the model artifact, including git SHA, data hash placeholder (finalised at lab step 4), run ID and environment per the production note. Load the logged model back for inference.",
+      "details": "Log one MLflow run (local store) with params, metrics and the model artifact, including git SHA, data hash placeholder (finalised at lab step 4), run ID and environment per the production note. Load the logged model back for inference. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -711,7 +711,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 4: Version the dataset with DVC; record its hash in the run",
-      "details": "Version the dataset with DVC (local remote), record its hash, and write that hash into the MLflow run from lab step 3 (log an additional param/metric or a new run referencing the hash). Confirm a fresh checkout can fetch the identical dataset.",
+      "details": "Version the dataset with DVC (local remote), record its hash, and write that hash into the MLflow run from lab step 3 (log an additional param/metric or a new run referencing the hash). Confirm a fresh checkout can fetch the identical dataset. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -904,7 +904,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 5: Five tests including a mocked provider; run in CI; lab write-up",
-      "details": "Write five tests for the training path (shape/dtype/device asserts, one training step integration test, checkpoint logit-match, eval-mode switch, and a test against the mocked model provider), run them in CI, and write the one-page lab write-up (question/setup; baseline versus changed metric; one failure and fix; what at 10x). Include the fresh-clone/repro check.",
+      "details": "Write five tests for the training path (shape/dtype/device asserts, one training step integration test, checkpoint logit-match, eval-mode switch, and a test against the mocked model provider), run them in CI, and write the one-page lab write-up (question/setup; baseline versus changed metric; one failure and fix; what at 10x). Include the fresh-clone/repro check. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {

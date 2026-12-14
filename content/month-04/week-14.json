@@ -171,7 +171,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 1: Chunk the corpus with two strategies; record chunk counts",
-      "details": "Setup: 200-500 documents; pgvector or FAISS; one pinned embedding model; 50 queries with labelled relevant chunks. Chunk the corpus with two strategies (e.g. fixed-size vs sentence/semantic with overlap) and record chunk counts, average tokens per chunk and any answer split across a boundary you can already see.",
+      "details": "Setup: 200-500 documents; pgvector or FAISS; one pinned embedding model; 50 queries with labelled relevant chunks. Chunk the corpus with two strategies (e.g. fixed-size vs sentence/semantic with overlap) and record chunk counts, average tokens per chunk and any answer split across a boundary you can already see. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -449,7 +449,7 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 2: Embed and load chunks into pgvector with metadata",
-      "details": "Embed the chunks with the one pinned embedding model and load them into pgvector with metadata (document id, chunk id, tenant/source fields, embedding model version). Store the embedding model version with the index - a query/index model mismatch is a named failure, not a tuning detail.",
+      "details": "Embed the chunks with the one pinned embedding model and load them into pgvector with metadata (document id, chunk id, tenant/source fields, embedding model version). Store the embedding model version with the index - a query/index model mismatch is a named failure, not a tuning detail. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -684,7 +684,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 3: Top-k retrieval and a BM25 baseline",
-      "details": "Implement top-k dense retrieval over the pgvector index and a BM25 baseline over the same chunks (same chunking, same labelled queries). Baseline-vs-changed discipline: BM25 is run 1; dense top-k changes the retriever only.",
+      "details": "Implement top-k dense retrieval over the pgvector index and a BM25 baseline over the same chunks (same chunking, same labelled queries). Baseline-vs-changed discipline: BM25 is run 1; dense top-k changes the retriever only. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -878,7 +878,7 @@
       "order": 2,
       "type": "lab",
       "title": "Lab step 4: Compare Recall@5 and MRR for lexical, dense and hybrid",
-      "details": "Compare Recall@5 and MRR for lexical (BM25), dense and hybrid retrieval on the 50 labelled queries, with retrieval latency per retriever. State k alongside every recall number. The hybrid is the one changed variable over the better single retriever.",
+      "details": "Compare Recall@5 and MRR for lexical (BM25), dense and hybrid retrieval on the 50 labelled queries, with retrieval latency per retriever. State k alongside every recall number. The hybrid is the one changed variable over the better single retriever. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -1044,7 +1044,7 @@
       "order": 1,
       "type": "lab",
       "title": "Lab step 5: Inspect five failures, change one chunking decision; lab write-up",
-      "details": "Inspect five retrieval failures from step 4 (gold chunk missing, wrong chunk ranked first, boundary split, stale index), classify each, and change exactly one chunking decision (size or overlap). Write the one-page lab write-up and run the fresh-clone/repro check.",
+      "details": "Inspect five retrieval failures from step 4 (gold chunk missing, wrong chunk ranked first, boundary split, stale index), classify each, and change exactly one chunking decision (size or overlap). Write the one-page lab write-up and run the fresh-clone/repro check. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {

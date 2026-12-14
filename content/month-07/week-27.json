@@ -174,7 +174,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 1: Add a correlation ID and spans around retrieve and generate",
-      "details": "Setup: OpenTelemetry plus Prometheus/Grafana or a hosted stack; 100 requests; a labelled eval set; a CI job. Add a correlation ID and spans around retrieve and generate on the Week 26 service path (the ID already propagates through the queue): one request must be reconstructable as one trace across API, queue, worker, retrieve and generate spans. Baseline for the week: application logs only (no traces) - trace coverage starts at whatever the log-only path can answer, which is the comparison at lab step 3.",
+      "details": "Setup: OpenTelemetry plus Prometheus/Grafana or a hosted stack; 100 requests; a labelled eval set; a CI job. Add a correlation ID and spans around retrieve and generate on the Week 26 service path (the ID already propagates through the queue): one request must be reconstructable as one trace across API, queue, worker, retrieve and generate spans. Baseline for the week: application logs only (no traces) - trace coverage starts at whatever the log-only path can answer, which is the comparison at lab step 3. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -412,7 +412,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 2: Emit structured logs with PII redaction",
-      "details": "Emit structured logs with PII redaction on the request path: fields for correlation ID, route, model/prompt version, outcome and latency; redaction applied at the emit boundary and proven with a canary secret/PII string that must not appear in storage. Missing trace context and PII in logs are the named failure modes this step closes (the synthetic-failure probe at lab step 5 re-tests both).",
+      "details": "Emit structured logs with PII redaction on the request path: fields for correlation ID, route, model/prompt version, outcome and latency; redaction applied at the emit boundary and proven with a canary secret/PII string that must not appear in storage. Missing trace context and PII in logs are the named failure modes this step closes (the synthetic-failure probe at lab step 5 re-tests both). Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -604,7 +604,7 @@
       "order": 2,
       "type": "lab",
       "title": "Lab step 3: Build dashboards for latency, errors, cost and quality",
-      "details": "Build dashboards for latency, errors, cost and quality over the 100-request run: p50/p95 from traces/metrics, error rate, cost per 1,000 (Week 25 formula), and the labelled-eval quality score - all joined by correlation ID where a request-level view is needed. Compare against the baseline (application logs only): state one question the logs alone could not answer that the dashboard now can. Run table row 1 is that log-only baseline.",
+      "details": "Build dashboards for latency, errors, cost and quality over the 100-request run: p50/p95 from traces/metrics, error rate, cost per 1,000 (Week 25 formula), and the labelled-eval quality score - all joined by correlation ID where a request-level view is needed. Compare against the baseline (application logs only): state one question the logs alone could not answer that the dashboard now can. Run table row 1 is that log-only baseline. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -868,7 +868,7 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 4: Define one SLO and compute its error budget",
-      "details": "Define one SLO (from the Day 3 three-SLO set: the p95-latency SLO) and compute its error budget with the Day 4 formula over a 30-day window, stated in hours and in allowed violating requests at your measured volume. Compute current burn from the 100-request run's p95/error panels and state - in one sentence - whether the service is inside budget and what would breach it.",
+      "details": "Define one SLO (from the Day 3 three-SLO set: the p95-latency SLO) and compute its error budget with the Day 4 formula over a 30-day window, stated in hours and in allowed violating requests at your measured volume. Compute current burn from the 100-request run's p95/error panels and state - in one sentence - whether the service is inside budget and what would breach it. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -1035,7 +1035,7 @@
       "order": 1,
       "type": "lab",
       "title": "Lab step 5: Add an eval gate to CI and fail on a quality regression; lab write-up",
-      "details": "Add an eval gate to CI and fail on a quality regression: the job runs the labelled eval set, compares against the frozen baseline score, and fails the build below the hard threshold. Prove both directions (a deliberately degraded prompt/model variant fails; the baseline passes). Inject the synthetic failure (PDF software thread) - a forced slow/erroring span - and walk the Day 4 incident path on it. Complete the run table (baseline logs-only / observability stack on / fixed-seed 100-request repeat) and write the one-page lab write-up. Artifact: dashboard, alerts, eval-regression CI job and runbook (runbook finalised in the Day 5 software task).",
+      "details": "Add an eval gate to CI and fail on a quality regression: the job runs the labelled eval set, compares against the frozen baseline score, and fails the build below the hard threshold. Prove both directions (a deliberately degraded prompt/model variant fails; the baseline passes). Inject the synthetic failure (PDF software thread) - a forced slow/erroring span - and walk the Day 4 incident path on it. Complete the run table (baseline logs-only / observability stack on / fixed-seed 100-request repeat) and write the one-page lab write-up. Artifact: dashboard, alerts, eval-regression CI job and runbook (runbook finalised in the Day 5 software task). Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {

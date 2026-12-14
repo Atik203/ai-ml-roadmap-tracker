@@ -184,7 +184,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 1: Define the ablation table before running experiments",
-      "details": "Setup: an existing RAG or ML pipeline; three to five seeds; an ablation table; a leakage checklist. Define the ablation table BEFORE running anything: full-system row plus one row per component removed (exactly one change per row), the primary metric, the fixed budget/seeds and the decision rule for calling a component's contribution real. Baseline for the week: full system with all components (row 1 of the table).",
+      "details": "Setup: an existing RAG or ML pipeline; three to five seeds; an ablation table; a leakage checklist. Define the ablation table BEFORE running anything: full-system row plus one row per component removed (exactly one change per row), the primary metric, the fixed budget/seeds and the decision rule for calling a component's contribution real. Baseline for the week: full system with all components (row 1 of the table). Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -467,7 +467,7 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 2: Run each configuration with three seeds and record mean and std",
-      "details": "Run every ablation-table row with three seeds (same seed set for every row) and record the primary metric per run: mean and standard deviation per configuration, plus cost. Run table: 1 baseline = full system (step 1 row 1), 2 change one variable = one-component removals, 3 repeat with fixed seeds (this step). A row whose mean beats the full system by less than seed spread is flagged now, not argued later.",
+      "details": "Run every ablation-table row with three seeds (same seed set for every row) and record the primary metric per run: mean and standard deviation per configuration, plus cost. Run table: 1 baseline = full system (step 1 row 1), 2 change one variable = one-component removals, 3 repeat with fixed seeds (this step). A row whose mean beats the full system by less than seed spread is flagged now, not argued later. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -692,7 +692,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 3: Audit preprocessing, time order and duplicates for leakage",
-      "details": "Run the leakage checklist (lab setup) against the pipeline: preprocessing fit scope, time ordering, duplicate/near-duplicate rows across splits, target-derived or post-outcome features, and test-set reuse count. Record pass/fail per check with evidence; any failure invalidates the affected rows' deltas until rerun clean - a leakage-driven score is a failed experiment, not a result.",
+      "details": "Run the leakage checklist (lab setup) against the pipeline: preprocessing fit scope, time ordering, duplicate/near-duplicate rows across splits, target-derived or post-outcome features, and test-set reuse count. Record pass/fail per check with evidence; any failure invalidates the affected rows' deltas until rerun clean - a leakage-driven score is a failed experiment, not a result. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -731,7 +731,7 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 4: Report one negative result and what it rules out",
-      "details": "Report one negative result from the runs (a component whose removal does not hurt, or a change that does not help beyond seed noise) and state precisely what it rules out: given the budget, seeds and population, the component/change contributes less than the measured bound. Negative results are reported, not deleted (theory 1.5 formalises this Day 4; the evidence is produced here).",
+      "details": "Report one negative result from the runs (a component whose removal does not hurt, or a change that does not help beyond seed noise) and state precisely what it rules out: given the budget, seeds and population, the component/change contributes less than the measured bound. Negative results are reported, not deleted (theory 1.5 formalises this Day 4; the evidence is produced here). Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -923,7 +923,7 @@
       "order": 2,
       "type": "lab",
       "title": "Lab step 5: Write a result table with deltas, intervals and scope; lab write-up",
-      "details": "Write the final result table: per configuration, mean +/- SD over seeds, delta vs full system, interval for the delta, cost, and the stated scope (population, dataset, budget, seeds - theory 1.4), with leakage-audit verdicts and the negative result included. Then the one-page lab write-up and fresh-clone/repro check. Baseline vs changed: full system (step 1) versus the ablated rows with deltas (here).",
+      "details": "Write the final result table: per configuration, mean +/- SD over seeds, delta vs full system, interval for the delta, cost, and the stated scope (population, dataset, budget, seeds - theory 1.4), with leakage-audit verdicts and the negative result included. Then the one-page lab write-up and fresh-clone/repro check. Baseline vs changed: full system (step 1) versus the ablated rows with deltas (here). Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -1157,7 +1157,7 @@
       "order": 1,
       "type": "gate",
       "title": "Month 6 gate review (deload Day 5, 2h block part 1)",
-      "details": "DELOAD ASSUMPTION: Week 24 Days 1-4 focus, Day 5 = 2h Month-6 gate/review, Days 6-7 rest (PDF p.iv). Run the Month 6 gate (evidence: a metrics notebook, a paired-test report, an error-analysis report, and a reproducibility checklist; gate tracker: Metrics + statistics): demo Weeks 21-24 artifacts from clean checkouts (metrics/calibration notebook with cost-chosen threshold, paired-test synthetic experiment report, error-analysis report with taxonomy/slices/kappa/OOD drop, reproducibility checklist + ablation result table), update evidence and the 1-9 band sheet (including one rewritten writing paragraph / one speaking fix carried from the week), run the oral/coding assessment, decide pass-or-repair, rehearse interview-focus outlines, re-solve Unique Paths from memory (two weeks earlier, Week 22 Day 5) and sample a mixed DSA set from Months 1-6 patterns.",
+      "details": "DELOAD ASSUMPTION: Week 24 Days 1-4 focus, Day 5 = 2h Month-6 gate/review, Days 6-7 rest (PDF p.iv). Run the Month 6 gate (evidence: a metrics notebook, a paired-test report, an error-analysis report, and a reproducibility checklist; gate tracker: Metrics + statistics): demo Weeks 21-24 artifacts from clean checkouts (metrics/calibration notebook with cost-chosen threshold, paired-test synthetic experiment report, error-analysis report with taxonomy/slices/kappa/OOD drop, reproducibility checklist + ablation result table), update evidence and the 1-9 band sheet (including one rewritten writing paragraph / one speaking fix carried from the week), run the oral/coding assessment, decide pass-or-repair, rehearse interview-focus outlines, re-solve Unique Paths from memory (two weeks earlier, Week 22 Day 5) and sample a mixed DSA set from Months 1-6 patterns. Scored viva (inside this gate): explain one design decision and one failure aloud in 3 minutes, log confidence 1-5. One distributed mock per quarter from Month 4 — interview readiness is practised all year, not crammed in Month 8.",
       "plannedMinutes": 90,
       "subSteps": [
         {

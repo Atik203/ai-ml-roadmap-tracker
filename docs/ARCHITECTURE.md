@@ -4,10 +4,10 @@
 
 | Layer | Choice | Notes |
 |---|---|---|
-| Repo | GitHub private `Atik203/ai-ml-roadmap-tracker` | Content + labs + app in one monorepo |
+| Repo | GitHub **public** `Atik203/ai-ml-roadmap-tracker` | Content + labs + app in one monorepo; book PDFs never committed (gitignored) |
 | Frontend/backend | Next.js + TypeScript (App Router) on Vercel | No separate backend service; server actions/API routes |
 | Database | Supabase Postgres; **Prisma schema/migrations** (SQL applied via Supabase CLI), runtime via Supabase JS + RLS | Project `ai-ml-roadmap-tracker`, ref `qljnxpexkifggplouxei`, region `ap-southeast-1`, status ACTIVE_HEALTHY; migrations applied 2026-12-14 |
-| Auth | Supabase Auth, GitHub provider, owner-only allowlist | User creates GitHub OAuth app; secrets only in dashboard/Vercel env |
+| Auth | Supabase Auth, GitHub provider, **open to any GitHub user** (RLS per-user isolation; optional `OWNER_ONLY_LOGIN` env lock for single-user deployments) | User creates GitHub OAuth app; secrets only in dashboard/Vercel env |
 | Storage | Supabase Storage (private bucket) | Speaking recordings/artifacts (Phase 2+) |
 | Supabase ops | Supabase CLI v3.6.0 (`db push`, link, types) + optional MCP PAT | CLI is primary; OAuth MCP dynamic registration currently broken upstream ("Unrecognized client_id") |
 | UI | Tailwind + shadcn/ui | Mobile-first day view |

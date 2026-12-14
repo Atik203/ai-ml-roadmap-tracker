@@ -207,7 +207,7 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 1: Write the case study with a baseline and one measured result",
-      "details": "Setup: capstone repository, metrics, incident notes, cost data and a reviewer. Write the production case study on the card's ten-slide outline (worked example: problem, constraints, architecture, baseline, results, failure, fix, cost, limitations, next step): one measured result against the named baseline, carried by one labelled graph and one incident timeline. Baseline for the week: a feature list with screenshots (recorded as run-table row 1 - what the case study replaces).",
+      "details": "Setup: capstone repository, metrics, incident notes, cost data and a reviewer. Write the production case study on the card's ten-slide outline (worked example: problem, constraints, architecture, baseline, results, failure, fix, cost, limitations, next step): one measured result against the named baseline, carried by one labelled graph and one incident timeline. Baseline for the week: a feature list with screenshots (recorded as run-table row 1 - what the case study replaces). Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -486,7 +486,7 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 2: Write the test report - including what was not tested",
-      "details": "Write the test report: scope, cases, results, defects and residual risk, explicitly including what was not tested (uncovered paths, untested failure modes, single-run limits). Every case result links to the run that produced it; a claim that cannot be traced to a run is a defect in the report, not a rounding choice.",
+      "details": "Write the test report: scope, cases, results, defects and residual risk, explicitly including what was not tested (uncovered paths, untested failure modes, single-run limits). Every case result links to the run that produced it; a claim that cannot be traced to a run is a defect in the report, not a rounding choice. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -679,7 +679,7 @@
       "order": 2,
       "type": "lab",
       "title": "Lab step 3: Write a blameless postmortem for one incident",
-      "details": "Write the postmortem for one real incident from the capstone (Week 29 game-day failures are valid source material): timeline, impact, root cause and contributing factors, ending in system fixes with owners. A failure mentioned but not analysed is the named failure mode - causes must reach a fixable system condition.",
+      "details": "Write the postmortem for one real incident from the capstone (Week 29 game-day failures are valid source material): timeline, impact, root cause and contributing factors, ending in system fixes with owners. A failure mentioned but not analysed is the named failure mode - causes must reach a fixable system condition. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -872,7 +872,7 @@
       "order": 2,
       "type": "lab",
       "title": "Lab step 4: Rehearse the five-minute and fifteen-minute versions",
-      "details": "Rehearse both case-study versions against a timer (recorded if possible): the five-minute cut (problem, design, headline result, failure, next step) and the fifteen-minute cut (full evidence chain). Note every point where a follow-up question would break the story - those become lab step 5's reviewer targets.",
+      "details": "Rehearse both case-study versions against a timer (recorded if possible): the five-minute cut (problem, design, headline result, failure, next step) and the fifteen-minute cut (full evidence chain). Note every point where a follow-up question would break the story - those become lab step 5's reviewer targets. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -1039,7 +1039,7 @@
       "order": 1,
       "type": "lab",
       "title": "Lab step 5: Reviewer attacks the weakest claim - final write-up",
-      "details": "Ask a reviewer to attack the weakest claim in the case study (lab step 4 break points first): record the challenge, the evidence that answers it or the claim you weaken/remove, and any fix it forces. Complete run-table rows 2-3 (row 2: the Day 4 bounds/rehearsal change; row 3: fixed-version repeat of the attacked claim). Write the one-page lab write-up and save the artifact: one production case study with test report, incident postmortem and cost/latency evidence. Fresh-clone/repro check sits in the Day 5 software demo.",
+      "details": "Ask a reviewer to attack the weakest claim in the case study (lab step 4 break points first): record the challenge, the evidence that answers it or the claim you weaken/remove, and any fix it forces. Complete run-table rows 2-3 (row 2: the Day 4 bounds/rehearsal change; row 3: fixed-version repeat of the attacked claim). Write the one-page lab write-up and save the artifact: one production case study with test report, incident postmortem and cost/latency evidence. Fresh-clone/repro check sits in the Day 5 software demo. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {

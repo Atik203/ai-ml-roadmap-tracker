@@ -173,7 +173,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 1: Model the workflow as a graph with typed state",
-      "details": "Setup: a simple state machine or graph library; three-step workflow; checkpoint store; approval stub; failure injection. Model the three-step workflow as a graph with typed state (each node declares its input/output schema). Baseline for comparison: a linear script with no persistence - keep it runnable for step 2.",
+      "details": "Setup: a simple state machine or graph library; three-step workflow; checkpoint store; approval stub; failure injection. Model the three-step workflow as a graph with typed state (each node declares its input/output schema). Baseline for comparison: a linear script with no persistence - keep it runnable for step 2. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -496,7 +496,7 @@
       "order": 5,
       "type": "lab",
       "title": "Lab step 2: Add checkpoint and resume after a simulated failure",
-      "details": "Add the checkpoint store: persist typed state (input/output/decision) after each node. Inject a simulated failure after the second node and resume from the checkpoint without repeating completed work. Compare against the baseline linear script, which restarts from scratch (run table: 1 baseline, 2 change one variable = persistence, 3 repeat with a fixed seed).",
+      "details": "Add the checkpoint store: persist typed state (input/output/decision) after each node. Inject a simulated failure after the second node and resume from the checkpoint without repeating completed work. Compare against the baseline linear script, which restarts from scratch (run table: 1 baseline, 2 change one variable = persistence, 3 repeat with a fixed seed). Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -689,7 +689,7 @@
       "order": 2,
       "type": "lab",
       "title": "Lab step 3: Add an idempotency key around the side-effecting step",
-      "details": "Wrap the workflow's side-effecting step with a stable idempotency key: the boundary records key -> result on first execution and replays the recorded result for any repeat delivery. Re-deliver the same step deliberately and show the effect executes once.",
+      "details": "Wrap the workflow's side-effecting step with a stable idempotency key: the boundary records key -> result on first execution and replays the recorded result for any repeat delivery. Re-deliver the same step deliberately and show the effect executes once. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -880,7 +880,7 @@
       "order": 2,
       "type": "lab",
       "title": "Lab step 4: Add a human approval gate before the risky action",
-      "details": "Insert the approval gate before the risky/send step (worked example: before send in research -> draft -> review -> send): the run pauses in an awaiting-approval state with the exact pending action visible; grant resumes, deny aborts that branch - both recorded in the audit trail. Measure approval latency (wait time) for the gated steps.",
+      "details": "Insert the approval gate before the risky/send step (worked example: before send in research -> draft -> review -> send): the run pauses in an awaiting-approval state with the exact pending action visible; grant resumes, deny aborts that branch - both recorded in the audit trail. Measure approval latency (wait time) for the gated steps. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -1045,7 +1045,7 @@
       "order": 1,
       "type": "lab",
       "title": "Lab step 5: Inject a duplicate delivery and prove only one action occurs; lab write-up",
-      "details": "Inject a duplicate delivery of the side-effecting step (and a failure + resume) and prove exactly one action occurs, with completion rate, duplicate actions (target 0), resume success and approval latency recorded against the Day 2/4 numbers. Draw the sequence diagram (planner/executor, checkpoint store, approval gate) as part of the artifact. Write the one-page lab write-up and run the fresh-clone/repro check.",
+      "details": "Inject a duplicate delivery of the side-effecting step (and a failure + resume) and prove exactly one action occurs, with completion rate, duplicate actions (target 0), resume success and approval latency recorded against the Day 2/4 numbers. Draw the sequence diagram (planner/executor, checkpoint store, approval gate) as part of the artifact. Write the one-page lab write-up and run the fresh-clone/repro check. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {

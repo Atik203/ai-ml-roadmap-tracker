@@ -10721,7 +10721,7 @@
       }
     ],
     "category": "tech",
-    "url": null
+    "url": "https://www.systemdesigninterview.com/"
   },
   {
     "slug": "building-reasoning-model",
@@ -11207,7 +11207,7 @@
     "pdfPageOffset": null,
     "offsetConfidence": "low",
     "chapters": [],
-    "url": null
+    "url": "https://greenteapress.com/wp/think-stats-2e/"
   },
   {
     "slug": "statistical-learning-python",
@@ -11287,7 +11287,7 @@
     "pdfPageOffset": null,
     "offsetConfidence": "low",
     "chapters": [],
-    "url": null
+    "url": "https://sre.google/books/"
   },
   {
     "slug": "observability-engineering",

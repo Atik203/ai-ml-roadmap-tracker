@@ -175,7 +175,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 1: Containerize the service and pin the model version",
-      "details": "Setup: a small model on GPU or a hosted endpoint; Docker; k6 or Locust; one to twenty concurrent users; fixed prompt lengths. Containerize the service and pin the model version (image digest or model revision) so the artifact served is the artifact measured. Baseline for the week: a single request with no batching (recorded at lab step 3 on the unbatched path).",
+      "details": "Setup: a small model on GPU or a hosted endpoint; Docker; k6 or Locust; one to twenty concurrent users; fixed prompt lengths. Containerize the service and pin the model version (image digest or model revision) so the artifact served is the artifact measured. Baseline for the week: a single request with no batching (recorded at lab step 3 on the unbatched path). Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -453,7 +453,7 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 2: Serve with vLLM or an OpenAI-compatible runtime",
-      "details": "Serve the pinned model with vLLM or an OpenAI-compatible runtime behind the container from lab step 1. Confirm the same request through the OpenAI-compatible route returns a well-formed chat completion, and record the runtime's batching/concurrency defaults before touching them - defaults are the baseline's operating point.",
+      "details": "Serve the pinned model with vLLM or an OpenAI-compatible runtime behind the container from lab step 1. Confirm the same request through the OpenAI-compatible route returns a well-formed chat completion, and record the runtime's batching/concurrency defaults before touching them - defaults are the baseline's operating point. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -685,7 +685,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 3: Load test at 1, 5 and 20 concurrent users; record p50/p95",
-      "details": "Load test at 1, 5 and 20 concurrent users with k6 or Locust at fixed prompt lengths; record p50/p95 latency, throughput and error rate per level. Row 1 of the run table is this week's baseline (single request, no batching) measured on the same harness, so lab step 2's defaults and the batched path are compared like-for-like. Watch for the named failure modes: latency that grows without bound under load, cold-start spikes, and OOM on long contexts.",
+      "details": "Load test at 1, 5 and 20 concurrent users with k6 or Locust at fixed prompt lengths; record p50/p95 latency, throughput and error rate per level. Row 1 of the run table is this week's baseline (single request, no batching) measured on the same harness, so lab step 2's defaults and the batched path are compared like-for-like. Watch for the named failure modes: latency that grows without bound under load, cold-start spikes, and OOM on long contexts. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -878,7 +878,7 @@
       "order": 2,
       "type": "lab",
       "title": "Lab step 4: Add a request timeout, a max-token cap and a bounded queue",
-      "details": "Add a request timeout, a max-token cap and a bounded queue to the serving path (server side of the Day 3 software controls). Re-run the 20-user level and record what the bounds change: queue-full rejections and timeouts should replace unbounded latency growth, and the OOM failure mode should be bounded by the token cap. Capstone rule: land this week's artifact in your capstone repo (corpus + primary metric frozen in Week 1) — each month's lab must feed the Tier 1 spine, not a throwaway dataset.",
+      "details": "Add a request timeout, a max-token cap and a bounded queue to the serving path (server side of the Day 3 software controls). Re-run the 20-user level and record what the bounds change: queue-full rejections and timeouts should replace unbounded latency growth, and the OOM failure mode should be bounded by the token cap. Capstone rule: land this week's artifact in your capstone repo (corpus + primary metric frozen in Week 1) — each month's lab must feed the Tier 1 spine, not a throwaway dataset. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset. Decompress rule: if vLLM serving stalls beyond ~1h, containerize the Week-12 endpoint first and add vLLM as step 2 this week — never block the week on serving setup.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -996,7 +996,7 @@
       "order": 5,
       "type": "ielts",
       "title": "IELTS Writing T2: two-part question",
-      "details": "Complete the timed IELTS t2 task 'two-part question' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "details": "Complete the timed IELTS t2 task 'two-part question' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet. Peak-week flex: if ML load spikes this week, hold IELTS at maintenance volume (timed core only, keep speaking) and restore full volume next week — consistency over heroics.",
       "plannedMinutes": 45,
       "subSteps": [
         {
@@ -1076,7 +1076,7 @@
       "order": 2,
       "type": "lab",
       "title": "Lab step 5: Compute cost per 1,000 requests and the saturation point; lab write-up",
-      "details": "Compute cost per 1,000 requests (Day 2 formula with your measured throughput) and the saturation point from lab step 3 (the concurrency where p95 knees or errors rise). Complete the run table (row 2 = change one variable: the Day 4 bounds; row 3 = repeat with a fixed seed / fixed prompt set). Write the one-page lab write-up: question and setup; baseline versus changed metric; one failure and its fix; what you would change at 10x. Artifact: containerized service with a measured p50/p95 latency and cost baseline.",
+      "details": "Compute cost per 1,000 requests (Day 2 formula with your measured throughput) and the saturation point from lab step 3 (the concurrency where p95 knees or errors rise). Complete the run table (row 2 = change one variable: the Day 4 bounds; row 3 = repeat with a fixed seed / fixed prompt set). Write the one-page lab write-up: question and setup; baseline versus changed metric; one failure and its fix; what you would change at 10x. Artifact: containerized service with a measured p50/p95 latency and cost baseline. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {

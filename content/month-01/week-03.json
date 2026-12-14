@@ -745,7 +745,7 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 2: Train logistic regression, random forest and gradient boosting",
-      "details": "Train logistic regression, random forest and gradient boosting on the chronological train split with train-only preprocessing. Keep the validation split untouched by test logic; record hyperparameters/seeds per model.",
+      "details": "Train logistic regression, random forest and gradient boosting on the chronological train split with train-only preprocessing. Keep the validation split untouched by test logic; record hyperparameters/seeds per model. Depth extension: tune HistGradientBoosting (learning_rate / max_depth / min_samples_leaf) on validation only, then one feature-engineering pass (e.g. amount-per-velocity ratio, device rate) reporting the delta vs plain features — this is the GBDT/feature depth interviewers probe beyond the W3 baseline.",
       "plannedMinutes": 66,
       "subSteps": [
         {
@@ -1318,7 +1318,7 @@
       "order": 5,
       "type": "ielts",
       "title": "IELTS Speaking: Parts 2-3",
-      "details": "Complete the timed IELTS Speaking task 'Parts 2-3' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "details": "Complete the timed IELTS Speaking task 'Parts 2-3' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet. Peak-week flex: if ML load spikes this week, hold IELTS at maintenance volume (timed core only, keep speaking) and restore full volume next week — consistency over heroics.",
       "plannedMinutes": 45,
       "subSteps": [
         {

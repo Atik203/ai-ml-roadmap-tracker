@@ -113,32 +113,45 @@ document.
 
 ## Remaining / not done in this pass (honest list)
 
-1. **Singleton progress store** — per-component `useTaskProgress()` hooks still mount many
-   sync instances; merge/dedup logic is fixed, but a context/`useSyncExternalStore` store is
-   the structural cleanup. Same for per-user storage keys + clear-on-sign-out (shared-browser
-   bleed) and a visible sync-status/retry queue.
-2. **Supabase dashboard**: disable public sign-up / Auth Hook so the allowlist also holds at
-   the provider layer (callback enforcement landed; provider toggle is a dashboard step).
+1. ~~Singleton progress store / shared-browser bleed / sync visibility~~ — **resolved
+   2026-12-15:** shared sync singleton in `lib/progress.ts` (one in-flight pull per user,
+   shared session user id, failed-write retry queue flushed on next sync, sync-status events
+   rendered in the sidebar footer: Syncing… / Progress saved / Sync failed—will retry);
+   sign-out clears device-local progress+settings; sync discards stored progress stamped to a
+   different account (owner guard). Hooks still broadcast via localStorage events by design.
+2. ~~Supabase dashboard sign-up toggle~~ — **superseded by owner decision 2026-12-15:** the
+   roadmap is now open to any GitHub user (public followers track their own progress; RLS
+   isolates rows per user). The callback allowlist was replaced with an opt-in
+   `OWNER_ONLY_LOGIN` env lock (unset = open). No dashboard change needed or wanted.
 3. ~~Fluent Python pages pending~~ — **resolved 2026-12-14:** the 2nd-edition PDF was
    added to `Books/Ref` and indexed (Ch.1: printed pp.3–20 = PDF pp.33–50, offset 30
    (9/9 folio samples), 11 sections, ISBN 9781492056355 from the copyright page).
    All 78 bookRefs are now page-filled.
-4. **GPT-attention lecture timestamps** still author-to-pin (chapter-marker note added).
+4. ~~GPT-attention lecture timestamps~~ — **resolved 2026-12-15:** real chapter list retrieved
+   (yt-dlp); assigned slice pinned to **0:42:13–1:24:25** (2533s 'version 1: averaging' →
+   5065s end of 'multi-headed self-attention'), wired into the embed (`startSec`/`endSec`),
+   label, and task details. StatQuest videos are assigned whole (full-video links with titles).
 5. ~~Torch execution unverified~~ — **resolved 2026-12-14:** torch 2.15.0+cpu installed and
    15 notebooks executed top-to-bottom (W01–W12 incl. all Month-2 torch notebooks and Month-3
-   torch branches, plus re-runs of edited W14/W15/W19): all pass. One real bug found and fixed
+   torch branches, plus re-runs of edited W14/W15/W19) and W19's real LoRA training cell
+   executed on CPU (SmolLM2-135M subset): all pass. One real bug found and fixed
    (W03 calibration used the removed sklearn `cv="prefit"` API → `FrozenEstimator` with legacy
    fallback; threshold/calibration now use the best-on-validation model). Combined with the
    pre-audit executions of Months 4–8, all 32 notebooks have now been run end-to-end at least
-   once. (W19's real LoRA training path remains guarded/opt-in by design — no GPU/model run.)
-6. **Curriculum v2 restructures** (not text appends): fully moving lite-stats teaching into
-   W3/pre-W13, rewiring every month's lab onto the frozen capstone corpus, splitting W25/W28
-   peak weeks, adding GBDT/feature-engineering + SQL-depth blocks, distributing scored mocks
-   from M4, flexing IELTS in peak weeks, and wiring `IeltsScore`/`nextReview` (SRS) into the UI.
-   The `aiMode` tags + appends in this pass are the mitigation layer, not the restructure.
-7. **Books library external links** — partially resolved 2026-12-14: 12/40 titles now link
-   (7 corpus-verified publisher/O'Reilly/Manning URLs + 5 free-edition URLs, each HTTP-verified
-   before adding). The remaining 28 intentionally carry no URL rather than guessed links;
-   "Buy Month 9" presentation is fixed.
-8. Known-evidence is a recorded phrase, not a diagnostic pass-gate per topic; a Week-1
-   diagnostic that unlocks Known per-pattern remains future work.
+   once. W19's real LoRA path additionally smoke-run 2026-12-15 on CPU (SmolLM2-135M, 16 pairs,
+   1 epoch): found and fixed a missing-`pad_token` crash; training completes. Full GPU runs
+   remain the learner's opt-in.
+6. **Curriculum v2** — text-level rewiring completed 2026-12-15: capstone-artifact rule on
+   every Month 2+ lab (140 tasks), GBDT-tuning + feature-engineering depth (W3), SQL
+   window/CTE depth (W2), decompression rules (W25/W28), scored viva inside W16/W20/W24 gates,
+   IELTS peak-week flex (W3/W19/W25/W31), Tier-2 briefs chained to their labs (M3→W12 KV-cache,
+   M7→W29 harness), IELTS scores wired into the UI (Settings tracker + `ielts_scores` sync).
+   Still future work: physically moving tasks between weeks (minute/structure cascade) and an
+   SRS review queue over `dsa_attempts.nextReview`.
+7. **Books library external links** — 15/40 titles now link (corpus-verified publisher/
+   O'Reilly/Manning URLs + HTTP-verified free-edition/official pages). The remaining 25
+   intentionally carry no URL rather than guessed links; "Buy Month 9" presentation is fixed.
+8. Known gating — evidence-gated by design (2026-12-15 decision): Known requires recorded
+   evidence and is counted separately from Done; on a public self-paced roadmap a hard
+   per-topic diagnostic lock would be wrong tooling — the Week-1 diagnostic tasks are the
+   proving set learners point evidence at.

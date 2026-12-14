@@ -203,7 +203,7 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 1: Train a small CNN; plot train versus validation loss every epoch",
-      "details": "Train a small CNN and plot train versus validation loss every epoch. Setup: CIFAR-10 or a small custom image set; 70/15/15; seed 42; one GPU if available; fixed augmentation policy recorded in the config. Record the baseline choice (three-layer CNN or logistic regression on pixels - the week baseline) before training.",
+      "details": "Train a small CNN and plot train versus validation loss every epoch. Setup: CIFAR-10 or a small custom image set; 70/15/15; seed 42; one GPU if available; fixed augmentation policy recorded in the config. Record the baseline choice (three-layer CNN or logistic regression on pixels - the week baseline) before training. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -478,7 +478,7 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 2: Compare SGD with momentum against Adam at matched epochs",
-      "details": "Compare SGD with momentum against Adam at matched epochs (same data order/seed, LR from theory 1.1 sweep logic, batch-size/LR pairing from theory 1.2). BatchNorm/dropout must be in the same mode during evaluation (theory 1.4).",
+      "details": "Compare SGD with momentum against Adam at matched epochs (same data order/seed, LR from theory 1.1 sweep logic, batch-size/LR pairing from theory 1.2). BatchNorm/dropout must be in the same mode during evaluation (theory 1.4). Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -668,7 +668,7 @@
       "order": 2,
       "type": "lab",
       "title": "Lab step 3: Add augmentation, dropout and weight decay one at a time",
-      "details": "Add augmentation, dropout and weight decay one at a time (fixed augmentation policy in the config; normalization fitted after the split only). Measure validation accuracy after each single change - the changed-variable runs of the run table.",
+      "details": "Add augmentation, dropout and weight decay one at a time (fixed augmentation policy in the config; normalization fitted after the split only). Measure validation accuracy after each single change - the changed-variable runs of the run table. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -860,7 +860,7 @@
       "order": 2,
       "type": "lab",
       "title": "Lab step 4: Fine-tune a small pretrained model - backbone frozen, then unfrozen",
-      "details": "Fine-tune a small pretrained model with the backbone frozen, then unfrozen (same split/eval settings). Compare against the lab step 1 baseline and the lab step 3 regularized runs; never tune on test.",
+      "details": "Fine-tune a small pretrained model with the backbone frozen, then unfrozen (same split/eval settings). Compare against the lab step 1 baseline and the lab step 3 regularized runs; never tune on test. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -1026,7 +1026,7 @@
       "order": 1,
       "type": "lab",
       "title": "Lab step 5: Diagnosis - overfit, underfit, or data problem; lab write-up",
-      "details": "Write the diagnosis from all curves/runs: overfit, underfit, or data problem (evidence: train/val curves, generalization gap, per-step regularizer effects). Complete the one-page write-up (question/setup; baseline versus changed metric; one failure and fix; what at 10x), repeat the chosen configuration with a fixed seed, and run the fresh-clone/repro check.",
+      "details": "Write the diagnosis from all curves/runs: overfit, underfit, or data problem (evidence: train/val curves, generalization gap, per-step regularizer effects). Complete the one-page write-up (question/setup; baseline versus changed metric; one failure and fix; what at 10x), repeat the chosen configuration with a fixed seed, and run the fresh-clone/repro check. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {

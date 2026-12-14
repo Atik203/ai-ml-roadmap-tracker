@@ -167,7 +167,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 1: Load test to the knee - record throughput and p95",
-      "details": "Setup: a deployed service; a load tool; a drift dataset; a model registry; failure-injection scripts. Ramp load from 1 toward 50 requests per second (worked-example range) in steps until p95 latency knees or errors rise; record throughput, p95, saturation point and the bottleneck resource for each level. Baseline for the week: a single-node happy path with no cache (recorded here as run-table row 1).",
+      "details": "Setup: a deployed service; a load tool; a drift dataset; a model registry; failure-injection scripts. Ramp load from 1 toward 50 requests per second (worked-example range) in steps until p95 latency knees or errors rise; record throughput, p95, saturation point and the bottleneck resource for each level. Baseline for the week: a single-node happy path with no cache (recorded here as run-table row 1). Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -437,7 +437,7 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 2: Inject worker death, 429 and 500 - verify behaviour",
-      "details": "Inject each failure with the Day 1 harness: kill a worker, force 429, force 500, and add latency. For each, verify the actual behaviour - retries (bounded?), timeouts, and controlled degradation/fallback instead of error cascades. Record behaviour per failure; a service that degrades into errors instead of a controlled fallback is this week's named failure mode.",
+      "details": "Inject each failure with the Day 1 harness: kill a worker, force 429, force 500, and add latency. For each, verify the actual behaviour - retries (bounded?), timeouts, and controlled degradation/fallback instead of error cascades. Record behaviour per failure; a service that degrades into errors instead of a controlled fallback is this week's named failure mode. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -631,7 +631,7 @@
       "order": 2,
       "type": "lab",
       "title": "Lab step 3: Compute KS or PSI on a shifted input sample",
-      "details": "Compute KS or PSI between the reference window and a shifted input sample (drift dataset from Setup); record the score, which features move most, and set the drift threshold / retraining trigger with the false-alert trade-off stated (a threshold so tight it alerts daily is a named Learn-page failure mode). Capstone rule: land this week's artifact in your capstone repo (corpus + primary metric frozen in Week 1) — each month's lab must feed the Tier 1 spine, not a throwaway dataset.",
+      "details": "Compute KS or PSI between the reference window and a shifted input sample (drift dataset from Setup); record the score, which features move most, and set the drift threshold / retraining trigger with the false-alert trade-off stated (a threshold so tight it alerts daily is a named Learn-page failure mode). Capstone rule: land this week's artifact in your capstone repo (corpus + primary metric frozen in Week 1) — each month's lab must feed the Tier 1 spine, not a throwaway dataset. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -824,7 +824,7 @@
       "order": 2,
       "type": "lab",
       "title": "Lab step 4: Cost per 1,000 breakdown - cache, routing, tokens",
-      "details": "Break down cost per 1,000 requests by cache hits, routing (share sent to the smaller model) and tokens (input/output volume at the measured price). Apply one lever at a time from the Day 2 formula and record the quality delta after each change; run-table row 2 is this one-variable change.",
+      "details": "Break down cost per 1,000 requests by cache hits, routing (share sent to the smaller model) and tokens (input/output volume at the measured price). Apply one lever at a time from the Day 2 formula and record the quality delta after each change; run-table row 2 is this one-variable change. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -1025,7 +1025,7 @@
       "order": 2,
       "type": "lab",
       "title": "Lab step 5: Promote or roll back a registry version - report and write-up",
-      "details": "Make the registry decision with evidence: promote the staged version or roll back, citing data hash, metrics (p95, error rate, drift score, cost per 1,000) and approval state carried by the registry record; if drift triggered, state retrain-vs-rollback. Complete run-table row 3 (repeat with a fixed seed / fixed load profile). Write the one-page lab write-up: question and setup; baseline versus changed metric; one failure and its fix; what you would change at 10x. Artifact: load-test, drift and cost report with a model rollback decision.",
+      "details": "Make the registry decision with evidence: promote the staged version or roll back, citing data hash, metrics (p95, error rate, drift score, cost per 1,000) and approval state carried by the registry record; if drift triggered, state retrain-vs-rollback. Complete run-table row 3 (repeat with a fixed seed / fixed load profile). Write the one-page lab write-up: question and setup; baseline versus changed metric; one failure and its fix; what you would change at 10x. Artifact: load-test, drift and cost report with a model rollback decision. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {

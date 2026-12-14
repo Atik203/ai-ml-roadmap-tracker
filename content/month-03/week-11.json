@@ -172,7 +172,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 1: One pre-norm transformer block with explicit shape checks",
-      "details": "Setup: Tiny Shakespeare or a small character corpus; context 128; two to four layers; CPU or one GPU; seed 42. Implement one pre-norm transformer block (x = x + Attention(LayerNorm(x)); x = x + FeedForward(LayerNorm(x))) reusing Week 10 attention, with explicit shape checks at every stage. Record context length, tokenizer and position scheme alongside the block.",
+      "details": "Setup: Tiny Shakespeare or a small character corpus; context 128; two to four layers; CPU or one GPU; seed 42. Implement one pre-norm transformer block (x = x + Attention(LayerNorm(x)); x = x + FeedForward(LayerNorm(x))) reusing Week 10 attention, with explicit shape checks at every stage. Record context length, tokenizer and position scheme alongside the block. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -445,7 +445,7 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 2: Stack two blocks; verify output shape at every stage",
-      "details": "Stack two copies of the lab step 1 pre-norm block and verify the output shape at every stage (after each sublayer and each block). Any shape drift here is the named failure mode - fix it before training.",
+      "details": "Stack two copies of the lab step 1 pre-norm block and verify the output shape at every stage (after each sublayer and each block). Any shape drift here is the named failure mode - fix it before training. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -668,7 +668,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 3: Train a character language model; bigram baseline",
-      "details": "Train the two-block stack as a character language model on Tiny Shakespeare (context 128) for a few hundred steps with the recorded position scheme; plot validation loss. Train/record the bigram baseline on the same split first for the lab step 4-5 comparisons.",
+      "details": "Train the two-block stack as a character language model on Tiny Shakespeare (context 128) for a few hundred steps with the recorded position scheme; plot validation loss. Train/record the bigram baseline on the same split first for the lab step 4-5 comparisons. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -861,7 +861,7 @@
       "order": 2,
       "type": "lab",
       "title": "Lab step 4: Remove positional encoding; compare validation loss",
-      "details": "Ablation (run-table row 2 - change one variable): remove the positional encoding from the lab step 3 model, retrain identically, and compare validation loss/perplexity against the with-position run. One variable only - same seed, split and steps.",
+      "details": "Ablation (run-table row 2 - change one variable): remove the positional encoding from the lab step 3 model, retrain identically, and compare validation loss/perplexity against the with-position run. One variable only - same seed, split and steps. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -1025,7 +1025,7 @@
       "order": 1,
       "type": "lab",
       "title": "Lab step 5: Pre-norm to post-norm switch; architecture diagram and lab write-up",
-      "details": "Switch the stack from pre-norm to post-norm, retrain identically, and record the stability difference (loss curve / divergence). Draw the architecture diagram for the lab stack (blocks, residuals, norms, position scheme, context/tokenizer recorded with the checkpoint). Write the one-page lab write-up and run the fresh-clone/repro check.",
+      "details": "Switch the stack from pre-norm to post-norm, retrain identically, and record the stability difference (loss curve / divergence). Draw the architecture diagram for the lab stack (blocks, residuals, norms, position scheme, context/tokenizer recorded with the checkpoint). Write the one-page lab write-up and run the fresh-clone/repro check. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {

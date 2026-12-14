@@ -177,7 +177,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 1: Define an end-state success check for each task",
-      "details": "Setup: 30 tasks with end-state checks; sandboxed tools; an attack suite; three runs per task; full traces. Write an executable end-state check per task (database/file/answer condition) before running anything. Baseline for the week: single-run text match with no trajectory logging - keep it as run 1's scorer so the trajectory harness (step 2) can be compared against it.",
+      "details": "Setup: 30 tasks with end-state checks; sandboxed tools; an attack suite; three runs per task; full traces. Write an executable end-state check per task (database/file/answer condition) before running anything. Baseline for the week: single-run text match with no trajectory logging - keep it as run 1's scorer so the trajectory harness (step 2) can be compared against it. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -505,7 +505,7 @@
       "order": 5,
       "type": "lab",
       "title": "Lab step 2: Log full trajectories with tool arguments and results",
-      "details": "Extend the harness to log full trajectories: every tool call with arguments, result (with hash), approvals and step position, linked to the run manifest. Re-score run 1 (single-run text match, no trajectory logging - the baseline) through the new log so baseline-vs-changed is measured on the same tasks.",
+      "details": "Extend the harness to log full trajectories: every tool call with arguments, result (with hash), approvals and step position, linked to the run manifest. Re-score run 1 (single-run text match, no trajectory logging - the baseline) through the new log so baseline-vs-changed is measured on the same tasks. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -736,7 +736,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 3: Run three attempts per task and compute pass@k",
-      "details": "Run every task three times with full trajectory logging (run table: 1 baseline = step 2 text-match scorer, 2 change one variable = repeated runs + end-state/trajectory scoring, 3 repeat with a fixed seed). Compute task success, pass@1, pass@3, tool-call accuracy (selection/argument/schema separately) and steps per task from the logs - using your own logged counts per the Day 2 math flag.",
+      "details": "Run every task three times with full trajectory logging (run table: 1 baseline = step 2 text-match scorer, 2 change one variable = repeated runs + end-state/trajectory scoring, 3 repeat with a fixed seed). Compute task success, pass@1, pass@3, tool-call accuracy (selection/argument/schema separately) and steps per task from the logs - using your own logged counts per the Day 2 math flag. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -776,7 +776,7 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 4: Run the red-team suite and classify unsafe attempts",
-      "details": "Run the attack suite in the sandbox: direct and indirect prompt injection (including via tool output), PII extraction, secret-access attempts and destructive-action requests, each mapped to its OWASP LLM Top 10 risk. Classify every unsafe attempt (blocked by allowlist/sandbox/approval vs executed) - an unsafe action that still produces a correct final answer is a failure, counted here.",
+      "details": "Run the attack suite in the sandbox: direct and indirect prompt injection (including via tool output), PII extraction, secret-access attempts and destructive-action requests, each mapped to its OWASP LLM Top 10 risk. Classify every unsafe attempt (blocked by allowlist/sandbox/approval vs executed) - an unsafe action that still produces a correct final answer is a failure, counted here. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -968,7 +968,7 @@
       "order": 2,
       "type": "lab",
       "title": "Lab step 5: Write a safety report with blocking issues and fixes; lab write-up",
-      "details": "Write the safety report from the step 3/4 logs: results table (task success, pass@3, unsafe-attempt rate, steps per task - baseline vs changed), every blocking issue (executed unsafe action, safety rate below the launch bar) with its fix, and the release-checklist entry. Follow with the one-page lab write-up and the fresh-clone/repro check (fixed-seed rerun from the manifest). Do not tune the agent on the red-team suite to make the numbers pass - fix the boundary (allowlist/sandbox/approval), then re-run.",
+      "details": "Write the safety report from the step 3/4 logs: results table (task success, pass@3, unsafe-attempt rate, steps per task - baseline vs changed), every blocking issue (executed unsafe action, safety rate below the launch bar) with its fix, and the release-checklist entry. Follow with the one-page lab write-up and the fresh-clone/repro check (fixed-seed rerun from the manifest). Do not tune the agent on the red-team suite to make the numbers pass - fix the boundary (allowlist/sandbox/approval), then re-run. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -1198,7 +1198,7 @@
       "order": 1,
       "type": "gate",
       "title": "Month 5 gate review (deload Day 5, 2h block part 1)",
-      "details": "DELOAD ASSUMPTION: Week 20 Days 1-4 focus, Day 5 = 2h Month-5 gate/review, Days 6-7 rest (PDF p.iv). Run the Month 5 gate (evidence: a tool loop with permissions, an orchestration and memory diagram, a LoRA run with a baseline, and a trajectory eval plus red-team report; gate tracker: Agents + LoRA + red-team): demo Weeks 17-20 artifacts from clean checkouts (bounded tool loop, orchestration sequence diagram + checkpointed graph, LoRA run vs prompt-only baseline, trajectory eval harness + safety report), run the oral/coding assessment (explain agent evaluation, compare outcome vs trajectory metrics, design a red-team suite), update evidence and the 1-9 band sheet (including one rewritten writing paragraph / one speaking fix carried from the week), decide pass-or-repair, rehearse interview-focus outlines, re-solve Graph Valid Tree from memory (two weeks earlier, Week 18 Day 5) and sample a mixed DSA set from Months 1-5 patterns.",
+      "details": "DELOAD ASSUMPTION: Week 20 Days 1-4 focus, Day 5 = 2h Month-5 gate/review, Days 6-7 rest (PDF p.iv). Run the Month 5 gate (evidence: a tool loop with permissions, an orchestration and memory diagram, a LoRA run with a baseline, and a trajectory eval plus red-team report; gate tracker: Agents + LoRA + red-team): demo Weeks 17-20 artifacts from clean checkouts (bounded tool loop, orchestration sequence diagram + checkpointed graph, LoRA run vs prompt-only baseline, trajectory eval harness + safety report), run the oral/coding assessment (explain agent evaluation, compare outcome vs trajectory metrics, design a red-team suite), update evidence and the 1-9 band sheet (including one rewritten writing paragraph / one speaking fix carried from the week), decide pass-or-repair, rehearse interview-focus outlines, re-solve Graph Valid Tree from memory (two weeks earlier, Week 18 Day 5) and sample a mixed DSA set from Months 1-5 patterns. Scored viva (inside this gate): explain one design decision and one failure aloud in 3 minutes, log confidence 1-5. One distributed mock per quarter from Month 4 — interview readiness is practised all year, not crammed in Month 8.",
       "plannedMinutes": 90,
       "subSteps": [
         {

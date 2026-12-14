@@ -860,7 +860,7 @@
       "order": 3,
       "type": "core-cs",
       "title": "Core CS: ACID and transaction isolation",
-      "details": "Review ACID properties, transaction isolation levels and the anomalies each level prevents/allows, tied to the Week 1 SQLite ingestion.",
+      "details": "Review ACID properties, transaction isolation levels and the anomalies each level prevents/allows, tied to the Week 1 SQLite ingestion. Depth extension: rewrite one aggregate as a window function (running total per customer) and one multi-CTE query on the Week-1 orders data; EXPLAIN both plans and note where an index would change them.",
       "plannedMinutes": 30,
       "subSteps": [
         {

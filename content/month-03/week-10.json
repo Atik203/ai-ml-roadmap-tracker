@@ -172,7 +172,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 1: Scaled dot-product attention in NumPy and PyTorch",
-      "details": "Setup: synthetic sequences and a tiny copy task; CPU is enough; sequence length 16-64; seed 42; annotate every tensor shape. Implement scaled dot-product attention in NumPy and in raw PyTorch tensor operations. Record the mean-pooling baseline copy-task loss on the same task (baseline for lab step 5).",
+      "details": "Setup: synthetic sequences and a tiny copy task; CPU is enough; sequence length 16-64; seed 42; annotate every tensor shape. Implement scaled dot-product attention in NumPy and in raw PyTorch tensor operations. Record the mean-pooling baseline copy-task loss on the same task (baseline for lab step 5). Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -329,7 +329,7 @@
       "order": 1,
       "type": "reading",
       "title": "Watch: Karpathy - Let's build GPT (attention in code)",
-      "details": "Watch Andrej Karpathy's 'Let's build GPT: from scratch, in code, spelled out.' attention-in-code portion (the assigned 60-min slice centred on the self-attention implementation, multi-head attention and scaling): pause to re-derive the softmax/scale step by hand, then write the read-with-purpose note (problem / assumption / what would break it). No segment timestamps are assigned in the week page, so none are tasked (see assumptions). Timestamp note: navigate via the lecture's chapter markers — the assigned ~60 min is the attention-from-scratch build segment (author to pin exact start/end timestamps).",
+      "details": "Watch Andrej Karpathy's 'Let's build GPT: from scratch, in code, spelled out.' attention-in-code portion (the assigned 60-min slice centred on the self-attention implementation, multi-head attention and scaling): pause to re-derive the softmax/scale step by hand, then write the read-with-purpose note (problem / assumption / what would break it). No segment timestamps are assigned in the week page, so none are tasked (see assumptions). Assigned slice 0:42:13–1:24:25 (chapters: 'version 1: averaging past context' → 'multi-headed self-attention'; the embedded player starts at the slice).",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -346,10 +346,10 @@
       "resources": [
         {
           "kind": "youtube",
-          "label": "Let's build GPT: from scratch, in code, spelled out. (Andrej Karpathy) - attention in code, 60 min assigned slice",
+          "label": "Let's build GPT: from scratch, in code, spelled out. (Andrej Karpathy) - attention build (0:42:13–1:24:25)",
           "url": "https://www.youtube.com/watch?v=kCc8FmEb1nY",
-          "startSec": null,
-          "endSec": null
+          "startSec": 2533,
+          "endSec": 5065
         }
       ],
       "doneWhen": [
@@ -438,7 +438,7 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 2: Verify against torch.nn.functional.scaled_dot_product_attention",
-      "details": "Verify the raw implementation from lab step 1 against torch.nn.functional.scaled_dot_product_attention on identical inputs (same seed/shapes): report the maximum absolute difference. A mismatch here is a mask, scale or softmax-dimension bug - find it before lab step 3.",
+      "details": "Verify the raw implementation from lab step 1 against torch.nn.functional.scaled_dot_product_attention on identical inputs (same seed/shapes): report the maximum absolute difference. A mismatch here is a mask, scale or softmax-dimension bug - find it before lab step 3. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -660,7 +660,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 3: Causal mask - future weights exactly zero",
-      "details": "Add the causal mask to the lab step 1-2 implementation and test that future positions receive exactly zero attention weight (assert the masked weights are 0.0, not merely small) on several sequence lengths in 16-64. Include the all-masked-row guard so no row is entirely -inf before softmax.",
+      "details": "Add the causal mask to the lab step 1-2 implementation and test that future positions receive exactly zero attention weight (assert the masked weights are 0.0, not merely small) on several sequence lengths in 16-64. Include the all-masked-row guard so no row is entirely -inf before softmax. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -852,7 +852,7 @@
       "order": 2,
       "type": "lab",
       "title": "Lab step 4: Multi-head attention - output shape equals input shape",
-      "details": "Implement multi-head attention (split, attend per head, concatenate, output projection Wo) on lab step 3's masked implementation and assert the output shape equals the input shape at every stage.",
+      "details": "Implement multi-head attention (split, attend per head, concatenate, output projection Wo) on lab step 3's masked implementation and assert the output shape equals the input shape at every stage. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -1016,7 +1016,7 @@
       "order": 1,
       "type": "lab",
       "title": "Lab step 5: Visualize one attention map; baseline comparison and lab write-up",
-      "details": "Visualize one attention map from lab step 4 and explain one head's pattern in words. Record baseline (mean pooling) versus changed (attention) copy-task loss and peak memory versus sequence length, write the one-page lab write-up, and run the fresh-clone/repro check.",
+      "details": "Visualize one attention map from lab step 4 and explain one head's pattern in words. Record baseline (mean pooling) versus changed (attention) copy-task loss and peak memory versus sequence length, write the one-page lab write-up, and run the fresh-clone/repro check. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {

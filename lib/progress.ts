@@ -16,6 +16,28 @@ const PROGRESS_KEY = "roadmap-progress-v1";
 const NOTES_KEY = "roadmap-notes-v1";
 const META_KEY = "roadmap-progress-meta-v1"; // taskId -> last local edit ISO timestamp (for LWW merge)
 export const PROGRESS_EVENT = "roadmap:progress";
+export const SYNC_EVENT = "roadmap:sync";
+
+// Shared sync singleton: every useTaskProgress() instance used to run its own
+// pull; now one in-flight pull per user is shared, the session user id is
+// shared for upserts, and failed writes queue for one retry on the next sync.
+let sharedUserId: string | null = null;
+let syncInFlight: { userId: string; promise: Promise<void> } | null = null;
+let syncStatus: "synced" | "pending" | "failed" = "synced";
+const failedWrites: { taskId: string; status: TaskStatus; note: TaskNote | undefined }[] = [];
+
+export function getSyncStatus(): "synced" | "pending" | "failed" {
+  return syncStatus;
+}
+
+function setSyncStatus(s: "synced" | "pending" | "failed") {
+  syncStatus = s;
+  try {
+    window.dispatchEvent(new Event(SYNC_EVENT));
+  } catch {
+    /* non-DOM environment */
+  }
+}
 
 /**
  * Clear device-local progress (called on sign-out so the next user on a shared
@@ -92,8 +114,12 @@ export function useTaskProgress() {
       const sync = async () => {
         const { data } = await supabase.auth.getSession();
         const userId = data.session?.user?.id ?? null;
+        sharedUserId = userId;
         userIdRef.current = userId;
         if (!userId) return;
+        const inFlight = syncInFlight;
+        if (inFlight?.userId === userId) return inFlight.promise;
+        const run = (async () => {
 
         // Paginated pull (PostgREST caps a single response; a full 1,059-task
         // completion would otherwise silently truncate).
@@ -172,6 +198,38 @@ export function useTaskProgress() {
             .upsert(toPush, { onConflict: "user_id,task_id" });
           if (error) console.error("progress push (login sync) failed", error);
         }
+        // Flush writes that failed earlier (e.g. offline) — one retry per sync.
+        if (failedWrites.length) {
+          const fw = [...failedWrites];
+          failedWrites.length = 0;
+          const now = new Date().toISOString();
+          const { error } = await supabase.from("task_progress").upsert(
+            fw.map((w) => ({
+              id: `${userId}:${w.taskId}`,
+              user_id: userId,
+              task_id: w.taskId,
+              status: w.status,
+              completed_at: w.status === "done" ? now : null,
+              note: w.note ? JSON.stringify(w.note) : null,
+              updated_at: now,
+            })),
+            { onConflict: "user_id,task_id" },
+          );
+          if (error) {
+            failedWrites.push(...fw);
+            setSyncStatus("failed");
+            console.error("progress retry failed", error);
+          } else {
+            setSyncStatus("synced");
+          }
+        }
+        })();
+        syncInFlight = { userId, promise: run };
+        try {
+          await run;
+        } finally {
+          if (syncInFlight?.promise === run) syncInFlight = null;
+        }
       };
       void sync();
       sub = supabase.auth.onAuthStateChange(() => void sync()).data.subscription;
@@ -203,8 +261,9 @@ export function useTaskProgress() {
   );
 
   const upsert = useCallback((taskId: string, status: TaskStatus, note: TaskNote | undefined) => {
-    const userId = userIdRef.current;
+    const userId = sharedUserId ?? userIdRef.current;
     if (!isSupabaseConfigured || !userId) return;
+    setSyncStatus("pending");
     void createClient()
       .from("task_progress")
       .upsert(
@@ -222,7 +281,13 @@ export function useTaskProgress() {
         { onConflict: "user_id,task_id" },
       )
       .then(({ error }: { error: unknown }) => {
-        if (error) console.error("progress sync failed", error);
+        if (error) {
+          console.error("progress sync failed", error);
+          failedWrites.push({ taskId, status, note });
+          setSyncStatus("failed");
+        } else {
+          setSyncStatus("synced");
+        }
       });
   }, []);
 

@@ -214,7 +214,7 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 1: Curate and deduplicate the dataset; freeze a held-out split",
-      "details": "Setup: 500-2,000 instruction pairs; 80/10/10 split; a small base model; LoRA rank 8 or 16; one GPU or a hosted trainer. Curate pairs for quality (deduplicate near-duplicates, consistent labels/format), then freeze an 80/10/10 train/val/test split with a recorded data hash - the held-out test split is locked before any training and never touched again.",
+      "details": "Setup: 500-2,000 instruction pairs; 80/10/10 split; a small base model; LoRA rank 8 or 16; one GPU or a hosted trainer. Curate pairs for quality (deduplicate near-duplicates, consistent labels/format), then freeze an 80/10/10 train/val/test split with a recorded data hash - the held-out test split is locked before any training and never touched again. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -489,7 +489,7 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 2: Measure the prompt-only baseline on the held-out set",
-      "details": "Before any training, measure the prompt-only baseline with the same base model on the frozen held-out test split (run 1 of the run table): task accuracy (or win rate vs a fixed reference), latency and cost per 1,000 requests. This is the number the adapter must beat - on held-out data, never on training data.",
+      "details": "Before any training, measure the prompt-only baseline with the same base model on the frozen held-out test split (run 1 of the run table): task accuracy (or win rate vs a fixed reference), latency and cost per 1,000 requests. This is the number the adapter must beat - on held-out data, never on training data. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -727,7 +727,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 3: Train a LoRA adapter with prompt tokens masked",
-      "details": "Train the LoRA/QLoRA adapter (rank 8 or 16) on the frozen train split with prompt tokens masked out of the loss. Record config, seeds and checkpoint in the manifest; keep the val split for early stopping/model selection and never train on it. Run table row 2 changes exactly one variable vs step 2: the adapter (same base model, same held-out test).",
+      "details": "Train the LoRA/QLoRA adapter (rank 8 or 16) on the frozen train split with prompt tokens masked out of the loss. Record config, seeds and checkpoint in the manifest; keep the val split for early stopping/model selection and never train on it. Run table row 2 changes exactly one variable vs step 2: the adapter (same base model, same held-out test). Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -927,7 +927,7 @@
       "order": 2,
       "type": "lab",
       "title": "Lab step 4: Evaluate quality, latency and cost against the baseline",
-      "details": "Evaluate the adapter on the frozen held-out test split (touched for scoring only): task accuracy or win rate vs the step 2 prompt-only baseline, plus latency and cost per 1,000 requests with the adapter served. Run table row 3 repeats the winning configuration with a fixed seed to check run-to-run variance. An improvement that exists on training data but vanishes here is the named failure - report it as such.",
+      "details": "Evaluate the adapter on the frozen held-out test split (touched for scoring only): task accuracy or win rate vs the step 2 prompt-only baseline, plus latency and cost per 1,000 requests with the adapter served. Run table row 3 repeats the winning configuration with a fixed seed to check run-to-run variance. An improvement that exists on training data but vanishes here is the named failure - report it as such. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -1046,7 +1046,7 @@
       "order": 5,
       "type": "ielts",
       "title": "IELTS Writing T2: problem and solution",
-      "details": "Complete the timed IELTS Writing T2 task 'problem and solution' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "details": "Complete the timed IELTS Writing T2 task 'problem and solution' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet. Peak-week flex: if ML load spikes this week, hold IELTS at maintenance volume (timed core only, keep speaking) and restore full volume next week — consistency over heroics.",
       "plannedMinutes": 45,
       "subSteps": [
         {
@@ -1093,7 +1093,7 @@
       "order": 1,
       "type": "lab",
       "title": "Lab step 5: Serve the adapter; lab write-up",
-      "details": "Serve the adapter (merged or separate - record which and why) behind the same interface as the step 2 baseline and smoke-test one held-out-style request end to end. Record base model, rank and data hash with the served artifact. Write the one-page lab write-up (question/setup; baseline vs changed; one failure and its fix; what at 10x) plus the limitations note, and run the fresh-clone/repro check from the manifest alone.",
+      "details": "Serve the adapter (merged or separate - record which and why) behind the same interface as the step 2 baseline and smoke-test one held-out-style request end to end. Record base model, rank and data hash with the served artifact. Write the one-page lab write-up (question/setup; baseline vs changed; one failure and its fix; what at 10x) plus the limitations note, and run the fresh-clone/repro check from the manifest alone. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {

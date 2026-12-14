@@ -30,7 +30,7 @@ A complete, day-by-day execution system for the 32-week **AI/ML Engineer Roadmap
 |---|---|
 | Frontend/backend | Next.js 16 (App Router, TypeScript, Tailwind CSS 4) on Vercel |
 | Database | Supabase Postgres — Prisma schema/migrations applied via Supabase CLI; runtime via Supabase JS + RLS |
-| Auth | Supabase Auth (GitHub OAuth, owner-allowlisted in production) |
+| Auth | Supabase Auth (GitHub OAuth — open to any GitHub user; RLS isolates each user's own rows) |
 | Content | Versioned JSON in `content/` (today: 32 week files, 40 books, projects), seeded metadata in Postgres |
 
 Deep-audited 2026-12-14 (UI/UX, content, pedagogy, resources, code/security, labs) — findings and fixes in `docs/audits/deep-audit-2026-12-14.md`.

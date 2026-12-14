@@ -4,14 +4,46 @@
     "title": "Tier 1 — Production AI Capstone (the 8-month spine)",
     "objective": "One scoped system carried from Week 1 to a defended production case study: measured baseline → RAG/agent slice → evaluation gates → deployed service with SLOs, canary rollback, and an honest incident postmortem. This is the senior-evidence artifact everything else feeds.",
     "milestones": [
-      { "month": 1, "weeks": "W1–4", "deliverable": "Capstone brief: user/problem, data, baseline, primary metric, scope boundary + diagnostic notebook/SQLite pipeline" },
-      { "month": 2, "weeks": "W5–8", "deliverable": "PyTorch experiment discipline on a capstone component: seeded runs, checkpoint/resume, reproducibility note" },
-      { "month": 3, "weeks": "W9–12", "deliverable": "Transformer/LLM internals implemented from scratch (attention → small GPT) with tensor-shape annotations" },
-      { "month": 4, "weeks": "W13–16", "deliverable": "Measurable RAG slice: hybrid retrieval, citations/abstention, Recall@5 + faithfulness eval report, first applications sent" },
-      { "month": 5, "weeks": "W17–20", "deliverable": "Bounded agent on the capstone: typed tools, allowlist permissions, approval gate, trajectory eval + red-team report" },
-      { "month": 6, "weeks": "W21–24", "deliverable": "Honest measurement: calibration, paired tests, error taxonomy, ablation table with seed variance" },
-      { "month": 7, "weeks": "W25–28", "deliverable": "Deployed service: containerized endpoint, async queue/DLQ, SLOs + tracing, eval-gated CI, canary with tested rollback" },
-      { "month": 8, "weeks": "W29–32", "deliverable": "Load/drift/cost report, production case study + test report + blameless postmortem, skills matrix, next-90-days plan" }
+      {
+        "month": 1,
+        "weeks": "W1–4",
+        "deliverable": "Capstone brief: user/problem, data, baseline, primary metric, scope boundary + diagnostic notebook/SQLite pipeline"
+      },
+      {
+        "month": 2,
+        "weeks": "W5–8",
+        "deliverable": "PyTorch experiment discipline on a capstone component: seeded runs, checkpoint/resume, reproducibility note"
+      },
+      {
+        "month": 3,
+        "weeks": "W9–12",
+        "deliverable": "Transformer/LLM internals implemented from scratch (attention → small GPT) with tensor-shape annotations"
+      },
+      {
+        "month": 4,
+        "weeks": "W13–16",
+        "deliverable": "Measurable RAG slice: hybrid retrieval, citations/abstention, Recall@5 + faithfulness eval report, first applications sent"
+      },
+      {
+        "month": 5,
+        "weeks": "W17–20",
+        "deliverable": "Bounded agent on the capstone: typed tools, allowlist permissions, approval gate, trajectory eval + red-team report"
+      },
+      {
+        "month": 6,
+        "weeks": "W21–24",
+        "deliverable": "Honest measurement: calibration, paired tests, error taxonomy, ablation table with seed variance"
+      },
+      {
+        "month": 7,
+        "weeks": "W25–28",
+        "deliverable": "Deployed service: containerized endpoint, async queue/DLQ, SLOs + tracing, eval-gated CI, canary with tested rollback"
+      },
+      {
+        "month": 8,
+        "weeks": "W29–32",
+        "deliverable": "Load/drift/cost report, production case study + test report + blameless postmortem, skills matrix, next-90-days plan"
+      }
     ]
   },
   "tier2": [
@@ -20,8 +52,16 @@
       "month": 1,
       "title": "Hardened API slice",
       "objective": "Replace repeated basics (once Week 1–2 checkpoints pass at speed) with a production-shaped boundary around your Week 1 model: typed request/response schemas, validation, structured errors, authn/authz check, pytest suite incl. one integration test, clean-clone run proof.",
-      "deliverables": ["Typed API + error model", "Test suite (unit + integration + error paths)", "README with clean-checkout reproduction steps"],
-      "seniorSignals": ["API design judgement", "Testing discipline", "Reproducibility"],
+      "deliverables": [
+        "Typed API + error model",
+        "Test suite (unit + integration + error paths)",
+        "README with clean-checkout reproduction steps"
+      ],
+      "seniorSignals": [
+        "API design judgement",
+        "Testing discipline",
+        "Reproducibility"
+      ],
       "estimatedHours": "8–12h (from Known-skipped Month 1 software threads)",
       "extends": "Week 4 typed-API software thread, hardened"
     },
@@ -30,8 +70,16 @@
       "month": 2,
       "title": "Training-systems benchmark",
       "objective": "Take the Week 6 MLP / Week 7 CNN training loop to systems level: checkpoint save/resume mid-epoch, deterministic vs fast-math variance across 3 seeds, and a benchmark report (throughput, memory, time-to-quality) profiling data-loading vs compute.",
-      "deliverables": ["Checkpoint/resume drill with identical-logits assert", "Seed-variance table (3 seeds)", "Benchmark report with one diagnosed bottleneck + fix"],
-      "seniorSignals": ["Training reliability", "Performance profiling", "Experiment hygiene"],
+      "deliverables": [
+        "Checkpoint/resume drill with identical-logits assert",
+        "Seed-variance table (3 seeds)",
+        "Benchmark report with one diagnosed bottleneck + fix"
+      ],
+      "seniorSignals": [
+        "Training reliability",
+        "Performance profiling",
+        "Experiment hygiene"
+      ],
       "estimatedHours": "6–10h",
       "extends": "Weeks 5–8 labs"
     },
@@ -39,9 +87,17 @@
       "id": "tier2-m3",
       "month": 3,
       "title": "KV-cache optimization study",
-      "objective": "Extend the Week 12 small GPT: implement KV caching, then measure tokens/sec and memory vs context length against the naive recompute baseline; document the crossover point where caching wins/loses and why (serving trade-off memo).",
-      "deliverables": ["KV-cached generation path", "Latency/memory vs context-length curves", "One-page trade-off memo"],
-      "seniorSignals": ["LLM systems intuition", "Benchmarking honesty", "Memory/latency trade-reading"],
+      "objective": "Extend the Week 12 small GPT: implement KV caching, then measure tokens/sec and memory vs context length against the naive recompute baseline; document the crossover point where caching wins/loses and why (serving trade-off memo). This deepens Week 12 lab step 3 (KV-cache) into a measured study — build on that code, don't restart it.",
+      "deliverables": [
+        "KV-cached generation path",
+        "Latency/memory vs context-length curves",
+        "One-page trade-off memo"
+      ],
+      "seniorSignals": [
+        "LLM systems intuition",
+        "Benchmarking honesty",
+        "Memory/latency trade-reading"
+      ],
       "estimatedHours": "6–10h",
       "extends": "Week 12 lab, step 3–4"
     },
@@ -50,8 +106,16 @@
       "month": 4,
       "title": "Multi-tenant RAG security pack",
       "objective": "Harden the Week 15–16 RAG: tenant-isolation test suite (cross-tenant sentinel must never leak into context), indirect prompt-injection probes through retrieved documents, and a red-team report with fixes re-tested.",
-      "deliverables": ["Tenant-isolation test suite (passing)", "Injection probe set + results", "Red-team report with re-test evidence"],
-      "seniorSignals": ["Security boundaries", "Adversarial testing", "Defense-in-depth reasoning"],
+      "deliverables": [
+        "Tenant-isolation test suite (passing)",
+        "Injection probe set + results",
+        "Red-team report with re-test evidence"
+      ],
+      "seniorSignals": [
+        "Security boundaries",
+        "Adversarial testing",
+        "Defense-in-depth reasoning"
+      ],
       "estimatedHours": "8–12h",
       "extends": "Weeks 15–16 labs"
     },
@@ -60,8 +124,16 @@
       "month": 5,
       "title": "Auditable agent service",
       "objective": "Turn the Week 17–20 agent into an auditable service slice: approval workflow with persistent audit log (who approved what, when), idempotent side effects proven by duplicate-delivery tests, and a one-page incident drill write-up.",
-      "deliverables": ["Audit-log export (policies, tool calls, approvals)", "Idempotency/duplicate test evidence", "Incident drill note"],
-      "seniorSignals": ["Accountability design", "State-machine thinking", "Failure-mode analysis"],
+      "deliverables": [
+        "Audit-log export (policies, tool calls, approvals)",
+        "Idempotency/duplicate test evidence",
+        "Incident drill note"
+      ],
+      "seniorSignals": [
+        "Accountability design",
+        "State-machine thinking",
+        "Failure-mode analysis"
+      ],
       "estimatedHours": "8–12h",
       "extends": "Weeks 17–20 labs"
     },
@@ -70,8 +142,16 @@
       "month": 6,
       "title": "Reproducibility mini-paper",
       "objective": "Package the Week 24 ablation study as a 3–4 page mini-paper/blog post: claim, method, seed variance, leakage audit, negative results, scope limits — written so another engineer can rerun it from the repo alone.",
-      "deliverables": ["Mini-paper (PDF or markdown)", "Rerunnable experiment package (one-command run)", "Negative-results section"],
-      "seniorSignals": ["Scientific communication", "Claim discipline", "Reproducibility engineering"],
+      "deliverables": [
+        "Mini-paper (PDF or markdown)",
+        "Rerunnable experiment package (one-command run)",
+        "Negative-results section"
+      ],
+      "seniorSignals": [
+        "Scientific communication",
+        "Claim discipline",
+        "Reproducibility engineering"
+      ],
       "estimatedHours": "6–10h",
       "extends": "Week 24 lab"
     },
@@ -79,9 +159,17 @@
       "id": "tier2-m7",
       "month": 7,
       "title": "Game-day chaos report",
-      "objective": "Run failure-injection game days against your deployed capstone staging: kill a worker, force 429/500 storms, saturate queue; measure detection time, error-budget burn, rollback time; ship runbook v2 with what surprised you.",
-      "deliverables": ["Game-day report with measured MTTR", "Runbook v2 (alerts → actions)", "Rollback drill timing evidence"],
-      "seniorSignals": ["On-call readiness", "Operational empathy", "Blameless incident learning"],
+      "objective": "Run failure-injection game days against your deployed capstone staging: kill a worker, force 429/500 storms, saturate queue; measure detection time, error-budget burn, rollback time; ship runbook v2 with what surprised you. Run it against the Week 29 load harness so the two artifacts chain into one reliability story.",
+      "deliverables": [
+        "Game-day report with measured MTTR",
+        "Runbook v2 (alerts → actions)",
+        "Rollback drill timing evidence"
+      ],
+      "seniorSignals": [
+        "On-call readiness",
+        "Operational empathy",
+        "Blameless incident learning"
+      ],
       "estimatedHours": "8–12h",
       "extends": "Weeks 25–29 labs"
     },
@@ -90,8 +178,16 @@
       "month": 8,
       "title": "Interview evidence pack",
       "objective": "Assemble the hiring proof pack: polished case study + quantified STAR story bank (10 stories mapped to common prompts), mock-interview scorecard trends across 4 mocks, and a portfolio README that links every claim to a repo artifact.",
-      "deliverables": ["Case study (5-min and 15-min versions)", "STAR bank with metrics", "Mock scorecard trend + fixed weakness evidence"],
-      "seniorSignals": ["Communication", "Self-assessment honesty", "Evidence curation"],
+      "deliverables": [
+        "Case study (5-min and 15-min versions)",
+        "STAR bank with metrics",
+        "Mock scorecard trend + fixed weakness evidence"
+      ],
+      "seniorSignals": [
+        "Communication",
+        "Self-assessment honesty",
+        "Evidence curation"
+      ],
       "estimatedHours": "6–10h",
       "extends": "Weeks 30–32 labs"
     }

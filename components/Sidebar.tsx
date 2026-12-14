@@ -14,7 +14,7 @@ import {
   Settings as SettingsIcon,
   X,
 } from "lucide-react";
-import { countByStatus, useTaskProgress } from "@/lib/progress";
+import { countByStatus, getSyncStatus, SYNC_EVENT, useTaskProgress } from "@/lib/progress";
 import AuthButton from "./AuthButton";
 import ProgressBar from "./ProgressBar";
 
@@ -84,6 +84,13 @@ export function SidebarNav({
   const { map } = useTaskProgress();
   const allIds = groups.flatMap((g) => g.weeks.flatMap((w) => w.taskIds));
   const overall = countByStatus(map, allIds);
+  const [syncState, setSyncState] = useState<"synced" | "pending" | "failed">(getSyncStatus());
+  useEffect(() => {
+    const handler = () => setSyncState(getSyncStatus());
+    window.addEventListener(SYNC_EVENT, handler);
+    handler();
+    return () => window.removeEventListener(SYNC_EVENT, handler);
+  }, []);
 
   // Keep the active week visible in the (scrollable) nav on deep links.
   useEffect(() => {
@@ -236,6 +243,13 @@ export function SidebarNav({
           {overall.skipped > 0 && <span className="text-white/60"> · {overall.skipped} known</span>}
         </p>
         <ProgressBar done={overall.done} total={allIds.length} className="mt-2 bg-white/10" barClassName="bg-emerald-400" label="Overall progress" />
+        <p role="status" className="mt-1.5 text-[11px] text-white/45">
+          {syncState === "pending"
+            ? "Syncing…"
+            : syncState === "failed"
+              ? "Sync failed — saved on this device, will retry"
+              : "Progress saved"}
+        </p>
         <div className="mt-4">
           <AuthButton />
         </div>

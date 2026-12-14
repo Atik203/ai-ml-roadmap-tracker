@@ -208,7 +208,7 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 1: Two-layer MLP forward and backward pass in NumPy",
-      "details": "Implement a two-layer MLP forward and backward pass in NumPy. Setup: MNIST or Fashion-MNIST subset; 60/20/20 split; seed 42; CPU is enough; log gradient norms per layer. Run 1 of the run table is the logistic-regression baseline on flattened pixels (recorded at lab step 3).",
+      "details": "Implement a two-layer MLP forward and backward pass in NumPy. Setup: MNIST or Fashion-MNIST subset; 60/20/20 split; seed 42; CPU is enough; log gradient norms per layer. Run 1 of the run table is the logistic-regression baseline on flattened pixels (recorded at lab step 3). Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -486,7 +486,7 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 2: Compare gradients with PyTorch autograd on the same batch",
-      "details": "Compare NumPy gradients from lab step 1 with PyTorch autograd gradients on the identical batch (same seed/data). Investigate any mismatch (orientation, activation derivative, missing bias gradient) before training longer.",
+      "details": "Compare NumPy gradients from lab step 1 with PyTorch autograd gradients on the identical batch (same seed/data). Investigate any mismatch (orientation, activation derivative, missing bias gradient) before training longer. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -676,7 +676,7 @@
       "order": 2,
       "type": "lab",
       "title": "Lab step 3: Train with SGD and Adam at three learning rates; plot loss and gradient norm",
-      "details": "Train with SGD and Adam at three learning rates on the 60/20/20 split; plot loss and per-layer gradient norm for each run. Record the logistic-regression baseline on flattened pixels (the week baseline) on the same split. This is the changed-variable block of the run table.",
+      "details": "Train with SGD and Adam at three learning rates on the 60/20/20 split; plot loss and per-layer gradient norm for each run. Record the logistic-regression baseline on flattened pixels (the week baseline) on the same split. This is the changed-variable block of the run table. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -868,7 +868,7 @@
       "order": 2,
       "type": "lab",
       "title": "Lab step 4: Swap ReLU, tanh and GELU; compare convergence and dead units",
-      "details": "Swap ReLU, tanh and GELU at matched settings; compare convergence (loss curves) and count dead ReLU units. Keep initialization matched to the activation (theory 1.4). Apply softmax only inside cross-entropy - never twice.",
+      "details": "Swap ReLU, tanh and GELU at matched settings; compare convergence (loss curves) and count dead ReLU units. Keep initialization matched to the activation (theory 1.4). Apply softmax only inside cross-entropy - never twice. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -1034,7 +1034,7 @@
       "order": 1,
       "type": "lab",
       "title": "Lab step 5: One-page explanation of one failed configuration; lab write-up",
-      "details": "Take one failed configuration from lab steps 3-4 (e.g. NaN loss, vanishing gradients, one-class predictions) and write the one-page explanation: question/setup, baseline versus changed metric, failure and fix, what you would change at 10x. Repeat the changed configuration with a fixed seed (run 3) and run the fresh-clone/repro check. This is the PyTorch twin of your Week 4 NumPy MLP: port it and compare gradients/accuracy against the NumPy version — do not re-derive the math from scratch.",
+      "details": "Take one failed configuration from lab steps 3-4 (e.g. NaN loss, vanishing gradients, one-class predictions) and write the one-page explanation: question/setup, baseline versus changed metric, failure and fix, what you would change at 10x. Repeat the changed configuration with a fixed seed (run 3) and run the fresh-clone/repro check. This is the PyTorch twin of your Week 4 NumPy MLP: port it and compare gradients/accuracy against the NumPy version — do not re-derive the math from scratch. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {

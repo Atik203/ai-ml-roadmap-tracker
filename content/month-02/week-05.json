@@ -250,7 +250,7 @@
       "order": 5,
       "type": "lab",
       "title": "Lab step 1: Tensor operations - broadcasting, matmul, einsum, manual linear layer",
-      "details": "Setup: CIFAR-10 subset or a synthetic (N,3,32,32) tensor; one CPU or GPU; PyTorch 2.x; seed 42; assertions on shape, dtype and device. Build tensor operations: broadcasting, matmul, einsum and a manual linear layer. Run 1 of the run table is the NumPy/loop baseline for the same operation (recorded here).",
+      "details": "Setup: CIFAR-10 subset or a synthetic (N,3,32,32) tensor; one CPU or GPU; PyTorch 2.x; seed 42; assertions on shape, dtype and device. Build tensor operations: broadcasting, matmul, einsum and a manual linear layer. Run 1 of the run table is the NumPy/loop baseline for the same operation (recorded here). Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -533,7 +533,7 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 2: Time a 1024x1024 matmul on CPU and GPU; record transfer time separately",
-      "details": "Time a 1024x1024 matmul on CPU and GPU (where both are available; the setup allows one CPU or GPU - record what your setup permits and the transfer time separately where measurable). This is the changed-variable run against the lab step 1 baseline.",
+      "details": "Time a 1024x1024 matmul on CPU and GPU (where both are available; the setup allows one CPU or GPU - record what your setup permits and the transfer time separately where measurable). This is the changed-variable run against the lab step 1 baseline. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -725,7 +725,7 @@
       "order": 2,
       "type": "lab",
       "title": "Lab step 3: Map-style Dataset and DataLoader with a custom collate_fn",
-      "details": "Implement a map-style Dataset and a DataLoader with a custom collate_fn. Assert batch shape, dtype and device at the boundary; set shuffle/worker seeds explicitly so the run is reproducible.",
+      "details": "Implement a map-style Dataset and a DataLoader with a custom collate_fn. Assert batch shape, dtype and device at the boundary; set shuffle/worker seeds explicitly so the run is reproducible. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -918,7 +918,7 @@
       "order": 2,
       "type": "lab",
       "title": "Lab step 4: Train one linear layer with autograd; compare against the closed form",
-      "details": "Train one linear layer with autograd (forward -> loss -> backward -> optimizer step -> zero_grad at every step) and compare against the closed-form solution on the same split/data. State the loss-decrease check aloud before running.",
+      "details": "Train one linear layer with autograd (forward -> loss -> backward -> optimizer step -> zero_grad at every step) and compare against the closed-form solution on the same split/data. State the loss-decrease check aloud before running. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -1084,7 +1084,7 @@
       "order": 1,
       "type": "lab",
       "title": "Lab step 5: Profile data loading versus compute; remove the larger cost; lab write-up",
-      "details": "Profile data loading versus compute (time one epoch with num_workers 0 versus 4 where applicable); remove the larger cost. Write the one-page lab write-up. Record the run table (baseline / changed metric / fixed-seed repeat) and run the fresh-clone/repro check. Capstone rule: land this week's artifact in your capstone repo (corpus + primary metric frozen in Week 1) — each month's lab must feed the Tier 1 spine, not a throwaway dataset.",
+      "details": "Profile data loading versus compute (time one epoch with num_workers 0 versus 4 where applicable); remove the larger cost. Write the one-page lab write-up. Record the run table (baseline / changed metric / fixed-seed repeat) and run the fresh-clone/repro check. Capstone rule: land this week's artifact in your capstone repo (corpus + primary metric frozen in Week 1) — each month's lab must feed the Tier 1 spine, not a throwaway dataset. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {

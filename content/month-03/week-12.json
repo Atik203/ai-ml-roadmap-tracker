@@ -174,7 +174,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 1: Train or load a small GPT; record validation loss",
-      "details": "Setup: Tiny Shakespeare with a character tokenizer; two to four layer GPT; context 128; seed 42; fixed prompts for comparison. Train (or load) the small GPT assembled from Weeks 10-11 and record validation loss (and perplexity). Record the bigram-with-greedy-decoding baseline validation loss on the same split first.",
+      "details": "Setup: Tiny Shakespeare with a character tokenizer; two to four layer GPT; context 128; seed 42; fixed prompts for comparison. Train (or load) the small GPT assembled from Weeks 10-11 and record validation loss (and perplexity). Record the bigram-with-greedy-decoding baseline validation loss on the same split first. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -445,7 +445,7 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 2: Greedy, temperature, top-k and top-p decoding",
-      "details": "Implement greedy, temperature, top-k and top-p decoding on the lab step 1 GPT (fixed prompts, recorded sampling parameters per the production note). Generate the same prompt under each strategy and keep the outputs for lab step 4's temperature comparison.",
+      "details": "Implement greedy, temperature, top-k and top-p decoding on the lab step 1 GPT (fixed prompts, recorded sampling parameters per the production note). Generate the same prompt under each strategy and keep the outputs for lab step 4's temperature comparison. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -669,7 +669,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 3: KV cache - tokens per second with and without it",
-      "details": "Add a KV cache to generation and measure tokens per second with and without it on the same fixed prompt/length (run-table row 2: one changed variable). Record cache memory growth with context length alongside the speed numbers.",
+      "details": "Add a KV cache to generation and measure tokens per second with and without it on the same fixed prompt/length (run-table row 2: one changed variable). Record cache memory growth with context length alongside the speed numbers. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -708,7 +708,7 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 4: Samples at three temperatures on the same prompt",
-      "details": "Generate from the same fixed prompt at three temperatures (sampling parameters logged per the production note) and score the samples with a small human quality rubric (0-2 per sample: fluency, coherence, repetition). Repetition loops at any setting are recorded as failures, not hidden.",
+      "details": "Generate from the same fixed prompt at three temperatures (sampling parameters logged per the production note) and score the samples with a small human quality rubric (0-2 per sample: fluency, coherence, repetition). Repetition loops at any setting are recorded as failures, not hidden. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -899,7 +899,7 @@
       "order": 2,
       "type": "lab",
       "title": "Lab step 5: Memorization check; limitation note and lab write-up",
-      "details": "Check for memorization by prompting with training prefixes and comparing against held-out prefixes (near-verbatim continuation of training text = memorized, not quality). Write the one-page lab write-up including the Month 3 limitation note (what this small GPT cannot do), and run the fresh-clone/repro check.",
+      "details": "Check for memorization by prompting with training prefixes and comparing against held-out prefixes (near-verbatim continuation of training text = memorized, not quality). Write the one-page lab write-up including the Month 3 limitation note (what this small GPT cannot do), and run the fresh-clone/repro check. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {

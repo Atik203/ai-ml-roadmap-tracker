@@ -183,7 +183,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 1: Move the model call behind a queue and a worker",
-      "details": "Setup: Redis, SQS or a local queue; one worker; a mock provider that returns 429 and 500; failure injection. Move the Week 25 model call behind a queue and a worker: the API enqueues and returns a job id, the worker calls the model and stores the result. Baseline for the week: a synchronous call with no retry (lab step 5 compares against it). Propagate the trace/correlation ID through enqueue -> worker -> result so Week 27 tracing can join this path.",
+      "details": "Setup: Redis, SQS or a local queue; one worker; a mock provider that returns 429 and 500; failure injection. Move the Week 25 model call behind a queue and a worker: the API enqueues and returns a job id, the worker calls the model and stores the result. Baseline for the week: a synchronous call with no retry (lab step 5 compares against it). Propagate the trace/correlation ID through enqueue -> worker -> result so Week 27 tracing can join this path. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -466,7 +466,7 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 2: Add capped exponential backoff with jitter",
-      "details": "Add capped exponential backoff with jitter to the worker's provider call (mock provider returning 429/500): cap base wait, cap total elapsed time, and jitter each wait. Record retry count and p95 latency against the Day 1 skeleton - success rate should rise without a retry storm (synchronized retries are the named failure mode).",
+      "details": "Add capped exponential backoff with jitter to the worker's provider call (mock provider returning 429/500): cap base wait, cap total elapsed time, and jitter each wait. Record retry count and p95 latency against the Day 1 skeleton - success rate should rise without a retry storm (synchronized retries are the named failure mode). Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -658,7 +658,7 @@
       "order": 2,
       "type": "lab",
       "title": "Lab step 3: Add an idempotency key around the side effect",
-      "details": "Add an idempotency key around the side effect (the mock provider's charge/record action): first delivery performs the effect and stores key -> result; duplicate deliveries return the stored result with no second effect. Prove it by delivering the same job twice and counting side effects (must be exactly 1) - this is the duplicate-charge failure mode, closed.",
+      "details": "Add an idempotency key around the side effect (the mock provider's charge/record action): first delivery performs the effect and stores key -> result; duplicate deliveries return the stored result with no second effect. Prove it by delivering the same job twice and counting side effects (must be exactly 1) - this is the duplicate-charge failure mode, closed. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -894,7 +894,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 4: Route exhausted retries to a DLQ and log the payload",
-      "details": "Route exhausted retries to a DLQ and log the payload (plus error, attempt count and correlation ID): inject a poison message that fails identically every time and prove it exits to the DLQ after the caps tightened at lab step 2, with the payload intact for the Day 3 replay path. A message looping forever is the named failure mode - the caps are what prevent it.",
+      "details": "Route exhausted retries to a DLQ and log the payload (plus error, attempt count and correlation ID): inject a poison message that fails identically every time and prove it exits to the DLQ after the caps tightened at lab step 2, with the payload intact for the Day 3 replay path. A message looping forever is the named failure mode - the caps are what prevent it. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -1068,7 +1068,7 @@
       "order": 1,
       "type": "lab",
       "title": "Lab step 5: Inject 429 and 500 responses and prove no duplicate action; lab write-up",
-      "details": "Inject 429 and 500 responses (failure injection against the mock provider) and prove no duplicate action: run the full path - queue, backoff+jitter, idempotency, DLQ - and record success rate, retry count, p95 latency and duplicate side effects (must be 0). Compare against the baseline synchronous call with no retry, complete the run table (baseline / change one variable: the reliability stack / fixed-seed repeat), and write the one-page lab write-up: question and setup; baseline versus changed metric; one failure and its fix; what you would change at 10x. Artifact: reliable async pipeline with DLQ, rate limit and a recovery test. The circuit breaker (theory 1.5) is exercised here via the Day 5 software task's sustained-failure probe.",
+      "details": "Inject 429 and 500 responses (failure injection against the mock provider) and prove no duplicate action: run the full path - queue, backoff+jitter, idempotency, DLQ - and record success rate, retry count, p95 latency and duplicate side effects (must be 0). Compare against the baseline synchronous call with no retry, complete the run table (baseline / change one variable: the reliability stack / fixed-seed repeat), and write the one-page lab write-up: question and setup; baseline versus changed metric; one failure and its fix; what you would change at 10x. Artifact: reliable async pipeline with DLQ, rate limit and a recovery test. The circuit breaker (theory 1.5) is exercised here via the Day 5 software task's sustained-failure probe. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {

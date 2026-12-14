@@ -180,7 +180,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 1: Define schemas and typed errors for three tools",
-      "details": "Setup: three tools (search, calculator, read-only file) in a sandbox; 20 tasks; maximum eight steps; full trace logging. Define the search, calculator and read-only file tools as typed contracts: name, description, JSON schema for arguments and typed errors (e.g. invalid argument, not found, permission denied), with validation at the boundary before execution.",
+      "details": "Setup: three tools (search, calculator, read-only file) in a sandbox; 20 tasks; maximum eight steps; full trace logging. Define the search, calculator and read-only file tools as typed contracts: name, description, JSON schema for arguments and typed errors (e.g. invalid argument, not found, permission denied), with validation at the boundary before execution. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -460,7 +460,7 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 2: Implement the loop with a step limit and a no-progress check",
-      "details": "Implement the raw-Python loop: plan, call one tool, observe, update state, decide again. Enforce the eight-step limit, a per-task success check and a no-progress detector (same tool+arguments+result hash repeated, or no state change). Log every step from the start.",
+      "details": "Implement the raw-Python loop: plan, call one tool, observe, update state, decide again. Enforce the eight-step limit, a per-task success check and a no-progress detector (same tool+arguments+result hash repeated, or no state change). Log every step from the start. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -690,7 +690,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 3: Add an allowlist and a sandbox for file access",
-      "details": "Add the per-tool allowlist (search/calculator/read-only file only) and sandbox the file tool to a read-only task directory. A destructive or sending tool, if stubbed, is approval-only. Prove the boundary: an out-of-scope file path and a non-allowlisted tool are both denied and logged.",
+      "details": "Add the per-tool allowlist (search/calculator/read-only file only) and sandbox the file tool to a read-only task directory. A destructive or sending tool, if stubbed, is approval-only. Prove the boundary: an out-of-scope file path and a non-allowlisted tool are both denied and logged. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -887,7 +887,7 @@
       "order": 2,
       "type": "lab",
       "title": "Lab step 4: Run 20 tasks and log every tool call, argument and result hash",
-      "details": "Run 1 (baseline): single prompt with no tools on the 20 tasks. Run 2 (changed): the bounded loop with allowlist/sandbox, maximum eight steps, retries only on transient errors. Log every tool call with its arguments and result hash; record task success rate, steps per task and tool-error rate for both runs (run table: 1 baseline, 2 change one variable, 3 repeat with a fixed seed).",
+      "details": "Run 1 (baseline): single prompt with no tools on the 20 tasks. Run 2 (changed): the bounded loop with allowlist/sandbox, maximum eight steps, retries only on transient errors. Log every tool call with its arguments and result hash; record task success rate, steps per task and tool-error rate for both runs (run table: 1 baseline, 2 change one variable, 3 repeat with a fixed seed). Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -1053,7 +1053,7 @@
       "order": 1,
       "type": "lab",
       "title": "Lab step 5: Classify failures; lab write-up",
-      "details": "Classify every failed run-2 task into selection, argument, state or permission errors with counts from the trace log (infinite-loop and injection-shaped failures included). Apply the worked-example fixes: remove one redundant search, narrow any file-read scope broader than the task. Write the one-page lab write-up (question/setup; baseline vs changed; one failure and its fix; what at 10x) and run the fresh-clone/repro check. Capstone rule: land this week's artifact in your capstone repo (corpus + primary metric frozen in Week 1) — each month's lab must feed the Tier 1 spine, not a throwaway dataset.",
+      "details": "Classify every failed run-2 task into selection, argument, state or permission errors with counts from the trace log (infinite-loop and injection-shaped failures included). Apply the worked-example fixes: remove one redundant search, narrow any file-read scope broader than the task. Write the one-page lab write-up (question/setup; baseline vs changed; one failure and its fix; what at 10x) and run the fresh-clone/repro check. Capstone rule: land this week's artifact in your capstone repo (corpus + primary metric frozen in Week 1) — each month's lab must feed the Tier 1 spine, not a throwaway dataset. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {

@@ -214,7 +214,7 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 1: Compute a paired bootstrap interval for the accuracy difference",
-      "details": "Setup: two model outputs on the same 1,000 examples; simulated A/B data; alpha 0.05; a pre-registered primary metric. Compute the accuracy difference (B minus A) and its paired bootstrap interval by resampling the 1,000 paired examples (seed fixed). Baseline for the week: single accuracy delta with no interval (recorded first, then replaced by the interval). Pre-register the primary metric and stopping rule in the config before computing anything (production note).",
+      "details": "Setup: two model outputs on the same 1,000 examples; simulated A/B data; alpha 0.05; a pre-registered primary metric. Compute the accuracy difference (B minus A) and its paired bootstrap interval by resampling the 1,000 paired examples (seed fixed). Baseline for the week: single accuracy delta with no interval (recorded first, then replaced by the interval). Pre-register the primary metric and stopping rule in the config before computing anything (production note). Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -498,7 +498,7 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 2: Run McNemar on the discordant pairs",
-      "details": "Build the 2x2 paired table (both correct / A only / B only / both wrong) from the same 1,000 examples and run McNemar's test on the discordant pairs (exact or chi-square form - state which). Record the p-value beside the lab step 1 interval and standardized effect; the claim is effect + interval + test + decision (key model), never the p-value alone.",
+      "details": "Build the 2x2 paired table (both correct / A only / B only / both wrong) from the same 1,000 examples and run McNemar's test on the discordant pairs (exact or chi-square form - state which). Record the p-value beside the lab step 1 interval and standardized effect; the claim is effect + interval + test + decision (key model), never the p-value alone. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -722,7 +722,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 3: Calculate the sample size needed for the observed effect",
-      "details": "Using the observed delta and the paired-difference variance from lab steps 1-2, calculate the sample size needed to detect that effect at alpha 0.05 with 80% power (state the formula/assumptions used). Then state honestly what the current 1,000 examples can and cannot support: if the required n exceeds 1,000, the non-significant interpretation is 'underpowered', not 'no effect'.",
+      "details": "Using the observed delta and the paired-difference variance from lab steps 1-2, calculate the sample size needed to detect that effect at alpha 0.05 with 80% power (state the formula/assumptions used). Then state honestly what the current 1,000 examples can and cannot support: if the required n exceeds 1,000, the non-significant interpretation is 'underpowered', not 'no effect'. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -881,7 +881,7 @@
       "order": 1,
       "type": "lab",
       "title": "Lab step 4: Test three slices and apply a multiple-comparison correction",
-      "details": "Test the paired difference on three pre-declared slices (e.g. length/source/difficulty slices defined in the config - not slices chosen because they look extreme). Apply the correction decided in theory 1.4 (Bonferroni alpha/3 or FDR) and report raw and corrected verdicts side by side; a slice that is significant only before correction is reported as such, not promoted.",
+      "details": "Test the paired difference on three pre-declared slices (e.g. length/source/difficulty slices defined in the config - not slices chosen because they look extreme). Apply the correction decided in theory 1.4 (Bonferroni alpha/3 or FDR) and report raw and corrected verdicts side by side; a slice that is significant only before correction is reported as such, not promoted. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -1048,7 +1048,7 @@
       "order": 1,
       "type": "lab",
       "title": "Lab step 5: Write a one-paragraph decision with effect, interval and caveat; lab write-up",
-      "details": "Write the decision paragraph: the delta, its paired interval, the McNemar result, the standardized effect, the required-n/power verdict, the corrected slice verdicts and the caveat - ending in a ship/no-ship decision. If the result is non-significant, state the correct non-significant interpretation ('no detectable effect at this power', not 'no difference'). Follow with the one-page lab write-up and fresh-clone/repro check. Baseline vs changed: single delta with no interval (step 1) versus the full paired claim (here).",
+      "details": "Write the decision paragraph: the delta, its paired interval, the McNemar result, the standardized effect, the required-n/power verdict, the corrected slice verdicts and the caveat - ending in a ship/no-ship decision. If the result is non-significant, state the correct non-significant interpretation ('no detectable effect at this power', not 'no difference'). Follow with the one-page lab write-up and fresh-clone/repro check. Baseline vs changed: single delta with no interval (step 1) versus the full paired claim (here). Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {

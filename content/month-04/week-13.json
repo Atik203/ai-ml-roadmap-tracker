@@ -171,7 +171,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 1: Build a 30-50 example eval set with a clear pass condition",
-      "details": "Setup: 30-50 task examples with expected outputs; two models; one JSON schema; temperature 0; API keys in environment variables. Build the eval set first: each example carries an input, the expected output (or its checkable parts) and a clear pass condition you can score without reading the model output charitably. Pin temperature 0 and keep keys in environment variables only.",
+      "details": "Setup: 30-50 task examples with expected outputs; two models; one JSON schema; temperature 0; API keys in environment variables. Build the eval set first: each example carries an input, the expected output (or its checkable parts) and a clear pass condition you can score without reading the model output charitably. Pin temperature 0 and keep keys in environment variables only. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -459,7 +459,7 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 2: Compare two models and two prompt templates on the same set",
-      "details": "Run the 2x2 grid (two models x two prompt templates) on the frozen step 1 eval set at temperature 0. The baseline run (one default prompt with the default model) is run 1 of the run table; each other cell changes one variable. Score every cell with the step 1 pass conditions - no charitable reading.",
+      "details": "Run the 2x2 grid (two models x two prompt templates) on the frozen step 1 eval set at temperature 0. The baseline run (one default prompt with the default model) is run 1 of the run table; each other cell changes one variable. Score every cell with the step 1 pass conditions - no charitable reading. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -683,7 +683,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 3: JSON schema and a validator with a retry path",
-      "details": "Add one JSON schema for the task output and a validator on every response, with a retry path: invalid output -> one repair retry with the validation error fed back -> fallback (simpler prompt or second model) -> structured failure. Record valid-output rate before/after the validator (baseline vs changed).",
+      "details": "Add one JSON schema for the task output and a validator on every response, with a retry path: invalid output -> one repair retry with the validation error fed back -> fallback (simpler prompt or second model) -> structured failure. Record valid-output rate before/after the validator (baseline vs changed). Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -886,7 +886,7 @@
       "order": 2,
       "type": "lab",
       "title": "Lab step 4: Measure p50/p95 latency and cost per 1,000 requests",
-      "details": "Measure p50/p95 latency and cost per 1,000 requests for the winning configuration from step 2 (validator on, step 3) at temperature 0. Count every token (input, output, retries) and every call in the log; a cost estimate that ignores output tokens and retries is the named failure.",
+      "details": "Measure p50/p95 latency and cost per 1,000 requests for the winning configuration from step 2 (validator on, step 3) at temperature 0. Count every token (input, output, retries) and every call in the log; a cost estimate that ignores output tokens and retries is the named failure. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -1050,7 +1050,7 @@
       "order": 1,
       "type": "lab",
       "title": "Lab step 5: Log and classify every failure; lab write-up",
-      "details": "Log and classify every failure from steps 2-4 into a short taxonomy (invalid JSON, unsupported claim, injection-shaped output, overflow, latency spike, other) with counts. Write the one-page lab write-up and run the fresh-clone/repro check (keys via environment variables only). Evidence rule (from W3 lite-stats): report every model/prompt delta with a paired-bootstrap 95% CI and the eval-set size — a bare '>2% regression' on 30-50 items is not evidence. Capstone rule: land this week's artifact in your capstone repo (corpus + primary metric frozen in Week 1) — each month's lab must feed the Tier 1 spine, not a throwaway dataset.",
+      "details": "Log and classify every failure from steps 2-4 into a short taxonomy (invalid JSON, unsupported claim, injection-shaped output, overflow, latency spike, other) with counts. Write the one-page lab write-up and run the fresh-clone/repro check (keys via environment variables only). Evidence rule (from W3 lite-stats): report every model/prompt delta with a paired-bootstrap 95% CI and the eval-set size — a bare '>2% regression' on 30-50 items is not evidence. Capstone rule: land this week's artifact in your capstone repo (corpus + primary metric frozen in Week 1) — each month's lab must feed the Tier 1 spine, not a throwaway dataset. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {

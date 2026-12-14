@@ -173,7 +173,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 1: Label 200 errors with a small taxonomy",
-      "details": "Setup: a 200-error sample; two annotators; slice metadata; a stress set held out from all tuning. Label all 200 errors with the small taxonomy from theory 1.1 (data/label/retrieval/reasoning/deployment, plus ambiguous) using the annotation utility (Day 1 software). Baseline for the week: overall accuracy on the random test set (computed at lab step 2 - the average this taxonomy must beat as an explanation). Record annotator id per label for the Day 3 agreement computation.",
+      "details": "Setup: a 200-error sample; two annotators; slice metadata; a stress set held out from all tuning. Label all 200 errors with the small taxonomy from theory 1.1 (data/label/retrieval/reasoning/deployment, plus ambiguous) using the annotation utility (Day 1 software). Baseline for the week: overall accuracy on the random test set (computed at lab step 2 - the average this taxonomy must beat as an explanation). Record annotator id per label for the Day 3 agreement computation. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -449,7 +449,7 @@
       "order": 4,
       "type": "lab",
       "title": "Lab step 2: Compute overall and per-slice metrics",
-      "details": "Compute overall accuracy on the random test set (the baseline) and per-slice metrics for every slice in the metadata (subgroup/source/length/difficulty as available) plus per-taxonomy-category counts from lab step 1. Rank slices by failure count x severity; the worst coherent slice becomes the improvement target (key model). Run table: 1 baseline = overall random-test accuracy, 2 change one variable = slice view, 3 repeat with fixed seed (stress set stays untouched until lab step 4).",
+      "details": "Compute overall accuracy on the random test set (the baseline) and per-slice metrics for every slice in the metadata (subgroup/source/length/difficulty as available) plus per-taxonomy-category counts from lab step 1. Rank slices by failure count x severity; the worst coherent slice becomes the improvement target (key model). Run table: 1 baseline = overall random-test accuracy, 2 change one variable = slice view, 3 repeat with fixed seed (stress set stays untouched until lab step 4). Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -690,7 +690,7 @@
       "order": 3,
       "type": "lab",
       "title": "Lab step 3: Measure inter-annotator agreement with Cohen's kappa; adjudicate disagreements",
-      "details": "Compute Cohen's kappa between the two annotators over the 200 taxonomy labels (scikit-learn cohen_kappa_score), report it with the rubric/instructions version, adjudicate every disagreement into a final gold label (recording adjudicator and rationale), and estimate the label-noise rate from disagreements that remain ambiguous after adjudication. Re-check the lab step 2 slice ranking against adjudicated labels.",
+      "details": "Compute Cohen's kappa between the two annotators over the 200 taxonomy labels (scikit-learn cohen_kappa_score), report it with the rubric/instructions version, adjudicate every disagreement into a final gold label (recording adjudicator and rationale), and estimate the label-noise rate from disagreements that remain ambiguous after adjudication. Re-check the lab step 2 slice ranking against adjudicated labels. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -882,7 +882,7 @@
       "order": 2,
       "type": "lab",
       "title": "Lab step 4: Run the stress set and record the performance drop",
-      "details": "Run the model on the held-out stress set (never used for tuning in any earlier step) and record the OOD performance drop against the lab step 2 random-test baseline, per slice where the stress metadata allows. Classify stress failures into the same taxonomy - a new failure shape gets a new category, not a forced fit.",
+      "details": "Run the model on the held-out stress set (never used for tuning in any earlier step) and record the OOD performance drop against the lab step 2 random-test baseline, per slice where the stress metadata allows. Classify stress failures into the same taxonomy - a new failure shape gets a new category, not a forced fit. Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
@@ -1048,7 +1048,7 @@
       "order": 1,
       "type": "lab",
       "title": "Lab step 5: Write the top three fixes ranked by expected impact; lab write-up",
-      "details": "Rank the top three fixes by expected impact (addressable failure share from lab steps 2-3 x evidence the fix works, discounted by cost/risk), re-measure the target slice after the highest-ranked fix if one is applied (key model: measure the slice before and after), and state limitations honestly (kappa, noise rate, stress-set leakage risk). Follow with the one-page write-up and fresh-clone/repro check. Baseline vs changed: overall random-test accuracy (step 2) versus worst-slice + kappa + OOD-drop report (here).",
+      "details": "Rank the top three fixes by expected impact (addressable failure share from lab steps 2-3 x evidence the fix works, discounted by cost/risk), re-measure the target slice after the highest-ranked fix if one is applied (key model: measure the slice before and after), and state limitations honestly (kappa, noise rate, stress-set leakage risk). Follow with the one-page write-up and fresh-clone/repro check. Baseline vs changed: overall random-test accuracy (step 2) versus worst-slice + kappa + OOD-drop report (here). Capstone artifact: this step's output belongs in your capstone repo (Week-1 frozen corpus + primary metric), not a throwaway dataset.",
       "plannedMinutes": 60,
       "subSteps": [
         {
