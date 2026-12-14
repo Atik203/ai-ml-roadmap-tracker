@@ -1,0 +1,1373 @@
+{
+  "week": 26,
+  "month": 7,
+  "theme": "Async processing and reliability",
+  "goal": "LLM calls fail, rate-limit and time out: make the path asynchronous and reliable with queues, retries, idempotency, dead-letter handling and a circuit breaker. Mental model: Reliable async = queue + retry policy + idempotency + DLQ + observability; remove one and failure becomes data loss or duplication. (The concept also covers long-running inference, streaming and resumable runners: the same queue/worker path carries them, with the correlation ID propagated throughout.)",
+  "weekBudgetMinutes": {
+    "read": 150,
+    "lab": 300,
+    "dsa": 225,
+    "ielts": 210,
+    "software": 90,
+    "core": 90,
+    "review": 120,
+    "buffer": 150,
+    "theoryMathPlanned": 120,
+    "plannedTaskTotal": 1260
+  },
+  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 (prescribed set uses buffer 150 - see assumptions). Planned tasks match lab/DSA/software/core/review exactly; reading tasks sum to 90 (PDF rows: Database Internals Ch 8-9: 45 + DDIA Ch 1-2: 45), 60 min under the 150 line - absorbed as flex/buffer, not tasked; IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Worked day totals: 245/265/200/220/210/120/0 (AI/ML sub-blocks stay at or under the 150 sub-block). Buffer is not a task. Planned total from tasks: 1260.",
+  "keyModel": "Reliable async = queue + retry policy + idempotency + DLQ + observability. Remove one and failure becomes data loss or duplication.",
+  "workedExample": "Three retries at 1, 2 and 4 seconds with jitter stay under a 10-second budget. A duplicate delivery with the same idempotency key returns the stored result and charges once.",
+  "checkpointQuestions": [
+    "Why add jitter to backoff?",
+    "When should a message go to the DLQ?",
+    "How does an idempotency key work?"
+  ],
+  "labSetup": "Redis, SQS or a local queue; one worker; a mock provider that returns 429 and 500; failure injection.",
+  "labBaseline": "A synchronous call with no retry.",
+  "labMetric": "Success rate, retry count, p95 latency and duplicate side effects.",
+  "labFailure": "A duplicated side effect, or a message that retries forever. (Learn-page failure modes: a retry storm, a duplicate charge, and a poison message that loops forever.)",
+  "productionNote": "Alert on DLQ depth and retry rate; make every consumer idempotent.",
+  "interviewFocus": [
+    {
+      "label": "Explain",
+      "text": "at-least-once delivery",
+      "taskIds": [
+        "m7-w26-d1-theory-1.1-queues",
+        "m7-w26-d1-lab-step1-queue-worker",
+        "m7-w26-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Compare",
+      "text": "retry versus dead-letter handling",
+      "taskIds": [
+        "m7-w26-d4-theory-1.4-dlq",
+        "m7-w26-d4-lab-step4-dlq",
+        "m7-w26-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Debug",
+      "text": "a duplicate charge after a retry",
+      "taskIds": [
+        "m7-w26-d3-theory-1.3-idempotency",
+        "m7-w26-d3-lab-step3-idempotency",
+        "m7-w26-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Measure",
+      "text": "success rate and retry rate",
+      "taskIds": [
+        "m7-w26-d2-math-worked-example-backoff",
+        "m7-w26-d5-lab-step5-inject-proof-writeup",
+        "m7-w26-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Design",
+      "text": "an async LLM pipeline",
+      "taskIds": [
+        "m7-w26-d1-software-queue-skeleton",
+        "m7-w26-d5-lab-step5-inject-proof-writeup",
+        "m7-w26-d6-review-mock-checkpoint"
+      ]
+    }
+  ],
+  "artifact": "Reliable async pipeline with DLQ, rate limit and a recovery test.",
+  "minimumViableWeek": "If the week collapses: keep the lab, one DSA problem, one speaking recording and the artifact. Drop the extra reading, not sleep.",
+  "assumptions": [
+    "Budget-value flag (prescribed set vs PDF): weekBudgetMinutes uses the prescribed set (read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 150), which sums to 1335 min (22.25h) - 15 min over the PDF 22h week line, whose buffer is 135 min (PDF week cards: read 2.5h + lab 5h + DSA 3.75h + IELTS 3.5h + software 1.5h + core 1.5h + review 2h + buffer 2.25h = 22h). Buffer is not tasked; set buffer to 135 for a strict 22h sum (the roadmap rounding noted in Months 1-6).",
+    "Reading shortfall (flagged): the PDF Read-and-connect rows sum to 90 min (Database Internals Ch 8-9: 45 + DDIA Ch 1-2: 45) against the uniform 150-min read line; planned reading tasks follow the PDF rows exactly and the gap is flex/buffer, not invented reading.",
+    "Theory is scheduled by lab dependency (1.1 Day 1 -> lab step 1; 1.2 Day 2 -> lab step 2; 1.3 Day 3 -> lab step 3; 1.4+1.5 Day 4 -> lab steps 4-5, with the breaker formalised before its Day 5 probe); all five theory items are covered and prerequisites encode the dependencies.",
+    "Database Internals Ch 8-9 is resource-only with no slug: no PDF exists in the Buy folder for buy-table #20 (P2 / After M8), so no audit was performed and no bookRef is attached; the reading task carries the verified official O'Reilly URL (fetched 2026-12-14).",
+    "DDIA label flag: the week page assigns 'DDIA Ch 1-2 - Reliable data systems'; books.json stores Ch 1 'Trade-Offs in Data Systems Architecture' and Ch 2 'Defining Nonfunctional Requirements'. The range '1-2' is tasked as assigned (merge script resolves ranges) and the descriptive PDF label is flagged in the reading task and coverage-checklist.md - the numeric assignment matches, the shorthand title does not.",
+    "Release It! support refs (pages null, TODO_VERIFY_FROM_BOOK_TOC; audited Ch 5 headings in docs/books/month-07-index.md): 'Decoupling Middleware' on theory 1.1 (queue as decoupling point), 'Timeouts' on theory 1.2 (elapsed-time budget for the retry sequence), 'Circuit Breaker' on theory 1.5, 'Create Back Pressure' on the Day 4 core task, 'Bulkheads' on the Day 5 software smoke. Theory 1.3 (idempotency) and 1.4 (DLQ) carry no release-it ref: no audited heading defensibly matches them, and forcing one would be decorative. Ch 3/Ch 4 headings (failure modes, antipatterns) were examined and deliberately not attached - narrative support only, recorded in the index.",
+    "Two-weeks-earlier re-solve substitution (flagged): the literal Week 24 Day 5 problem (Regular Expression Matching) was an optional gate-day task, so the Day 6 re-solve uses the last required Week 24 problem (Burst Balloons, Day 4) - same treatment as W22 in Month 6.",
+    "IELTS Listening 'Full test' and multi-passage Reading tasks exceed their 45-min slots whole; timed runs inside the slot follow the subSteps (Listening 30+15; Reading 40+5) with any remainder as flexible follow-up - flagged partial in coverage-checklist.md. Speaking 'Full mock' runs as its timed speaking section (12 min) inside the slot, as in Month 4 deload practice.",
+    "DSA pattern/invariant/complexity are derived per problem (practice sheet p.69 states only the generic instruction: state the invariant before coding, derive complexity from the optimal solution; week pattern only). LeetCode slugs are derived from the PDF problem names (sheet links are the word 'solve').",
+    "All book page fields are null pending TODO_VERIFY_FROM_BOOK_TOC - no pages invented; verified merge data for pre-existing slugs is in content/books.json and for Release It! in docs/books/month-07-index.md / content/books-additions-month-07.json (Part A audit, Month 7). Day labels are cycle days 1-7, not calendar weekdays."
+  ],
+  "tasks": [
+    {
+      "id": "m7-w26-d1-read-ddia-ch1-2",
+      "week": 26,
+      "day": 1,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: DDIA Ch 1-2 - Reliable data systems (assigned as Ch 1-2)",
+      "details": "Read DDIA chapters 1-2 (the reliable-data-systems framing for this week's queue/reliability work: trade-offs in data systems architecture, then nonfunctional requirements including reliability), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it. Chapter range '1-2' as assigned; the merge script resolves ranges. PDF label note: the week page calls this 'Reliable data systems' - a descriptive label, not a stored heading: books.json stores Ch 1 'Trade-Offs in Data Systems Architecture' and Ch 2 'Defining Nonfunctional Requirements' (flagged in coverage-checklist.md).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Read chapters 1-2 selectively (index-led, per buy-table 'read selectively')",
+          "plannedMinutes": 35
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "ddia",
+        "chapter": "1-2",
+        "sectionLabel": "Trade-Offs in Data Systems Architecture; Defining Nonfunctional Requirements",
+        "pagePrinted": "pp. 1–64",
+        "pagePdf": "pp. 25–88",
+        "note": "Verified vs purchased copy (Second edition (February 2026)); printed = PDF − 24"
+      },
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "local-book",
+          "label": "Designing Data-Intensive Applications Ch 1-2 (your copy)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "DDIA Ch 1-2 read selectively; purpose note written"
+      ],
+      "checkpoint": [
+        "Checkpoint link: why add jitter to backoff? (theory 1.2)"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m7-w26-d1-theory-1.1-queues",
+      "week": 26,
+      "day": 1,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1.1: Queues",
+      "details": "A producer enqueues work and a worker consumes it. At-least-once delivery means duplicates are normal, not exceptional: the system must be designed so redelivery is safe, because the queue's promise is 'at least once', never 'exactly once' on the wire. Optional support: Release It! Ch 5 'Decoupling Middleware' (the queue as the decoupling point between caller and worker).",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "release-it",
+        "chapter": 5,
+        "sectionLabel": "Decoupling Middleware",
+        "pagePrinted": "pp. 91–128",
+        "pagePdf": "pp. 103–138",
+        "note": "Verified vs purchased copy (Second Edition (January 2018; copyright 2018)); printed/PDF mapping varies by chapter in this PDF (see docs/books index)"
+      },
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain queues in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "Why are duplicates normal under at-least-once delivery?"
+      ],
+      "prerequisites": [
+        "m7-w26-d1-read-ddia-ch1-2"
+      ]
+    },
+    {
+      "id": "m7-w26-d1-lab-step1-queue-worker",
+      "week": 26,
+      "day": 1,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 1: Move the model call behind a queue and a worker",
+      "details": "Setup: Redis, SQS or a local queue; one worker; a mock provider that returns 429 and 500; failure injection. Move the Week 25 model call behind a queue and a worker: the API enqueues and returns a job id, the worker calls the model and stores the result. Baseline for the week: a synchronous call with no retry (lab step 5 compares against it). Propagate the trace/correlation ID through enqueue -> worker -> result so Week 27 tracing can join this path.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Queue + one worker wired; API returns job id, worker stores result",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Correlation ID propagated enqueue -> worker -> result",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Baseline synchronous path kept switchable for lab step 5",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-07/week-26/02-async-pipeline-dlq.ipynb",
+      "resources": [
+        {
+          "kind": "dataset",
+          "label": "Redis, SQS or a local queue; one worker; mock provider returning 429/500 (lab setup)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Model call runs behind queue + worker; job-id API live",
+        "Correlation ID visible end to end"
+      ],
+      "checkpoint": [
+        "Baseline: synchronous call with no retry (lab step 5).",
+        "Checkpoint: where can retries duplicate work on this path? (theory 1.3)"
+      ],
+      "prerequisites": [
+        "m7-w26-d1-theory-1.1-queues"
+      ]
+    },
+    {
+      "id": "m7-w26-d1-software-queue-skeleton",
+      "week": 26,
+      "day": 1,
+      "order": 4,
+      "type": "software",
+      "title": "Software: queue/worker skeleton with trace-ID propagation",
+      "details": "Build the queue/worker skeleton (PDF software thread, first slice): producer, queue, one consumer, result store - with the correlation ID stamped at enqueue and carried in every message payload. No retry policy yet: this task exists so lab steps 2-5 add reliability onto a path that is already observable.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Producer/queue/consumer/result-store skeleton running",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Correlation ID stamped at enqueue, asserted at the worker",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Queue/worker skeleton live with trace-ID propagation"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m7-w26-d1-lab-step1-queue-worker"
+      ]
+    },
+    {
+      "id": "m7-w26-d1-dsa-merge-triplets",
+      "week": 26,
+      "day": 1,
+      "order": 5,
+      "type": "dsa",
+      "title": "DSA: Merge Triplets to Form Target Triplet",
+      "details": "Solve 'Merge Triplets to Form Target Triplet' (Medium) in Python. Pattern: Greedy (reachable-component filter). Invariant: only triplets componentwise <= target can participate; reachable[i] becomes true when a kept triplet has a true component in some position i - if all three positions become reachable, the target is formable. Complexity target: O(n) time, O(1) extra space (three reachable flags). Before coding write the invariant, target complexity and two edge cases (triplet exceeding target in one component; target already present).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Merge Triplets to Form Target Triplet",
+          "url": "https://leetcode.com/problems/merge-triplets-to-form-target-triplet/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Merge Triplets to Form Target Triplet solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (only triplets componentwise <= target can participate; reachable[i] becomes true when a kept triplet has a true component in some position i - if all three positions become reachable, the target is formable.) and complexity target (O(n) time, O(1) extra space (three reachable flags)) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m7-w26-d1-ielts-writing-t1",
+      "week": 26,
+      "day": 1,
+      "order": 6,
+      "type": "ielts",
+      "title": "IELTS Writing T1: process diagram",
+      "details": "Complete the timed IELTS t1 task 'process diagram' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): process diagram",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Write & Improve",
+          "url": "https://writeandimprove.com/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed IELTS t1 task completed: process diagram",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1), in four paragraphs, with a 3-minute error check?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m7-w26-d2-read-db-internals-ch8-9",
+      "week": 26,
+      "day": 2,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: Database Internals Ch 8-9 - Failure detection and replication",
+      "details": "Read chapters 8-9 on failure detection and replication (how distributed systems notice a dead peer and at what cost in false positives), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it. Resource-only: no slug in books.json and no PDF in the Buy folder was audited for this title (buy table #20, P2 / After M8) - the O'Reilly page is the verified official URL. The PDF assigns 'Ch 8-9' as one 45-min reading; the false-positive/detection-time trade-off is the transferable idea for circuit-breaker thresholds.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Read chapters 8-9 selectively (failure-detection angle)",
+          "plannedMinutes": 35
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "local-book",
+          "label": "Database Internals Ch 8-9 (O'Reilly book page)",
+          "url": "https://www.oreilly.com/library/view/database-internals/9781492040330/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Database Internals Ch 8-9 read selectively; purpose note written"
+      ],
+      "checkpoint": [
+        "Checkpoint link: when should a message go to the DLQ? (theory 1.4)"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m7-w26-d2-theory-1.2-backoff-jitter",
+      "week": 26,
+      "day": 2,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1.2: Backoff and jitter",
+      "details": "Retry with exponential backoff plus jitter to avoid a thundering herd: capped exponential waits spread retries out, jitter decorrelates clients that failed together, and both a maximum attempt count and a total elapsed-time budget bound the policy (the budget is the timeout idea applied to the whole retry sequence). Optional support: Release It! Ch 5 'Timeouts' (giving up on a budget rather than waiting forever).",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "release-it",
+        "chapter": 5,
+        "sectionLabel": "Timeouts",
+        "pagePrinted": "pp. 91–128",
+        "pagePdf": "pp. 103–138",
+        "note": "Verified vs purchased copy (Second Edition (January 2018; copyright 2018)); printed/PDF mapping varies by chapter in this PDF (see docs/books index)"
+      },
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain backoff and jitter in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "Why add jitter to backoff?"
+      ],
+      "prerequisites": [
+        "m7-w26-d1-theory-1.1-queues"
+      ]
+    },
+    {
+      "id": "m7-w26-d2-math-worked-example-backoff",
+      "week": 26,
+      "day": 2,
+      "order": 3,
+      "type": "math",
+      "title": "Math: backoff-budget and duplicate-charge arithmetic (worked example)",
+      "details": "Worked example (PDF p.63): three retries at 1, 2 and 4 seconds with jitter stay under a 10-second budget (1+2+4 = 7s of waits plus attempt time must remain inside the cap you set). A duplicate delivery carrying the same idempotency key returns the stored result and charges once - the arithmetic that matters is attempts x wait vs budget, and deliveries x effect (which must stay 1). Recompute both, then write your lab policy's cap values before lab step 2.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Waits 1+2+4=7s vs the 10s budget (recomputed with jitter range)",
+          "plannedMinutes": 7
+        },
+        {
+          "title": "Duplicate delivery: 2 deliveries, 1 side effect (charge once)",
+          "plannedMinutes": 7
+        },
+        {
+          "title": "Lab caps written: max attempts + total elapsed budget",
+          "plannedMinutes": 6
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Worked-example arithmetic recomputed and recorded",
+        "Retry caps fixed before lab step 2"
+      ],
+      "checkpoint": [
+        "Why add jitter to backoff? (the synchronized-wakeup answer)"
+      ],
+      "prerequisites": [
+        "m7-w26-d2-theory-1.2-backoff-jitter"
+      ]
+    },
+    {
+      "id": "m7-w26-d2-lab-step2-backoff-jitter",
+      "week": 26,
+      "day": 2,
+      "order": 4,
+      "type": "lab",
+      "title": "Lab step 2: Add capped exponential backoff with jitter",
+      "details": "Add capped exponential backoff with jitter to the worker's provider call (mock provider returning 429/500): cap base wait, cap total elapsed time, and jitter each wait. Record retry count and p95 latency against the Day 1 skeleton - success rate should rise without a retry storm (synchronized retries are the named failure mode).",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Capped exponential backoff + jitter on the provider call",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Attempt cap and elapsed cap enforced; both logged per job",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Retry count / p95 recorded vs the no-retry skeleton",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-07/week-26/02-async-pipeline-dlq.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Backoff+jitter live with attempt and elapsed caps",
+        "Retry-rate and latency deltas recorded"
+      ],
+      "checkpoint": [
+        "Failure to avoid: a retry storm (why jitter exists)."
+      ],
+      "prerequisites": [
+        "m7-w26-d1-lab-step1-queue-worker",
+        "m7-w26-d2-theory-1.2-backoff-jitter",
+        "m7-w26-d2-math-worked-example-backoff"
+      ]
+    },
+    {
+      "id": "m7-w26-d2-core-cs-delivery-poison-pools",
+      "week": 26,
+      "day": 2,
+      "order": 5,
+      "type": "core-cs",
+      "title": "Core CS: delivery semantics, poison messages, backpressure and connection pools",
+      "details": "Delivery semantics, poison messages, backpressure and connection pools (PDF core thread): at-least-once delivery makes the idempotent consumer a correctness requirement, not an optimization; a poison message is one that fails identically on every delivery and must exit the retry loop (theory 1.4); the worker's connection pool to the provider is a bounded resource the same way Week 25's queue was.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Delivery-semantics note on the lab path (where duplicates can enter)",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Poison-message definition + pool bound recorded for lab step 4",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Duplicate entry points named; poison definition and pool bound recorded"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m7-w26-d2-lab-step2-backoff-jitter"
+      ]
+    },
+    {
+      "id": "m7-w26-d2-dsa-partition-labels",
+      "week": 26,
+      "day": 2,
+      "order": 6,
+      "type": "dsa",
+      "title": "DSA: Partition Labels",
+      "details": "Solve 'Partition Labels' (Medium) in Python. Pattern: Greedy (last-occurrence cut). Invariant: the current segment end is the max last-occurrence over its characters; when the scan reaches that end, the segment is closed - no character crosses the cut. Complexity target: O(n) time, O(1) extra space (26-letter alphabet). Before coding write the invariant, target complexity and two edge cases (single repeated character; all-distinct string).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Partition Labels",
+          "url": "https://leetcode.com/problems/partition-labels/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Partition Labels solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (the current segment end is the max last-occurrence over its characters; when the scan reaches that end, the segment is closed - no character crosses the cut.) and complexity target (O(n) time, O(1) extra space (26-letter alphabet)) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m7-w26-d2-ielts-listening",
+      "week": 26,
+      "day": 2,
+      "order": 7,
+      "type": "ielts",
+      "title": "IELTS Listening: Full test",
+      "details": "Complete the timed IELTS listening task 'Full test' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet. A full listening test does not fit the 45-min slot whole; run the timed sections inside the slot exactly as timed (30 min) and treat the remainder as flexible follow-up - flagged partial in coverage-checklist.md.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (30 min): Full test",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Review answers; log error types; note band estimate",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Four-skill mocks (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed IELTS LISTENING task completed: Full test",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Were answers produced under official timing, and is a band estimate plus one fix recorded?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m7-w26-d3-theory-1.3-idempotency",
+      "week": 26,
+      "day": 3,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1.3: Idempotency",
+      "details": "An idempotency key lets a retry return the first result instead of repeating the side effect: the worker records key -> result atomically with the effect, so a redelivery finds the stored outcome and replays it. The key must be chosen by the caller (one per logical operation), never per attempt - a per-attempt key duplicates by construction.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain idempotency in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "How does an idempotency key work?"
+      ],
+      "prerequisites": [
+        "m7-w26-d1-theory-1.1-queues"
+      ]
+    },
+    {
+      "id": "m7-w26-d3-lab-step3-idempotency",
+      "week": 26,
+      "day": 3,
+      "order": 2,
+      "type": "lab",
+      "title": "Lab step 3: Add an idempotency key around the side effect",
+      "details": "Add an idempotency key around the side effect (the mock provider's charge/record action): first delivery performs the effect and stores key -> result; duplicate deliveries return the stored result with no second effect. Prove it by delivering the same job twice and counting side effects (must be exactly 1) - this is the duplicate-charge failure mode, closed.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Idempotency store: key -> result recorded atomically with the effect",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Same job delivered twice; side-effect count asserted == 1",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Stored-result replay path exercised and logged",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-07/week-26/02-async-pipeline-dlq.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Idempotency key live around the side effect",
+        "Duplicate delivery proven to charge once"
+      ],
+      "checkpoint": [
+        "Metric so far: duplicate side effects = 0 (lab step 5 re-proves under injection)."
+      ],
+      "prerequisites": [
+        "m7-w26-d2-lab-step2-backoff-jitter",
+        "m7-w26-d3-theory-1.3-idempotency"
+      ]
+    },
+    {
+      "id": "m7-w26-d3-software-idempotency-dlq-limiter",
+      "week": 26,
+      "day": 3,
+      "order": 3,
+      "type": "software",
+      "title": "Software: idempotency store, DLQ replay and token-bucket rate limiter",
+      "details": "Build the middle software slice (PDF software thread): the idempotency store behind lab step 3, DLQ replay tooling (inspect payload, fix, replay deliberately - never auto-replay poison), and a token-bucket rate limiter in front of the mock provider so 429s are absorbed by shaping instead of discovered by failure.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Idempotency store hardened (lookup before effect, store after)",
+          "plannedMinutes": 10
+        },
+        {
+          "title": "DLQ inspect/replay path implemented (deliberate, logged)",
+          "plannedMinutes": 10
+        },
+        {
+          "title": "Token-bucket limiter shaping provider calls",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Idempotency store, DLQ replay and rate limiter all live"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m7-w26-d3-lab-step3-idempotency",
+        "m7-w26-d2-core-cs-delivery-poison-pools"
+      ]
+    },
+    {
+      "id": "m7-w26-d3-dsa-valid-parenthesis-string",
+      "week": 26,
+      "day": 3,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Valid Parenthesis String",
+      "details": "Solve 'Valid Parenthesis String' (Medium) in Python. Pattern: Greedy (balance-range tracking). Invariant: low/high = min/max possible open balance treating '*' as both; clamp low at 0, fail if high goes negative, and the string is valid iff low can reach 0 at the end. Complexity target: O(n) time, O(1) space. Before coding write the invariant, target complexity and two edge cases (all '*' string; unbalanced closers first).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Valid Parenthesis String",
+          "url": "https://leetcode.com/problems/valid-parenthesis-string/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Valid Parenthesis String solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (low/high = min/max possible open balance treating '*' as both; clamp low at 0, fail if high goes negative, and the string is valid iff low can reach 0 at the end.) and complexity target (O(n) time, O(1) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m7-w26-d3-ielts-reading",
+      "week": 26,
+      "day": 3,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Reading: P1+P2 timed",
+      "details": "Complete the timed IELTS reading task 'P1+P2 timed' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet. Two/three passages at the official pace cannot fit the 45-min slot whole with review; the timed run inside the slot is 40 min (20 min per passage pace) plus 5 min review, and any remainder is flexible follow-up - flagged partial in coverage-checklist.md.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (40 min): P1+P2 timed",
+          "plannedMinutes": 40
+        },
+        {
+          "title": "Review answers; log question types and vocabulary gaps; note band estimate",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Reading practice (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/reading",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed IELTS task completed: P1+P2 timed",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Were answers produced under official timing, and is a band estimate plus one fix recorded?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m7-w26-d4-theory-1.4-dlq",
+      "week": 26,
+      "day": 4,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1.4: Dead-letter queue",
+      "details": "Poison messages go to a DLQ with the error and payload after retries are exhausted (attempt cap or elapsed budget hit). Replay is deliberate, after a fix: auto-replaying a poison message just re-poisons the main queue, and a DLQ without the payload is a write-only graveyard that loses the work it was meant to save.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain dead-letter queue in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "When should a message go to the DLQ?"
+      ],
+      "prerequisites": [
+        "m7-w26-d2-theory-1.2-backoff-jitter"
+      ]
+    },
+    {
+      "id": "m7-w26-d4-theory-1.5-circuit-breaker",
+      "week": 26,
+      "day": 4,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1.5: Circuit breaker",
+      "details": "After repeated failures, fail fast for a cool-down period, then probe half-open: the breaker protects the dependency (stops hammering a recovering provider) and the caller (bounded, typed errors instead of slow timeouts). Thresholds are the failure-detection trade-off from the Database Internals reading: too sensitive trips on noise, too lax protects nothing. Optional support: Release It! Ch 5 'Circuit Breaker'.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "release-it",
+        "chapter": 5,
+        "sectionLabel": "Circuit Breaker",
+        "pagePrinted": "pp. 91–128",
+        "pagePdf": "pp. 103–138",
+        "note": "Verified vs purchased copy (Second Edition (January 2018; copyright 2018)); printed/PDF mapping varies by chapter in this PDF (see docs/books index)"
+      },
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain circuit breaker in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "What should open, half-open and closed each do?"
+      ],
+      "prerequisites": [
+        "m7-w26-d2-read-db-internals-ch8-9"
+      ]
+    },
+    {
+      "id": "m7-w26-d4-lab-step4-dlq",
+      "week": 26,
+      "day": 4,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 4: Route exhausted retries to a DLQ and log the payload",
+      "details": "Route exhausted retries to a DLQ and log the payload (plus error, attempt count and correlation ID): inject a poison message that fails identically every time and prove it exits to the DLQ after the caps tightened at lab step 2, with the payload intact for the Day 3 replay path. A message looping forever is the named failure mode - the caps are what prevent it.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "DLQ routing on exhausted retries; payload+error+correlation ID logged",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Poison message injected; exits to DLQ after caps, payload intact",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Deliberate replay after a mock fix demonstrated",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-07/week-26/02-async-pipeline-dlq.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Exhausted retries land in the DLQ with payload logged",
+        "Poison message proven not to loop forever"
+      ],
+      "checkpoint": [
+        "Failure: a message that retries forever (must be impossible under the caps)."
+      ],
+      "prerequisites": [
+        "m7-w26-d3-lab-step3-idempotency",
+        "m7-w26-d4-theory-1.4-dlq",
+        "m7-w26-d3-software-idempotency-dlq-limiter"
+      ]
+    },
+    {
+      "id": "m7-w26-d4-core-cs-backpressure-pools",
+      "week": 26,
+      "day": 4,
+      "order": 4,
+      "type": "core-cs",
+      "title": "Core CS: backpressure and connection-pool bounds (applied)",
+      "details": "Backpressure and connection pools, applied: the queue depth limit and the provider connection pool turn overload into typed rejections instead of unbounded latency (Week 25's bounded-queue lesson on the async path), and the token bucket from Day 3 is the shaping half of the same bound. Optional support: Release It! Ch 5 'Create Back Pressure' (backpressure as a designed signal, not an accident).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Queue-depth bound + pool size set from lab measurements",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Overload behaviour (typed rejection) demonstrated once",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "release-it",
+        "chapter": 5,
+        "sectionLabel": "Create Back Pressure",
+        "pagePrinted": "pp. 91–128",
+        "pagePdf": "pp. 103–138",
+        "note": "Verified vs purchased copy (Second Edition (January 2018; copyright 2018)); printed/PDF mapping varies by chapter in this PDF (see docs/books index)"
+      },
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Backpressure bound live; overload rejects typed, not silently queued"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m7-w26-d4-lab-step4-dlq",
+        "m7-w26-d3-software-idempotency-dlq-limiter"
+      ]
+    },
+    {
+      "id": "m7-w26-d4-dsa-insert-interval",
+      "week": 26,
+      "day": 4,
+      "order": 5,
+      "type": "dsa",
+      "title": "DSA: Insert Interval",
+      "details": "Solve 'Insert Interval' (Medium) in Python. Pattern: Greedy & Intervals (three-phase sweep). Invariant: intervals left of the new one are copied, overlapping intervals are merged into it (min start / max end), intervals right of the merged result are copied - the output stays sorted because the input was. Complexity target: O(n) time, O(n) output space. Before coding write the invariant, target complexity and two edge cases (insertion before all; disjoint gap in the middle).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Insert Interval",
+          "url": "https://leetcode.com/problems/insert-interval/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Insert Interval solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (intervals left of the new one are copied, overlapping intervals are merged into it (min start / max end), intervals right of the merged result are copied - the output stays sorted because the input was.) and complexity target (O(n) time, O(n) output space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m7-w26-d4-ielts-writing-t2",
+      "week": 26,
+      "day": 4,
+      "order": 6,
+      "type": "ielts",
+      "title": "IELTS Writing T2: opinion essay",
+      "details": "Complete the timed IELTS t2 task 'opinion essay' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (40 min): opinion essay",
+          "plannedMinutes": 40
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Assessment criteria (IELTS.org)",
+          "url": "https://ielts.org/cdn/Guides/ielts-writing-key-assessment-criteria.pdf",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T2 task completed: opinion essay",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1), in four paragraphs, with a 3-minute error check?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m7-w26-d5-lab-step5-inject-proof-writeup",
+      "week": 26,
+      "day": 5,
+      "order": 1,
+      "type": "lab",
+      "title": "Lab step 5: Inject 429 and 500 responses and prove no duplicate action; lab write-up",
+      "details": "Inject 429 and 500 responses (failure injection against the mock provider) and prove no duplicate action: run the full path - queue, backoff+jitter, idempotency, DLQ - and record success rate, retry count, p95 latency and duplicate side effects (must be 0). Compare against the baseline synchronous call with no retry, complete the run table (baseline / change one variable: the reliability stack / fixed-seed repeat), and write the one-page lab write-up: question and setup; baseline versus changed metric; one failure and its fix; what you would change at 10x. Artifact: reliable async pipeline with DLQ, rate limit and a recovery test. The circuit breaker (theory 1.5) is exercised here via the Day 5 software task's sustained-failure probe.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "429/500 injection run; success/retry/p95/duplicates recorded",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Run table completed (baseline / reliability stack on / fixed-seed repeat)",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "One-page write-up: baseline vs changed, one failure + fix, 10x note",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-07/week-26/02-async-pipeline-dlq.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Artifact saved: reliable async pipeline with DLQ, rate limit and recovery test",
+        "Duplicate side effects = 0 under injection; one failure explained",
+        "Fresh-clone/repro check passes (pipeline + mock rerun)"
+      ],
+      "checkpoint": [
+        "Metric: success rate, retry count, p95 latency, duplicate side effects.",
+        "Production note: alert on DLQ depth and retry rate; make every consumer idempotent."
+      ],
+      "prerequisites": [
+        "m7-w26-d4-lab-step4-dlq",
+        "m7-w26-d4-theory-1.5-circuit-breaker"
+      ]
+    },
+    {
+      "id": "m7-w26-d5-software-circuit-breaker-smoke",
+      "week": 26,
+      "day": 5,
+      "order": 2,
+      "type": "software",
+      "title": "Software: circuit breaker and bulkhead smoke test (sustained-failure probe)",
+      "details": "Wire the circuit breaker (theory 1.5) and prove it with a sustained-failure probe: force continuous provider failures until the breaker opens, confirm fail-fast typed errors while open, then half-open probe and close on success. Bulkhead the worker pools (generation vs side-effect calls get separate bounded pools) so one saturated dependency cannot starve the other. Optional support: Release It! Ch 5 'Bulkheads'.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Circuit breaker: open/half-open/closed transitions demonstrated",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Bulkheaded worker pools; saturation of one pool leaves the other serving",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "release-it",
+        "chapter": 5,
+        "sectionLabel": "Bulkheads",
+        "pagePrinted": "pp. 91–128",
+        "pagePdf": "pp. 103–138",
+        "note": "Verified vs purchased copy (Second Edition (January 2018; copyright 2018)); printed/PDF mapping varies by chapter in this PDF (see docs/books index)"
+      },
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Breaker transitions proven under sustained failure",
+        "Bulkhead isolation demonstrated"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m7-w26-d5-lab-step5-inject-proof-writeup",
+        "m7-w26-d4-theory-1.5-circuit-breaker"
+      ]
+    },
+    {
+      "id": "m7-w26-d5-core-cs-reliability-audit",
+      "week": 26,
+      "day": 5,
+      "order": 3,
+      "type": "core-cs",
+      "title": "Core CS: reliability audit (applied)",
+      "details": "Audit the applied reliability chain end to end: every duplicate entry point from Day 2 now sits behind an idempotency key, every retry loop sits under caps, every exhausted message has a DLQ home with its payload, and DLQ depth/retry rate have alert thresholds (production note). Any path found without one of the five key-model terms (queue + retry policy + idempotency + DLQ + observability) is the repair list.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Five-term reliability checklist walked against the live pipeline",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "DLQ-depth and retry-rate alert thresholds recorded",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Reliability audit recorded; gaps listed as repairs"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m7-w26-d5-lab-step5-inject-proof-writeup",
+        "m7-w26-d4-core-cs-backpressure-pools"
+      ]
+    },
+    {
+      "id": "m7-w26-d5-dsa-merge-intervals",
+      "week": 26,
+      "day": 5,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Merge Intervals",
+      "details": "Solve 'Merge Intervals' (Medium) in Python. Pattern: Greedy & Intervals (sort then sweep). Invariant: sorted by start, the current merged interval extends whenever the next start <= current end (max end wins); otherwise the current interval is emitted and a new one begins. Complexity target: O(n log n) time, O(n) space. Before coding write the invariant, target complexity and two edge cases (nested intervals; touching intervals (decide <= vs < deliberately)).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Merge Intervals",
+          "url": "https://leetcode.com/problems/merge-intervals/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Merge Intervals solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (sorted by start, the current merged interval extends whenever the next start <= current end (max end wins); otherwise the current interval is emitted and a new one begins.) and complexity target (O(n log n) time, O(n) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m7-w26-d5-ielts-speaking",
+      "week": 26,
+      "day": 5,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Speaking: Full mock",
+      "details": "Complete the timed IELTS speaking task 'Full mock' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet. A full speaking mock runs as its timed speaking section (about 12 min) inside the slot, as in Month 4 deload practice; the remaining slot time is review/self-scoring.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (12 min): Full mock",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Self-score recording against fluency/coherence, lexical resource, grammatical range/accuracy, pronunciation; include a 2-minute long turn; fix one repeated error",
+          "plannedMinutes": 33
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Speaking mock (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/speaking",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Speaking recording completed: Full mock",
+        "Self-score against the four criteria recorded; one repeated error fixed (drill noted)"
+      ],
+      "checkpoint": [
+        "Does the recording show fluency/coherence, lexical resource, grammatical range and accuracy, and pronunciation, with one repeated error identified and drilled?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m7-w26-d6-review-dsa-resolve",
+      "week": 26,
+      "day": 6,
+      "order": 1,
+      "type": "review",
+      "title": "Review: DSA re-solve and error log",
+      "details": "Re-solve from memory, timed and explained aloud, one earlier problem: Burst Balloons (two weeks earlier) (origin: Week 24 Day 4 (substitution: Week 24 Day 5 Regular Expression Matching was an optional gate-day task)). Then complete the weekly error log tagged by pattern, and fill the DSA log row (hardest problem, failure mode, re-solve).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Re-solve earlier problem from memory, timed, explaining aloud",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "20-minute error log tagged by pattern (not by problem); fill DSA log row",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Earlier problem re-solved from memory within the block",
+        "Error log entries tagged by pattern; DSA log row for this week completed"
+      ],
+      "checkpoint": [
+        "Name the pattern and invariant of the re-solved problem and the failure mode logged."
+      ],
+      "prerequisites": [
+        "m7-w26-d5-lab-step5-inject-proof-writeup"
+      ]
+    },
+    {
+      "id": "m7-w26-d6-review-writing-speaking",
+      "week": 26,
+      "day": 6,
+      "order": 2,
+      "type": "review",
+      "title": "Review: writing rewrite and speaking fix",
+      "details": "Rewrite one paragraph of this week's Writing Task 2 from feedback/checklist errors, listen back to this week's speaking recording, fix one repeated error, and update the weekly 1-9 band sheet for all skills attempted this week.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Rewrite one Task 2 paragraph (or one Task 1 paragraph if Task 2 feedback is unavailable)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Listen to speaking recording; drill the one repeated error",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Update weekly band sheet and note the one fix per skill",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "One writing paragraph rewritten from feedback",
+        "Speaking error drilled; weekly band sheet updated"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m7-w26-d5-ielts-speaking"
+      ]
+    },
+    {
+      "id": "m7-w26-d6-review-mock-checkpoint",
+      "week": 26,
+      "day": 6,
+      "order": 3,
+      "type": "review",
+      "title": "Review: checkpoint questions and interview-focus rehearsal",
+      "details": "Answer this week's checkpoint questions aloud without notes, then rehearse a 90-second outline for each interview-focus item (per the week page: three items in full, the other two are stretch - rehearse all five at outline level; say one aloud in full).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Answer this week's checkpoint questions aloud",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "90-second outline rehearsal: Explain at-least-once delivery",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Compare retry versus dead-letter handling",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Debug a duplicate charge after a retry",
+          "plannedMinutes": 3
+        },
+        {
+          "title": "90-second outline rehearsal: Measure success rate and retry rate",
+          "plannedMinutes": 3
+        },
+        {
+          "title": "90-second outline rehearsal: Design an async LLM pipeline",
+          "plannedMinutes": 4
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Checkpoint questions answered aloud without notes",
+        "All five interview-focus items rehearsed at outline level; one aloud in full"
+      ],
+      "checkpoint": [
+        "Why add jitter to backoff?",
+        "When should a message go to the DLQ?",
+        "How does an idempotency key work?"
+      ],
+      "prerequisites": [
+        "m7-w26-d5-lab-step5-inject-proof-writeup"
+      ]
+    },
+    {
+      "id": "m7-w26-d7-rest",
+      "week": 26,
+      "day": 7,
+      "order": 1,
+      "type": "rest",
+      "title": "Rest day",
+      "details": "No study planned. Rest is the task; do not make up missed hours here.",
+      "plannedMinutes": 0,
+      "subSteps": [
+        {
+          "title": "Rest - no study planned",
+          "plannedMinutes": 0
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Rest day taken with no planned study tasks"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    }
+  ]
+}

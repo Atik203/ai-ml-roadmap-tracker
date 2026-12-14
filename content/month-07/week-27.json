@@ -1,0 +1,1334 @@
+{
+  "week": 27,
+  "month": 7,
+  "theme": "Evaluation, tracing and observability",
+  "goal": "You cannot operate what you cannot see: add traces, metrics, structured logs, drift checks and SLOs, then gate evaluation in CI so quality is observable like latency. Mental model: Observability = traces + metrics + logs + evals, joined by request ID; each alone leaves a blind spot. (Drift checks from theory 1.4 run over the dashboard's input/output distributions; the eval gate is the quality half of the same signals.)",
+  "weekBudgetMinutes": {
+    "read": 150,
+    "lab": 300,
+    "dsa": 225,
+    "ielts": 210,
+    "software": 90,
+    "core": 90,
+    "review": 120,
+    "buffer": 150,
+    "theoryMathPlanned": 120,
+    "plannedTaskTotal": 1245
+  },
+  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 (prescribed set uses buffer 150 - see assumptions). Planned tasks match lab/DSA/software/core/review exactly; reading tasks sum to 75 (PDF rows: Evals Ch 11: 45 + OpenTelemetry Python docs: 30), 75 min under the 150 line - absorbed as flex/buffer, not tasked; IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Worked day totals: 245/230/200/240/210/120/0 (AI/ML sub-blocks stay at or under the 150 sub-block; the math task sits Day 4 by lab dependency - see assumptions). Buffer is not a task. Planned total from tasks: 1245.",
+  "keyModel": "Observability = traces + metrics + logs + evals, joined by request ID. Each alone leaves a blind spot.",
+  "workedExample": "An SLO of 99% of requests under 2 seconds allows about 7.2 hours of violation in 30 days. At 99.5% the budget is about 3.6 hours.",
+  "checkpointQuestions": [
+    "What should every trace contain?",
+    "How do you set an SLO?",
+    "What should an eval gate block?"
+  ],
+  "labSetup": "OpenTelemetry plus Prometheus/Grafana or a hosted stack; 100 requests; a labelled eval set; a CI job.",
+  "labBaseline": "Application logs only.",
+  "labMetric": "Trace coverage, p95, error rate, error-budget burn and eval score.",
+  "labFailure": "A slow request that cannot be traced end to end, or PII in logs. (Learn-page failure modes: missing trace context, PII in logs, alert fatigue, and a dashboard with no quality metric.)",
+  "productionNote": "Sample traces, redact at the boundary, and alert on burn rate rather than every spike.",
+  "interviewFocus": [
+    {
+      "label": "Explain",
+      "text": "distributed tracing",
+      "taskIds": [
+        "m7-w27-d1-theory-1.1-tracing",
+        "m7-w27-d1-lab-step1-correlation-spans",
+        "m7-w27-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Compare",
+      "text": "logs, metrics and traces",
+      "taskIds": [
+        "m7-w27-d3-theory-1.2-metrics",
+        "m7-w27-d3-lab-step3-dashboards",
+        "m7-w27-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Debug",
+      "text": "a slow request across services",
+      "taskIds": [
+        "m7-w27-d2-theory-1.3-logs",
+        "m7-w27-d5-lab-step5-eval-gate-ci-writeup",
+        "m7-w27-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Measure",
+      "text": "SLO and error budget",
+      "taskIds": [
+        "m7-w27-d4-math-worked-example-slo",
+        "m7-w27-d4-lab-step4-slo-budget",
+        "m7-w27-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Design",
+      "text": "an observability plan",
+      "taskIds": [
+        "m7-w27-d4-theory-1.5-slo-eval-ci",
+        "m7-w27-d5-software-runbook",
+        "m7-w27-d6-review-mock-checkpoint"
+      ]
+    }
+  ],
+  "artifact": "Dashboard, alerts, eval-regression CI job and runbook.",
+  "minimumViableWeek": "If the week collapses: keep the lab, one DSA problem, one speaking recording and the artifact. Drop the extra reading, not sleep.",
+  "assumptions": [
+    "Budget-value flag (prescribed set vs PDF): weekBudgetMinutes uses the prescribed set (read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 150), which sums to 1335 min (22.25h) - 15 min over the PDF 22h week line, whose buffer is 135 min (PDF week cards: read 2.5h + lab 5h + DSA 3.75h + IELTS 3.5h + software 1.5h + core 1.5h + review 2h + buffer 2.25h = 22h). Buffer is not tasked; set buffer to 135 for a strict 22h sum (the roadmap rounding noted in Months 1-6).",
+    "Reading shortfall (flagged): the PDF Read-and-connect rows sum to 75 min (Evals Ch 11: 45 + OpenTelemetry Python docs: 30) against the uniform 150-min read line; planned reading tasks follow the PDF rows exactly and the gap is flex/buffer, not invented reading.",
+    "Theory is scheduled by lab dependency rather than strictly numeric order (1.1 Day 1 -> lab step 1; 1.3 Day 2 -> lab step 2 logs/redaction; 1.2 Day 3 -> lab step 3 dashboards; 1.4+1.5 Day 4 -> lab step 4 SLO/budget and the drift check feeding the quality panel); all five theory items are covered and prerequisites encode the dependencies. The math task (SLO arithmetic) sits on Day 4 ahead of lab step 4 rather than the usual Day 2 - same dependency logic, flagged.",
+    "Software-thread reconciliation (flagged): the PDF asks for three SLOs in the software thread while lab step 4 defines one SLO - tasked as defined: lab step 4 owns the p95-latency SLO and its budget, the Day 3 software task defines all three SLOs (latency/errors/quality) with burn-rate alerts, so the single lab SLO is one of the three, not a fourth.",
+    "OpenTelemetry Python docs URL verified by fetch on 2026-12-14 on the official opentelemetry.io domain. Evals Ch 11 heading cross-checked in books.json ('Data Analysis for Traces') - match.",
+    "IELTS Listening 'Full test' and multi-passage Reading tasks exceed their 45-min slots whole; timed runs inside the slot follow the subSteps (Listening 30+15; Reading 40+5) with any remainder as flexible follow-up - flagged partial in coverage-checklist.md. Speaking 'Full mock' runs as its timed speaking section (12 min) inside the slot, as in Month 4 deload practice.",
+    "DSA pattern/invariant/complexity are derived per problem (practice sheet p.69 states only the generic instruction: state the invariant before coding, derive complexity from the optimal solution; week pattern only). LeetCode slugs are derived from the PDF problem names (sheet links are the word 'solve').",
+    "All book page fields are null pending TODO_VERIFY_FROM_BOOK_TOC - no pages invented; verified merge data for pre-existing slugs is in content/books.json and for Release It! in docs/books/month-07-index.md / content/books-additions-month-07.json (Part A audit, Month 7). Day labels are cycle days 1-7, not calendar weekdays."
+  ],
+  "tasks": [
+    {
+      "id": "m7-w27-d1-read-evals-ch11",
+      "week": 27,
+      "day": 1,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: Evals Ch 11 - Data Analysis for Traces",
+      "details": "Read chapter 11 on data analysis for traces (turning per-request traces into aggregate quality evidence), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it. Chapter number cross-checked against books.json heading 'Data Analysis for Traces' - match, no mismatch.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Read chapter",
+          "plannedMinutes": 35
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "evals-ai-engineers",
+        "chapter": 11,
+        "sectionLabel": "Data Analysis for Traces",
+        "pagePrinted": "pp. 198–204",
+        "pagePdf": "pp. 198–204",
+        "note": "Verified vs purchased copy (First edition (October 2026; copyright 2027)); printed = PDF − 0"
+      },
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "local-book",
+          "label": "Evals for AI Engineers Ch 11 (your copy)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Chapter 11 read; purpose note written"
+      ],
+      "checkpoint": [
+        "Checkpoint link: what should every trace contain? (theory 1.1)"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m7-w27-d1-theory-1.1-tracing",
+      "week": 27,
+      "day": 1,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1.1: Tracing",
+      "details": "A trace follows one request across retrieve, generate and tool spans; a correlation ID joins logs and metrics to the same request. Every trace should carry the request id, the span tree with per-span timing, model/prompt versions, and token/cost attribution per span - the minimum that makes one slow request explainable after the fact.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain tracing in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "What should every trace contain?"
+      ],
+      "prerequisites": [
+        "m7-w27-d1-read-evals-ch11"
+      ]
+    },
+    {
+      "id": "m7-w27-d1-lab-step1-correlation-spans",
+      "week": 27,
+      "day": 1,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 1: Add a correlation ID and spans around retrieve and generate",
+      "details": "Setup: OpenTelemetry plus Prometheus/Grafana or a hosted stack; 100 requests; a labelled eval set; a CI job. Add a correlation ID and spans around retrieve and generate on the Week 26 service path (the ID already propagates through the queue): one request must be reconstructable as one trace across API, queue, worker, retrieve and generate spans. Baseline for the week: application logs only (no traces) - trace coverage starts at whatever the log-only path can answer, which is the comparison at lab step 3.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Correlation ID propagated API -> queue -> worker -> spans",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Retrieve/generate spans with timing + versions emitted",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "One slow request traced end to end from its ID alone",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-07/week-27/03-observability-slo.ipynb",
+      "resources": [
+        {
+          "kind": "dataset",
+          "label": "OpenTelemetry stack; 100 requests; labelled eval set; CI job (lab setup)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Correlation ID + retrieve/generate spans live",
+        "One request reconstructable end to end from its ID"
+      ],
+      "checkpoint": [
+        "Baseline: application logs only (compared at lab step 3).",
+        "Failure to avoid: missing trace context on the queue hop (Week 26 path)."
+      ],
+      "prerequisites": [
+        "m7-w27-d1-theory-1.1-tracing"
+      ]
+    },
+    {
+      "id": "m7-w27-d1-software-instrumentation",
+      "week": 27,
+      "day": 1,
+      "order": 4,
+      "type": "software",
+      "title": "Software: instrumentation plumbing (logs, metrics, traces)",
+      "details": "Add the instrumentation plumbing (PDF software thread, first slice): the shared correlation-ID context, the span/log/metric emitters every later task reuses, and sampling/retention settings stated explicitly (sample traces deliberately, per the production note - never silently).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Shared ID/log/metric/span plumbing in the service",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Sampling + retention settings written down",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Instrumentation plumbing live; sampling policy explicit"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m7-w27-d1-lab-step1-correlation-spans"
+      ]
+    },
+    {
+      "id": "m7-w27-d1-dsa-non-overlapping-intervals",
+      "week": 27,
+      "day": 1,
+      "order": 5,
+      "type": "dsa",
+      "title": "DSA: Non-overlapping Intervals",
+      "details": "Solve 'Non-overlapping Intervals' (Medium) in Python. Pattern: Sorting & Intervals (greedy by earliest end). Invariant: sorted by end time, keep an interval iff its start >= last kept end; earliest-finish-first leaves maximum room for everything after, so removals = n - kept. Complexity target: O(n log n) time, O(1) extra space beyond the sort. Before coding write the invariant, target complexity and two edge cases (touching intervals (start == end counts as non-overlapping); empty input).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Non-overlapping Intervals",
+          "url": "https://leetcode.com/problems/non-overlapping-intervals/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Non-overlapping Intervals solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (sorted by end time, keep an interval iff its start >= last kept end; earliest-finish-first leaves maximum room for everything after, so removals = n - kept.) and complexity target (O(n log n) time, O(1) extra space beyond the sort) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m7-w27-d1-ielts-writing-t1",
+      "week": 27,
+      "day": 1,
+      "order": 6,
+      "type": "ielts",
+      "title": "IELTS Writing T1: map",
+      "details": "Complete the timed IELTS t1 task 'map' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): map",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Official samples with band scores (IELTS.org)",
+          "url": "https://ielts.org/cdn/computer-delivered-sample-tests-academic-writing/ielts-academic-writing-example-responses-to-parts-1-and-2-with-band-scores-and-examiner-comments.pdf",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed IELTS t1 task completed: map",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1), in four paragraphs, with a 3-minute error check?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m7-w27-d2-read-otel-python",
+      "week": 27,
+      "day": 2,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: OpenTelemetry Python Docs - Instrumentation",
+      "details": "Read the OpenTelemetry Python docs (instrumentation entry points, context propagation, exporters), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it. URL verified by fetch on 2026-12-14 on the official opentelemetry.io domain.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Read docs section",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "docs",
+          "label": "OpenTelemetry - Python (opentelemetry.io)",
+          "url": "https://opentelemetry.io/docs/languages/python/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "OpenTelemetry Python docs read; purpose note written"
+      ],
+      "checkpoint": [
+        "Checkpoint link: logs, metrics and traces compared (theory 1.2/1.3)"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m7-w27-d2-theory-1.3-logs",
+      "week": 27,
+      "day": 2,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1.3: Logs",
+      "details": "Structured fields, not prose: timestamp, level, correlation ID, route/model version and outcome as queryable fields, because prose logs cannot be aggregated into the metrics of theory 1.2. Redact PII and secrets before they reach storage (at the emit boundary, not in a later scrub) - a secret in a log store has the same permanence as a secret in an image.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain logs in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "What must be redacted before a log line is stored?"
+      ],
+      "prerequisites": [
+        "m7-w27-d1-theory-1.1-tracing"
+      ]
+    },
+    {
+      "id": "m7-w27-d2-lab-step2-structured-logs",
+      "week": 27,
+      "day": 2,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 2: Emit structured logs with PII redaction",
+      "details": "Emit structured logs with PII redaction on the request path: fields for correlation ID, route, model/prompt version, outcome and latency; redaction applied at the emit boundary and proven with a canary secret/PII string that must not appear in storage. Missing trace context and PII in logs are the named failure modes this step closes (the synthetic-failure probe at lab step 5 re-tests both).",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Structured log schema on the request path",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Boundary redaction proven with a canary PII/secret string",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Log line joined to its trace by correlation ID",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-07/week-27/03-observability-slo.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Structured logs live with boundary PII/secret redaction",
+        "Canary string absent from storage (asserted)"
+      ],
+      "checkpoint": [
+        "Failure: PII in logs (must be impossible by construction, asserted here)."
+      ],
+      "prerequisites": [
+        "m7-w27-d1-lab-step1-correlation-spans",
+        "m7-w27-d2-theory-1.3-logs",
+        "m7-w27-d2-read-otel-python"
+      ]
+    },
+    {
+      "id": "m7-w27-d2-core-cs-slo-foundations",
+      "week": 27,
+      "day": 2,
+      "order": 4,
+      "type": "core-cs",
+      "title": "Core CS: SLOs, p50/p95, error budgets and alerting foundations",
+      "details": "SLOs, p50/p95, error budgets, alerting and incident analysis (PDF core thread) - foundations first: an SLO is a target on an SLI (here p95 latency and error rate from Week 25 metrics); the error budget is the allowed violation volume the SLO grants you; alerting fires on burn rate (budget consumption speed), not on every spike. Lab step 4 computes the numbers; this task fixes the vocabulary they are computed in.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "SLI/SLO/error-budget definitions written for this service",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Burn-rate alerting principle noted for lab step 4",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Service SLO vocabulary recorded; burn-rate principle noted"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m7-w27-d2-lab-step2-structured-logs"
+      ]
+    },
+    {
+      "id": "m7-w27-d2-dsa-meeting-rooms",
+      "week": 27,
+      "day": 2,
+      "order": 5,
+      "type": "dsa",
+      "title": "DSA: Meeting Rooms",
+      "details": "Solve 'Meeting Rooms' (Easy) in Python. Pattern: Sorting & Intervals (adjacent-overlap check). Invariant: sorted by start, a room conflict exists iff some interval starts before the previous one ends - checking only neighbours suffices because any non-adjacent overlap implies an adjacent one under start order. Complexity target: O(n log n) time, O(1) extra space beyond the sort. Before coding write the invariant, target complexity and two edge cases (empty schedule; back-to-back meetings (end == start is fine)).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Meeting Rooms",
+          "url": "https://leetcode.com/problems/meeting-rooms/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Meeting Rooms solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (sorted by start, a room conflict exists iff some interval starts before the previous one ends - checking only neighbours suffices because any non-adjacent overlap implies an adjacent one under start order.) and complexity target (O(n log n) time, O(1) extra space beyond the sort) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m7-w27-d2-ielts-listening",
+      "week": 27,
+      "day": 2,
+      "order": 6,
+      "type": "ielts",
+      "title": "IELTS Listening: Full test",
+      "details": "Complete the timed IELTS listening task 'Full test' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet. A full listening test does not fit the 45-min slot whole; run the timed sections inside the slot exactly as timed (30 min) and treat the remainder as flexible follow-up - flagged partial in coverage-checklist.md.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (30 min): Full test",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Review answers; log error types; note band estimate",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Four-skill mocks (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed IELTS LISTENING task completed: Full test",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Were answers produced under official timing, and is a band estimate plus one fix recorded?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m7-w27-d3-theory-1.2-metrics",
+      "week": 27,
+      "day": 3,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1.2: Metrics",
+      "details": "Track request rate, errors and duration (the RED signals) plus quality metrics such as faithfulness and refusal rate. Logs answer 'what happened to this request', metrics answer 'how is the service doing in aggregate', traces answer 'where did this request spend its time' - the three signals are complementary, and a dashboard missing the quality metric is a named failure mode.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain metrics in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "Compare logs, metrics and traces: which question does each answer?"
+      ],
+      "prerequisites": [
+        "m7-w27-d2-theory-1.3-logs"
+      ]
+    },
+    {
+      "id": "m7-w27-d3-lab-step3-dashboards",
+      "week": 27,
+      "day": 3,
+      "order": 2,
+      "type": "lab",
+      "title": "Lab step 3: Build dashboards for latency, errors, cost and quality",
+      "details": "Build dashboards for latency, errors, cost and quality over the 100-request run: p50/p95 from traces/metrics, error rate, cost per 1,000 (Week 25 formula), and the labelled-eval quality score - all joined by correlation ID where a request-level view is needed. Compare against the baseline (application logs only): state one question the logs alone could not answer that the dashboard now can. Run table row 1 is that log-only baseline.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Four panels live: latency, errors, cost, quality",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Log-only baseline question recorded as unanswerable -> now answered",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Dashboard screenshot/definition saved with the run table",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-07/week-27/03-observability-slo.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Latency/errors/cost/quality dashboards live over 100 requests",
+        "Baseline (logs only) vs dashboard delta recorded"
+      ],
+      "checkpoint": [
+        "Metric: trace coverage, p95, error rate (quality panel from the labelled set).",
+        "Failure to avoid: a dashboard with no quality metric."
+      ],
+      "prerequisites": [
+        "m7-w27-d2-lab-step2-structured-logs",
+        "m7-w27-d3-theory-1.2-metrics"
+      ]
+    },
+    {
+      "id": "m7-w27-d3-software-alerts-slos",
+      "week": 27,
+      "day": 3,
+      "order": 3,
+      "type": "software",
+      "title": "Software: alert rules and the three-SLO set",
+      "details": "Add alert rules and define the service's three SLOs (PDF software thread): the lab-step-4 SLO (p95 latency) plus error-rate and quality SLOs, each with a burn-rate alert threshold. Alerts fire on error-budget burn, not on every spike (alert fatigue is a named failure mode); the Day 4 core task formalises the burn computation.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Three SLOs defined (latency, errors, quality) with SLI sources",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Burn-rate alert rules written for each SLO",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Three SLOs + burn-rate alerts recorded"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m7-w27-d3-lab-step3-dashboards",
+        "m7-w27-d2-core-cs-slo-foundations"
+      ]
+    },
+    {
+      "id": "m7-w27-d3-dsa-meeting-rooms-ii",
+      "week": 27,
+      "day": 3,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Meeting Rooms II",
+      "details": "Solve 'Meeting Rooms II' (Medium) in Python. Pattern: Sorting & Intervals (sweep line / min-heap of end times). Invariant: processing meetings by start, the heap holds end times of meetings in rooms; rooms needed = max heap size after expiring finished meetings - equivalently the peak overlap count. Complexity target: O(n log n) time, O(n) space. Before coding write the invariant, target complexity and two edge cases (empty schedule; all meetings parallel).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Meeting Rooms II",
+          "url": "https://leetcode.com/problems/meeting-rooms-ii/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Meeting Rooms II solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (processing meetings by start, the heap holds end times of meetings in rooms; rooms needed = max heap size after expiring finished meetings - equivalently the peak overlap count.) and complexity target (O(n log n) time, O(n) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m7-w27-d3-ielts-reading",
+      "week": 27,
+      "day": 3,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Reading: P2+P3 timed",
+      "details": "Complete the timed IELTS reading task 'P2+P3 timed' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet. Two/three passages at the official pace cannot fit the 45-min slot whole with review; the timed run inside the slot is 40 min (20 min per passage pace) plus 5 min review, and any remainder is flexible follow-up - flagged partial in coverage-checklist.md.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (40 min): P2+P3 timed",
+          "plannedMinutes": 40
+        },
+        {
+          "title": "Review answers; log question types and vocabulary gaps; note band estimate",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Reading practice (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/reading",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed IELTS task completed: P2+P3 timed",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Were answers produced under official timing, and is a band estimate plus one fix recorded?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m7-w27-d4-theory-1.4-drift",
+      "week": 27,
+      "day": 4,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1.4: Drift",
+      "details": "Compare input and output distributions over time with KS or PSI. Drift is a trigger for review, not automatically a retrain: input drift warns that the world moved, concept drift (the input-target relationship changed) is what actually invalidates the model - and only labelled outcomes after the shift can tell them apart.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain drift in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "Input drift or concept drift: how would you tell, and what does each trigger?"
+      ],
+      "prerequisites": [
+        "m7-w27-d3-lab-step3-dashboards"
+      ]
+    },
+    {
+      "id": "m7-w27-d4-theory-1.5-slo-eval-ci",
+      "week": 27,
+      "day": 4,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1.5: SLO and eval CI",
+      "details": "An SLO sets a target for an SLI and defines an error budget (the volume of violation the target permits). An eval gate blocks a release that regresses quality: the CI job runs the labelled eval set against the frozen baseline and fails the build on a hard threshold breach - quality observable like latency, with the same joined-by-request-ID evidence.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain slo and eval ci in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "How do you set an SLO, and what should an eval gate block?"
+      ],
+      "prerequisites": [
+        "m7-w27-d2-core-cs-slo-foundations"
+      ]
+    },
+    {
+      "id": "m7-w27-d4-math-worked-example-slo",
+      "week": 27,
+      "day": 4,
+      "order": 3,
+      "type": "math",
+      "title": "Math: SLO error-budget arithmetic (worked example)",
+      "details": "Worked example (PDF p.65): an SLO of 99% of requests under 2 seconds allows about 7.2 hours of violation in 30 days (1% of 720h); at 99.5% the budget is about 3.6 hours. Recompute both, then write the budget formula (1 - SLO) x window for your lab step 4 SLO and the burn-rate meaning of spending it (budget consumed per alert window).",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "99% of 30 days = 7.2h violation budget (recomputed)",
+          "plannedMinutes": 7
+        },
+        {
+          "title": "99.5% = 3.6h; (1-SLO) x window formula written",
+          "plannedMinutes": 7
+        },
+        {
+          "title": "Burn rate defined for the lab step 4 alerts",
+          "plannedMinutes": 6
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Worked-example SLO arithmetic recomputed and recorded",
+        "Budget formula fixed before lab step 4"
+      ],
+      "checkpoint": [
+        "How do you set an SLO? (the (1-SLO) x window answer)"
+      ],
+      "prerequisites": [
+        "m7-w27-d4-theory-1.5-slo-eval-ci"
+      ]
+    },
+    {
+      "id": "m7-w27-d4-lab-step4-slo-budget",
+      "week": 27,
+      "day": 4,
+      "order": 4,
+      "type": "lab",
+      "title": "Lab step 4: Define one SLO and compute its error budget",
+      "details": "Define one SLO (from the Day 3 three-SLO set: the p95-latency SLO) and compute its error budget with the Day 4 formula over a 30-day window, stated in hours and in allowed violating requests at your measured volume. Compute current burn from the 100-request run's p95/error panels and state - in one sentence - whether the service is inside budget and what would breach it.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "One SLO stated (SLI, target, window)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Error budget computed in hours and violating requests",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Current burn vs budget from the dashboard run, one-sentence verdict",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-07/week-27/03-observability-slo.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "One SLO defined with a computed error budget",
+        "Current burn stated against the budget"
+      ],
+      "checkpoint": [
+        "Metric: error-budget burn (with p95 and error rate from lab step 3)."
+      ],
+      "prerequisites": [
+        "m7-w27-d3-lab-step3-dashboards",
+        "m7-w27-d4-theory-1.5-slo-eval-ci",
+        "m7-w27-d4-math-worked-example-slo"
+      ]
+    },
+    {
+      "id": "m7-w27-d4-core-cs-alerting-incident",
+      "week": 27,
+      "day": 4,
+      "order": 5,
+      "type": "core-cs",
+      "title": "Core CS: alerting and incident analysis (applied)",
+      "details": "Alerting and incident analysis, applied: take the Day 3 burn-rate alerts and the Day 4 budget and write the incident-analysis path - alert fires, correlation ID pulls the trace, spans localise the slow/failing stage, logs (redacted) give the fields, dashboard gives the blast radius. This path is exercised for real at lab step 5's synthetic failure.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Incident path written: alert -> trace -> spans -> logs -> dashboard",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "On-call first-three-actions listed against the path",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Incident-analysis path recorded against the live signals"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m7-w27-d4-lab-step4-slo-budget",
+        "m7-w27-d3-software-alerts-slos"
+      ]
+    },
+    {
+      "id": "m7-w27-d4-dsa-minimum-interval",
+      "week": 27,
+      "day": 4,
+      "order": 6,
+      "type": "dsa",
+      "title": "DSA: Minimum Interval to Include Each Query",
+      "details": "Solve 'Minimum Interval to Include Each Query' (Hard) in Python. Pattern: Sorting & Intervals (offline queries + heap sweep). Invariant: sort intervals by left and queries ascending; add every interval with left <= query to a min-heap keyed by right, expire heap tops with right < query, and the heap minimum right is the smallest covering interval's right (queries answered -1 when the heap is empty). Complexity target: O((I+Q) log I) time, O(I+Q) space. Before coding write the invariant, target complexity and two edge cases (queries with no covering interval; duplicate queries).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Minimum Interval to Include Each Query",
+          "url": "https://leetcode.com/problems/minimum-interval-to-include-each-query/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Minimum Interval to Include Each Query solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (sort intervals by left and queries ascending; add every interval with left <= query to a min-heap keyed by right, expire heap tops with right < query, and the heap minimum right is the smallest covering interval's right (queries answered -1 when the heap is empty).) and complexity target (O((I+Q) log I) time, O(I+Q) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m7-w27-d4-ielts-writing-t2",
+      "week": 27,
+      "day": 4,
+      "order": 7,
+      "type": "ielts",
+      "title": "IELTS Writing T2: discussion essay",
+      "details": "Complete the timed IELTS t2 task 'discussion essay' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (40 min): discussion essay",
+          "plannedMinutes": 40
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Band descriptors (IELTS.org)",
+          "url": "https://ielts.org/cdn/Guides/ielts-writing-band-descriptors.pdf",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T2 task completed: discussion essay",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1), in four paragraphs, with a 3-minute error check?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m7-w27-d5-lab-step5-eval-gate-ci-writeup",
+      "week": 27,
+      "day": 5,
+      "order": 1,
+      "type": "lab",
+      "title": "Lab step 5: Add an eval gate to CI and fail on a quality regression; lab write-up",
+      "details": "Add an eval gate to CI and fail on a quality regression: the job runs the labelled eval set, compares against the frozen baseline score, and fails the build below the hard threshold. Prove both directions (a deliberately degraded prompt/model variant fails; the baseline passes). Inject the synthetic failure (PDF software thread) - a forced slow/erroring span - and walk the Day 4 incident path on it. Complete the run table (baseline logs-only / observability stack on / fixed-seed 100-request repeat) and write the one-page lab write-up. Artifact: dashboard, alerts, eval-regression CI job and runbook (runbook finalised in the Day 5 software task).",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Eval gate in CI: baseline passes, degraded variant fails (both shown)",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Synthetic failure injected; incident path walked on it",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "One-page write-up: baseline vs changed, one failure + fix, 10x note",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-07/week-27/03-observability-slo.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Artifact saved: dashboard, alerts, eval-regression CI job and runbook draft",
+        "Eval gate proven in both directions; one failure explained",
+        "Fresh-clone/repro check passes (CI job rerun)"
+      ],
+      "checkpoint": [
+        "Metric: trace coverage, p95, error rate, error-budget burn, eval score.",
+        "Production note: sample traces, redact at the boundary, alert on burn rate rather than every spike."
+      ],
+      "prerequisites": [
+        "m7-w27-d4-lab-step4-slo-budget",
+        "m7-w27-d4-theory-1.4-drift",
+        "m7-w27-d4-theory-1.5-slo-eval-ci"
+      ]
+    },
+    {
+      "id": "m7-w27-d5-software-runbook",
+      "week": 27,
+      "day": 5,
+      "order": 2,
+      "type": "software",
+      "title": "Software: on-call runbook and CI smoke test",
+      "details": "Finalise the on-call runbook (PDF software thread): per-SLO alert -> first actions -> trace/log/dashboard pointers -> rollback pointer to Week 28, written for the Week 26-27 service as built. Smoke-test the whole observability stack from a clean checkout (CI eval gate rerun + synthetic-failure alert firing) - the artifact's repro check.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Runbook written against the three SLOs and their alerts",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Clean-checkout smoke: eval gate rerun + alert fires on synthetic failure",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Runbook saved with the dashboard/alerts/CI artifact",
+        "Clean-checkout smoke passes"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m7-w27-d5-lab-step5-eval-gate-ci-writeup",
+        "m7-w27-d4-core-cs-alerting-incident"
+      ]
+    },
+    {
+      "id": "m7-w27-d5-core-cs-incident-audit",
+      "week": 27,
+      "day": 5,
+      "order": 3,
+      "type": "core-cs",
+      "title": "Core CS: incident-analysis audit (applied)",
+      "details": "Audit the incident path against the lab step 5 synthetic failure: could a responder, given only the alert, reach the failing span in minutes? Check the four named failure modes explicitly - missing trace context (queue hop), PII in logs, alert fatigue (thresholds vs the 100-request run), dashboard-without-quality (quality panel present and gated). Findings become the runbook's known-gaps list.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Synthetic-incident walk timed and gaps listed",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Four named failure modes checked one by one",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Incident audit recorded; known gaps listed in the runbook"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m7-w27-d5-lab-step5-eval-gate-ci-writeup",
+        "m7-w27-d5-software-runbook"
+      ]
+    },
+    {
+      "id": "m7-w27-d5-dsa-rotate-image",
+      "week": 27,
+      "day": 5,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Rotate Image",
+      "details": "Solve 'Rotate Image' (Medium) in Python. Pattern: Geometry (in-place transpose + row reversal). Invariant: rotating 90 degrees clockwise = transpose across the main diagonal, then reverse each row; after the transpose, element (i,j) sits where the rotation needs it, and reversal completes the mapping in place. Complexity target: O(n^2) time, O(1) extra space. Before coding write the invariant, target complexity and two edge cases (non-square input is excluded by the problem statement; n=1).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Rotate Image",
+          "url": "https://leetcode.com/problems/rotate-image/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Rotate Image solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (rotating 90 degrees clockwise = transpose across the main diagonal, then reverse each row; after the transpose, element (i,j) sits where the rotation needs it, and reversal completes the mapping in place.) and complexity target (O(n^2) time, O(1) extra space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m7-w27-d5-ielts-speaking",
+      "week": 27,
+      "day": 5,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Speaking: Full mock",
+      "details": "Complete the timed IELTS speaking task 'Full mock' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet. A full speaking mock runs as its timed speaking section (about 12 min) inside the slot, as in Month 4 deload practice; the remaining slot time is review/self-scoring.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (12 min): Full mock",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Self-score recording against fluency/coherence, lexical resource, grammatical range/accuracy, pronunciation; include a 2-minute long turn; fix one repeated error",
+          "plannedMinutes": 33
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Speaking mock (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/speaking",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Speaking recording completed: Full mock",
+        "Self-score against the four criteria recorded; one repeated error fixed (drill noted)"
+      ],
+      "checkpoint": [
+        "Does the recording show fluency/coherence, lexical resource, grammatical range and accuracy, and pronunciation, with one repeated error identified and drilled?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m7-w27-d6-review-dsa-resolve",
+      "week": 27,
+      "day": 6,
+      "order": 1,
+      "type": "review",
+      "title": "Review: DSA re-solve and error log",
+      "details": "Re-solve from memory, timed and explained aloud, one earlier problem: Hand of Straights (two weeks earlier) (origin: Week 25 Day 5). Then complete the weekly error log tagged by pattern, and fill the DSA log row (hardest problem, failure mode, re-solve).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Re-solve earlier problem from memory, timed, explaining aloud",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "20-minute error log tagged by pattern (not by problem); fill DSA log row",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Earlier problem re-solved from memory within the block",
+        "Error log entries tagged by pattern; DSA log row for this week completed"
+      ],
+      "checkpoint": [
+        "Name the pattern and invariant of the re-solved problem and the failure mode logged."
+      ],
+      "prerequisites": [
+        "m7-w27-d5-lab-step5-eval-gate-ci-writeup"
+      ]
+    },
+    {
+      "id": "m7-w27-d6-review-writing-speaking",
+      "week": 27,
+      "day": 6,
+      "order": 2,
+      "type": "review",
+      "title": "Review: writing rewrite and speaking fix",
+      "details": "Rewrite one paragraph of this week's Writing Task 2 from feedback/checklist errors, listen back to this week's speaking recording, fix one repeated error, and update the weekly 1-9 band sheet for all skills attempted this week.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Rewrite one Task 2 paragraph (or one Task 1 paragraph if Task 2 feedback is unavailable)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Listen to speaking recording; drill the one repeated error",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Update weekly band sheet and note the one fix per skill",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "One writing paragraph rewritten from feedback",
+        "Speaking error drilled; weekly band sheet updated"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m7-w27-d5-ielts-speaking"
+      ]
+    },
+    {
+      "id": "m7-w27-d6-review-mock-checkpoint",
+      "week": 27,
+      "day": 6,
+      "order": 3,
+      "type": "review",
+      "title": "Review: checkpoint questions and interview-focus rehearsal",
+      "details": "Answer this week's checkpoint questions aloud without notes, then rehearse a 90-second outline for each interview-focus item (per the week page: three items in full, the other two are stretch - rehearse all five at outline level; say one aloud in full).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Answer this week's checkpoint questions aloud",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "90-second outline rehearsal: Explain distributed tracing",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Compare logs, metrics and traces",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Debug a slow request across services",
+          "plannedMinutes": 3
+        },
+        {
+          "title": "90-second outline rehearsal: Measure SLO and error budget",
+          "plannedMinutes": 3
+        },
+        {
+          "title": "90-second outline rehearsal: Design an observability plan",
+          "plannedMinutes": 4
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Checkpoint questions answered aloud without notes",
+        "All five interview-focus items rehearsed at outline level; one aloud in full"
+      ],
+      "checkpoint": [
+        "What should every trace contain?",
+        "How do you set an SLO?",
+        "What should an eval gate block?"
+      ],
+      "prerequisites": [
+        "m7-w27-d5-lab-step5-eval-gate-ci-writeup"
+      ]
+    },
+    {
+      "id": "m7-w27-d7-rest",
+      "week": 27,
+      "day": 7,
+      "order": 1,
+      "type": "rest",
+      "title": "Rest day",
+      "details": "No study planned. Rest is the task; do not make up missed hours here.",
+      "plannedMinutes": 0,
+      "subSteps": [
+        {
+          "title": "Rest - no study planned",
+          "plannedMinutes": 0
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Rest day taken with no planned study tasks"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    }
+  ]
+}

@@ -8628,5 +8628,771 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "release-it",
+    "title": "Release It!: Design and Deploy Production-Ready Software",
+    "author": "Michael T. Nygard",
+    "editionExpected": "2e 2018",
+    "editionFound": "Second Edition (January 2018; copyright 2018)",
+    "year": 2018,
+    "isbn": "978-1-68050-239-8",
+    "priority": "P2",
+    "buyMonth": 7,
+    "pdfPageOffset": null,
+    "offsetConfidence": "low",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Living in Production",
+        "printedPageStart": 1,
+        "printedPageEnd": 8,
+        "pdfPageStart": 15,
+        "pdfPageEnd": 21,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Aiming for the Right Target",
+            "printedPageStart": 2,
+            "pdfPageStart": 16
+          },
+          {
+            "heading": "The Scope of the Challenge",
+            "printedPageStart": 3,
+            "pdfPageStart": 17
+          },
+          {
+            "heading": "A Million Dollars Here, a Million Dollars There",
+            "printedPageStart": 3,
+            "pdfPageStart": 17
+          },
+          {
+            "heading": "Use the Force",
+            "printedPageStart": 4,
+            "pdfPageStart": 18
+          },
+          {
+            "heading": "Pragmatic Architecture",
+            "printedPageStart": 5,
+            "pdfPageStart": 19
+          },
+          {
+            "heading": "Wrapping Up",
+            "printedPageStart": 6,
+            "pdfPageStart": 20
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "title": "Case Study: The Exception That Grounded an Airline",
+        "printedPageStart": 9,
+        "printedPageEnd": 22,
+        "pdfPageStart": 22,
+        "pdfPageEnd": 34,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "The Change Window",
+            "printedPageStart": 10,
+            "pdfPageStart": 23
+          },
+          {
+            "heading": "The Outage",
+            "printedPageStart": 12,
+            "pdfPageStart": 25
+          },
+          {
+            "heading": "Consequences",
+            "printedPageStart": 14,
+            "pdfPageStart": 27
+          },
+          {
+            "heading": "Postmortem",
+            "printedPageStart": 14,
+            "pdfPageStart": 27
+          },
+          {
+            "heading": "Hunting for Clues",
+            "printedPageStart": 16,
+            "pdfPageStart": 29
+          },
+          {
+            "heading": "The Smoking Gun",
+            "printedPageStart": 18,
+            "pdfPageStart": 31
+          },
+          {
+            "heading": "An Ounce of Prevention?",
+            "printedPageStart": 20,
+            "pdfPageStart": 33
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "title": "Stabilize Your System",
+        "printedPageStart": 23,
+        "printedPageEnd": 30,
+        "pdfPageStart": 35,
+        "pdfPageEnd": 42,
+        "relevance": "support-m7",
+        "sections": [
+          {
+            "heading": "Defining Stability",
+            "printedPageStart": 24,
+            "pdfPageStart": 36
+          },
+          {
+            "heading": "Extending Your Life Span",
+            "printedPageStart": 25,
+            "pdfPageStart": 37
+          },
+          {
+            "heading": "Failure Modes",
+            "printedPageStart": 26,
+            "pdfPageStart": 38
+          },
+          {
+            "heading": "Stopping Crack Propagation",
+            "printedPageStart": 27,
+            "pdfPageStart": 39
+          },
+          {
+            "heading": "Chain of Failure",
+            "printedPageStart": 28,
+            "pdfPageStart": 40
+          },
+          {
+            "heading": "Wrapping Up",
+            "printedPageStart": 30,
+            "pdfPageStart": 42
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "title": "Stability Antipatterns",
+        "printedPageStart": 31,
+        "printedPageEnd": 90,
+        "pdfPageStart": 43,
+        "pdfPageEnd": 102,
+        "relevance": "support-m7",
+        "sections": [
+          {
+            "heading": "Integration Points",
+            "printedPageStart": 33,
+            "pdfPageStart": 45
+          },
+          {
+            "heading": "Chain Reactions",
+            "printedPageStart": 46,
+            "pdfPageStart": 58
+          },
+          {
+            "heading": "Cascading Failures",
+            "printedPageStart": 49,
+            "pdfPageStart": 61
+          },
+          {
+            "heading": "Users",
+            "printedPageStart": 51,
+            "pdfPageStart": 63
+          },
+          {
+            "heading": "Blocked Threads",
+            "printedPageStart": 62,
+            "pdfPageStart": 74
+          },
+          {
+            "heading": "Self-Denial Attacks",
+            "printedPageStart": 69,
+            "pdfPageStart": 81
+          },
+          {
+            "heading": "Scaling Effects",
+            "printedPageStart": 71,
+            "pdfPageStart": 83
+          },
+          {
+            "heading": "Unbalanced Capacities",
+            "printedPageStart": 75,
+            "pdfPageStart": 87
+          },
+          {
+            "heading": "Dogpile",
+            "printedPageStart": 78,
+            "pdfPageStart": 90
+          },
+          {
+            "heading": "Force Multiplier",
+            "printedPageStart": 80,
+            "pdfPageStart": 92
+          },
+          {
+            "heading": "Slow Responses",
+            "printedPageStart": 84,
+            "pdfPageStart": 96
+          },
+          {
+            "heading": "Unbounded Result Sets",
+            "printedPageStart": 86,
+            "pdfPageStart": 98
+          },
+          {
+            "heading": "Wrapping Up",
+            "printedPageStart": 90,
+            "pdfPageStart": 102
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "title": "Stability Patterns",
+        "printedPageStart": 91,
+        "printedPageEnd": 128,
+        "pdfPageStart": 103,
+        "pdfPageEnd": 138,
+        "relevance": "support-m7",
+        "sections": [
+          {
+            "heading": "Timeouts",
+            "printedPageStart": 91,
+            "pdfPageStart": 103
+          },
+          {
+            "heading": "Circuit Breaker",
+            "printedPageStart": 95,
+            "pdfPageStart": 107
+          },
+          {
+            "heading": "Bulkheads",
+            "printedPageStart": 98,
+            "pdfPageStart": 110
+          },
+          {
+            "heading": "Steady State",
+            "printedPageStart": 101,
+            "pdfPageStart": 113
+          },
+          {
+            "heading": "Fail Fast",
+            "printedPageStart": 106,
+            "pdfPageStart": 118
+          },
+          {
+            "heading": "Let It Crash",
+            "printedPageStart": 108,
+            "pdfPageStart": 120
+          },
+          {
+            "heading": "Handshaking",
+            "printedPageStart": 111,
+            "pdfPageStart": 123
+          },
+          {
+            "heading": "Test Harnesses",
+            "printedPageStart": 113,
+            "pdfPageStart": 125
+          },
+          {
+            "heading": "Decoupling Middleware",
+            "printedPageStart": 117,
+            "pdfPageStart": 129
+          },
+          {
+            "heading": "Shed Load",
+            "printedPageStart": 119,
+            "pdfPageStart": 131
+          },
+          {
+            "heading": "Create Back Pressure",
+            "printedPageStart": 120,
+            "pdfPageStart": 132
+          },
+          {
+            "heading": "Governor",
+            "printedPageStart": 123,
+            "pdfPageStart": 135
+          },
+          {
+            "heading": "Wrapping Up",
+            "printedPageStart": 125,
+            "pdfPageStart": 137
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "title": "Case Study: Phenomenal Cosmic Powers, Itty-Bitty Living Space",
+        "printedPageStart": 129,
+        "printedPageEnd": 140,
+        "pdfPageStart": 139,
+        "pdfPageEnd": 149,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Baby's First Christmas",
+            "printedPageStart": 130,
+            "pdfPageStart": 140
+          },
+          {
+            "heading": "Taking the Pulse",
+            "printedPageStart": 131,
+            "pdfPageStart": 141
+          },
+          {
+            "heading": "Thanksgiving Day",
+            "printedPageStart": 132,
+            "pdfPageStart": 142
+          },
+          {
+            "heading": "Black Friday",
+            "printedPageStart": 132,
+            "pdfPageStart": 142
+          },
+          {
+            "heading": "Vital Signs",
+            "printedPageStart": 134,
+            "pdfPageStart": 144
+          },
+          {
+            "heading": "Diagnostic Tests",
+            "printedPageStart": 135,
+            "pdfPageStart": 145
+          },
+          {
+            "heading": "Call In a Specialist",
+            "printedPageStart": 136,
+            "pdfPageStart": 146
+          },
+          {
+            "heading": "Compare Treatment Options",
+            "printedPageStart": 137,
+            "pdfPageStart": 147
+          },
+          {
+            "heading": "Does the Condition Respond to Treatment?",
+            "printedPageStart": 138,
+            "pdfPageStart": 148
+          },
+          {
+            "heading": "Winding Down",
+            "printedPageStart": 139,
+            "pdfPageStart": 149
+          }
+        ]
+      },
+      {
+        "number": 7,
+        "title": "Foundations",
+        "printedPageStart": 141,
+        "printedPageEnd": 154,
+        "pdfPageStart": 150,
+        "pdfPageEnd": 163,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Networking in the Data Center and the Cloud",
+            "printedPageStart": 142,
+            "pdfPageStart": 151
+          },
+          {
+            "heading": "Physical Hosts, Virtual Machines, and Containers",
+            "printedPageStart": 146,
+            "pdfPageStart": 155
+          },
+          {
+            "heading": "Wrapping Up",
+            "printedPageStart": 153,
+            "pdfPageStart": 162
+          }
+        ]
+      },
+      {
+        "number": 8,
+        "title": "Processes on Machines",
+        "printedPageStart": 155,
+        "printedPageEnd": 170,
+        "pdfPageStart": 164,
+        "pdfPageEnd": 179,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Code",
+            "printedPageStart": 157,
+            "pdfPageStart": 166
+          },
+          {
+            "heading": "Configuration",
+            "printedPageStart": 160,
+            "pdfPageStart": 169
+          },
+          {
+            "heading": "Transparency",
+            "printedPageStart": 162,
+            "pdfPageStart": 171
+          },
+          {
+            "heading": "Wrapping Up",
+            "printedPageStart": 170,
+            "pdfPageStart": 179
+          }
+        ]
+      },
+      {
+        "number": 9,
+        "title": "Interconnect",
+        "printedPageStart": 171,
+        "printedPageEnd": 192,
+        "pdfPageStart": 180,
+        "pdfPageEnd": 200,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Solutions at Different Scales",
+            "printedPageStart": 172,
+            "pdfPageStart": 181
+          },
+          {
+            "heading": "DNS",
+            "printedPageStart": 173,
+            "pdfPageStart": 182
+          },
+          {
+            "heading": "Load Balancing",
+            "printedPageStart": 177,
+            "pdfPageStart": 186
+          },
+          {
+            "heading": "Demand Control",
+            "printedPageStart": 182,
+            "pdfPageStart": 191
+          },
+          {
+            "heading": "Network Routing",
+            "printedPageStart": 186,
+            "pdfPageStart": 195
+          },
+          {
+            "heading": "Discovering Services",
+            "printedPageStart": 188,
+            "pdfPageStart": 197
+          },
+          {
+            "heading": "Migratory Virtual IP Addresses",
+            "printedPageStart": 189,
+            "pdfPageStart": 198
+          },
+          {
+            "heading": "Wrapping Up",
+            "printedPageStart": 191,
+            "pdfPageStart": 200
+          }
+        ]
+      },
+      {
+        "number": 10,
+        "title": "Control Plane",
+        "printedPageStart": 193,
+        "printedPageEnd": 214,
+        "pdfPageStart": 201,
+        "pdfPageEnd": 222,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "How Much Is Right for You?",
+            "printedPageStart": 193,
+            "pdfPageStart": 201
+          },
+          {
+            "heading": "Mechanical Advantage",
+            "printedPageStart": 194,
+            "pdfPageStart": 202
+          },
+          {
+            "heading": "Platform and Ecosystem",
+            "printedPageStart": 197,
+            "pdfPageStart": 205
+          },
+          {
+            "heading": "Development Is Production",
+            "printedPageStart": 199,
+            "pdfPageStart": 207
+          },
+          {
+            "heading": "System-Wide Transparency",
+            "printedPageStart": 200,
+            "pdfPageStart": 208
+          },
+          {
+            "heading": "Configuration Services",
+            "printedPageStart": 206,
+            "pdfPageStart": 214
+          },
+          {
+            "heading": "Provisioning and Deployment Services",
+            "printedPageStart": 207,
+            "pdfPageStart": 215
+          },
+          {
+            "heading": "Command and Control",
+            "printedPageStart": 209,
+            "pdfPageStart": 217
+          },
+          {
+            "heading": "The Platform Players",
+            "printedPageStart": 212,
+            "pdfPageStart": 220
+          },
+          {
+            "heading": "The Shopping List",
+            "printedPageStart": 213,
+            "pdfPageStart": 221
+          },
+          {
+            "heading": "Wrapping Up",
+            "printedPageStart": 213,
+            "pdfPageStart": 221
+          }
+        ]
+      },
+      {
+        "number": 11,
+        "title": "Security",
+        "printedPageStart": 215,
+        "printedPageEnd": 236,
+        "pdfPageStart": 223,
+        "pdfPageEnd": 243,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "The OWASP Top 10",
+            "printedPageStart": 216,
+            "pdfPageStart": 224
+          },
+          {
+            "heading": "The Principle of Least Privilege",
+            "printedPageStart": 231,
+            "pdfPageStart": 239
+          },
+          {
+            "heading": "Configured Passwords",
+            "printedPageStart": 232,
+            "pdfPageStart": 240
+          },
+          {
+            "heading": "Security as an Ongoing Process",
+            "printedPageStart": 233,
+            "pdfPageStart": 241
+          },
+          {
+            "heading": "Wrapping Up",
+            "printedPageStart": 233,
+            "pdfPageStart": 241
+          }
+        ]
+      },
+      {
+        "number": 12,
+        "title": "Case Study: Waiting for Godot",
+        "printedPageStart": 237,
+        "printedPageEnd": 240,
+        "pdfPageStart": 244,
+        "pdfPageEnd": 246,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 13,
+        "title": "Design for Deployment",
+        "printedPageStart": 241,
+        "printedPageEnd": 262,
+        "pdfPageStart": 247,
+        "pdfPageEnd": 268,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "So Many Machines",
+            "printedPageStart": 241,
+            "pdfPageStart": 247
+          },
+          {
+            "heading": "The Fallacy of Planned Downtime",
+            "printedPageStart": 242,
+            "pdfPageStart": 248
+          },
+          {
+            "heading": "Automated Deployments",
+            "printedPageStart": 242,
+            "pdfPageStart": 248
+          },
+          {
+            "heading": "Continuous Deployment",
+            "printedPageStart": 246,
+            "pdfPageStart": 252
+          },
+          {
+            "heading": "Phases of Deployment",
+            "printedPageStart": 248,
+            "pdfPageStart": 254
+          },
+          {
+            "heading": "Deploy Like the Pros",
+            "printedPageStart": 261,
+            "pdfPageStart": 267
+          },
+          {
+            "heading": "Wrapping Up",
+            "printedPageStart": 261,
+            "pdfPageStart": 267
+          }
+        ]
+      },
+      {
+        "number": 14,
+        "title": "Handling Versions",
+        "printedPageStart": 263,
+        "printedPageEnd": 276,
+        "pdfPageStart": 269,
+        "pdfPageEnd": 280,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Help Others Handle Your Versions",
+            "printedPageStart": 263,
+            "pdfPageStart": 269
+          },
+          {
+            "heading": "Handle Others' Versions",
+            "printedPageStart": 270,
+            "pdfPageStart": 276
+          },
+          {
+            "heading": "Wrapping Up",
+            "printedPageStart": 273,
+            "pdfPageStart": 279
+          }
+        ]
+      },
+      {
+        "number": 15,
+        "title": "Case Study: Trampled by Your Own Customers",
+        "printedPageStart": 277,
+        "printedPageEnd": 288,
+        "pdfPageStart": 281,
+        "pdfPageEnd": 292,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Countdown and Launch",
+            "printedPageStart": 277,
+            "pdfPageStart": 281
+          },
+          {
+            "heading": "Aiming for Quality Assurance",
+            "printedPageStart": 278,
+            "pdfPageStart": 282
+          },
+          {
+            "heading": "Load Testing",
+            "printedPageStart": 281,
+            "pdfPageStart": 285
+          },
+          {
+            "heading": "Murder by the Masses",
+            "printedPageStart": 284,
+            "pdfPageStart": 288
+          },
+          {
+            "heading": "The Testing Gap",
+            "printedPageStart": 285,
+            "pdfPageStart": 289
+          },
+          {
+            "heading": "Aftermath",
+            "printedPageStart": 286,
+            "pdfPageStart": 290
+          }
+        ]
+      },
+      {
+        "number": 16,
+        "title": "Adaptation",
+        "printedPageStart": 289,
+        "printedPageEnd": 324,
+        "pdfPageStart": 293,
+        "pdfPageEnd": 328,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Convex Returns",
+            "printedPageStart": 289,
+            "pdfPageStart": 293
+          },
+          {
+            "heading": "Process and Organization",
+            "printedPageStart": 290,
+            "pdfPageStart": 294
+          },
+          {
+            "heading": "System Architecture",
+            "printedPageStart": 301,
+            "pdfPageStart": 305
+          },
+          {
+            "heading": "Information Architecture",
+            "printedPageStart": 313,
+            "pdfPageStart": 317
+          },
+          {
+            "heading": "Wrapping Up",
+            "printedPageStart": 324,
+            "pdfPageStart": 328
+          }
+        ]
+      },
+      {
+        "number": 17,
+        "title": "Chaos Engineering",
+        "printedPageStart": 325,
+        "printedPageEnd": 336,
+        "pdfPageStart": 329,
+        "pdfPageEnd": 340,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Breaking Things to Make Them Better",
+            "printedPageStart": 325,
+            "pdfPageStart": 329
+          },
+          {
+            "heading": "Antecedents of Chaos Engineering",
+            "printedPageStart": 326,
+            "pdfPageStart": 330
+          },
+          {
+            "heading": "The Simian Army",
+            "printedPageStart": 328,
+            "pdfPageStart": 332
+          },
+          {
+            "heading": "Adopting Your Own Monkey",
+            "printedPageStart": 329,
+            "pdfPageStart": 333
+          },
+          {
+            "heading": "Disaster Simulations",
+            "printedPageStart": 335,
+            "pdfPageStart": 339
+          },
+          {
+            "heading": "Wrapping Up",
+            "printedPageStart": 336,
+            "pdfPageStart": 340
+          }
+        ]
+      }
+    ]
   }
 ]

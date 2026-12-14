@@ -1,0 +1,55 @@
+# Week 28 Terraform SKELETON - ONE environment, remote-state comments only.
+# DO NOT APPLY from this lab. NO terraform init/plan/apply is run during
+# scaffolding or validation. Real use: reviewed PR / CI only, after
+# `terraform plan` review. Never put secrets in this file or in tfvars
+# committed to git (use a secret manager / CI variables).
+
+# --- Remote state (uncomment + fill on your machine; one backend per env) ---
+# Remote state belongs in a locked, versioned remote backend - never a local
+# file shared by hand. Example S3 backend (adapt to your provider):
+#
+# terraform {
+#   backend "s3" {
+#     bucket         = "TODO-your-terraform-state-bucket"
+#     key            = "week28/dev/terraform.tfstate"   # one key per environment
+#     region         = "TODO-region"
+#     dynamodb_table = "TODO-state-lock-table"          # state locking
+#     encrypt        = true
+#   }
+# }
+
+terraform {
+  required_version = ">= 1.5"
+  # TODO: pin providers by version, e.g.
+  # required_providers { aws = { source = "hashicorp/aws", version = "~> 5.0" } }
+}
+
+# --- Variables: no secret defaults, ever ---
+variable "environment" {
+  type    = string
+  default = "dev" # the ONE environment in this skeleton
+}
+
+variable "image" {
+  description = "TODO: pinned container image digest (build once, promote the same artifact)"
+  type        = string
+  default     = "TODO-pinned-image-digest"
+}
+
+# variable "db_password" {  # EXAMPLE OF WHAT NOT TO DO: never a committed default
+#   type = string
+# }
+
+# --- TODO resources (deliberately empty skeleton) ---
+# TODO: one staging service for the canary experiment, sized for the lab:
+#   - service/task definition pinned to var.image, health check on /ready
+#   - canary traffic split (5%) wired to the rollback guardrail (see notebook)
+#   - least-privilege IAM role scoped to this service only (no wildcards)
+#   - log group retention + alarms on error rate and p95 (Week 27 SLOs)
+#   - database: managed, backed up; migrations via expand-contract (notebook Step 4)
+# TODO: outputs for service URL + canary route, tagged with var.environment.
+#
+# Outputs example:
+# output "service_url" {
+#   value = "TODO-after-apply"
+# }

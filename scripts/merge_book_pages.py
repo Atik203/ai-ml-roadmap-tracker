@@ -43,10 +43,15 @@ def fix(task):
     ref["pagePrinted"] = f"pp. {printed_start}–{printed_end}" if printed_start is not None else None
     ref["pagePdf"] = f"pp. {pdf_start}–{pdf_end}" if pdf_start is not None else None
     offset = books[slug].get("pdfPageOffset")
-    if offset is None:
+    if offset is None and printed_start is None:
         ref["note"] = (
             f"Verified vs purchased copy ({books[slug]['editionFound']}); "
             "PDF pages operative (this PDF has no printed folios)"
+        )
+    elif offset is None:
+        ref["note"] = (
+            f"Verified vs purchased copy ({books[slug]['editionFound']}); "
+            "printed/PDF mapping varies by chapter in this PDF (see docs/books index)"
         )
     else:
         ref["note"] = (

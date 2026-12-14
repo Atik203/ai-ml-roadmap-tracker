@@ -1,0 +1,12 @@
+# Labs - Month 7 (Production AI & MLOps)
+
+Mock-first throughout: no real API keys, no cloud, no GPU/provider calls, no Terraform apply, no Docker build during scaffolding/validation. Engines are real and runnable (stdlib stub server + load-test harness + KV/cost math, async queue/idempotency/DLQ/breaker/, structured logs/traces/SLO/drift, canary splitter + rollback controller); GPU/vLLM, Docker and Terraform cells/files are guarded skeletons. The core exercises stay TODO-marked (serving tuning, retry policy choices, SLO/alert design, canary thresholds).
+
+| Week | Notebook | Theme | Roadmap metric |
+|---|---|---|---|
+| 25 | `week-25/01-containerized-serving.ipynb` | Local stub server (`app_stub.py` + `Dockerfile` skeleton), batching/continuous batching/KV-cache math, urllib load test at 1/5/20 users (p50/p95), timeout/max-token/bounded-queue probes, cost-per-1k + saturation (guarded vLLM cell) | p95 latency / throughput / error rate / cost per 1,000 |
+| 26 | `week-26/02-async-pipeline-dlq.ipynb` | In-memory at-least-once queue + worker (`queue_worker.py`), capped exponential backoff + jitter, idempotency-key dedup (duplicate-charge proof), DLQ + replay, token-bucket limiter, circuit breaker; scripted mock provider 429/500 | Success rate / retry count / p95 / duplicate side effects |
+| 27 | `week-27/03-observability-slo.ipynb` | Correlation-ID trace spans + structured JSON logs with PII redaction, counters/histogram, SLO/error-budget calculator (99% = 7.2h/30d), KS + PSI drift, eval-gate CI skeleton (`observability.py`; guarded OTel/scipy cells) | Trace coverage / p95 / error-budget burn / eval score |
+| 28 | `week-28/04-canary-release.ipynb` | Deterministic canary splitter + stateful SLO-breach rollback trigger, deploy-time/MTTR/change-failure metrics (`canary_sim.py`), expand-contract migration + rollback drill (TODO), `main.tf.example` skeleton (NO apply) + secret-scanning checklist | Deploy time / change-failure rate / MTTR |
+
+Run all notebooks from their week folder (`cd labs/month-07/week-2X`). Seed is 42 throughout. All data is generated in-notebook at runtime; nothing dataset-sized is committed. Weekly evidence goes in each week's `reports/` folder (`reports/week-2X.md`); data provenance in each week's `data/README.md`. Month gate (roadmap): a deployed service with async queue, SLOs, eval-gated CI, canary/rollback and a runbook - assembled from Weeks 25-28 artifacts.

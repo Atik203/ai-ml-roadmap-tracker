@@ -1,0 +1,1295 @@
+{
+  "week": 28,
+  "month": 7,
+  "theme": "Release, cloud and security",
+  "goal": "Shipping is a controlled experiment: automate build, scan, migration and canary release, then prove rollback before the model reaches all users. Mental model: Release = artifact + config + migration + canary + rollback, all automated; manual steps are unverified steps. DELOAD WEEK (see assumptions).",
+  "weekBudgetMinutes": {
+    "read": 150,
+    "lab": 300,
+    "dsa": 225,
+    "ielts": 210,
+    "software": 90,
+    "core": 90,
+    "review": 120,
+    "buffer": 150,
+    "theoryMathPlanned": 120,
+    "plannedTaskTotal": 1200
+  },
+  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 (prescribed set uses buffer 150 - see assumptions). DELOAD REALISATION (flagged tension): the deload cycle (4 focus days x 5h + 2h gate = 22h before buffer) leaves no room for the buffer line, so planned tasks follow the deload structure: reading tasks sum to 75 (PDF rows: Huyen Ch 10: 45 + Terraform tutorials: 30), 75 min under the read line, absorbed as flex; lab/DSA/software/core match their lines; IELTS = T1 45 + Listening 45 + Reading 45 + T2 45 + Speaking 30 (inside the gate block) = 210 exactly; the review line is realised as the 90-min gate task inside the 120-min Day 5 block (speaking 30 completes the block), and DSA problem 5 (45) is optional outside that block. theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Worked day totals: 245/230/280/280/165 (Day 3 carries two labs, deload pattern; AI/ML sub-block 160 that day, +10 over the 150 sub-block, flagged; Day 5 gate block 120 + optional DSA 45). Buffer is not a task. Planned total from tasks: 1200.",
+  "keyModel": "Release = artifact + config + migration + canary + rollback, all automated. Manual steps are unverified steps.",
+  "workedExample": "A 5% canary for 30 minutes sees a 2% error rate against a 0.5% baseline. The rollback trigger fires and the old version is restored without a database change.",
+  "checkpointQuestions": [
+    "Why canary instead of a full deploy?",
+    "How do you roll back a schema change?",
+    "What must be scanned before an image is promoted?"
+  ],
+  "labSetup": "A container and CI pipeline; Terraform; a staging environment; canary configuration; a rollback runbook.",
+  "labBaseline": "Manual deploy with no canary.",
+  "labMetric": "Deploy time, change-failure rate and mean time to recovery.",
+  "labFailure": "A failed rollback, or a migration that cannot be reversed. (Learn-page failure modes: an irreversible migration, a secret baked into an image, and a rollback that was never tested.)",
+  "productionNote": "Require plan review, automated rollback and a tested migration path.",
+  "interviewFocus": [
+    {
+      "label": "Explain",
+      "text": "a canary release",
+      "taskIds": [
+        "m7-w28-d3-theory-1.2-canary",
+        "m7-w28-d3-lab-step3-canary",
+        "m7-w28-d5-gate-month7-review"
+      ]
+    },
+    {
+      "label": "Compare",
+      "text": "blue-green versus canary",
+      "taskIds": [
+        "m7-w28-d3-theory-1.2-canary",
+        "m7-w28-d3-lab-step4-rollback",
+        "m7-w28-d5-gate-month7-review"
+      ]
+    },
+    {
+      "label": "Debug",
+      "text": "a failed migration",
+      "taskIds": [
+        "m7-w28-d4-theory-1.4-migrations",
+        "m7-w28-d4-lab-step5-runbook-migration-writeup",
+        "m7-w28-d5-gate-month7-review"
+      ]
+    },
+    {
+      "label": "Measure",
+      "text": "MTTR and change-failure rate",
+      "taskIds": [
+        "m7-w28-d3-math-worked-example-canary",
+        "m7-w28-d3-lab-step4-rollback",
+        "m7-w28-d5-gate-month7-review"
+      ]
+    },
+    {
+      "label": "Design",
+      "text": "a release pipeline",
+      "taskIds": [
+        "m7-w28-d1-theory-1.1-cicd",
+        "m7-w28-d1-lab-step1-build-scan",
+        "m7-w28-d5-gate-month7-review"
+      ]
+    }
+  ],
+  "artifact": "Deployed release candidate with canary, rollback and migration drill.",
+  "minimumViableWeek": "If the week collapses: keep the lab, one DSA problem, one speaking recording and the artifact. Drop the extra reading, not sleep.",
+  "assumptions": [
+    "DELOAD ASSUMPTION (explicit, PDF p.iv): every fourth week is a deload - four focus days, one 2h gate/review block, two rest days; the monthly gate runs in that block. Week 28 therefore has Days 1-4 focus, Day 5 gate (120 min: gate task 90 + IELTS speaking 30), Days 6-7 rest. There is no Day 6 review day this week; the writing-rewrite/speaking-fix and band-sheet update are compressed into the gate task's evidence substep (flagged partial in coverage-checklist.md).",
+    "Budget-value flag (prescribed set vs PDF): weekBudgetMinutes uses the prescribed set (read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 150), which sums to 1335 min (22.25h) - 15 min over the PDF 22h week line, whose buffer is 135 min (PDF week cards: read 2.5h + lab 5h + DSA 3.75h + IELTS 3.5h + software 1.5h + core 1.5h + review 2h + buffer 2.25h = 22h). Buffer is not tasked; set buffer to 135 for a strict 22h sum (the roadmap rounding noted in Months 1-6).",
+    "Week 28 budget tension in the source (flagged): the week card still budgets 22h including a buffer line, while the deload cycle allows 4x5h + 2h = 22h before buffer. Planned tasks follow the deload structure; reading tasks sum to 75 min (PDF rows: Huyen Ch 10: 45 + Terraform tutorials: 30), 75 min under the read line. Focus-day totals stay at or under the 300-min ceiling (245/230/280/280; Day 5 gate block 120 + optional DSA 45).",
+    "DSA problem 5 (Pow(x, n), Medium) sits on gate Day 5 as an OPTIONAL 45-min task outside the 120-min gate block; Days 1-4 carry problems 1-4. IELTS Speaking (Full mock, timed 12 min) sits inside the gate block at 30 min (12 timed + 18 review/self-score), preserving slot order Writing T1 D1 / Listening D2 / Reading D3 / Writing T2 D4 / Speaking D5. Listening 'Full test' and the 3-passage Reading run their timed segments inside the 45-min slots (flagged partial).",
+    "Practice-sheet cadence 'every fourth week: mixed set of 10 problems from prior patterns' cannot fit a 2h gate alongside the Month-7 gate demo and oral/coding assessment; the gate task samples a mixed Months 1-7 pattern set plus the two-weeks-earlier re-solve (10 min inside the gate task, origin Week 26 Day 5 Merge Intervals) and the full 10-problem set is listed as partially mapped / optional extension in coverage-checklist.md (same treatment as Months 1-6 deloads).",
+    "Theory is scheduled by lab dependency: 1.1 Day 1 -> lab step 1; 1.3 Day 2 -> lab step 2 (IaC before the staging deploy); 1.2 Day 3 -> lab steps 3-4 (two labs share Day 3, deload pattern from Weeks 4/8/12/16/20/24); 1.4+1.5 Day 4 -> lab step 5 runbook/migration plan. The math task (canary trigger arithmetic) sits Day 3 ahead of lab step 3 rather than the usual Day 2 - same dependency logic, flagged. Day 3 AI/ML sub-block is 160 min (+10 over the 150 sub-block, flagged); day totals stay <= 300.",
+    "Canary percentage flag: the Concept line (p.67) says '10% canary' while lab step 3 says 'Release a 5% canary' (and the worked example uses 5%). The lab step governs the exercise (5%); both numbers are recorded in the lab/theory tasks and this assumption.",
+    "Huyen Ch 10 label mismatch (flagged): the week page reads 'Huyen Ch 10 - Guardrails and gateways (45 min)'; books.json and chapter map p. ix store Ch 10 as 'AI Engineering Architecture and User Feedback'. The numeric assignment is tasked as assigned with the stored heading; nothing is invented to reconcile the gloss (see reading task and coverage-checklist.md). Chapter map range for Ch 10 is W26-30, so a W28 attachment is inside the mapped range.",
+    "Terraform tutorials URL verified by fetch on 2026-12-14 on the official developer.hashicorp.com domain. No Release It! ref is attached in Week 28 (per the Month 7 brief, release-it support is W26-only; its Ch 11 Security and Ch 13 Deployment headings were examined for this week and deliberately not attached). ECS/Kubernetes remains a stretch decision note per the PDF core line, not a built task.",
+    "IELTS Listening 'Full test' and multi-passage Reading tasks exceed their 45-min slots whole; timed runs inside the slot follow the subSteps (Listening 30+15; Reading 40+5) with any remainder as flexible follow-up - flagged partial in coverage-checklist.md. Speaking 'Full mock' runs as its timed speaking section (12 min) inside the slot, as in Month 4 deload practice.",
+    "DSA pattern/invariant/complexity are derived per problem (practice sheet p.69 states only the generic instruction: state the invariant before coding, derive complexity from the optimal solution; week pattern only). LeetCode slugs are derived from the PDF problem names (sheet links are the word 'solve').",
+    "All book page fields are null pending TODO_VERIFY_FROM_BOOK_TOC - no pages invented; verified merge data for pre-existing slugs is in content/books.json and for Release It! in docs/books/month-07-index.md / content/books-additions-month-07.json (Part A audit, Month 7). Day labels are cycle days 1-7, not calendar weekdays."
+  ],
+  "tasks": [
+    {
+      "id": "m7-w28-d1-read-huyen-ch10",
+      "week": 28,
+      "day": 1,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: AI Engineering Ch 10 - Architecture and User Feedback (PDF label: Guardrails and gateways)",
+      "details": "Read chapter 10, then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it. HEADING MISMATCH (flagged): the week page (p.67) labels this 'Huyen Ch 10 - Guardrails and gateways (45 min)', but books.json and the chapter map (p. ix) store Ch 10 as 'AI Engineering Architecture and User Feedback' (printed 449-494). The numeric assignment (Ch 10) is tasked as assigned with the stored heading; the guardrail/gateway framing is treated as the week page's topic gloss, not a verified chapter title - see coverage-checklist.md. DELOAD WEEK: Days 1-4 focus, Day 5 Month-7 gate, Days 6-7 rest (see assumptions).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Read chapter",
+          "plannedMinutes": 35
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "ai-engineering",
+        "chapter": 10,
+        "sectionLabel": "AI Engineering Architecture and User Feedback",
+        "pagePrinted": "pp. 449–494",
+        "pagePdf": "pp. 473–518",
+        "note": "Verified vs purchased copy (First edition (December 2024; copyright 2025)); printed = PDF − 24"
+      },
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "local-book",
+          "label": "AI Engineering Ch 10 (your copy)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Chapter 10 read; purpose note written"
+      ],
+      "checkpoint": [
+        "Checkpoint link: why canary instead of a full deploy? (theory 1.2)"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m7-w28-d1-theory-1.1-cicd",
+      "week": 28,
+      "day": 1,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1.1: CI/CD",
+      "details": "Build once, test, scan, then deploy the same immutable artifact. A rebuild between stages is a different artifact: the image that passed tests and scans in staging is byte-identical to the one the canary serves, or the evidence does not transfer.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain ci/cd in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "Why must staging and production run the same artifact bytes?"
+      ],
+      "prerequisites": [
+        "m7-w28-d1-read-huyen-ch10"
+      ]
+    },
+    {
+      "id": "m7-w28-d1-lab-step1-build-scan",
+      "week": 28,
+      "day": 1,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 1: Build one artifact and scan it for vulnerabilities",
+      "details": "Setup: a container and CI pipeline; Terraform; a staging environment; canary configuration; a rollback runbook. Build one artifact and scan it for vulnerabilities (image + dependency scan as a pipeline gate - a failing scan stops the release, it does not decorate it). Record the digest: every later step deploys this digest. Baseline for the week: a manual deploy with no canary (the Day 3-4 comparison; its change-failure/MTTR exposure is stated at lab step 4).",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "CI pipeline: lint/type-check/unit built around the one artifact",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Image + dependency vulnerability scan gated (fail = stop)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Artifact digest recorded as the release identity",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-07/week-28/04-canary-release.ipynb",
+      "resources": [
+        {
+          "kind": "dataset",
+          "label": "Container + CI pipeline; staging environment; Terraform (lab setup)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "One scanned artifact built; digest recorded",
+        "Scan gate proven (a bad scan would stop the release)"
+      ],
+      "checkpoint": [
+        "Baseline: manual deploy with no canary (compared at lab step 4).",
+        "Checkpoint: what must be scanned before an image is promoted? (theory 1.5)"
+      ],
+      "prerequisites": [
+        "m7-w28-d1-theory-1.1-cicd"
+      ]
+    },
+    {
+      "id": "m7-w28-d1-software-pipeline",
+      "week": 28,
+      "day": 1,
+      "order": 4,
+      "type": "software",
+      "title": "Software: CI pipeline (lint, type-check, unit/integration, scan)",
+      "details": "Build the pipeline (PDF software thread, first slice): lint, type-check, unit/integration/e2e, image and dependency scanning, image push - each stage gating the next on the same artifact digest from lab step 1. Integration includes the Week 27 eval gate (quality) alongside the new security scans: a release must pass both.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Pipeline stages wired with digest passthrough",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Eval gate + scan gates both block promotion on failure",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "CI pipeline live gate-to-gate on one digest"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m7-w28-d1-lab-step1-build-scan"
+      ]
+    },
+    {
+      "id": "m7-w28-d1-dsa-spiral-matrix",
+      "week": 28,
+      "day": 1,
+      "order": 5,
+      "type": "dsa",
+      "title": "DSA: Spiral Matrix",
+      "details": "Solve 'Spiral Matrix' (Medium) in Python. Pattern: Math & Geometry (boundary peeling). Invariant: left/right/top/bottom boundaries shrink inward layer by layer; each step emits one full side in the current bounds, and the loop ends when a boundary crosses the opposite one. Complexity target: O(m*n) time, O(1) extra space (output excluded). Before coding write the invariant, target complexity and two edge cases (single row/column; empty matrix).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Spiral Matrix",
+          "url": "https://leetcode.com/problems/spiral-matrix/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Spiral Matrix solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (left/right/top/bottom boundaries shrink inward layer by layer; each step emits one full side in the current bounds, and the loop ends when a boundary crosses the opposite one.) and complexity target (O(m*n) time, O(1) extra space (output excluded)) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m7-w28-d1-ielts-writing-t1",
+      "week": 28,
+      "day": 1,
+      "order": 6,
+      "type": "ielts",
+      "title": "IELTS Writing T1: mixed charts",
+      "details": "Complete the timed IELTS t1 task 'mixed charts' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): mixed charts",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Write & Improve",
+          "url": "https://writeandimprove.com/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed IELTS t1 task completed: mixed charts",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1), in four paragraphs, with a 3-minute error check?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m7-w28-d2-read-terraform-tutorials",
+      "week": 28,
+      "day": 2,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: Terraform Tutorials - Infrastructure as code",
+      "details": "Read the Terraform tutorials (plan/apply workflow, state, and the review-before-apply discipline), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it. URL verified by fetch on 2026-12-14 on the official developer.hashicorp.com domain.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Read tutorials overview + get-started path",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "docs",
+          "label": "Terraform Tutorials (HashiCorp Developer)",
+          "url": "https://developer.hashicorp.com/terraform/tutorials",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Terraform tutorials read; purpose note written"
+      ],
+      "checkpoint": [
+        "Checkpoint link: detect drift instead of editing the cloud by hand (theory 1.3)"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m7-w28-d2-theory-1.3-iac",
+      "week": 28,
+      "day": 2,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1.3: Infrastructure as code",
+      "details": "Terraform plan and apply with remote state: changes are reviewed as a plan diff before they touch real infrastructure, and drift (real state diverging from declared state) is detected by plan, not discovered during an incident. Hand-edits in the console are invisible to the next plan - the repository, not the console, is the record.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain infrastructure as code in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "Why plan-review instead of console edits?"
+      ],
+      "prerequisites": [
+        "m7-w28-d2-read-terraform-tutorials"
+      ]
+    },
+    {
+      "id": "m7-w28-d2-lab-step2-staging-smoke",
+      "week": 28,
+      "day": 2,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 2: Deploy to staging and run smoke tests",
+      "details": "Deploy the scanned digest to staging (via Terraform plan/apply with remote state, plan reviewed first) and run smoke tests: health/readiness, one fixed-prompt generation, the Week 26 queue path, and the Week 27 eval gate against staging. Staging runs the same bytes as production will (theory 1.1) - a smoke pass on a rebuild proves nothing about the release artifact.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Terraform plan reviewed; digest applied to staging",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Smoke suite: health, generation, queue path, eval gate",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Staging evidence (versions/digest) recorded for the runbook",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-07/week-28/04-canary-release.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Staging deployed from the recorded digest via reviewed plan",
+        "Smoke tests pass on the release artifact itself"
+      ],
+      "checkpoint": [
+        "Failure to avoid: a rebuild between staging and production (different artifact)."
+      ],
+      "prerequisites": [
+        "m7-w28-d1-lab-step1-build-scan",
+        "m7-w28-d2-theory-1.3-iac",
+        "m7-w28-d2-read-terraform-tutorials"
+      ]
+    },
+    {
+      "id": "m7-w28-d2-core-cs-iam-networking",
+      "week": 28,
+      "day": 2,
+      "order": 4,
+      "type": "core-cs",
+      "title": "Core CS: AWS IAM least privilege and networking",
+      "details": "Core CS (PDF): AWS IAM least privilege, networking, backups and cost; ECS or Kubernetes as a stretch. This task owns the first two: the pipeline's IAM role can push/scan/deploy exactly what it needs and nothing else (no AdministratorAccess, short-lived credentials), and staging/production networking (ports, security groups) is declared in Terraform alongside the compute - the same plan-review discipline as lab step 2.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Least-privilege IAM for pipeline + service roles written",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Networking declared in Terraform with the environment",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "IAM least-privilege + networking recorded in the plan"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m7-w28-d2-lab-step2-staging-smoke"
+      ]
+    },
+    {
+      "id": "m7-w28-d2-dsa-set-matrix-zeroes",
+      "week": 28,
+      "day": 2,
+      "order": 5,
+      "type": "dsa",
+      "title": "DSA: Set Matrix Zeroes",
+      "details": "Solve 'Set Matrix Zeroes' (Medium) in Python. Pattern: Math & Geometry (in-place marker flags). Invariant: first row/column act as zero markers for the interior (with two booleans for the first row/column themselves - the classic self-reference trap); markers are applied only after the scan completes, so newly written zeroes never cascade. Complexity target: O(m*n) time, O(1) extra space. Before coding write the invariant, target complexity and two edge cases (zero in first row/column; no zeroes at all).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Set Matrix Zeroes",
+          "url": "https://leetcode.com/problems/set-matrix-zeroes/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Set Matrix Zeroes solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (first row/column act as zero markers for the interior (with two booleans for the first row/column themselves - the classic self-reference trap); markers are applied only after the scan completes, so newly written zeroes never cascade.) and complexity target (O(m*n) time, O(1) extra space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m7-w28-d2-ielts-listening",
+      "week": 28,
+      "day": 2,
+      "order": 6,
+      "type": "ielts",
+      "title": "IELTS Listening: Full test",
+      "details": "Complete the timed IELTS listening task 'Full test' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet. A full listening test does not fit the 45-min slot whole; run the timed sections inside the slot exactly as timed (30 min) and treat the remainder as flexible follow-up - flagged partial in coverage-checklist.md.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (30 min): Full test",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Review answers; log error types; note band estimate",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Four-skill mocks (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed IELTS LISTENING task completed: Full test",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Were answers produced under official timing, and is a band estimate plus one fix recorded?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m7-w28-d3-theory-1.2-canary",
+      "week": 28,
+      "day": 3,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1.2: Canary",
+      "details": "Send a small traffic share to the new version, watch error rate and latency, then promote or roll back automatically (concept line: 10% canary; lab step 3 uses 5%). A canary is a controlled experiment on production traffic: the promotion decision is pre-registered (thresholds on error rate/p95 vs the old version), not improvised after seeing the numbers.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain canary in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "Why canary instead of a full deploy?"
+      ],
+      "prerequisites": [
+        "m7-w28-d1-theory-1.1-cicd"
+      ]
+    },
+    {
+      "id": "m7-w28-d3-math-worked-example-canary",
+      "week": 28,
+      "day": 3,
+      "order": 2,
+      "type": "math",
+      "title": "Math: canary error-rate and rollback-trigger arithmetic (worked example)",
+      "details": "Worked example (PDF p.67): a 5% canary for 30 minutes sees a 2% error rate against a 0.5% baseline - a 4x error ratio, so the rollback trigger fires and the old version is restored without a database change. Recompute the ratio and the absolute gap (2.0% - 0.5% = 1.5 points), note why both matter (ratio for detection, gap for impact at canary volume), then write your lab step 3 trigger thresholds before releasing.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Error ratio 2.0/0.5 = 4x and gap 1.5 points (recomputed)",
+          "plannedMinutes": 7
+        },
+        {
+          "title": "Trigger rule written: ratio + absolute thresholds vs baseline",
+          "plannedMinutes": 7
+        },
+        {
+          "title": "Expected canary volume at 5% noted for lab step 3",
+          "plannedMinutes": 6
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Worked-example canary arithmetic recomputed and recorded",
+        "Rollback trigger thresholds fixed before lab step 3"
+      ],
+      "checkpoint": [
+        "Why canary instead of a full deploy? (the bounded-blast-radius answer)"
+      ],
+      "prerequisites": [
+        "m7-w28-d3-theory-1.2-canary"
+      ]
+    },
+    {
+      "id": "m7-w28-d3-lab-step3-canary",
+      "week": 28,
+      "day": 3,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 3: Release a 5% canary and watch error rate and p95",
+      "details": "Release a 5% canary (routing 5% of traffic to the new digest, 95% on the old version) and watch error rate and p95 against the pre-registered Day 3 thresholds for a fixed window. Record canary vs baseline error rate/p95 per interval; the promote/roll-back decision follows the thresholds, not opinion. (Concept line says 10%; the lab step's 5% governs the exercise - flagged in coverage-checklist.md.)",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "5% canary released on the scanned digest; routing verified",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Error rate + p95 watched vs baseline over the window",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Promote/hold decision recorded against the thresholds",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-07/week-28/04-canary-release.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "5% canary live with error-rate/p95 watched vs baseline",
+        "Decision recorded against pre-registered thresholds"
+      ],
+      "checkpoint": [
+        "Metric: error rate and p95 (canary vs old version).",
+        "Production note: automated rollback on an SLO breach."
+      ],
+      "prerequisites": [
+        "m7-w28-d2-lab-step2-staging-smoke",
+        "m7-w28-d3-theory-1.2-canary",
+        "m7-w28-d3-math-worked-example-canary"
+      ]
+    },
+    {
+      "id": "m7-w28-d3-lab-step4-rollback",
+      "week": 28,
+      "day": 3,
+      "order": 4,
+      "type": "lab",
+      "title": "Lab step 4: Trigger a rollback and time the recovery",
+      "details": "Trigger a rollback and time the recovery: deliberately roll the canary back to the old version (traffic shift + digest pin, no database change - the worked example's condition), time from trigger to old-version-serving-all-traffic, and record mean time to recovery for the release. Compare against the baseline manual deploy's exposure (no canary: full traffic on the new version until someone notices). A rollback that was never tested is a named failure mode; this step is the test.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Rollback triggered deliberately; recovery timed to full old-version traffic",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "MTTR + change-failure exposure recorded vs manual-deploy baseline",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Rollback runbook steps verified against what actually happened",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-07/week-28/04-canary-release.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Rollback executed and timed (MTTR recorded)",
+        "Baseline comparison: manual deploy vs canary/rollback recorded"
+      ],
+      "checkpoint": [
+        "Metric: deploy time, change-failure rate, mean time to recovery.",
+        "Failure: a failed rollback, or a migration that cannot be reversed (Day 4 drill)."
+      ],
+      "prerequisites": [
+        "m7-w28-d3-lab-step3-canary",
+        "m7-w28-d2-lab-step2-staging-smoke"
+      ]
+    },
+    {
+      "id": "m7-w28-d3-software-canary-rollback",
+      "week": 28,
+      "day": 3,
+      "order": 5,
+      "type": "software",
+      "title": "Software: canary routing and automated rollback wiring",
+      "details": "Wire the automation (PDF software thread): canary traffic split in configuration, the Day 3 thresholds as an automatic rollback trigger on SLO breach, and the rollback itself as a pipeline action - no manual console steps between trigger and restored traffic. Secret scanning joins the Day 4 software task; this task is the release mechanics.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Canary split + auto-rollback trigger wired in the pipeline",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Trigger-to-restore path exercised once end to end",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Canary/rollback automation live and exercised"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m7-w28-d3-lab-step3-canary",
+        "m7-w28-d3-lab-step4-rollback"
+      ]
+    },
+    {
+      "id": "m7-w28-d3-dsa-happy-number",
+      "week": 28,
+      "day": 3,
+      "order": 6,
+      "type": "dsa",
+      "title": "DSA: Happy Number",
+      "details": "Solve 'Happy Number' (Easy) in Python. Pattern: Math & Geometry (cycle detection on digit-square iteration). Invariant: iterate sum of squared digits; Floyd's tortoise/hare (or a visited set) detects the unhappy cycle - reaching 1 means happy, meeting in a cycle that is not 1 means unhappy. Complexity target: O(number of iterations) time, O(1) space with Floyd detection. Before coding write the invariant, target complexity and two edge cases (n=1; n=19 (happy); inputs entering the 4-cycle).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Happy Number",
+          "url": "https://leetcode.com/problems/happy-number/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Happy Number solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (iterate sum of squared digits; Floyd's tortoise/hare (or a visited set) detects the unhappy cycle - reaching 1 means happy, meeting in a cycle that is not 1 means unhappy.) and complexity target (O(number of iterations) time, O(1) space with Floyd detection) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m7-w28-d3-ielts-reading",
+      "week": 28,
+      "day": 3,
+      "order": 7,
+      "type": "ielts",
+      "title": "IELTS Reading: 3 passages timed",
+      "details": "Complete the timed IELTS reading task '3 passages timed' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet. Two/three passages at the official pace cannot fit the 45-min slot whole with review; the timed run inside the slot is 40 min (20 min per passage pace) plus 5 min review, and any remainder is flexible follow-up - flagged partial in coverage-checklist.md.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (40 min): 3 passages timed",
+          "plannedMinutes": 40
+        },
+        {
+          "title": "Review answers; log question types and vocabulary gaps; note band estimate",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Reading practice (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/reading",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed IELTS task completed: 3 passages timed",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Were answers produced under official timing, and is a band estimate plus one fix recorded?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m7-w28-d4-theory-1.4-migrations",
+      "week": 28,
+      "day": 4,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1.4: Migrations",
+      "details": "Expand, deploy, contract: add the new schema alongside the old, deploy code that reads/writes compatibly, then remove the old shape only after the new version is proven - so rollback remains possible at every step. A destructive schema change in one step removes the rollback path (the named irreversible-migration failure mode).",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain migrations in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "How do you roll back a schema change mid-release?"
+      ],
+      "prerequisites": [
+        "m7-w28-d2-theory-1.3-iac"
+      ]
+    },
+    {
+      "id": "m7-w28-d4-theory-1.5-security",
+      "week": 28,
+      "day": 4,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1.5: Security",
+      "details": "Least-privilege IAM, rotated secrets, image scanning and an SBOM. A secret in an image is public forever: secrets are injected at runtime from a store with rotation, never baked into layers; the SBOM (software bill of materials) is what lets you answer 'are we affected?' for the next vulnerability by query instead of by archaeology.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain security in plain language and apply it in the linked lab step"
+      ],
+      "checkpoint": [
+        "What must be scanned before an image is promoted?"
+      ],
+      "prerequisites": [
+        "m7-w28-d1-lab-step1-build-scan"
+      ]
+    },
+    {
+      "id": "m7-w28-d4-lab-step5-runbook-migration-writeup",
+      "week": 28,
+      "day": 4,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 5: Write the runbook and the migration plan; lab write-up",
+      "details": "Write the runbook and the migration plan: rollback procedure (traffic, digest, timed at lab step 4), the expand-deploy-contract migration for the service's next schema change with its rollback at each phase, and the Day 3 trigger thresholds as the operating contract. Complete the run table (baseline manual deploy / canary+auto-rollback / fixed-seed staging repeat) and write the one-page lab write-up. Artifact: deployed release candidate with canary, rollback and migration drill (drill executed in the Day 4 software task).",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Runbook written: rollback steps + thresholds + timings from lab steps 3-4",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Migration plan (expand/deploy/contract + per-phase rollback) written",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "One-page write-up: baseline vs changed, one failure + fix, 10x note",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-07/week-28/04-canary-release.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Artifact saved: release candidate with canary, rollback and migration drill",
+        "Runbook + migration plan written; one failure explained",
+        "Fresh-clone/repro check passes (pipeline + canary config rerun)"
+      ],
+      "checkpoint": [
+        "Metric: deploy time, change-failure rate, mean time to recovery.",
+        "Production note: require plan review, automated rollback and a tested migration path."
+      ],
+      "prerequisites": [
+        "m7-w28-d3-lab-step4-rollback",
+        "m7-w28-d4-theory-1.4-migrations",
+        "m7-w28-d4-theory-1.5-security"
+      ]
+    },
+    {
+      "id": "m7-w28-d4-software-secrets-iam-drill",
+      "week": 28,
+      "day": 4,
+      "order": 4,
+      "type": "software",
+      "title": "Software: secret scanning, least-privilege IAM and migration drill",
+      "details": "Close the software thread: secret scanning in the pipeline (a baked-in credential fails the build), the Day 2 least-privilege IAM applied to the production role, and a migration drill - execute the expand phase of the lab step 5 plan against staging, deploy compatible code, roll back, and prove the contract phase was not needed. The drill is what makes 'tested migration path' true instead of aspirational.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Secret scan gating the pipeline; canary secret proven caught",
+          "plannedMinutes": 10
+        },
+        {
+          "title": "Production IAM least-privilege applied via reviewed plan",
+          "plannedMinutes": 10
+        },
+        {
+          "title": "Expand/rollback migration drill executed on staging",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Secret scanning + least-privilege IAM live",
+        "Migration drill executed (expand + rollback proven)"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m7-w28-d4-lab-step5-runbook-migration-writeup",
+        "m7-w28-d2-core-cs-iam-networking",
+        "m7-w28-d4-theory-1.5-security"
+      ]
+    },
+    {
+      "id": "m7-w28-d4-core-cs-backups-cost",
+      "week": 28,
+      "day": 4,
+      "order": 5,
+      "type": "core-cs",
+      "title": "Core CS: backups, cost and ECS/Kubernetes stretch (applied)",
+      "details": "Backups and cost, applied (PDF core thread, with ECS or Kubernetes as a stretch explicitly out of scope for the timed lab): backup/restore of the service state Terraform manages, and the release's cost line - canary duplicate capacity, scan/CI minutes, idle staging - stated per release. The stretch platform choice is recorded as a decision note (what ECS/Kubernetes would change), not built.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Backup/restore path for managed state verified once",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Per-release cost line + ECS/Kubernetes decision note written",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Backup/restore verified; release cost line recorded"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m7-w28-d2-lab-step2-staging-smoke",
+        "m7-w28-d4-lab-step5-runbook-migration-writeup"
+      ]
+    },
+    {
+      "id": "m7-w28-d4-core-cs-release-audit",
+      "week": 28,
+      "day": 4,
+      "order": 6,
+      "type": "core-cs",
+      "title": "Core CS: release audit (applied)",
+      "details": "Audit the release as built: same digest staging-to-canary (theory 1.1), thresholds pre-registered (theory 1.2), plan reviewed (theory 1.3), migration reversible at every phase (theory 1.4), no secret in any layer and an SBOM published (theory 1.5). Three named failure modes checked explicitly: irreversible migration, secret baked into an image, rollback never tested - lab steps 4-5 and the Day 4 drill are the evidence. Gaps become the Week 29 load/drift/cost backlog, not Month 8 surprises.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Five-theory release checklist walked against artifacts",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Three named failure modes checked; gaps listed",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Release audit recorded; gaps carried to Week 29 backlog"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m7-w28-d4-lab-step5-runbook-migration-writeup",
+        "m7-w28-d4-software-secrets-iam-drill"
+      ]
+    },
+    {
+      "id": "m7-w28-d4-dsa-plus-one",
+      "week": 28,
+      "day": 4,
+      "order": 7,
+      "type": "dsa",
+      "title": "DSA: Plus One",
+      "details": "Solve 'Plus One' (Easy) in Python. Pattern: Math & Geometry (carry propagation). Invariant: add one from the least significant digit; carry propagates while a digit is 9 (turning to 0), and an all-9s input grows a leading 1 - the carry chain is the whole algorithm. Complexity target: O(n) time, O(1) extra space beyond the output. Before coding write the invariant, target complexity and two edge cases (all 9s; single digit 9).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Plus One",
+          "url": "https://leetcode.com/problems/plus-one/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Plus One solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (add one from the least significant digit; carry propagates while a digit is 9 (turning to 0), and an all-9s input grows a leading 1 - the carry chain is the whole algorithm.) and complexity target (O(n) time, O(1) extra space beyond the output) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m7-w28-d4-ielts-writing-t2",
+      "week": 28,
+      "day": 4,
+      "order": 8,
+      "type": "ielts",
+      "title": "IELTS Writing T2: advantages and disadvantages",
+      "details": "Complete the timed IELTS t2 task 'advantages and disadvantages' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (40 min): advantages and disadvantages",
+          "plannedMinutes": 40
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Assessment criteria (IELTS.org)",
+          "url": "https://ielts.org/cdn/Guides/ielts-writing-key-assessment-criteria.pdf",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T2 task completed: advantages and disadvantages",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1), in four paragraphs, with a 3-minute error check?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m7-w28-d5-gate-month7-review",
+      "week": 28,
+      "day": 5,
+      "order": 1,
+      "type": "gate",
+      "title": "Month 7 gate review (deload Day 5, 2h block part 1)",
+      "details": "DELOAD ASSUMPTION: Week 28 Days 1-4 focus, Day 5 = 2h Month-7 gate/review, Days 6-7 rest (PDF p.iv). Run the Month 7 gate (evidence: a deployed service with async queue, SLOs, eval-gated CI, canary/rollback and a runbook; gate tracker: Production service + SLOs): demo Weeks 25-28 artifacts from a clean checkout - containerized serving + cost baseline (W25), async pipeline with DLQ (W26), dashboard/alerts/eval-gated CI/runbook (W27), canary/rollback/migration drill (W28) - then pass-or-repair. The writing-rewrite/speaking-fix and band-sheet update of a normal Day 6 are compressed into the evidence substep (flagged partial).",
+      "plannedMinutes": 90,
+      "subSteps": [
+        {
+          "title": "Clean-checkout demo: W25 serving, W26 async/DLQ, W27 SLOs+eval CI, W28 canary/rollback+runbook",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Update evidence + band sheet; note one writing rewrite and one speaking fix",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Pass-or-repair decision on the Month 7 gate (Production service + SLOs); repair list if needed",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Oral/coding assessment + 90-second interview-focus outlines (three in full, two stretch)",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Re-solve two-weeks-earlier problem (Merge Intervals, W26 Day 5) + timed mixed-pattern DSA sample (Months 1-7)",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Month 7 gate demoed from a clean checkout (all five evidence items shown)",
+        "Pass-or-repair decision recorded with a repair list if needed",
+        "Evidence/CV line and band sheet updated; one rewrite + one speaking fix noted"
+      ],
+      "checkpoint": [
+        "Can you show deployed service + async queue + SLOs + eval-gated CI + canary/rollback + runbook, end to end, from a clean checkout?"
+      ],
+      "prerequisites": [
+        "m7-w28-d4-lab-step5-runbook-migration-writeup"
+      ]
+    },
+    {
+      "id": "m7-w28-d5-ielts-speaking",
+      "week": 28,
+      "day": 5,
+      "order": 2,
+      "type": "ielts",
+      "title": "IELTS Speaking: Full mock",
+      "details": "Complete the timed IELTS speaking task 'Full mock' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet. A full speaking mock runs as its timed speaking section (about 12 min) inside the slot, as in Month 4 deload practice; the remaining slot time is review/self-scoring.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Timed task (12 min): Full mock",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Self-score recording against fluency/coherence, lexical resource, grammatical range/accuracy, pronunciation; include a 2-minute long turn; fix one repeated error",
+          "plannedMinutes": 18
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Speaking mock (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/speaking",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Speaking recording completed: Full mock",
+        "Self-score against the four criteria recorded; one repeated error fixed (drill noted)"
+      ],
+      "checkpoint": [
+        "Does the recording show fluency/coherence, lexical resource, grammatical range and accuracy, and pronunciation, with one repeated error identified and drilled?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m7-w28-d5-dsa-powx-n-optional",
+      "week": 28,
+      "day": 5,
+      "order": 3,
+      "type": "dsa",
+      "title": "DSA: Pow(x, n) (optional)",
+      "details": "Solve 'Pow(x, n)' (Medium) in Python. Pattern: Math & Geometry (binary exponentiation). Invariant: repeated squaring: square the base each bit while multiplying the result by the base only for set bits; negative n reciprocates first (watch overflow at x=0 / n=INT_MIN). Complexity target: O(log n) time, O(1) space. Before coding write the invariant, target complexity and two edge cases (n=0; negative n; x=0 with negative n).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Pow(x, n)",
+          "url": "https://leetcode.com/problems/powx-n/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Pow(x, n) solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (repeated squaring: square the base each bit while multiplying the result by the base only for set bits; negative n reciprocates first (watch overflow at x=0 / n=INT_MIN).) and complexity target (O(log n) time, O(1) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m7-w28-d6-rest",
+      "week": 28,
+      "day": 6,
+      "order": 1,
+      "type": "rest",
+      "title": "Rest day",
+      "details": "No study planned. Rest is the task; do not make up missed hours here.",
+      "plannedMinutes": 0,
+      "subSteps": [
+        {
+          "title": "Rest - no study planned",
+          "plannedMinutes": 0
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Rest day taken with no planned study tasks"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    },
+    {
+      "id": "m7-w28-d7-rest",
+      "week": 28,
+      "day": 7,
+      "order": 1,
+      "type": "rest",
+      "title": "Rest day",
+      "details": "No study planned. Rest is the task; do not make up missed hours here.",
+      "plannedMinutes": 0,
+      "subSteps": [
+        {
+          "title": "Rest - no study planned",
+          "plannedMinutes": 0
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Rest day taken with no planned study tasks"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    }
+  ]
+}
