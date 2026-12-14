@@ -1,0 +1,79 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { CheckCircle2, Save } from "lucide-react";
+import { useSettings } from "@/lib/settings";
+
+export default function SettingsForm() {
+  const { settings, save } = useSettings();
+  const [startDate, setStartDate] = useState("");
+  const [weeklyHours, setWeeklyHours] = useState("");
+  const [saved, setSaved] = useState(false);
+
+  useEffect(() => {
+    setStartDate(settings.startDate ?? "");
+    setWeeklyHours(settings.weeklyHours != null ? String(settings.weeklyHours) : "");
+  }, [settings.startDate, settings.weeklyHours]);
+
+  return (
+    <form
+      className="rounded-3xl border border-neutral-200/90 bg-white p-5 shadow-sm sm:p-6"
+      onSubmit={(e) => {
+        e.preventDefault();
+        save({
+          startDate: startDate || null,
+          weeklyHours: weeklyHours ? Number(weeklyHours) : null,
+        });
+        setSaved(true);
+        window.setTimeout(() => setSaved(false), 2500);
+      }}
+    >
+      <div className="grid gap-5 sm:grid-cols-2">
+        <label className="block">
+          <span className="text-sm font-semibold">Month 1 start date</span>
+          <input
+            type="date"
+            value={startDate}
+            onChange={(e) => setStartDate(e.target.value)}
+            className="mt-1.5 w-full rounded-xl border border-neutral-300 bg-white px-3 py-2 text-sm focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/30 focus:outline-none"
+          />
+          <span className="mt-1 block text-xs text-neutral-500">
+            Day 1 of Week 1 is your first focus day. The cycle then runs Day 1–7
+            (Week 4 uses the deload template automatically).
+          </span>
+        </label>
+        <label className="block">
+          <span className="text-sm font-semibold">Weekly hours target</span>
+          <input
+            type="number"
+            min={1}
+            max={60}
+            step={1}
+            value={weeklyHours}
+            onChange={(e) => setWeeklyHours(e.target.value)}
+            placeholder="Roadmap default: 22"
+            className="mt-1.5 w-full rounded-xl border border-neutral-300 bg-white px-3 py-2 text-sm focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/30 focus:outline-none"
+          />
+          <span className="mt-1 block text-xs text-neutral-500">
+            Your plan at a glance. The roadmap budgets ~22h/week; set your realistic
+            number — minimum-viable weeks keep the lab + 1 DSA + 1 speaking recording.
+          </span>
+        </label>
+      </div>
+      <div className="mt-5 flex items-center gap-3">
+        <button
+          type="submit"
+          className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-500 focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:outline-none"
+        >
+          <Save className="size-4" aria-hidden /> Save settings
+        </button>
+        {saved && (
+          <span className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-700">
+            <CheckCircle2 className="size-4" aria-hidden /> Saved
+          </span>
+        )}
+        <span className="text-xs text-neutral-400">Syncs to Supabase when logged in.</span>
+      </div>
+    </form>
+  );
+}

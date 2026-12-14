@@ -634,14 +634,14 @@
         {
           "kind": "youtube",
           "label": "Karpathy micrograd - Value/graph segment (0:00-0:40)",
-          "url": null,
+          "url": "https://www.youtube.com/watch?v=VMj-3S1tku0",
           "startSec": 0,
           "endSec": 2400
         },
         {
           "kind": "youtube",
           "label": "Karpathy micrograd - MLP segment (1:20-1:59)",
-          "url": null,
+          "url": "https://www.youtube.com/watch?v=VMj-3S1tku0",
           "startSec": 4800,
           "endSec": 7140
         }

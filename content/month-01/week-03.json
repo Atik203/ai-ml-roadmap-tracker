@@ -152,7 +152,7 @@
         {
           "kind": "youtube",
           "label": "StatQuest - Bias and Variance (Clearly Explained)",
-          "url": null,
+          "url": "https://www.youtube.com/watch?v=EuBBz3bI-aA",
           "startSec": null,
           "endSec": null
         }
@@ -423,7 +423,7 @@
         {
           "kind": "youtube",
           "label": "StatQuest - Cross Validation",
-          "url": null,
+          "url": "https://www.youtube.com/watch?v=fSytzGwwBVw",
           "startSec": null,
           "endSec": null
         }
@@ -639,7 +639,7 @@
         {
           "kind": "youtube",
           "label": "StatQuest - ROC and AUC, Clearly Explained",
-          "url": null,
+          "url": "https://www.youtube.com/watch?v=4jRBRDbJemM",
           "startSec": null,
           "endSec": null
         }

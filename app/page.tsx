@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, BookOpen, CalendarRange, CloudUpload, Trophy } from "lucide-react";
+import TodayCard from "@/components/TodayCard";
 import WeekProgress from "@/components/WeekProgress";
 import { getBooks, getMonth1Weeks } from "@/lib/content";
 
@@ -64,6 +65,18 @@ export default function Home() {
           </a>
         </div>
       </section>
+
+      <TodayCard
+        weeks={weeks.map((w) => ({
+          week: w.week,
+          theme: w.theme,
+          tasks: w.tasks.map((t) => ({
+            id: t.id,
+            day: t.day,
+            plannedMinutes: t.plannedMinutes,
+          })),
+        }))}
+      />
 
       {/* Weeks */}
       <section id="weeks" className="mt-12 scroll-mt-24">

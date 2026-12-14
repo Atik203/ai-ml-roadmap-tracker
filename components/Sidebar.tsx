@@ -10,6 +10,7 @@ import {
   Lock,
   Menu,
   Route,
+  Settings as SettingsIcon,
   X,
 } from "lucide-react";
 import { countByStatus, useTaskProgress } from "@/lib/progress";
@@ -67,6 +68,17 @@ export function SidebarNav({ weeks }: { weeks: WeekNavItem[] }) {
           }`}
         >
           <LayoutDashboard className="size-4" aria-hidden /> Dashboard
+        </Link>
+        <Link
+          href="/settings"
+          aria-current={pathname === "/settings" ? "page" : undefined}
+          className={`mt-1 flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
+            pathname === "/settings"
+              ? "bg-emerald-500/15 text-emerald-300"
+              : "text-white/70 hover:bg-white/5 hover:text-white"
+          }`}
+        >
+          <SettingsIcon className="size-4" aria-hidden /> Settings &amp; backup
         </Link>
 
         <p className="px-3 pt-6 pb-2 text-[10px] font-semibold tracking-[0.18em] text-white/40 uppercase">
