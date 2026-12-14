@@ -1,0 +1,808 @@
+[
+  {
+    "slug": "building-ml-apps",
+    "title": "Building Machine Learning Powered Applications: Going from Idea to Product",
+    "author": "Emmanuel Ameisen",
+    "editionExpected": "2020",
+    "editionFound": "First edition (February 2020)",
+    "year": 2020,
+    "isbn": "978-1-492-04511-3",
+    "priority": "P1",
+    "buyMonth": 5,
+    "pdfPageOffset": 20,
+    "offsetConfidence": "high",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "From Product Goal to ML Framing",
+        "printedPageStart": 3,
+        "printedPageEnd": 22,
+        "pdfPageStart": 23,
+        "pdfPageEnd": 42,
+        "relevance": "support-m5",
+        "sections": [
+          {
+            "heading": "Estimate What Is Possible",
+            "printedPageStart": 4,
+            "pdfPageStart": 24
+          },
+          {
+            "heading": "Models",
+            "printedPageStart": 5,
+            "pdfPageStart": 25
+          },
+          {
+            "heading": "Data",
+            "printedPageStart": 13,
+            "pdfPageStart": 33
+          },
+          {
+            "heading": "Framing the ML Editor",
+            "printedPageStart": 15,
+            "pdfPageStart": 35
+          },
+          {
+            "heading": "Trying to Do It All with ML: An End-to-End Framework",
+            "printedPageStart": 16,
+            "pdfPageStart": 36
+          },
+          {
+            "heading": "The Simplest Approach: Being the Algorithm",
+            "printedPageStart": 17,
+            "pdfPageStart": 37
+          },
+          {
+            "heading": "Middle Ground: Learning from Our Experience",
+            "printedPageStart": 18,
+            "pdfPageStart": 38
+          },
+          {
+            "heading": "Monica Rogati: How to Choose and Prioritize ML Projects",
+            "printedPageStart": 20,
+            "pdfPageStart": 40
+          },
+          {
+            "heading": "Conclusion",
+            "printedPageStart": 22,
+            "pdfPageStart": 42
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "title": "Create a Plan",
+        "printedPageStart": 23,
+        "printedPageEnd": 44,
+        "pdfPageStart": 43,
+        "pdfPageEnd": 64,
+        "relevance": "support-m5",
+        "sections": [
+          {
+            "heading": "Measuring Success",
+            "printedPageStart": 23,
+            "pdfPageStart": 43
+          },
+          {
+            "heading": "Business Performance",
+            "printedPageStart": 24,
+            "pdfPageStart": 44
+          },
+          {
+            "heading": "Model Performance",
+            "printedPageStart": 25,
+            "pdfPageStart": 45
+          },
+          {
+            "heading": "Freshness and Distribution Shift",
+            "printedPageStart": 28,
+            "pdfPageStart": 48
+          },
+          {
+            "heading": "Speed",
+            "printedPageStart": 30,
+            "pdfPageStart": 50
+          },
+          {
+            "heading": "Estimate Scope and Challenges",
+            "printedPageStart": 31,
+            "pdfPageStart": 51
+          },
+          {
+            "heading": "Leverage Domain Expertise",
+            "printedPageStart": 31,
+            "pdfPageStart": 51
+          },
+          {
+            "heading": "Stand on the Shoulders of Giants",
+            "printedPageStart": 32,
+            "pdfPageStart": 52
+          },
+          {
+            "heading": "ML Editor Planning",
+            "printedPageStart": 36,
+            "pdfPageStart": 56
+          },
+          {
+            "heading": "Initial Plan for an Editor",
+            "printedPageStart": 36,
+            "pdfPageStart": 56
+          },
+          {
+            "heading": "Always Start with a Simple Model",
+            "printedPageStart": 36,
+            "pdfPageStart": 56
+          },
+          {
+            "heading": "To Make Regular Progress: Start Simple",
+            "printedPageStart": 37,
+            "pdfPageStart": 57
+          },
+          {
+            "heading": "Start with a Simple Pipeline",
+            "printedPageStart": 37,
+            "pdfPageStart": 57
+          },
+          {
+            "heading": "Pipeline for the ML Editor",
+            "printedPageStart": 39,
+            "pdfPageStart": 59
+          },
+          {
+            "heading": "Conclusion",
+            "printedPageStart": 40,
+            "pdfPageStart": 60
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "title": "Build Your First End-to-End Pipeline",
+        "printedPageStart": 45,
+        "printedPageEnd": 54,
+        "pdfPageStart": 65,
+        "pdfPageEnd": 74,
+        "relevance": "support-m5",
+        "sections": [
+          {
+            "heading": "The Simplest Scaffolding",
+            "printedPageStart": 45,
+            "pdfPageStart": 65
+          },
+          {
+            "heading": "Prototype of an ML Editor",
+            "printedPageStart": 47,
+            "pdfPageStart": 67
+          },
+          {
+            "heading": "Parse and Clean Data",
+            "printedPageStart": 47,
+            "pdfPageStart": 67
+          },
+          {
+            "heading": "Tokenizing Text",
+            "printedPageStart": 48,
+            "pdfPageStart": 68
+          },
+          {
+            "heading": "Generating Features",
+            "printedPageStart": 48,
+            "pdfPageStart": 68
+          },
+          {
+            "heading": "Test Your Workflow",
+            "printedPageStart": 50,
+            "pdfPageStart": 70
+          },
+          {
+            "heading": "User Experience",
+            "printedPageStart": 50,
+            "pdfPageStart": 70
+          },
+          {
+            "heading": "Modeling Results",
+            "printedPageStart": 51,
+            "pdfPageStart": 71
+          },
+          {
+            "heading": "ML Editor Prototype Evaluation",
+            "printedPageStart": 52,
+            "pdfPageStart": 72
+          },
+          {
+            "heading": "Model",
+            "printedPageStart": 53,
+            "pdfPageStart": 73
+          },
+          {
+            "heading": "User Experience",
+            "printedPageStart": 53,
+            "pdfPageStart": 73
+          },
+          {
+            "heading": "Conclusion",
+            "printedPageStart": 54,
+            "pdfPageStart": 74
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "title": "Acquire an Initial Dataset",
+        "printedPageStart": 55,
+        "printedPageEnd": 94,
+        "pdfPageStart": 75,
+        "pdfPageEnd": 114,
+        "relevance": "support-m5",
+        "sections": [
+          {
+            "heading": "Iterate on Datasets",
+            "printedPageStart": 55,
+            "pdfPageStart": 75
+          },
+          {
+            "heading": "Do Data Science",
+            "printedPageStart": 56,
+            "pdfPageStart": 76
+          },
+          {
+            "heading": "Explore Your First Dataset",
+            "printedPageStart": 57,
+            "pdfPageStart": 77
+          },
+          {
+            "heading": "Be Efficient, Start Small",
+            "printedPageStart": 57,
+            "pdfPageStart": 77
+          },
+          {
+            "heading": "Insights Versus Products",
+            "printedPageStart": 58,
+            "pdfPageStart": 78
+          },
+          {
+            "heading": "A Data Quality Rubric",
+            "printedPageStart": 58,
+            "pdfPageStart": 78
+          },
+          {
+            "heading": "Label to Find Data Trends",
+            "printedPageStart": 64,
+            "pdfPageStart": 84
+          },
+          {
+            "heading": "Summary Statistics",
+            "printedPageStart": 65,
+            "pdfPageStart": 85
+          },
+          {
+            "heading": "Explore and Label Efficiently",
+            "printedPageStart": 67,
+            "pdfPageStart": 87
+          },
+          {
+            "heading": "Be the Algorithm",
+            "printedPageStart": 82,
+            "pdfPageStart": 102
+          },
+          {
+            "heading": "Data Trends",
+            "printedPageStart": 84,
+            "pdfPageStart": 104
+          },
+          {
+            "heading": "Let Data Inform Features and Models",
+            "printedPageStart": 85,
+            "pdfPageStart": 105
+          },
+          {
+            "heading": "Build Features Out of Patterns",
+            "printedPageStart": 85,
+            "pdfPageStart": 105
+          },
+          {
+            "heading": "ML Editor Features",
+            "printedPageStart": 88,
+            "pdfPageStart": 108
+          },
+          {
+            "heading": "Robert Munro: How Do You Find, Label, and Leverage Data?",
+            "printedPageStart": 89,
+            "pdfPageStart": 109
+          },
+          {
+            "heading": "Conclusion",
+            "printedPageStart": 90,
+            "pdfPageStart": 110
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "title": "Train and Evaluate Your Model",
+        "printedPageStart": 95,
+        "printedPageEnd": 126,
+        "pdfPageStart": 115,
+        "pdfPageEnd": 146,
+        "relevance": "support-m5",
+        "sections": [
+          {
+            "heading": "The Simplest Appropriate Model",
+            "printedPageStart": 95,
+            "pdfPageStart": 115
+          },
+          {
+            "heading": "Simple Models",
+            "printedPageStart": 96,
+            "pdfPageStart": 116
+          },
+          {
+            "heading": "From Patterns to Models",
+            "printedPageStart": 98,
+            "pdfPageStart": 118
+          },
+          {
+            "heading": "Split Your Dataset",
+            "printedPageStart": 99,
+            "pdfPageStart": 119
+          },
+          {
+            "heading": "ML Editor Data Split",
+            "printedPageStart": 105,
+            "pdfPageStart": 125
+          },
+          {
+            "heading": "Judge Performance",
+            "printedPageStart": 106,
+            "pdfPageStart": 126
+          },
+          {
+            "heading": "Evaluate Your Model: Look Beyond Accuracy",
+            "printedPageStart": 109,
+            "pdfPageStart": 129
+          },
+          {
+            "heading": "Contrast Data and Predictions",
+            "printedPageStart": 109,
+            "pdfPageStart": 129
+          },
+          {
+            "heading": "Confusion Matrix",
+            "printedPageStart": 110,
+            "pdfPageStart": 130
+          },
+          {
+            "heading": "ROC Curve",
+            "printedPageStart": 111,
+            "pdfPageStart": 131
+          },
+          {
+            "heading": "Calibration Curve",
+            "printedPageStart": 114,
+            "pdfPageStart": 134
+          },
+          {
+            "heading": "Dimensionality Reduction for Errors",
+            "printedPageStart": 116,
+            "pdfPageStart": 136
+          },
+          {
+            "heading": "The Top-k Method",
+            "printedPageStart": 116,
+            "pdfPageStart": 136
+          },
+          {
+            "heading": "Other Models",
+            "printedPageStart": 121,
+            "pdfPageStart": 141
+          },
+          {
+            "heading": "Evaluate Feature Importance",
+            "printedPageStart": 121,
+            "pdfPageStart": 141
+          },
+          {
+            "heading": "Directly from a Classifier",
+            "printedPageStart": 122,
+            "pdfPageStart": 142
+          },
+          {
+            "heading": "Black-Box Explainers",
+            "printedPageStart": 123,
+            "pdfPageStart": 143
+          },
+          {
+            "heading": "Conclusion",
+            "printedPageStart": 125,
+            "pdfPageStart": 145
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "title": "Debug Your ML Problems",
+        "printedPageStart": 127,
+        "printedPageEnd": 152,
+        "pdfPageStart": 147,
+        "pdfPageEnd": 172,
+        "relevance": "support-m5",
+        "sections": [
+          {
+            "heading": "Software Best Practices",
+            "printedPageStart": 127,
+            "pdfPageStart": 147
+          },
+          {
+            "heading": "ML-Specific Best Practices",
+            "printedPageStart": 128,
+            "pdfPageStart": 148
+          },
+          {
+            "heading": "Debug Wiring: Visualizing and Testing",
+            "printedPageStart": 130,
+            "pdfPageStart": 150
+          },
+          {
+            "heading": "Start with One Example",
+            "printedPageStart": 130,
+            "pdfPageStart": 150
+          },
+          {
+            "heading": "Test Your ML Code",
+            "printedPageStart": 136,
+            "pdfPageStart": 156
+          },
+          {
+            "heading": "Debug Training: Make Your Model Learn",
+            "printedPageStart": 140,
+            "pdfPageStart": 160
+          },
+          {
+            "heading": "Task Difficulty",
+            "printedPageStart": 142,
+            "pdfPageStart": 162
+          },
+          {
+            "heading": "Optimization Problems",
+            "printedPageStart": 144,
+            "pdfPageStart": 164
+          },
+          {
+            "heading": "Debug Generalization: Make Your Model Useful",
+            "printedPageStart": 146,
+            "pdfPageStart": 166
+          },
+          {
+            "heading": "Data Leakage",
+            "printedPageStart": 147,
+            "pdfPageStart": 167
+          },
+          {
+            "heading": "Overfitting",
+            "printedPageStart": 147,
+            "pdfPageStart": 167
+          },
+          {
+            "heading": "Consider the Task at Hand",
+            "printedPageStart": 150,
+            "pdfPageStart": 170
+          },
+          {
+            "heading": "Conclusion",
+            "printedPageStart": 151,
+            "pdfPageStart": 171
+          }
+        ]
+      },
+      {
+        "number": 7,
+        "title": "Using Classifiers for Writing Recommendations",
+        "printedPageStart": 153,
+        "printedPageEnd": 170,
+        "pdfPageStart": 173,
+        "pdfPageEnd": 190,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Extracting Recommendations from Models",
+            "printedPageStart": 154,
+            "pdfPageStart": 174
+          },
+          {
+            "heading": "What Can We Achieve Without a Model?",
+            "printedPageStart": 154,
+            "pdfPageStart": 174
+          },
+          {
+            "heading": "Extracting Global Feature Importance",
+            "printedPageStart": 155,
+            "pdfPageStart": 175
+          },
+          {
+            "heading": "Using a Model’s Score",
+            "printedPageStart": 156,
+            "pdfPageStart": 176
+          },
+          {
+            "heading": "Extracting Local Feature Importance",
+            "printedPageStart": 157,
+            "pdfPageStart": 177
+          },
+          {
+            "heading": "Comparing Models",
+            "printedPageStart": 159,
+            "pdfPageStart": 179
+          },
+          {
+            "heading": "Version 1: The Report Card",
+            "printedPageStart": 160,
+            "pdfPageStart": 180
+          },
+          {
+            "heading": "Version 2: More Powerful, More Unclear",
+            "printedPageStart": 160,
+            "pdfPageStart": 180
+          },
+          {
+            "heading": "Version 3: Understandable Recommendations",
+            "printedPageStart": 162,
+            "pdfPageStart": 182
+          },
+          {
+            "heading": "Generating Editing Recommendations",
+            "printedPageStart": 163,
+            "pdfPageStart": 183
+          },
+          {
+            "heading": "Conclusion",
+            "printedPageStart": 167,
+            "pdfPageStart": 187
+          }
+        ]
+      },
+      {
+        "number": 8,
+        "title": "Considerations When Deploying Models",
+        "printedPageStart": 171,
+        "printedPageEnd": 182,
+        "pdfPageStart": 191,
+        "pdfPageEnd": 202,
+        "relevance": "support-m5",
+        "sections": [
+          {
+            "heading": "Data Concerns",
+            "printedPageStart": 172,
+            "pdfPageStart": 192
+          },
+          {
+            "heading": "Data Ownership",
+            "printedPageStart": 172,
+            "pdfPageStart": 192
+          },
+          {
+            "heading": "Data Bias",
+            "printedPageStart": 173,
+            "pdfPageStart": 193
+          },
+          {
+            "heading": "Systemic Bias",
+            "printedPageStart": 174,
+            "pdfPageStart": 194
+          },
+          {
+            "heading": "Modeling Concerns",
+            "printedPageStart": 175,
+            "pdfPageStart": 195
+          },
+          {
+            "heading": "Feedback Loops",
+            "printedPageStart": 175,
+            "pdfPageStart": 195
+          },
+          {
+            "heading": "Inclusive Model Performance",
+            "printedPageStart": 177,
+            "pdfPageStart": 197
+          },
+          {
+            "heading": "Considering Context",
+            "printedPageStart": 177,
+            "pdfPageStart": 197
+          },
+          {
+            "heading": "Adversaries",
+            "printedPageStart": 178,
+            "pdfPageStart": 198
+          },
+          {
+            "heading": "Abuse Concerns and Dual-Use",
+            "printedPageStart": 179,
+            "pdfPageStart": 199
+          },
+          {
+            "heading": "Chris Harland: Shipping Experiments",
+            "printedPageStart": 180,
+            "pdfPageStart": 200
+          },
+          {
+            "heading": "Conclusion",
+            "printedPageStart": 182,
+            "pdfPageStart": 202
+          }
+        ]
+      },
+      {
+        "number": 9,
+        "title": "Choose Your Deployment Option",
+        "printedPageStart": 183,
+        "printedPageEnd": 194,
+        "pdfPageStart": 203,
+        "pdfPageEnd": 214,
+        "relevance": "reference",
+        "sections": [
+          {
+            "heading": "Server-Side Deployment",
+            "printedPageStart": 183,
+            "pdfPageStart": 203
+          },
+          {
+            "heading": "Streaming Application or API",
+            "printedPageStart": 184,
+            "pdfPageStart": 204
+          },
+          {
+            "heading": "Batch Predictions",
+            "printedPageStart": 186,
+            "pdfPageStart": 206
+          },
+          {
+            "heading": "Client-Side Deployment",
+            "printedPageStart": 188,
+            "pdfPageStart": 208
+          },
+          {
+            "heading": "On Device",
+            "printedPageStart": 189,
+            "pdfPageStart": 209
+          },
+          {
+            "heading": "Browser Side",
+            "printedPageStart": 191,
+            "pdfPageStart": 211
+          },
+          {
+            "heading": "Federated Learning: A Hybrid Approach",
+            "printedPageStart": 191,
+            "pdfPageStart": 211
+          },
+          {
+            "heading": "Conclusion",
+            "printedPageStart": 193,
+            "pdfPageStart": 213
+          }
+        ]
+      },
+      {
+        "number": 10,
+        "title": "Build Safeguards for Models",
+        "printedPageStart": 195,
+        "printedPageEnd": 216,
+        "pdfPageStart": 215,
+        "pdfPageEnd": 236,
+        "relevance": "support-m5",
+        "sections": [
+          {
+            "heading": "Engineer Around Failures",
+            "printedPageStart": 195,
+            "pdfPageStart": 215
+          },
+          {
+            "heading": "Input and Output Checks",
+            "printedPageStart": 196,
+            "pdfPageStart": 216
+          },
+          {
+            "heading": "Model Failure Fallbacks",
+            "printedPageStart": 200,
+            "pdfPageStart": 220
+          },
+          {
+            "heading": "Engineer for Performance",
+            "printedPageStart": 204,
+            "pdfPageStart": 224
+          },
+          {
+            "heading": "Scale to Multiple Users",
+            "printedPageStart": 204,
+            "pdfPageStart": 224
+          },
+          {
+            "heading": "Model and Data Life Cycle Management",
+            "printedPageStart": 207,
+            "pdfPageStart": 227
+          },
+          {
+            "heading": "Data Processing and DAGs",
+            "printedPageStart": 210,
+            "pdfPageStart": 230
+          },
+          {
+            "heading": "Ask for Feedback",
+            "printedPageStart": 211,
+            "pdfPageStart": 231
+          },
+          {
+            "heading": "Chris Moody: Empowering Data Scientists to Deploy Models",
+            "printedPageStart": 214,
+            "pdfPageStart": 234
+          },
+          {
+            "heading": "Conclusion",
+            "printedPageStart": 216,
+            "pdfPageStart": 236
+          }
+        ]
+      },
+      {
+        "number": 11,
+        "title": "Monitor and Update Models",
+        "printedPageStart": 217,
+        "printedPageEnd": 230,
+        "pdfPageStart": 237,
+        "pdfPageEnd": 250,
+        "relevance": "support-m5",
+        "sections": [
+          {
+            "heading": "Monitoring Saves Lives",
+            "printedPageStart": 217,
+            "pdfPageStart": 237
+          },
+          {
+            "heading": "Monitoring to Inform Refresh Rate",
+            "printedPageStart": 217,
+            "pdfPageStart": 237
+          },
+          {
+            "heading": "Monitor to Detect Abuse",
+            "printedPageStart": 218,
+            "pdfPageStart": 238
+          },
+          {
+            "heading": "Choose What to Monitor",
+            "printedPageStart": 219,
+            "pdfPageStart": 239
+          },
+          {
+            "heading": "Performance Metrics",
+            "printedPageStart": 219,
+            "pdfPageStart": 239
+          },
+          {
+            "heading": "Business Metrics",
+            "printedPageStart": 222,
+            "pdfPageStart": 242
+          },
+          {
+            "heading": "CI/CD for ML",
+            "printedPageStart": 223,
+            "pdfPageStart": 243
+          },
+          {
+            "heading": "A/B Testing and Experimentation",
+            "printedPageStart": 224,
+            "pdfPageStart": 244
+          },
+          {
+            "heading": "Other Approaches",
+            "printedPageStart": 227,
+            "pdfPageStart": 247
+          },
+          {
+            "heading": "Conclusion",
+            "printedPageStart": 228,
+            "pdfPageStart": 248
+          }
+        ]
+      }
+    ]
+  }
+]

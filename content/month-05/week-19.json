@@ -1,0 +1,1389 @@
+{
+  "week": 19,
+  "month": 5,
+  "theme": "Model adaptation and LoRA",
+  "goal": "Fine-tuning is often the wrong first move: compare prompting, retrieval and adaptation, then train a small LoRA adapter and defend the choice with held-out evidence. Mental model: Adaptation choice = f(failure type, data volume, latency, cost); prompt -> retrieve -> fine-tune, in that order.",
+  "weekBudgetMinutes": {
+    "read": 150,
+    "lab": 300,
+    "dsa": 225,
+    "ielts": 210,
+    "software": 90,
+    "core": 90,
+    "review": 120,
+    "buffer": 150,
+    "theoryMathPlanned": 120,
+    "plannedTaskTotal": 1320
+  },
+  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 (prescribed set uses buffer 150 - see assumptions). Planned tasks match lab/DSA/software/core/review exactly and reading exactly (PDF rows: Raschka Ch 7: 90 + Domain SLMs Ch 2: 60 = 150 = the read line); IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Worked day totals: 290/280/220/200/210 (AI/ML sub-blocks 170/160/100/80/60 - Day 1 +20 and Day 2 +10 over the 150 sub-block, flagged; every day total <= 300). Buffer is not a task. Planned total from tasks: 1320.",
+  "keyModel": "Adaptation choice = f(failure type, data volume, latency, cost). Prompt -> retrieve -> fine-tune, in that order.",
+  "workedExample": "For d=4096 and rank 8, one LoRA matrix pair has 2 x 4096 x 8 = 65,536 parameters. Full fine-tuning updates 16.8M weights in a single 4096x4096 matrix.",
+  "checkpointQuestions": [
+    "When is fine-tuning the wrong choice?",
+    "What do rank and alpha control?",
+    "How do you prevent eval leakage?"
+  ],
+  "labSetup": "500-2,000 instruction pairs; 80/10/10 split; a small base model; LoRA rank 8 or 16; one GPU or a hosted trainer.",
+  "labBaseline": "Prompt-only with the same base model.",
+  "labMetric": "Task accuracy or win rate, latency and cost per 1,000 requests.",
+  "labFailure": "An improvement on training data that disappears on the held-out set.",
+  "productionNote": "Version adapter, base model and data hash together; an adapter without its base is not reproducible.",
+  "interviewFocus": [
+    {
+      "label": "Explain",
+      "text": "how LoRA works",
+      "taskIds": [
+        "m5-w19-d3-theory-1-4-lora",
+        "m5-w19-d3-lab-step3-train-lora",
+        "m5-w19-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Compare",
+      "text": "RAG versus fine-tuning",
+      "taskIds": [
+        "m5-w19-d1-theory-1-1-intervention-order",
+        "m5-w19-d2-lab-step2-prompt-baseline",
+        "m5-w19-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Debug",
+      "text": "a fine-tune that does not improve held-out performance",
+      "taskIds": [
+        "m5-w19-d4-theory-1-5-serving-evaluation",
+        "m5-w19-d4-lab-step4-evaluate-vs-baseline",
+        "m5-w19-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Measure",
+      "text": "win rate against prompt-only",
+      "taskIds": [
+        "m5-w19-d2-math-lora-params-split",
+        "m5-w19-d4-lab-step4-evaluate-vs-baseline",
+        "m5-w19-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Design",
+      "text": "an adaptation strategy",
+      "taskIds": [
+        "m5-w19-d1-theory-1-1-intervention-order",
+        "m5-w19-d1-lab-step1-curate-split",
+        "m5-w19-d6-review-mock-checkpoint"
+      ]
+    }
+  ],
+  "artifact": "Small LoRA/QLoRA run with a baseline comparison, evaluation gate and limitations note.",
+  "minimumViableWeek": "If the week collapses: keep the lab, one DSA problem, one speaking recording and the artifact. Drop the extra reading, not sleep.",
+  "assumptions": [
+    "Budget-value flag (prescribed set vs PDF): weekBudgetMinutes uses the prescribed set (read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 150), which sums to 1335 min (22.25h) - 15 min over the PDF 22h week line, whose buffer is 135 min (PDF week cards: read 2.5h + lab 5h + DSA 3.75h + IELTS 3.5h + software 1.5h + core 1.5h + review 2h + buffer 2.25h = 22h). Buffer is not tasked; set buffer to 135 for a strict 22h sum (the roadmap rounding noted in Months 1-4).",
+    "CONFLICT (flagged): Domain SLMs Ch 2 is assigned here (60 min, PDF p.45) but the buy table (p.v, book #21) classifies Domain-Specific Small Language Models (Iozzia, 2026) as P2 / buy 'After M8'. Included as assigned; do not buy the book for this week alone - Manning excerpt/subscription suffices. It has no slug in books.json and no PDF in Books/Buy, so it is carried as a verified resource only (Manning book page, fetched 2026-12-14), never a bookRef.",
+    "Chapter-map note (p.ix): the map lists Raschka Ch 6 (finetuning for classification) and Ch 7 (instruction finetuning) for W19; the week page assigns only Ch 7 (90 min). Followed the week page; Ch 6 is not tasked (optional extension, flagged in coverage-checklist.md).",
+    "Theory dependency swap (flagged): 1.2 dataset curation is formalised on Day 2 after lab step 1 freezes the split on Day 1 (the lab records the curation decision + hash mechanically; theory 1.2 then audits quality/masking before training on Day 3 - if the audit invalidates the split, re-freeze and re-hash before lab step 3). Otherwise numeric order is kept (1.1 -> lab 1/2, 1.3+1.4 Day 3 -> lab 3, 1.5 Day 4 -> labs 4-5).",
+    "Optional support refs (pages null, TODO_VERIFY_FROM_BOOK_TOC): ai-engineering Ch 7 on theory 1.3, raschka Appendix E on theory 1.4 (LoRA), building-ml-apps Ch 5 on theory 1.5 (held-out evaluation discipline only; the 2020 text has no LoRA/fine-tuning content and is never cited for adaptation mechanics).",
+    "IELTS Listening 'Full test' does not fit the 45-min slot whole (30 timed + 15 review; remainder flexible) - flagged partial in coverage-checklist.md.",
+    "DSA pattern/invariant/complexity are derived per problem (practice sheet p.49 states only the generic instruction: state the invariant before coding, derive complexity from the optimal solution; week pattern only).",
+    "All book page fields are null pending TODO_VERIFY_FROM_BOOK_TOC - no pages invented; verified pages for the main agent's merge are in docs/books/month-05-index.md / content/books-additions-month-05.json (Part A audit, Month 5) and books.json for pre-existing slugs. Day labels are cycle days 1-7, not calendar weekdays.",
+    "Raschka Ch. 6 (chapter map p.ix -> W19) added post-hoc as an optional 20m Day-1 skim (pages merged from books.json); Ch. 7 remains the governing reading."
+  ],
+  "tasks": [
+    {
+      "id": "m5-w19-d1-read-raschka-ch7",
+      "week": 19,
+      "day": 1,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: Raschka Ch 7 - Fine-tuning to Follow Instructions",
+      "details": "Read chapter 7 on instruction finetuning (building instruction datasets, masking to train on responses, and evaluating the tuned model against the base), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it. Chapter 6 (finetuning for classification) is listed for W19 on the chapter map (p.ix) but is not assigned on the week page; the week page governs - Ch 6 is not tasked (flagged in coverage-checklist.md).",
+      "plannedMinutes": 90,
+      "subSteps": [
+        {
+          "title": "Read chapter 7 (instruction data, masking, evaluation)",
+          "plannedMinutes": 80
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "raschka",
+        "chapter": 7,
+        "sectionLabel": "Fine-tuning to follow instructions",
+        "pagePrinted": "pp. 204–250",
+        "pagePdf": "pp. 226–272",
+        "note": "Verified vs purchased copy (First edition (copyright 2025)); printed = PDF − 22"
+      },
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "local-book",
+          "label": "Build a Large Language Model (From Scratch) Ch 7 (your copy)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Chapter 7 read; purpose note written"
+      ],
+      "checkpoint": [
+        "When is fine-tuning the wrong choice? (formalised in theory 1.1)"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m5-w19-d1-read-raschka-ch6",
+      "week": 19,
+      "day": 1,
+      "order": 2,
+      "type": "reading",
+      "title": "Optional: Raschka Ch 6 — Fine-tuning for Classification",
+      "details": "Chapter map (p.ix) assigns Raschka Ch. 6 to Week 19; the week page assigns Ch. 7 (instruction fine-tuning) as the governing reading. Skim Ch. 6 selectively (20m) for the classification-head fine-tuning pattern before the LoRA lab — optional support.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Skim Ch. 6 (classification fine-tuning via LLM head)",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Note how it differs from instruction fine-tuning (Ch. 7)",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "raschka",
+        "chapter": 6,
+        "sectionLabel": "Fine-tuning for classification",
+        "pagePrinted": "pp. 169–203",
+        "pagePdf": "pp. 191–225",
+        "note": "Verified vs purchased copy (First edition (copyright 2025)); printed = PDF − 22"
+      },
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Ch. 6 skimmed; classification vs instruction fine-tuning contrast noted (optional task)"
+      ],
+      "checkpoint": [
+        "When would you fine-tune a classification head instead of instruction-tune?"
+      ],
+      "prerequisites": [],
+      "optional": true
+    },
+    {
+      "id": "m5-w19-d1-theory-1-1-intervention-order",
+      "week": 19,
+      "day": 1,
+      "order": 3,
+      "type": "theory",
+      "title": "Theory 1.1: Intervention order",
+      "details": "Use prompting for format, retrieval for knowledge and fine-tuning for behaviour or style. Choose the cheapest intervention that fixes the failure: if the model lacks a fact, retrieve it; if it lacks a format, prompt it; fine-tune only when the behaviour itself must change and prompting/retrieval demonstrably cannot fix it on the held-out set.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can state the intervention order (prompt -> retrieve -> fine-tune) and the failure type each step fixes"
+      ],
+      "checkpoint": [
+        "When is fine-tuning the wrong choice?"
+      ],
+      "prerequisites": [
+        "m5-w19-d1-read-raschka-ch7"
+      ]
+    },
+    {
+      "id": "m5-w19-d1-lab-step1-curate-split",
+      "week": 19,
+      "day": 1,
+      "order": 4,
+      "type": "lab",
+      "title": "Lab step 1: Curate and deduplicate the dataset; freeze a held-out split",
+      "details": "Setup: 500-2,000 instruction pairs; 80/10/10 split; a small base model; LoRA rank 8 or 16; one GPU or a hosted trainer. Curate pairs for quality (deduplicate near-duplicates, consistent labels/format), then freeze an 80/10/10 train/val/test split with a recorded data hash - the held-out test split is locked before any training and never touched again.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Curate 500-2,000 instruction pairs; deduplicate and check label consistency",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Freeze 80/10/10 train/val/test split; record data hash",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Decision recorded: why adaptation (not prompt/retrieval alone) for this failure",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-05/week-19/03-lora-baseline.ipynb",
+      "resources": [
+        {
+          "kind": "dataset",
+          "label": "500-2,000 curated instruction pairs (built in lab step 1)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Dataset curated and deduplicated with counts recorded",
+        "Held-out split frozen and hashed before training"
+      ],
+      "checkpoint": [
+        "Baseline (lab step 2): prompt-only with the same base model on the held-out set."
+      ],
+      "prerequisites": [
+        "m5-w19-d1-theory-1-1-intervention-order"
+      ]
+    },
+    {
+      "id": "m5-w19-d1-software-run-manifest",
+      "week": 19,
+      "day": 1,
+      "order": 5,
+      "type": "software",
+      "title": "Software: training-run manifest (split, config, seeds)",
+      "details": "Package the run from the start: a manifest recording dataset split + data hash, config (base model, rank/alpha, target modules, masking), and seeds - so the step 3 adapter can be reproduced and its evaluation audited against the frozen split.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Manifest v1: split + data hash + base model recorded",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Config + seeds recorded before training",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Run manifest exists before training starts"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m5-w19-d1-lab-step1-curate-split"
+      ]
+    },
+    {
+      "id": "m5-w19-d1-dsa-word-ladder",
+      "week": 19,
+      "day": 1,
+      "order": 6,
+      "type": "dsa",
+      "title": "DSA: Word Ladder",
+      "details": "Solve 'Word Ladder' (Hard) in Python. Pattern: Graphs & Advanced Graphs (BFS over transformations). Invariant: BFS over words where neighbours differ by one letter: BFS layer equals the number of transformations, so the first time the end word is reached the path is shortest; wildcard-pattern buckets generate each neighbour set once. Complexity target: O(N x L^2) time (neighbour generation), O(N x L) space (pattern buckets) - N words of length L. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Word Ladder",
+          "url": "https://leetcode.com/problems/word-ladder/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Word Ladder solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (BFS over words where neighbours differ by one letter: BFS layer equals the number of transformations, so the first time the end word is reached the path is shortest; wildcard-pattern buckets generate each neighbour set once.) and complexity target (O(N x L^2) time (neighbour generation), O(N x L) space (pattern buckets) - N words of length L) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m5-w19-d1-ielts-writing-t1",
+      "week": 19,
+      "day": 1,
+      "order": 7,
+      "type": "ielts",
+      "title": "IELTS Writing T1: process diagram",
+      "details": "Complete the timed IELTS Writing T1 task 'process diagram' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): process diagram",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Official samples with band scores (IELTS.org)",
+          "url": "https://ielts.org/cdn/computer-delivered-sample-tests-academic-writing/ielts-academic-writing-example-responses-to-parts-1-and-2-with-band-scores-and-examiner-comments.pdf",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T1 task completed: process diagram",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1), in four paragraphs, with a 3-minute error check?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m5-w19-d2-read-domain-slms-ch2",
+      "week": 19,
+      "day": 2,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: Domain SLMs Ch 2 - Tuning for a Domain",
+      "details": "Read chapter 2 of Domain-Specific Small Language Models on tuning for a domain (choosing a small base, preparing domain data, and adapting it under tight compute), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it. Resource-only: this title has no slug in books.json and no PDF in Books/Buy (buy table p.v lists it P2 / buy 'After M8' - flagged conflict, week page governs; Manning page verified by fetch on 2026-12-14).",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Read chapter 2 (tuning for a domain)",
+          "plannedMinutes": 50
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "local-book",
+          "label": "Domain-Specific Small Language Models (Manning book page)",
+          "url": "https://manning.com/books/domain-specific-small-language-models",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Domain SLMs Ch 2 read (resource-only, no slug); purpose note written"
+      ],
+      "checkpoint": [
+        "What does domain tuning assume about data that prompting does not? (theory 1.1/1.4)"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m5-w19-d2-theory-1-2-dataset-curation",
+      "week": 19,
+      "day": 2,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1.2: Dataset curation",
+      "details": "Quality, deduplication, label consistency and a held-out split matter more than size. Prompt tokens should not be trained as targets: mask the prompt so loss covers the answer only, otherwise the model learns to generate instructions. Formalised here (Day 2) for the dataset frozen in lab step 1 - if curation here invalidates the frozen split, re-freeze and re-hash before training (flagged dependency swap).",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can state the curation rules (quality/dedup/consistency/held-out) and why prompt tokens are masked out of the loss"
+      ],
+      "checkpoint": [
+        "How do you prevent eval leakage? (frozen held-out split + masking + never train on test)"
+      ],
+      "prerequisites": [
+        "m5-w19-d1-lab-step1-curate-split"
+      ]
+    },
+    {
+      "id": "m5-w19-d2-math-lora-params-split",
+      "week": 19,
+      "day": 2,
+      "order": 3,
+      "type": "math",
+      "title": "Math: LoRA parameter count and 80/10/10 split sizes",
+      "details": "Worked example: for d=4096 and rank 8, one LoRA matrix pair has 2 x 4096 x 8 = 65,536 parameters; full fine-tuning updates 16.8M weights in a single 4096x4096 matrix (256x more, for that matrix). Rank 16 doubles the adapter pair to 131,072. Split arithmetic: 1,000 pairs at 80/10/10 = 800 train / 100 val / 100 test - recompute for your actual pair count and record all three sizes.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "LoRA pair count: 2 x 4096 x 8 = 65,536 vs 4096^2 = 16.8M full matrix",
+          "plannedMinutes": 7
+        },
+        {
+          "title": "Rank 16 case: 131,072 adapter parameters (what alpha/rank buy)",
+          "plannedMinutes": 7
+        },
+        {
+          "title": "80/10/10 split sizes for your pair count (train/val/test recorded)",
+          "plannedMinutes": 6
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "LoRA vs full parameter counts recorded",
+        "Train/val/test sizes computed from the lab dataset"
+      ],
+      "checkpoint": [
+        "Checkpoint: what do rank and alpha control? (capacity of the low-rank update)"
+      ],
+      "prerequisites": [
+        "m5-w19-d2-theory-1-2-dataset-curation"
+      ]
+    },
+    {
+      "id": "m5-w19-d2-lab-step2-prompt-baseline",
+      "week": 19,
+      "day": 2,
+      "order": 4,
+      "type": "lab",
+      "title": "Lab step 2: Measure the prompt-only baseline on the held-out set",
+      "details": "Before any training, measure the prompt-only baseline with the same base model on the frozen held-out test split (run 1 of the run table): task accuracy (or win rate vs a fixed reference), latency and cost per 1,000 requests. This is the number the adapter must beat - on held-out data, never on training data.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Prompt-only baseline run on the held-out test split (same base model)",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Baseline latency + cost per 1,000 recorded",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Baseline row entered in the run table (run 1)",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-05/week-19/03-lora-baseline.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Prompt-only baseline metric recorded on held-out data",
+        "Run table row 1 (baseline) complete"
+      ],
+      "checkpoint": [
+        "Metric: task accuracy or win rate, latency and cost per 1,000 requests (baseline; changed run at step 4)."
+      ],
+      "prerequisites": [
+        "m5-w19-d1-lab-step1-curate-split",
+        "m5-w19-d2-theory-1-2-dataset-curation"
+      ]
+    },
+    {
+      "id": "m5-w19-d2-core-cs-gpu-memory",
+      "week": 19,
+      "day": 2,
+      "order": 5,
+      "type": "core-cs",
+      "title": "Core CS: GPU memory for LoRA vs full fine-tuning",
+      "details": "GPU memory accounting: frozen base weights still occupy memory, but LoRA trains only the adapter - optimizer states and gradients shrink with the trainable parameter count (65,536 vs 16.8M per matrix in the worked example). Estimate your run's memory from parameter counts before launching, not from a failed allocation.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Memory estimate: base (frozen) + adapter trainable + optimizer states",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Estimate compared with the actual run footprint",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "GPU-memory estimate recorded and checked against the run"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m5-w19-d2-lab-step2-prompt-baseline"
+      ]
+    },
+    {
+      "id": "m5-w19-d2-dsa-reconstruct-itinerary",
+      "week": 19,
+      "day": 2,
+      "order": 6,
+      "type": "dsa",
+      "title": "DSA: Reconstruct Itinerary",
+      "details": "Solve 'Reconstruct Itinerary' (Hard) in Python. Pattern: Graphs & Advanced Graphs (Eulerian path). Invariant: Hierholzer on the directed ticket multigraph: consume edges in lexicographic order (min-heap per airport), recurse, and append each airport post-order; reversing the post-order uses every ticket and yields the lexicographically smallest itinerary. Complexity target: O(E log E) time, O(E) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Reconstruct Itinerary",
+          "url": "https://leetcode.com/problems/reconstruct-itinerary/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Reconstruct Itinerary solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Hierholzer on the directed ticket multigraph: consume edges in lexicographic order (min-heap per airport), recurse, and append each airport post-order; reversing the post-order uses every ticket and yields the lexicographically smallest itinerary.) and complexity target (O(E log E) time, O(E) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m5-w19-d2-ielts-listening",
+      "week": 19,
+      "day": 2,
+      "order": 7,
+      "type": "ielts",
+      "title": "IELTS Listening: Full test",
+      "details": "Complete the timed IELTS Listening task 'Full test' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet. A full listening test does not fit the 45-min slot whole; run the timed sections inside the slot exactly as timed and log the remainder as flexible follow-up (flagged in assumptions).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (30 min): Full test",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Review answers; log error types; note band estimate",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Four-skill mocks (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed listening completed: Full test",
+        "Errors logged by type; band estimate recorded"
+      ],
+      "checkpoint": [
+        "Which error types (spelling, missed instruction, distractor) caused lost marks?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m5-w19-d3-theory-1-3-supervised-fine-tuning",
+      "week": 19,
+      "day": 3,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1.3: Supervised fine-tuning",
+      "details": "Train next-token loss on instruction-response pairs. Mask the prompt so the loss covers the answer only - unmasked prompts teach the model to emit instructions and leak prompt text into the target distribution. Optional support: AI Engineering Ch 7 (Finetuning).",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "ai-engineering",
+        "chapter": 7,
+        "sectionLabel": "Finetuning",
+        "pagePrinted": "pp. 307–362",
+        "pagePdf": "pp. 331–386",
+        "note": "Verified vs purchased copy (First edition (December 2024; copyright 2025)); printed = PDF − 24"
+      },
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can state what SFT trains on, what is masked, and why unmasked prompts fail"
+      ],
+      "checkpoint": [
+        "Checkpoint link: where would prompt-token leakage show up in your step 3 run?"
+      ],
+      "prerequisites": [
+        "m5-w19-d2-theory-1-2-dataset-curation"
+      ]
+    },
+    {
+      "id": "m5-w19-d3-theory-1-4-lora",
+      "week": 19,
+      "day": 3,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1.4: LoRA",
+      "details": "Freeze the base weights and learn a low-rank update W + BA. Rank and alpha control capacity (how much the update can move, relative to its scale); target modules decide where it applies. The adapter is small precisely because the base is frozen - which is also why it must be versioned together with its base. Optional support: Raschka Appendix E (parameter-efficient fine-tuning with LoRA).",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "raschka",
+        "chapter": "E",
+        "sectionLabel": "Parameter-efficient fine-tuning with LoRA",
+        "pagePrinted": "pp. 322–336",
+        "pagePdf": "pp. 344–358",
+        "note": "Verified vs purchased copy (First edition (copyright 2025)); printed = PDF − 22"
+      },
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain W + BA, what rank/alpha control, and why a frozen base makes the adapter non-reproducible alone"
+      ],
+      "checkpoint": [
+        "What do rank and alpha control?"
+      ],
+      "prerequisites": [
+        "m5-w19-d3-theory-1-3-supervised-fine-tuning"
+      ]
+    },
+    {
+      "id": "m5-w19-d3-lab-step3-train-lora",
+      "week": 19,
+      "day": 3,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 3: Train a LoRA adapter with prompt tokens masked",
+      "details": "Train the LoRA/QLoRA adapter (rank 8 or 16) on the frozen train split with prompt tokens masked out of the loss. Record config, seeds and checkpoint in the manifest; keep the val split for early stopping/model selection and never train on it. Run table row 2 changes exactly one variable vs step 2: the adapter (same base model, same held-out test).",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "LoRA training run launched (rank 8/16, prompt masked, seeds recorded)",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Checkpoint + adapter weights saved; manifest updated (base+rank+data hash)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Val-split check during training (no training on val/test)",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-05/week-19/03-lora-baseline.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Adapter trained with prompt masked; checkpoint saved",
+        "Manifest records base model, rank/alpha, target modules, seeds, data hash"
+      ],
+      "checkpoint": [
+        "Failure to avoid: prompt tokens in the loss - verify the mask on one batch before the full run."
+      ],
+      "prerequisites": [
+        "m5-w19-d2-theory-1-2-dataset-curation",
+        "m5-w19-d3-theory-1-3-supervised-fine-tuning",
+        "m5-w19-d3-theory-1-4-lora"
+      ]
+    },
+    {
+      "id": "m5-w19-d3-software-adapter-versioning",
+      "week": 19,
+      "day": 3,
+      "order": 4,
+      "type": "software",
+      "title": "Software: checkpoint and adapter versioning",
+      "details": "Version the training artifacts together: adapter weights + base-model identifier + rank/alpha/target modules + data hash + split definition. An adapter without its base is not reproducible (production note) - the manifest is the version, the weights alone are not.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Version tuple written: adapter + base + rank/alpha + data hash",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Checkpoint reload test from the manifest alone",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Adapter reloadable from manifest+weights on a clean checkout"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m5-w19-d1-software-run-manifest",
+        "m5-w19-d3-lab-step3-train-lora"
+      ]
+    },
+    {
+      "id": "m5-w19-d3-dsa-min-cost-to-connect-all-points",
+      "week": 19,
+      "day": 3,
+      "order": 5,
+      "type": "dsa",
+      "title": "DSA: Min Cost to Connect All Points",
+      "details": "Solve 'Min Cost to Connect All Points' (Medium) in Python. Pattern: Graphs & Advanced Graphs (MST). Invariant: Minimum spanning tree over all points with Manhattan-distance edge weights: Prim's algorithm repeatedly attaches the cheapest point not yet in the tree, and the accumulated edge costs are minimal because every cut crossing is priced optimally. Complexity target: O(n^2) time (dense Prim), O(n^2) space with a distance matrix or O(n) with on-the-fly distances. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Min Cost to Connect All Points",
+          "url": "https://leetcode.com/problems/min-cost-to-connect-all-points/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Min Cost to Connect All Points solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Minimum spanning tree over all points with Manhattan-distance edge weights: Prim's algorithm repeatedly attaches the cheapest point not yet in the tree, and the accumulated edge costs are minimal because every cut crossing is priced optimally.) and complexity target (O(n^2) time (dense Prim), O(n^2) space with a distance matrix or O(n) with on-the-fly distances) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m5-w19-d3-ielts-reading",
+      "week": 19,
+      "day": 3,
+      "order": 6,
+      "type": "ielts",
+      "title": "IELTS Reading: P3 summary",
+      "details": "Complete the timed IELTS Reading task 'P3 summary' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): P3 summary",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Review answers; log question types and vocabulary gaps; note band estimate",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Reading practice (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/reading",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed reading completed: P3 summary",
+        "Question-type errors logged; band estimate recorded"
+      ],
+      "checkpoint": [
+        "Which question types took longest, and were they attempted in timed order?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m5-w19-d4-theory-1-5-serving-evaluation",
+      "week": 19,
+      "day": 4,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1.5: Serving and evaluation",
+      "details": "Merge the adapter or serve it separately - either way, compare against prompt-only on a held-out set, not on training loss. Separate capability claims from operational ones: win rate on frozen held-out data is the capability claim; latency/cost per 1,000 at serving load is the operational claim. Optional support: Building ML Apps Ch 5 (splitting datasets, judging performance beyond accuracy) for held-out evaluation discipline.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "building-ml-apps",
+        "chapter": 5,
+        "sectionLabel": "Train and Evaluate Your Model",
+        "pagePrinted": "pp. 95–126",
+        "pagePdf": "pp. 115–146",
+        "note": "Verified vs purchased copy (First edition (February 2020)); printed = PDF − 20"
+      },
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can state the serve-merge choice and why the comparison must be held-out prompt-only, not training loss"
+      ],
+      "checkpoint": [
+        "How do you prevent eval leakage? (frozen split, val for selection, test touched once)"
+      ],
+      "prerequisites": [
+        "m5-w19-d3-theory-1-4-lora"
+      ]
+    },
+    {
+      "id": "m5-w19-d4-lab-step4-evaluate-vs-baseline",
+      "week": 19,
+      "day": 4,
+      "order": 2,
+      "type": "lab",
+      "title": "Lab step 4: Evaluate quality, latency and cost against the baseline",
+      "details": "Evaluate the adapter on the frozen held-out test split (touched for scoring only): task accuracy or win rate vs the step 2 prompt-only baseline, plus latency and cost per 1,000 requests with the adapter served. Run table row 3 repeats the winning configuration with a fixed seed to check run-to-run variance. An improvement that exists on training data but vanishes here is the named failure - report it as such.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Held-out evaluation: adapter vs prompt-only baseline (accuracy/win rate)",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Latency + cost per 1,000 with adapter served",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Fixed-seed repeat (run 3); variance noted",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-05/week-19/03-lora-baseline.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Held-out comparison recorded (baseline vs adapter)",
+        "Latency and cost per 1,000 recorded for both"
+      ],
+      "checkpoint": [
+        "Metric: task accuracy or win rate, latency and cost per 1,000 requests (record actuals).",
+        "Failure to avoid: an improvement on training data that disappears on the held-out set."
+      ],
+      "prerequisites": [
+        "m5-w19-d3-lab-step3-train-lora",
+        "m5-w19-d4-theory-1-5-serving-evaluation"
+      ]
+    },
+    {
+      "id": "m5-w19-d4-core-cs-precision-quantization",
+      "week": 19,
+      "day": 4,
+      "order": 3,
+      "type": "core-cs",
+      "title": "Core CS: mixed precision and quantization",
+      "details": "Mixed precision and quantization trade memory/speed for small quality risk: bf16/fp16 training cuts activation memory, and QLoRA-style 4-bit frozen bases fit adapters on small GPUs. State what your run used and what it cost in quality on the held-out set - quantization is a measured choice, not a default.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Precision/quantization choice recorded with memory effect",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Quality effect checked on held-out metric",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Precision/quantization setting + its measured held-out effect recorded"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m5-w19-d4-lab-step4-evaluate-vs-baseline"
+      ]
+    },
+    {
+      "id": "m5-w19-d4-dsa-network-delay-time",
+      "week": 19,
+      "day": 4,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Network Delay Time",
+      "details": "Solve 'Network Delay Time' (Medium) in Python. Pattern: Graphs & Advanced Graphs (Dijkstra). Invariant: Dijkstra from the source: nodes are finalised in increasing shortest-time order when popped from the priority queue, so the answer is the maximum finalised time - or -1 if any node never finalises. Complexity target: O(E log V) time, O(V+E) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Network Delay Time",
+          "url": "https://leetcode.com/problems/network-delay-time/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Network Delay Time solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Dijkstra from the source: nodes are finalised in increasing shortest-time order when popped from the priority queue, so the answer is the maximum finalised time - or -1 if any node never finalises.) and complexity target (O(E log V) time, O(V+E) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m5-w19-d4-ielts-writing-t2",
+      "week": 19,
+      "day": 4,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Writing T2: problem and solution",
+      "details": "Complete the timed IELTS Writing T2 task 'problem and solution' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (40 min): problem and solution",
+          "plannedMinutes": 40
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Band descriptors (IELTS.org)",
+          "url": "https://ielts.org/cdn/Guides/ielts-writing-band-descriptors.pdf",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T2 task completed: problem and solution",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1), in four paragraphs, with a 3-minute error check?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m5-w19-d5-lab-step5-serve-writeup",
+      "week": 19,
+      "day": 5,
+      "order": 1,
+      "type": "lab",
+      "title": "Lab step 5: Serve the adapter; lab write-up",
+      "details": "Serve the adapter (merged or separate - record which and why) behind the same interface as the step 2 baseline and smoke-test one held-out-style request end to end. Record base model, rank and data hash with the served artifact. Write the one-page lab write-up (question/setup; baseline vs changed; one failure and its fix; what at 10x) plus the limitations note, and run the fresh-clone/repro check from the manifest alone.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Adapter served (merge-or-separate decision recorded) + smoke request",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Limitations note written (data size, held-out result, when prompting would win)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "One-page write-up + fresh-clone/repro check from manifest",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-05/week-19/03-lora-baseline.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Artifact saved: Small LoRA/QLoRA run with a baseline comparison, evaluation gate and limitations note",
+        "Baseline and changed metrics recorded; evaluation gate decision stated",
+        "One failure explained with its fix; fresh-clone/repro check passes"
+      ],
+      "checkpoint": [
+        "Metric: task accuracy or win rate, latency and cost per 1,000 requests (record actuals).",
+        "Failure modes to avoid: train/test leakage, prompt tokens in the loss, overfitting a small dataset, evaluating on training examples."
+      ],
+      "prerequisites": [
+        "m5-w19-d4-lab-step4-evaluate-vs-baseline"
+      ]
+    },
+    {
+      "id": "m5-w19-d5-software-model-card-gate",
+      "week": 19,
+      "day": 5,
+      "order": 2,
+      "type": "software",
+      "title": "Software: model card and evaluation gate package",
+      "details": "Package the deliverable: model card (base model, adapter version tuple, data hash, split sizes, held-out results, limitations, intended use) plus the evaluation gate (the held-out threshold the adapter had to beat prompt-only, and whether it passed). Promotion beyond the lab requires the gate, not a training-loss screenshot.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Model card written from the manifest + step 4 results",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Evaluation-gate threshold + pass/fail recorded",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Model card + gate decision saved with the adapter"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m5-w19-d3-software-adapter-versioning",
+        "m5-w19-d5-lab-step5-serve-writeup"
+      ]
+    },
+    {
+      "id": "m5-w19-d5-core-cs-adapter-versioning-applied",
+      "week": 19,
+      "day": 5,
+      "order": 3,
+      "type": "core-cs",
+      "title": "Core CS: adapter versioning (applied)",
+      "details": "Adapter versioning applied: audit the served artifact's version tuple (adapter + base + rank/alpha + data hash + precision) and write the rollback rule - any component change is a new version requiring re-evaluation on the frozen split, never a silent swap under the same name.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Version tuple audited on the served artifact",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Rollback/re-evaluation rule written",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Version tuple verified; rollback rule recorded"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m5-w19-d5-lab-step5-serve-writeup"
+      ]
+    },
+    {
+      "id": "m5-w19-d5-dsa-swim-in-rising-water",
+      "week": 19,
+      "day": 5,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Swim in Rising Water",
+      "details": "Solve 'Swim in Rising Water' (Hard) in Python. Pattern: Graphs & Advanced Graphs (minimax Dijkstra). Invariant: Minimax path: track each cell's bottleneck (the maximum elevation along the path to it) and always expand the smallest current bottleneck from a priority queue - the first time the target is popped, its bottleneck is the minimal possible maximum elevation. Complexity target: O(n^2 log n^2) time over the n x n grid, O(n^2) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Swim in Rising Water",
+          "url": "https://leetcode.com/problems/swim-in-rising-water/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Swim in Rising Water solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Minimax path: track each cell's bottleneck (the maximum elevation along the path to it) and always expand the smallest current bottleneck from a priority queue - the first time the target is popped, its bottleneck is the minimal possible maximum elevation.) and complexity target (O(n^2 log n^2) time over the n x n grid, O(n^2) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m5-w19-d5-ielts-speaking",
+      "week": 19,
+      "day": 5,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Speaking: Part 3 causes",
+      "details": "Complete the timed IELTS Speaking task 'Part 3 causes' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (12 min): Part 3 causes",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Self-score recording against fluency/coherence, lexical resource, grammatical range/accuracy, pronunciation; include a 2-minute long turn; fix one repeated error",
+          "plannedMinutes": 33
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Speaking mock (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/speaking",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed speaking recorded: Part 3 causes",
+        "Recording self-scored against the four criteria; one repeated error identified for fixing"
+      ],
+      "checkpoint": [
+        "Record a 2-minute long turn and name one repeated error to fix next session."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m5-w19-d6-review-dsa-resolve",
+      "week": 19,
+      "day": 6,
+      "order": 1,
+      "type": "review",
+      "title": "Review: DSA re-solve and error log",
+      "details": "Re-solve from memory, timed and explained aloud, one earlier problem: Walls and Gates (two weeks earlier) (origin: Week 17 Day 5). Then complete the weekly error log tagged by pattern, and fill the DSA log row (hardest problem, failure mode, re-solve).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Re-solve earlier problem from memory, timed, explaining aloud",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "20-minute error log tagged by pattern (not by problem); fill DSA log row",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Earlier problem re-solved from memory within the block",
+        "Error log entries tagged by pattern; DSA log row for this week completed"
+      ],
+      "checkpoint": [
+        "Name the pattern and invariant of the re-solved problem and the failure mode logged."
+      ],
+      "prerequisites": [
+        "m5-w19-d5-lab-step5-serve-writeup"
+      ]
+    },
+    {
+      "id": "m5-w19-d6-review-writing-speaking",
+      "week": 19,
+      "day": 6,
+      "order": 2,
+      "type": "review",
+      "title": "Review: writing rewrite and speaking fix",
+      "details": "Rewrite one paragraph of this week's Writing Task 2 from feedback/checklist errors, listen back to this week's speaking recording, fix one repeated error, and update the weekly 1-9 band sheet for all skills attempted this week.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Rewrite one Task 2 paragraph (or one Task 1 paragraph if Task 2 feedback is unavailable)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Listen to speaking recording; drill the one repeated error",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Update weekly band sheet and note the one fix per skill",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "One paragraph rewritten",
+        "One speaking error drilled; band sheet updated"
+      ],
+      "checkpoint": [
+        "What is the single fix you will carry into next week's writing and speaking?"
+      ],
+      "prerequisites": [
+        "m5-w19-d5-lab-step5-serve-writeup"
+      ]
+    },
+    {
+      "id": "m5-w19-d6-review-mock-checkpoint",
+      "week": 19,
+      "day": 6,
+      "order": 3,
+      "type": "review",
+      "title": "Review: checkpoint questions and interview-focus rehearsal",
+      "details": "Answer this week's checkpoint questions aloud without notes, then rehearse a 90-second outline for each interview-focus item (per the week page: three items in full, the other two are stretch - rehearse all five at outline level; say one aloud in full) (rehearse the full set at outline level; say one aloud in full).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Answer this week's checkpoint questions aloud",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "90-second outline rehearsal: Explain how LoRA works",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Compare RAG versus fine-tuning",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Debug a fine-tune that does not improve held-out performance",
+          "plannedMinutes": 3
+        },
+        {
+          "title": "90-second outline rehearsal: Measure win rate against prompt-only",
+          "plannedMinutes": 3
+        },
+        {
+          "title": "90-second outline rehearsal: Design an adaptation strategy",
+          "plannedMinutes": 4
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "All checkpoint questions answered in your own words",
+        "A 90-second outline written for every interview-focus item this week"
+      ],
+      "checkpoint": [
+        "When is fine-tuning the wrong choice?",
+        "What do rank and alpha control?",
+        "How do you prevent eval leakage?"
+      ],
+      "prerequisites": [
+        "m5-w19-d5-lab-step5-serve-writeup"
+      ]
+    },
+    {
+      "id": "m5-w19-d7-rest",
+      "week": 19,
+      "day": 7,
+      "order": 1,
+      "type": "rest",
+      "title": "Rest day",
+      "details": "No study planned. Rest is the task; do not make up missed hours here.",
+      "plannedMinutes": 0,
+      "subSteps": [
+        {
+          "title": "Rest - no study planned",
+          "plannedMinutes": 0
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Rest day taken with no planned study tasks"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    }
+  ]
+}

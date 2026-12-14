@@ -1,0 +1,1350 @@
+{
+  "week": 17,
+  "month": 5,
+  "theme": "Agent loop, tools and permissions",
+  "goal": "Build the smallest useful agent loop, then make stopping conditions and permissions explicit before any autonomy is added. Mental model: Agent = policy (LLM) + tools + state + stop condition + permission boundary; remove any one and the system is either useless or unsafe.",
+  "weekBudgetMinutes": {
+    "read": 150,
+    "lab": 300,
+    "dsa": 225,
+    "ielts": 210,
+    "software": 90,
+    "core": 90,
+    "review": 120,
+    "buffer": 150,
+    "theoryMathPlanned": 120,
+    "plannedTaskTotal": 1275
+  },
+  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 (prescribed set uses buffer 150 - see assumptions). Planned tasks match lab/DSA/software/core/review exactly; reading tasks sum to 105 (PDF rows: Illustrated Guide Ch 5: 60 + HF Agents Unit 1: 45), 45 min under the 150 line - absorbed as flex/buffer, not tasked; IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Worked day totals: 260/265/220/200/210 (AI/ML sub-blocks 140/145/100/80/60 - no overrun of the 150 sub-block). Buffer is not a task. Planned total from tasks: 1275.",
+  "keyModel": "Agent = policy (LLM) + tools + state + stop condition + permission boundary. Remove any one and the system is either useless or unsafe.",
+  "workedExample": "A three-step trace: search -> read -> answer. Mark one redundant search and one file-read scope that is broader than the task requires; fix both before adding tools.",
+  "checkpointQuestions": [
+    "Why do agents loop, and how do you stop them?",
+    "What may each tool touch?",
+    "When is a retry unsafe?"
+  ],
+  "labSetup": "Three tools (search, calculator, read-only file) in a sandbox; 20 tasks; maximum eight steps; full trace logging.",
+  "labBaseline": "Single prompt with no tools.",
+  "labMetric": "Task success rate, steps per task and tool-error rate.",
+  "labFailure": "A loop that never stops, or a tool call outside the intended scope.",
+  "productionNote": "Log every tool call with arguments and result hash; make destructive tools approval-only.",
+  "interviewFocus": [
+    {
+      "label": "Explain",
+      "text": "the agent loop",
+      "taskIds": [
+        "m5-w17-d2-theory-1-2-agent-loop",
+        "m5-w17-d2-lab-step2-bounded-loop",
+        "m5-w17-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Compare",
+      "text": "a deterministic workflow versus a tool-using agent",
+      "taskIds": [
+        "m5-w17-d2-theory-1-2-agent-loop",
+        "m5-w17-d4-lab-step4-run-20-tasks",
+        "m5-w17-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Debug",
+      "text": "an infinite tool loop",
+      "taskIds": [
+        "m5-w17-d2-theory-1-2-agent-loop",
+        "m5-w17-d2-lab-step2-bounded-loop",
+        "m5-w17-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Measure",
+      "text": "task success rate and steps per task",
+      "taskIds": [
+        "m5-w17-d2-math-step-budget",
+        "m5-w17-d4-lab-step4-run-20-tasks",
+        "m5-w17-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Design",
+      "text": "tool permissions",
+      "taskIds": [
+        "m5-w17-d3-theory-1-4-permissions",
+        "m5-w17-d3-lab-step3-allowlist-sandbox",
+        "m5-w17-d6-review-mock-checkpoint"
+      ]
+    }
+  ],
+  "artifact": "Raw-Python tool loop with a typed schema, bounded iterations and a failure demo.",
+  "minimumViableWeek": "If the week collapses: keep the lab, one DSA problem, one speaking recording and the artifact. Drop the extra reading, not sleep.",
+  "assumptions": [
+    "Budget-value flag (prescribed set vs PDF): weekBudgetMinutes uses the prescribed set (read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 150), which sums to 1335 min (22.25h) - 15 min over the PDF 22h week line, whose buffer is 135 min (PDF week cards: read 2.5h + lab 5h + DSA 3.75h + IELTS 3.5h + software 1.5h + core 1.5h + review 2h + buffer 2.25h = 22h). Buffer is not tasked; set buffer to 135 for a strict 22h sum (the roadmap rounding noted in Months 1-4).",
+    "Theory is scheduled by lab dependency rather than strictly numeric order (1.1 Day 1 -> lab step 1; 1.2 Day 2 -> lab step 2; 1.4+1.3 Day 3 -> lab step 3 allowlist/sandbox; 1.5 Day 4 -> lab step 4 retries during the 20-task runs); all five theory items are covered and prerequisites encode the dependencies.",
+    "Illustrated Guide chapter cross-check: the PDF week page assigns Ch 5 'Tool usage and protocols'; books.json stores Ch 5 as 'Tool Usage, Learning, and Protocols' (PDF pp. 239-296, printed null). Number, topic and week assignment agree - no flagged mismatch; the stored heading is used in the bookRef.",
+    "Optional support refs (pages null, TODO_VERIFY_FROM_BOOK_TOC): ai-engineering Ch 6 on theory 1.1 (Tools/Agents sections) and building-ml-apps Ch 10 on theory 1.4 (safeguards: input/output checks, failure fallbacks). building-ml-apps is pre-LLM (2020) and is used only for boundary/safeguard discipline, never for agent-loop mechanics.",
+    "IELTS Listening is assigned 'Full test' by the practice sheet; a full listening test does not fit the 45-min slot whole, so the timed sections run inside the slot (30 min timed + 15 review, as in Month 4 deload practice) and the remainder is flexible follow-up - flagged partial in coverage-checklist.md.",
+    "DSA pattern/invariant/complexity are derived per problem (practice sheet p.49 states only the generic instruction: state the invariant before coding, derive complexity from the optimal solution; week pattern only).",
+    "All book page fields are null pending TODO_VERIFY_FROM_BOOK_TOC - no pages invented; verified pages for the main agent's merge are in docs/books/month-05-index.md / content/books-additions-month-05.json (Part A audit, Month 5) and books.json for pre-existing slugs. Day labels are cycle days 1-7, not calendar weekdays."
+  ],
+  "tasks": [
+    {
+      "id": "m5-w17-d1-read-illustrated-ch5",
+      "week": 17,
+      "day": 1,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: Illustrated Guide Ch 5 - Tool Usage, Learning, and Protocols",
+      "details": "Read chapter 5 on tool usage, learning and protocols (model/tool boundaries, structured tool calls and observations), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it. Chapter number cross-checked against books.json heading 'Tool Usage, Learning, and Protocols' - match, no mismatch.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Read chapter",
+          "plannedMinutes": 50
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "illustrated-guide-agents",
+        "chapter": 5,
+        "sectionLabel": "Tool Usage, Learning, and Protocols",
+        "pagePrinted": null,
+        "pagePdf": "pp. 239–296",
+        "note": "Verified vs purchased copy (First edition (September 2026)); PDF pages operative (this PDF has no printed folios)"
+      },
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "local-book",
+          "label": "An Illustrated Guide to AI Agents Ch 5 (your copy)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Chapter 5 read; purpose note written"
+      ],
+      "checkpoint": [
+        "Why do agents loop, and how do you stop them? (formalised in theory 1.2)"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m5-w17-d1-theory-1-1-tool-contracts",
+      "week": 17,
+      "day": 1,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1.1: Tool contracts",
+      "details": "A tool needs a name, description, JSON schema and typed errors. The description is part of the prompt and drives tool selection, so it is written for the model that must choose; arguments are validated against the schema before any call runs. Optional support: AI Engineering Ch 6 (Tools).",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "ai-engineering",
+        "chapter": 6,
+        "sectionLabel": "RAG and Agents",
+        "pagePrinted": "pp. 253–306",
+        "pagePdf": "pp. 277–330",
+        "note": "Verified vs purchased copy (First edition (December 2024; copyright 2025)); printed = PDF − 24"
+      },
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can state the four parts of a tool contract (name, description, JSON schema, typed errors) and why the description drives selection"
+      ],
+      "checkpoint": [
+        "What does the schema guarantee, and what must the description still carry?"
+      ],
+      "prerequisites": [
+        "m5-w17-d1-read-illustrated-ch5"
+      ]
+    },
+    {
+      "id": "m5-w17-d1-lab-step1-tool-schemas",
+      "week": 17,
+      "day": 1,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 1: Define schemas and typed errors for three tools",
+      "details": "Setup: three tools (search, calculator, read-only file) in a sandbox; 20 tasks; maximum eight steps; full trace logging. Define the search, calculator and read-only file tools as typed contracts: name, description, JSON schema for arguments and typed errors (e.g. invalid argument, not found, permission denied), with validation at the boundary before execution.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Search tool: name, description, argument schema, typed errors",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Calculator tool: name, description, argument schema, typed errors",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Read-only file tool: name, description, argument schema, typed errors",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Boundary validation rejects an invalid argument with a typed error (no execution)",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-05/week-17/01-bounded-tool-loop.ipynb",
+      "resources": [
+        {
+          "kind": "dataset",
+          "label": "Three sandbox tools and 20 tasks (lab setup)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Three tool schemas with typed errors defined",
+        "An invalid argument is rejected at the boundary with a typed error before any tool runs"
+      ],
+      "checkpoint": [
+        "Baseline (recorded at lab step 4): single prompt with no tools.",
+        "Checkpoint: what may each tool touch? (allowlist formalised in theory 1.4 / lab step 3)"
+      ],
+      "prerequisites": [
+        "m5-w17-d1-theory-1-1-tool-contracts"
+      ]
+    },
+    {
+      "id": "m5-w17-d1-software-tool-boundary",
+      "week": 17,
+      "day": 1,
+      "order": 4,
+      "type": "software",
+      "title": "Software: typed tool schema at the service boundary",
+      "details": "Define the typed tool schema at the service boundary: validate tool inputs and outputs in one place, keep secrets server-side (provider keys in server environment variables only, never in prompts, tool arguments or logs).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Tool request/typed-error contract at the boundary",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Secrets placement rule stated (server-side env only)",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Tool boundary contract written; secret placement rule stated"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m5-w17-d1-lab-step1-tool-schemas"
+      ]
+    },
+    {
+      "id": "m5-w17-d1-dsa-max-area-of-island",
+      "week": 17,
+      "day": 1,
+      "order": 5,
+      "type": "dsa",
+      "title": "DSA: Max Area of Island",
+      "details": "Solve 'Max Area of Island' (Medium) in Python. Pattern: Graphs (grid flood fill). Invariant: Flood fill from each unvisited land cell marks the whole connected component visited and counts its cells; the answer is the maximum count over all components. Complexity target: O(mn) time, O(mn) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Max Area of Island",
+          "url": "https://leetcode.com/problems/max-area-of-island/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Max Area of Island solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Flood fill from each unvisited land cell marks the whole connected component visited and counts its cells; the answer is the maximum count over all components.) and complexity target (O(mn) time, O(mn) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m5-w17-d1-ielts-writing-t1",
+      "week": 17,
+      "day": 1,
+      "order": 6,
+      "type": "ielts",
+      "title": "IELTS Writing T1: pie chart",
+      "details": "Complete the timed IELTS Writing T1 task 'pie chart' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): pie chart",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Official samples with band scores (IELTS.org)",
+          "url": "https://ielts.org/cdn/computer-delivered-sample-tests-academic-writing/ielts-academic-writing-example-responses-to-parts-1-and-2-with-band-scores-and-examiner-comments.pdf",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T1 task completed: pie chart",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1), in four paragraphs, with a 3-minute error check?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m5-w17-d2-read-hf-agents-unit1",
+      "week": 17,
+      "day": 2,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: HF Agents Course Unit 1 - Introduction to Agents",
+      "details": "Work through Hugging Face Agents Course Unit 1 (Introduction to Agents: what an agent is and how it works, the role of the LLM in deciding reasoning/planning), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it. URL verified as the official Hugging Face course page by fetch on 2026-12-14.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Read chapter",
+          "plannedMinutes": 35
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "docs",
+          "label": "Hugging Face Agents Course Unit 1 - Introduction to Agents (Hugging Face)",
+          "url": "https://huggingface.co/learn/agents-course/en/unit1/introduction",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "HF Agents Unit 1 read; purpose note written"
+      ],
+      "checkpoint": [
+        "How does the course's agent picture differ from a fixed workflow? (theory 1.2)"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m5-w17-d2-theory-1-2-agent-loop",
+      "week": 17,
+      "day": 2,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1.2: Agent loop",
+      "details": "Plan, call a tool, observe, update state, decide again. The loop needs a step limit, a success check and a no-progress detector: without all three it either stops too early or never stops. A deterministic workflow (fixed steps), a tool-using agent (model chooses calls) and a multi-agent system (multiple policies) differ in who decides the next step.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can draw the loop (plan -> call -> observe -> update state -> decide again) and name its three stopping guards (step limit, success check, no-progress detector)"
+      ],
+      "checkpoint": [
+        "Why do agents loop, and how do you stop them?"
+      ],
+      "prerequisites": [
+        "m5-w17-d1-theory-1-1-tool-contracts"
+      ]
+    },
+    {
+      "id": "m5-w17-d2-math-step-budget",
+      "week": 17,
+      "day": 2,
+      "order": 3,
+      "type": "math",
+      "title": "Math: step budget, success rate and context arithmetic",
+      "details": "Step budget: 20 tasks x maximum eight steps = at most 160 tool calls before the no-progress check must fire. Success rate = tasks meeting their success check / 20; tool-error rate = failed calls / total calls in the trace log. Context check: messages + scratchpad + tool results must stay inside the context window - summarise or drop old observations before it overflows. Recompute all three from your lab step 4 logs.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Maximum calls: 20 tasks x 8 steps = 160 (state the cap before running)",
+          "plannedMinutes": 7
+        },
+        {
+          "title": "Success-rate and tool-error-rate formulas applied to lab counts (/20, failed/total)",
+          "plannedMinutes": 7
+        },
+        {
+          "title": "Context-budget check: token sum of messages + observations vs window; summarise point stated",
+          "plannedMinutes": 6
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Step cap (160) and both rate formulas recorded with lab actuals",
+        "Context-overflow point identified before the window fills"
+      ],
+      "checkpoint": [
+        "Checkpoint: why do agents loop, and how do you stop them? (step limit + success check + no-progress detector)"
+      ],
+      "prerequisites": [
+        "m5-w17-d2-theory-1-2-agent-loop"
+      ]
+    },
+    {
+      "id": "m5-w17-d2-lab-step2-bounded-loop",
+      "week": 17,
+      "day": 2,
+      "order": 4,
+      "type": "lab",
+      "title": "Lab step 2: Implement the loop with a step limit and a no-progress check",
+      "details": "Implement the raw-Python loop: plan, call one tool, observe, update state, decide again. Enforce the eight-step limit, a per-task success check and a no-progress detector (same tool+arguments+result hash repeated, or no state change). Log every step from the start.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Loop skeleton: plan -> call -> observe -> update state -> decide again",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Eight-step limit + per-task success check enforced",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "No-progress detector fires on a repeated call/result hash",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-05/week-17/01-bounded-tool-loop.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Loop runs end to end on the sandbox tools",
+        "Step limit and no-progress detector both demonstrated firing"
+      ],
+      "checkpoint": [
+        "Failure to avoid: a loop that never stops - force the detector on a repeating call before step 4."
+      ],
+      "prerequisites": [
+        "m5-w17-d1-theory-1-1-tool-contracts",
+        "m5-w17-d2-theory-1-2-agent-loop",
+        "m5-w17-d2-read-hf-agents-unit1"
+      ]
+    },
+    {
+      "id": "m5-w17-d2-core-cs-input-validation",
+      "week": 17,
+      "day": 2,
+      "order": 5,
+      "type": "core-cs",
+      "title": "Core CS: input validation at tool boundaries",
+      "details": "Input validation for tool calls: schema-check every argument at the boundary, reject unknown fields, and treat tool output as untrusted data (prompt injection can arrive through observations, not only through the user).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Argument schema-check placed at the boundary (unknown-field rejection)",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Tool-output-as-data rule written (injection via observations)",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Validation check placed; tool-output-as-data rule recorded"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    },
+    {
+      "id": "m5-w17-d2-dsa-pacific-atlantic-water-flow",
+      "week": 17,
+      "day": 2,
+      "order": 6,
+      "type": "dsa",
+      "title": "DSA: Pacific Atlantic Water Flow",
+      "details": "Solve 'Pacific Atlantic Water Flow' (Medium) in Python. Pattern: Graphs (grid reverse BFS/DFS). Invariant: Reverse search from both ocean borders over neighbours of equal-or-greater height marks every cell that can reach that ocean; cells reachable from both are the answer (forward flow is often blocked, reverse reachability is not). Complexity target: O(mn) time, O(mn) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Pacific Atlantic Water Flow",
+          "url": "https://leetcode.com/problems/pacific-atlantic-water-flow/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Pacific Atlantic Water Flow solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Reverse search from both ocean borders over neighbours of equal-or-greater height marks every cell that can reach that ocean; cells reachable from both are the answer (forward flow is often blocked, reverse reachability is not).) and complexity target (O(mn) time, O(mn) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m5-w17-d2-ielts-listening",
+      "week": 17,
+      "day": 2,
+      "order": 7,
+      "type": "ielts",
+      "title": "IELTS Listening: Full test",
+      "details": "Complete the timed IELTS Listening task 'Full test' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet. A full listening test does not fit the 45-min slot whole; run the timed sections inside the slot exactly as timed and log the remainder as flexible follow-up (flagged in assumptions).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (30 min): Full test",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Review answers; log error types; note band estimate",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Four-skill mocks (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed listening completed: Full test",
+        "Errors logged by type; band estimate recorded"
+      ],
+      "checkpoint": [
+        "Which error types (spelling, missed instruction, distractor) caused lost marks?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m5-w17-d3-theory-1-4-permissions",
+      "week": 17,
+      "day": 3,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1.4: Permissions",
+      "details": "Least privilege, an allowlist and a sandbox. A tool that can delete or send must require explicit approval; the file tool's readable scope must be no broader than the task requires (see worked example). Every permission is per-tool: being allowed to search says nothing about being allowed to read. Optional support: Building ML Apps Ch 10 (input/output checks and failure fallbacks as safeguards).",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "building-ml-apps",
+        "chapter": 10,
+        "sectionLabel": "Build Safeguards for Models",
+        "pagePrinted": "pp. 195–216",
+        "pagePdf": "pp. 215–236",
+        "note": "Verified vs purchased copy (First edition (February 2020)); printed = PDF − 20"
+      },
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can state what each of the three lab tools may touch and which actions require explicit approval"
+      ],
+      "checkpoint": [
+        "What may each tool touch?"
+      ],
+      "prerequisites": [
+        "m5-w17-d1-theory-1-1-tool-contracts"
+      ]
+    },
+    {
+      "id": "m5-w17-d3-theory-1-3-state",
+      "week": 17,
+      "day": 3,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1.3: State",
+      "details": "Messages, scratchpad and tool results share one context budget. State is what the loop carries between decide-again steps; when observations accumulate, summarise or drop the oldest before the window overflows, keeping the success check and tool results the next decision needs.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can state what the loop's state holds and when summarising/dropping old observations is required"
+      ],
+      "checkpoint": [
+        "Checkpoint link: where would state overflow first in your step 2 loop?"
+      ],
+      "prerequisites": [
+        "m5-w17-d2-theory-1-2-agent-loop"
+      ]
+    },
+    {
+      "id": "m5-w17-d3-lab-step3-allowlist-sandbox",
+      "week": 17,
+      "day": 3,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 3: Add an allowlist and a sandbox for file access",
+      "details": "Add the per-tool allowlist (search/calculator/read-only file only) and sandbox the file tool to a read-only task directory. A destructive or sending tool, if stubbed, is approval-only. Prove the boundary: an out-of-scope file path and a non-allowlisted tool are both denied and logged.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Per-tool allowlist enforced (three tools only)",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Read-only sandbox root for file access; narrower scope than the worked example's overbroad read",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Destructive/send actions approval-only (stubbed and denied without approval)",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Denial test: out-of-scope path + non-allowlisted tool rejected and logged",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-05/week-17/01-bounded-tool-loop.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Allowlist and sandbox enforced in the loop",
+        "Out-of-scope requests denied and logged; destructive action blocked without approval"
+      ],
+      "checkpoint": [
+        "Failure to avoid: a tool call outside the intended scope - the denial test must show it."
+      ],
+      "prerequisites": [
+        "m5-w17-d2-lab-step2-bounded-loop",
+        "m5-w17-d3-theory-1-4-permissions"
+      ]
+    },
+    {
+      "id": "m5-w17-d3-software-output-validation-secrets",
+      "week": 17,
+      "day": 3,
+      "order": 4,
+      "type": "software",
+      "title": "Software: output validation and secrets server-side",
+      "details": "Validate tool outputs at the boundary before they enter state (shape, size, error mapping to typed errors), and enforce the Day 1 secret rule in code: credentials live only in server environment variables and never appear in prompts, tool arguments, traces or logs.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Output validation + typed-error mapping before state update",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Secret-placement check: no key in prompt/args/trace/log",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Tool outputs validated before entering state",
+        "No secret appears in any prompt, argument, trace or log"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m5-w17-d1-software-tool-boundary",
+        "m5-w17-d1-lab-step1-tool-schemas"
+      ]
+    },
+    {
+      "id": "m5-w17-d3-dsa-surrounded-regions",
+      "week": 17,
+      "day": 3,
+      "order": 5,
+      "type": "dsa",
+      "title": "DSA: Surrounded Regions",
+      "details": "Solve 'Surrounded Regions' (Medium) in Python. Pattern: Graphs (grid flood fill). Invariant: Only regions connected to the border through O cells are safe; flood fill from every border O marks them, every unmarked O is surrounded and flips to X. Complexity target: O(mn) time, O(mn) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Surrounded Regions",
+          "url": "https://leetcode.com/problems/surrounded-regions/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Surrounded Regions solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Only regions connected to the border through O cells are safe; flood fill from every border O marks them, every unmarked O is surrounded and flips to X.) and complexity target (O(mn) time, O(mn) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m5-w17-d3-ielts-reading",
+      "week": 17,
+      "day": 3,
+      "order": 6,
+      "type": "ielts",
+      "title": "IELTS Reading: P3 Y/N/NG",
+      "details": "Complete the timed IELTS Reading task 'P3 Y/N/NG' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): P3 Y/N/NG",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Review answers; log question types and vocabulary gaps; note band estimate",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Reading practice (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/reading",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed reading completed: P3 Y/N/NG",
+        "Question-type errors logged; band estimate recorded"
+      ],
+      "checkpoint": [
+        "Which question types took longest, and were they attempted in timed order?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m5-w17-d4-theory-1-5-retries",
+      "week": 17,
+      "day": 4,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1.5: Retries",
+      "details": "Distinguish transient errors (timeout, rate limit, flaky tool) from permanent ones (invalid argument, permission denied). Retry with backoff only when the action is idempotent or safe to repeat; retrying a permission denial or a non-idempotent send duplicates the side effect.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can classify lab errors as transient vs permanent and state when a retry is unsafe"
+      ],
+      "checkpoint": [
+        "When is a retry unsafe?"
+      ],
+      "prerequisites": [
+        "m5-w17-d3-theory-1-4-permissions"
+      ]
+    },
+    {
+      "id": "m5-w17-d4-lab-step4-run-20-tasks",
+      "week": 17,
+      "day": 4,
+      "order": 2,
+      "type": "lab",
+      "title": "Lab step 4: Run 20 tasks and log every tool call, argument and result hash",
+      "details": "Run 1 (baseline): single prompt with no tools on the 20 tasks. Run 2 (changed): the bounded loop with allowlist/sandbox, maximum eight steps, retries only on transient errors. Log every tool call with its arguments and result hash; record task success rate, steps per task and tool-error rate for both runs (run table: 1 baseline, 2 change one variable, 3 repeat with a fixed seed).",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Run 1 baseline: single prompt, no tools, on all 20 tasks",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Run 2 changed: bounded loop + allowlist/sandbox on all 20 tasks",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Trace log verified: every call, argument and result hash present; rates computed",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-05/week-17/01-bounded-tool-loop.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Baseline and changed success rates recorded (changed run table)",
+        "Steps per task and tool-error rate recorded from trace logs"
+      ],
+      "checkpoint": [
+        "Metric: task success rate, steps per task and tool-error rate (record actuals)."
+      ],
+      "prerequisites": [
+        "m5-w17-d3-lab-step3-allowlist-sandbox",
+        "m5-w17-d3-theory-1-3-state",
+        "m5-w17-d4-theory-1-5-retries"
+      ]
+    },
+    {
+      "id": "m5-w17-d4-core-cs-timeouts-retries",
+      "week": 17,
+      "day": 4,
+      "order": 3,
+      "type": "core-cs",
+      "title": "Core CS: timeouts, retries and least privilege",
+      "details": "Timeouts and retries as safety controls: a per-call timeout caps any single tool call, backoff spaces transient retries, and least privilege is enforced by the allowlist rather than by prompt wording. A timed-out call that may have executed is treated as unknown, not automatically retried.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Per-call timeout budget written for the three tools",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Transient/permanent retry table with backoff cap",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Timeout and retry policy recorded per tool"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m5-w17-d4-theory-1-5-retries"
+      ]
+    },
+    {
+      "id": "m5-w17-d4-dsa-rotting-oranges",
+      "week": 17,
+      "day": 4,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Rotting Oranges",
+      "details": "Solve 'Rotting Oranges' (Medium) in Python. Pattern: Graphs (grid multi-source BFS). Invariant: Multi-source BFS seeded with every rotten orange at time 0: after k BFS levels exactly the oranges within k minutes of a rotten neighbour have rotted; any fresh orange left at the end is unreachable. Complexity target: O(mn) time, O(mn) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Rotting Oranges",
+          "url": "https://leetcode.com/problems/rotting-oranges/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Rotting Oranges solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Multi-source BFS seeded with every rotten orange at time 0: after k BFS levels exactly the oranges within k minutes of a rotten neighbour have rotted; any fresh orange left at the end is unreachable.) and complexity target (O(mn) time, O(mn) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m5-w17-d4-ielts-writing-t2",
+      "week": 17,
+      "day": 4,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Writing T2: discussion essay",
+      "details": "Complete the timed IELTS Writing T2 task 'discussion essay' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (40 min): discussion essay",
+          "plannedMinutes": 40
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Band descriptors (IELTS.org)",
+          "url": "https://ielts.org/cdn/Guides/ielts-writing-band-descriptors.pdf",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T2 task completed: discussion essay",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1), in four paragraphs, with a 3-minute error check?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m5-w17-d5-lab-step5-failure-classification-writeup",
+      "week": 17,
+      "day": 5,
+      "order": 1,
+      "type": "lab",
+      "title": "Lab step 5: Classify failures; lab write-up",
+      "details": "Classify every failed run-2 task into selection, argument, state or permission errors with counts from the trace log (infinite-loop and injection-shaped failures included). Apply the worked-example fixes: remove one redundant search, narrow any file-read scope broader than the task. Write the one-page lab write-up (question/setup; baseline vs changed; one failure and its fix; what at 10x) and run the fresh-clone/repro check.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Failure taxonomy with counts (selection/argument/state/permission)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Worked-example fixes applied: redundant search removed, file scope narrowed",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "One-page write-up + fresh-clone/repro check",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-05/week-17/01-bounded-tool-loop.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Artifact saved: Raw-Python tool loop with a typed schema, bounded iterations and a failure demo",
+        "Baseline and changed metric recorded; every failure classified",
+        "One failure explained with its fix; fresh-clone/repro check passes"
+      ],
+      "checkpoint": [
+        "Metric: task success rate, steps per task and tool-error rate (record actuals).",
+        "Failure modes to avoid: infinite loops, prompt injection through tool output, permissions broader than the task."
+      ],
+      "prerequisites": [
+        "m5-w17-d4-lab-step4-run-20-tasks"
+      ]
+    },
+    {
+      "id": "m5-w17-d5-software-boundary-smoke",
+      "week": 17,
+      "day": 5,
+      "order": 2,
+      "type": "software",
+      "title": "Software: boundary smoke test (invalid and out-of-scope calls)",
+      "details": "Smoke test of the Day 1/Day 3 boundary end to end: one invalid-argument call returns its typed error without executing, one out-of-scope file request is denied and logged, and the trace contains no secret. This is the failure demo the artifact promises, kept runnable.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Invalid-argument call returns typed error, tool not executed",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Out-of-scope call denied + logged; trace secret-free",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Both boundary paths exercised end to end; failure demo reproducible"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m5-w17-d3-software-output-validation-secrets",
+        "m5-w17-d5-lab-step5-failure-classification-writeup"
+      ]
+    },
+    {
+      "id": "m5-w17-d5-core-cs-tool-authz-review",
+      "week": 17,
+      "day": 5,
+      "order": 3,
+      "type": "core-cs",
+      "title": "Core CS: authentication/authorization review for tools (applied)",
+      "details": "Authentication/authorization review applied to the lab: where each credential lives, which identity each tool acts as, and an audit of the allowlist against the step 4 traces - every executed call must be inside the per-tool scope recorded in theory 1.4.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Credential placement + per-tool identity/scope table",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Allowlist audited against step 4 traces (no out-of-scope call)",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Auth review note saved; trace audit shows zero out-of-scope calls"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m5-w17-d5-lab-step5-failure-classification-writeup"
+      ]
+    },
+    {
+      "id": "m5-w17-d5-dsa-walls-and-gates",
+      "week": 17,
+      "day": 5,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Walls and Gates",
+      "details": "Solve 'Walls and Gates' (Medium) in Python. Pattern: Graphs (grid multi-source BFS). Invariant: Multi-source BFS from all gates at distance 0 simultaneously over empty rooms: the first visit to a cell arrives by a shortest path, so its recorded distance is final. Complexity target: O(mn) time, O(mn) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Walls and Gates",
+          "url": "https://leetcode.com/problems/walls-and-gates/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Walls and Gates solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Multi-source BFS from all gates at distance 0 simultaneously over empty rooms: the first visit to a cell arrives by a shortest path, so its recorded distance is final.) and complexity target (O(mn) time, O(mn) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m5-w17-d5-ielts-speaking",
+      "week": 17,
+      "day": 5,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Speaking: Part 3 opinions",
+      "details": "Complete the timed IELTS Speaking task 'Part 3 opinions' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (12 min): Part 3 opinions",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Self-score recording against fluency/coherence, lexical resource, grammatical range/accuracy, pronunciation; include a 2-minute long turn; fix one repeated error",
+          "plannedMinutes": 33
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Speaking mock (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/speaking",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed speaking recorded: Part 3 opinions",
+        "Recording self-scored against the four criteria; one repeated error identified for fixing"
+      ],
+      "checkpoint": [
+        "Record a 2-minute long turn and name one repeated error to fix next session."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m5-w17-d6-review-dsa-resolve",
+      "week": 17,
+      "day": 6,
+      "order": 1,
+      "type": "review",
+      "title": "Review: DSA re-solve and error log",
+      "details": "Re-solve from memory, timed and explained aloud, one earlier problem: Word Search (two weeks earlier) (origin: Week 15 Day 5). Then complete the weekly error log tagged by pattern, and fill the DSA log row (hardest problem, failure mode, re-solve).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Re-solve earlier problem from memory, timed, explaining aloud",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "20-minute error log tagged by pattern (not by problem); fill DSA log row",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Earlier problem re-solved from memory within the block",
+        "Error log entries tagged by pattern; DSA log row for this week completed"
+      ],
+      "checkpoint": [
+        "Name the pattern and invariant of the re-solved problem and the failure mode logged."
+      ],
+      "prerequisites": [
+        "m5-w17-d5-lab-step5-failure-classification-writeup"
+      ]
+    },
+    {
+      "id": "m5-w17-d6-review-writing-speaking",
+      "week": 17,
+      "day": 6,
+      "order": 2,
+      "type": "review",
+      "title": "Review: writing rewrite and speaking fix",
+      "details": "Rewrite one paragraph of this week's Writing Task 2 from feedback/checklist errors, listen back to this week's speaking recording, fix one repeated error, and update the weekly 1-9 band sheet for all skills attempted this week.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Rewrite one Task 2 paragraph (or one Task 1 paragraph if Task 2 feedback is unavailable)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Listen to speaking recording; drill the one repeated error",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Update weekly band sheet and note the one fix per skill",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "One paragraph rewritten",
+        "One speaking error drilled; band sheet updated"
+      ],
+      "checkpoint": [
+        "What is the single fix you will carry into next week's writing and speaking?"
+      ],
+      "prerequisites": [
+        "m5-w17-d5-lab-step5-failure-classification-writeup"
+      ]
+    },
+    {
+      "id": "m5-w17-d6-review-mock-checkpoint",
+      "week": 17,
+      "day": 6,
+      "order": 3,
+      "type": "review",
+      "title": "Review: checkpoint questions and interview-focus rehearsal",
+      "details": "Answer this week's checkpoint questions aloud without notes, then rehearse a 90-second outline for each interview-focus item (per the week page: three items in full, the other two are stretch - rehearse all five at outline level; say one aloud in full) (rehearse the full set at outline level; say one aloud in full).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Answer this week's checkpoint questions aloud",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "90-second outline rehearsal: Explain the agent loop",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Compare a deterministic workflow versus a tool-using agent",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Debug an infinite tool loop",
+          "plannedMinutes": 3
+        },
+        {
+          "title": "90-second outline rehearsal: Measure task success rate and steps per task",
+          "plannedMinutes": 3
+        },
+        {
+          "title": "90-second outline rehearsal: Design tool permissions",
+          "plannedMinutes": 4
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "All checkpoint questions answered in your own words",
+        "A 90-second outline written for every interview-focus item this week"
+      ],
+      "checkpoint": [
+        "Why do agents loop, and how do you stop them?",
+        "What may each tool touch?",
+        "When is a retry unsafe?"
+      ],
+      "prerequisites": [
+        "m5-w17-d5-lab-step5-failure-classification-writeup"
+      ]
+    },
+    {
+      "id": "m5-w17-d7-rest",
+      "week": 17,
+      "day": 7,
+      "order": 1,
+      "type": "rest",
+      "title": "Rest day",
+      "details": "No study planned. Rest is the task; do not make up missed hours here.",
+      "plannedMinutes": 0,
+      "subSteps": [
+        {
+          "title": "Rest - no study planned",
+          "plannedMinutes": 0
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Rest day taken with no planned study tasks"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    }
+  ]
+}

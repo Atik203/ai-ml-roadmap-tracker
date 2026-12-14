@@ -31,21 +31,28 @@ def fix(task):
         hi = book_chapters.get(int(hi_s))
         if not lo or not hi:
             return 0
-        printed = f"pp. {lo['printedPageStart']}–{hi['printedPageEnd']}"
-        pdf = f"pp. {lo['pdfPageStart']}–{hi['pdfPageEnd']}"
+        printed_start, printed_end = lo["printedPageStart"], hi["printedPageEnd"]
+        pdf_start, pdf_end = lo["pdfPageStart"], hi["pdfPageEnd"]
     else:
         ch = book_chapters.get(raw)
         if not ch:
             return 0
-        printed = f"pp. {ch['printedPageStart']}–{ch['printedPageEnd']}"
-        pdf = f"pp. {ch['pdfPageStart']}–{ch['pdfPageEnd']}"
+        printed_start, printed_end = ch["printedPageStart"], ch["printedPageEnd"]
+        pdf_start, pdf_end = ch["pdfPageStart"], ch["pdfPageEnd"]
     ref["bookSlug"] = slug
-    ref["pagePrinted"] = printed
-    ref["pagePdf"] = pdf
-    ref["note"] = (
-        f"Verified vs purchased copy ({books[slug]['editionFound']}); "
-        f"printed = PDF − {books[slug]['pdfPageOffset']}"
-    )
+    ref["pagePrinted"] = f"pp. {printed_start}–{printed_end}" if printed_start is not None else None
+    ref["pagePdf"] = f"pp. {pdf_start}–{pdf_end}" if pdf_start is not None else None
+    offset = books[slug].get("pdfPageOffset")
+    if offset is None:
+        ref["note"] = (
+            f"Verified vs purchased copy ({books[slug]['editionFound']}); "
+            "PDF pages operative (this PDF has no printed folios)"
+        )
+    else:
+        ref["note"] = (
+            f"Verified vs purchased copy ({books[slug]['editionFound']}); "
+            f"printed = PDF − {offset}"
+        )
     return 1
 
 

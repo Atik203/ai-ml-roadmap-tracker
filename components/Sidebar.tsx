@@ -38,6 +38,10 @@ const WEEK_SHORT_LABELS: Record<number, string> = {
   14: "Embeddings & retrieval",
   15: "RAG quality",
   16: "RAG eval & applications",
+  17: "Agent loops & tools",
+  18: "Orchestration & memory",
+  19: "LoRA adaptation",
+  20: "Agent eval & safety",
 };
 
 function Logo() {

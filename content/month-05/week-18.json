@@ -1,0 +1,1342 @@
+{
+  "week": 18,
+  "month": 5,
+  "theme": "Orchestration, memory and human approval",
+  "goal": "Replace a fragile chain of prompts with a graph that can checkpoint, retry and pause for a human. Mental model: Orchestration = a graph of typed steps with checkpoints, idempotency keys and approval gates; multi-step work needs explicit, resumable state.",
+  "weekBudgetMinutes": {
+    "read": 150,
+    "lab": 300,
+    "dsa": 225,
+    "ielts": 210,
+    "software": 90,
+    "core": 90,
+    "review": 120,
+    "buffer": 150,
+    "theoryMathPlanned": 120,
+    "plannedTaskTotal": 1260
+  },
+  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 (prescribed set uses buffer 150 - see assumptions). Planned tasks match lab/DSA/software/core/review exactly; reading tasks sum to 90 (PDF rows: Illustrated Guide Ch 4: 45 + Ch 6: 45), 60 min under the 150 line - absorbed as flex/buffer, not tasked; IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Worked day totals: 245/285/200/200/210 (AI/ML sub-blocks 125/165/80/80/60 - Day 2 +15 over the 150 sub-block, flagged). Buffer is not a task. Planned total from tasks: 1260.",
+  "keyModel": "Orchestration = a graph of typed steps with checkpoints, idempotency keys and approval gates.",
+  "workedExample": "A four-node graph: research -> draft -> review -> send. Put an approval gate before send; inject a failure after draft and resume from the checkpoint without repeating research.",
+  "checkpointQuestions": [
+    "When is a graph better than a loop?",
+    "What must be persisted to resume?",
+    "Which actions require approval?"
+  ],
+  "labSetup": "A simple state machine or graph library; three-step workflow; checkpoint store; approval stub; failure injection.",
+  "labBaseline": "A linear script with no persistence.",
+  "labMetric": "Completion rate, duplicate actions, resume success and approval latency.",
+  "labFailure": "A resumed run that repeats a side effect or loses context.",
+  "productionNote": "Persist state and approval decisions; make every side effect idempotent.",
+  "interviewFocus": [
+    {
+      "label": "Explain",
+      "text": "planner-executor orchestration",
+      "taskIds": [
+        "m5-w18-d1-theory-1-1-planner-executor",
+        "m5-w18-d1-lab-step1-typed-graph",
+        "m5-w18-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Compare",
+      "text": "a graph versus a free-form agent",
+      "taskIds": [
+        "m5-w18-d2-theory-1-2-state-machines",
+        "m5-w18-d1-lab-step1-typed-graph",
+        "m5-w18-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Debug",
+      "text": "a duplicate action after retry",
+      "taskIds": [
+        "m5-w18-d3-theory-1-3-idempotency",
+        "m5-w18-d3-lab-step3-idempotency-key",
+        "m5-w18-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Measure",
+      "text": "resume success and duplicate actions",
+      "taskIds": [
+        "m5-w18-d2-math-resume-duplicates",
+        "m5-w18-d5-lab-step5-duplicate-proof-writeup",
+        "m5-w18-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Design",
+      "text": "an approval gate",
+      "taskIds": [
+        "m5-w18-d4-theory-1-5-human-approval",
+        "m5-w18-d4-lab-step4-approval-gate",
+        "m5-w18-d6-review-mock-checkpoint"
+      ]
+    }
+  ],
+  "artifact": "Sequence diagram and a working two-step orchestration with retries.",
+  "minimumViableWeek": "If the week collapses: keep the lab, one DSA problem, one speaking recording and the artifact. Drop the extra reading, not sleep.",
+  "assumptions": [
+    "Budget-value flag (prescribed set vs PDF): weekBudgetMinutes uses the prescribed set (read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 150), which sums to 1335 min (22.25h) - 15 min over the PDF 22h week line, whose buffer is 135 min (PDF week cards: read 2.5h + lab 5h + DSA 3.75h + IELTS 3.5h + software 1.5h + core 1.5h + review 2h + buffer 2.25h = 22h). Buffer is not tasked; set buffer to 135 for a strict 22h sum (the roadmap rounding noted in Months 1-4).",
+    "Theory is scheduled by lab dependency: 1.1 Day 1 -> lab step 1; 1.2+1.4 Day 2 -> lab step 2 (checkpoints formalised before the checkpoint/resume lab); 1.3 Day 3 -> lab step 3; 1.5 Day 4 -> lab step 4. This puts two theory tasks on Day 2 (AI/ML sub-block 165 min, +15 over the 150 sub-block, flagged); every day total stays <= the 300-min ceiling.",
+    "Illustrated Guide chapter cross-check: PDF assigns Ch 4 'Memory' and Ch 6 'Planning and reflection'; books.json stores Ch 4 'Memory' and Ch 6 'Planning and Reflection' - numbers and topics match, no mismatch; stored headings used in bookRefs.",
+    "Chapter-map note (p.ix): the map lists AI Engineering Ch 6 for 'W14-18, W20'; per the brief it is attached only as optional support in W17/W20, not W18, where the assigned readings are Illustrated Guide Ch 4+6. Optional support attached here: building-ml-apps Ch 10 on theory 1.4 (DAGs/life-cycle management for checkpointed graphs).",
+    "IELTS Listening 'Full test' does not fit the 45-min slot whole (30 min timed + 15 review inside the slot; remainder flexible) - flagged partial in coverage-checklist.md.",
+    "DSA pattern/invariant/complexity are derived per problem (practice sheet p.49 states only the generic instruction: state the invariant before coding, derive complexity from the optimal solution; week pattern only).",
+    "All book page fields are null pending TODO_VERIFY_FROM_BOOK_TOC - no pages invented; verified pages for the main agent's merge are in docs/books/month-05-index.md / content/books-additions-month-05.json (Part A audit, Month 5) and books.json for pre-existing slugs. Day labels are cycle days 1-7, not calendar weekdays."
+  ],
+  "tasks": [
+    {
+      "id": "m5-w18-d1-read-illustrated-ch4",
+      "week": 18,
+      "day": 1,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: Illustrated Guide Ch 4 - Memory",
+      "details": "Read chapter 4 on memory (what an agent stores between steps, and how stored state shapes later decisions), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it - including how an earlier bad observation can poison memory. Chapter number cross-checked against books.json heading 'Memory' - match, no mismatch.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Read chapter",
+          "plannedMinutes": 35
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "illustrated-guide-agents",
+        "chapter": 4,
+        "sectionLabel": "Memory",
+        "pagePrinted": null,
+        "pagePdf": "pp. 187–238",
+        "note": "Verified vs purchased copy (First edition (September 2026)); PDF pages operative (this PDF has no printed folios)"
+      },
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "local-book",
+          "label": "An Illustrated Guide to AI Agents Ch 4 (your copy)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Chapter 4 read; purpose note written"
+      ],
+      "checkpoint": [
+        "What must be persisted to resume? (formalised in theory 1.4)"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m5-w18-d1-theory-1-1-planner-executor",
+      "week": 18,
+      "day": 1,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1.1: Planner and executor",
+      "details": "A planner decomposes the task; an executor runs each step. Keep the plan typed (named steps, typed inputs/outputs) so a step can be retried or replaced without redoing the whole run; shared memory is the typed state passed between planner and executor.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can state the planner/executor split and why the plan must be typed to be retryable"
+      ],
+      "checkpoint": [
+        "When is a graph better than a loop?"
+      ],
+      "prerequisites": [
+        "m5-w18-d1-read-illustrated-ch4"
+      ]
+    },
+    {
+      "id": "m5-w18-d1-lab-step1-typed-graph",
+      "week": 18,
+      "day": 1,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 1: Model the workflow as a graph with typed state",
+      "details": "Setup: a simple state machine or graph library; three-step workflow; checkpoint store; approval stub; failure injection. Model the three-step workflow as a graph with typed state (each node declares its input/output schema). Baseline for comparison: a linear script with no persistence - keep it runnable for step 2.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Graph nodes + transitions defined (typed state per node)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Planner output represented as a typed plan (retryable/replaceable steps)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Baseline linear script kept runnable beside the graph",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-05/week-18/02-orchestration-checkpoints.ipynb",
+      "resources": [
+        {
+          "kind": "dataset",
+          "label": "Three-step workflow + checkpoint store (lab setup)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Workflow modelled as a graph with typed state",
+        "Baseline linear script preserved for the step 2 comparison"
+      ],
+      "checkpoint": [
+        "Baseline: a linear script with no persistence (compared at lab step 2)."
+      ],
+      "prerequisites": [
+        "m5-w18-d1-theory-1-1-planner-executor",
+        "m5-w18-d1-read-illustrated-ch4"
+      ]
+    },
+    {
+      "id": "m5-w18-d1-software-service-contract",
+      "week": 18,
+      "day": 1,
+      "order": 4,
+      "type": "software",
+      "title": "Software: service boundary and data contract for an agent service",
+      "details": "Document the service boundary and data contract for a small agent service: typed state entering/leaving each node, where checkpoints live, and what a caller sees on pause/resume/failure. Decide explicitly against adding a framework by default - the Day 1 lab graph is the evidence.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Boundary + per-node typed data contract written",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "No-framework-by-default decision recorded with reason",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Service boundary and data contract documented"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m5-w18-d1-lab-step1-typed-graph"
+      ]
+    },
+    {
+      "id": "m5-w18-d1-dsa-course-schedule",
+      "week": 18,
+      "day": 1,
+      "order": 5,
+      "type": "dsa",
+      "title": "DSA: Course Schedule",
+      "details": "Solve 'Course Schedule' (Medium) in Python. Pattern: Graphs (topological sort / cycle detection). Invariant: A course can be taken only after its prerequisites, so the directed graph must be acyclic: Kahn removal of indegree-0 nodes (or DFS cycle detection) succeeds for every node exactly when no cycle exists. Complexity target: O(V+E) time, O(V+E) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Course Schedule",
+          "url": "https://leetcode.com/problems/course-schedule/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Course Schedule solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (A course can be taken only after its prerequisites, so the directed graph must be acyclic: Kahn removal of indegree-0 nodes (or DFS cycle detection) succeeds for every node exactly when no cycle exists.) and complexity target (O(V+E) time, O(V+E) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m5-w18-d1-ielts-writing-t1",
+      "week": 18,
+      "day": 1,
+      "order": 6,
+      "type": "ielts",
+      "title": "IELTS Writing T1: table",
+      "details": "Complete the timed IELTS Writing T1 task 'table' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): table",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Write & Improve",
+          "url": "https://writeandimprove.com/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T1 task completed: table",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1), in four paragraphs, with a 3-minute error check?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m5-w18-d2-read-illustrated-ch6",
+      "week": 18,
+      "day": 2,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: Illustrated Guide Ch 6 - Planning and Reflection",
+      "details": "Read chapter 6 on planning and reflection (how an agent decomposes work, revisits its own steps and revises), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it. Chapter number cross-checked against books.json heading 'Planning and Reflection' - match, no mismatch.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Read chapter",
+          "plannedMinutes": 35
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "illustrated-guide-agents",
+        "chapter": 6,
+        "sectionLabel": "Planning and Reflection",
+        "pagePrinted": null,
+        "pagePdf": "pp. 297–346",
+        "note": "Verified vs purchased copy (First edition (September 2026)); PDF pages operative (this PDF has no printed folios)"
+      },
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "local-book",
+          "label": "An Illustrated Guide to AI Agents Ch 6 (your copy)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Chapter 6 read; purpose note written"
+      ],
+      "checkpoint": [
+        "Where does reflection fit between planner and executor? (theory 1.1)"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m5-w18-d2-theory-1-2-state-machines",
+      "week": 18,
+      "day": 2,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1.2: State machines",
+      "details": "Explicit states and transitions beat free-form control flow: each node is a state, each edge a named transition, and every transition is individually testable (given this state and event, the run must land in that state). Reflection/re-planning is a transition back to the planner state, not an invisible prompt habit.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can list the lab graph's states/transitions and state the test for one transition"
+      ],
+      "checkpoint": [
+        "When is a graph better than a loop? (when steps must pause, resume, retry or branch explicitly)"
+      ],
+      "prerequisites": [
+        "m5-w18-d1-theory-1-1-planner-executor"
+      ]
+    },
+    {
+      "id": "m5-w18-d2-theory-1-4-checkpoints",
+      "week": 18,
+      "day": 2,
+      "order": 3,
+      "type": "theory",
+      "title": "Theory 1.4: Checkpoints",
+      "details": "Persist state after each node so a failure resumes instead of restarting. A checkpoint stores the node's input, output and decision (plus plan position), so resume re-enters at the failed node with identical state. Optional support: Building ML Apps Ch 10 (data processing/DAGs and model-data life-cycle management).",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "building-ml-apps",
+        "chapter": 10,
+        "sectionLabel": "Build Safeguards for Models",
+        "pagePrinted": "pp. 195–216",
+        "pagePdf": "pp. 215–236",
+        "note": "Verified vs purchased copy (First edition (February 2020)); printed = PDF − 20"
+      },
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can state the three things a checkpoint must store (input, output, decision) for a correct resume"
+      ],
+      "checkpoint": [
+        "What must be persisted to resume?"
+      ],
+      "prerequisites": [
+        "m5-w18-d2-theory-1-2-state-machines"
+      ]
+    },
+    {
+      "id": "m5-w18-d2-math-resume-duplicates",
+      "week": 18,
+      "day": 2,
+      "order": 4,
+      "type": "math",
+      "title": "Math: resume, duplicate and completion arithmetic",
+      "details": "Worked example arithmetic: four-node graph research -> draft -> review -> send; failure injected after draft, resume continues at review - research is not repeated (0 completed nodes re-run). Duplicate guard: injecting the same delivery twice must still produce exactly one side effect (duplicate actions = recorded effects - deliveries attempted, target 0). Completion rate = completed tasks / attempted tasks from your lab runs; approval latency = approval-wait time summed over gated actions.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Resume saving: completed nodes before the failure are not re-run (count them)",
+          "plannedMinutes": 7
+        },
+        {
+          "title": "Duplicate arithmetic: 2 deliveries -> 1 recorded effect -> 0 duplicates",
+          "plannedMinutes": 7
+        },
+        {
+          "title": "Completion-rate and approval-latency formulas stated for lab step 5",
+          "plannedMinutes": 6
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Resume saving and duplicate count computed for the lab graph",
+        "Completion and latency formulas recorded"
+      ],
+      "checkpoint": [
+        "Checkpoint link: what must be persisted to resume without repeating research? (input/output/decision per node)"
+      ],
+      "prerequisites": [
+        "m5-w18-d2-theory-1-4-checkpoints"
+      ]
+    },
+    {
+      "id": "m5-w18-d2-lab-step2-checkpoint-resume",
+      "week": 18,
+      "day": 2,
+      "order": 5,
+      "type": "lab",
+      "title": "Lab step 2: Add checkpoint and resume after a simulated failure",
+      "details": "Add the checkpoint store: persist typed state (input/output/decision) after each node. Inject a simulated failure after the second node and resume from the checkpoint without repeating completed work. Compare against the baseline linear script, which restarts from scratch (run table: 1 baseline, 2 change one variable = persistence, 3 repeat with a fixed seed).",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Checkpoint persisted after each node (input/output/decision)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Failure injected after node 2; run resumes from checkpoint, completed work not repeated",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Baseline comparison recorded: restart-from-scratch vs resume (nodes re-run both ways)",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-05/week-18/02-orchestration-checkpoints.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Resume after simulated failure proven; completed nodes not repeated",
+        "Baseline (no persistence) vs checkpointed run recorded"
+      ],
+      "checkpoint": [
+        "Metric: resume success (after step 5 completes the set).",
+        "Failure to avoid: a resumed run that loses context - state after resume must equal state at checkpoint."
+      ],
+      "prerequisites": [
+        "m5-w18-d1-lab-step1-typed-graph",
+        "m5-w18-d2-theory-1-2-state-machines",
+        "m5-w18-d2-theory-1-4-checkpoints"
+      ]
+    },
+    {
+      "id": "m5-w18-d2-core-cs-state-transitions",
+      "week": 18,
+      "day": 2,
+      "order": 6,
+      "type": "core-cs",
+      "title": "Core CS: state machines and finite-state transitions",
+      "details": "State machines applied: write the lab graph's transition table (state, event, next state, side effect) and one test per transition. A transition that cannot be stated cannot be tested - that is where free-form control flow hides untested paths.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Transition table written for the lab graph",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "One test per transition (state+event -> next state)",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Transition table saved; each transition has a test"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m5-w18-d1-lab-step1-typed-graph"
+      ]
+    },
+    {
+      "id": "m5-w18-d2-dsa-course-schedule-ii",
+      "week": 18,
+      "day": 2,
+      "order": 7,
+      "type": "dsa",
+      "title": "DSA: Course Schedule II",
+      "details": "Solve 'Course Schedule II' (Medium) in Python. Pattern: Graphs (topological sort). Invariant: Kahn topological order: repeatedly take an indegree-0 course, append it to the order and decrement its successors; the appended order is a valid taking sequence, and fewer than V emitted courses means a cycle (empty result). Complexity target: O(V+E) time, O(V+E) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Course Schedule II",
+          "url": "https://leetcode.com/problems/course-schedule-ii/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Course Schedule II solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Kahn topological order: repeatedly take an indegree-0 course, append it to the order and decrement its successors; the appended order is a valid taking sequence, and fewer than V emitted courses means a cycle (empty result).) and complexity target (O(V+E) time, O(V+E) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m5-w18-d2-ielts-listening",
+      "week": 18,
+      "day": 2,
+      "order": 8,
+      "type": "ielts",
+      "title": "IELTS Listening: Full test",
+      "details": "Complete the timed IELTS Listening task 'Full test' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet. A full listening test does not fit the 45-min slot whole; run the timed sections inside the slot exactly as timed and log the remainder as flexible follow-up (flagged in assumptions).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (30 min): Full test",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Review answers; log error types; note band estimate",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Four-skill mocks (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed listening completed: Full test",
+        "Errors logged by type; band estimate recorded"
+      ],
+      "checkpoint": [
+        "Which error types (spelling, missed instruction, distractor) caused lost marks?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m5-w18-d3-theory-1-3-idempotency",
+      "week": 18,
+      "day": 3,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1.3: Idempotency",
+      "details": "A retry must not duplicate a side effect. Use an idempotency key (stable per intended action) and deduplicate at the boundary: the second delivery of the same key returns the recorded result instead of executing again. This is what makes checkpoints-plus-retries safe to combine.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can state how an idempotency key prevents a duplicated side effect on retry/redelivery"
+      ],
+      "checkpoint": [
+        "Checkpoint link: which lab step could duplicate an effect without a key? (step 3/5)"
+      ],
+      "prerequisites": [
+        "m5-w18-d2-theory-1-4-checkpoints"
+      ]
+    },
+    {
+      "id": "m5-w18-d3-lab-step3-idempotency-key",
+      "week": 18,
+      "day": 3,
+      "order": 2,
+      "type": "lab",
+      "title": "Lab step 3: Add an idempotency key around the side-effecting step",
+      "details": "Wrap the workflow's side-effecting step with a stable idempotency key: the boundary records key -> result on first execution and replays the recorded result for any repeat delivery. Re-deliver the same step deliberately and show the effect executes once.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Idempotency key assigned per intended side effect",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Boundary dedupe: repeat delivery replays recorded result, no re-execution",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Duplicate-delivery check recorded (effects executed = 1)",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-05/week-18/02-orchestration-checkpoints.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Side-effecting step is idempotent under deliberate redelivery",
+        "Exactly one effect recorded after duplicate delivery"
+      ],
+      "checkpoint": [
+        "Failure to avoid: duplicate side effects on retry - count effects, not just deliveries."
+      ],
+      "prerequisites": [
+        "m5-w18-d2-lab-step2-checkpoint-resume",
+        "m5-w18-d3-theory-1-3-idempotency"
+      ]
+    },
+    {
+      "id": "m5-w18-d3-software-checkpoint-approval-store",
+      "week": 18,
+      "day": 3,
+      "order": 3,
+      "type": "software",
+      "title": "Software: checkpoint store and approval audit persistence",
+      "details": "Persist the Day 1 contract: checkpoints store node input/output/decision, and every approval decision (requested, granted/denied, by whom, at what state) is persisted with the run - approval is auditable state, not a log line that scrolls away.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Checkpoint record shape persisted per node",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Approval audit record persisted with run state",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Checkpoint + approval records persist across a restart"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m5-w18-d2-lab-step2-checkpoint-resume"
+      ]
+    },
+    {
+      "id": "m5-w18-d3-dsa-redundant-connection",
+      "week": 18,
+      "day": 3,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Redundant Connection",
+      "details": "Solve 'Redundant Connection' (Medium) in Python. Pattern: Graphs (union-find). Invariant: Union-Find maintains each tree component as one set; the first edge whose endpoints already share a set closes a cycle and is the redundant connection to remove. Complexity target: O(V alpha(V)) time, O(V) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Redundant Connection",
+          "url": "https://leetcode.com/problems/redundant-connection/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Redundant Connection solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Union-Find maintains each tree component as one set; the first edge whose endpoints already share a set closes a cycle and is the redundant connection to remove.) and complexity target (O(V alpha(V)) time, O(V) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m5-w18-d3-ielts-reading",
+      "week": 18,
+      "day": 3,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Reading: P3 headings",
+      "details": "Complete the timed IELTS Reading task 'P3 headings' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): P3 headings",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Review answers; log question types and vocabulary gaps; note band estimate",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Reading practice (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/reading",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed reading completed: P3 headings",
+        "Question-type errors logged; band estimate recorded"
+      ],
+      "checkpoint": [
+        "Which question types took longest, and were they attempted in timed order?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m5-w18-d4-theory-1-5-human-approval",
+      "week": 18,
+      "day": 4,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1.5: Human approval",
+      "details": "High-risk actions pause for approval with an audit trail: the run enters an explicit awaiting-approval state, the approver sees the exact action and state, and grant/deny transitions the graph - approval is a state, not a log line. Where errors compound (a wrong minority view can be lost in majority voting), the approval/review node is where a human corrects the trajectory.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can state which lab actions require approval and what the audit trail must record"
+      ],
+      "checkpoint": [
+        "Which actions require approval?"
+      ],
+      "prerequisites": [
+        "m5-w18-d3-theory-1-3-idempotency"
+      ]
+    },
+    {
+      "id": "m5-w18-d4-lab-step4-approval-gate",
+      "week": 18,
+      "day": 4,
+      "order": 2,
+      "type": "lab",
+      "title": "Lab step 4: Add a human approval gate before the risky action",
+      "details": "Insert the approval gate before the risky/send step (worked example: before send in research -> draft -> review -> send): the run pauses in an awaiting-approval state with the exact pending action visible; grant resumes, deny aborts that branch - both recorded in the audit trail. Measure approval latency (wait time) for the gated steps.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Awaiting-approval state: pending action + state shown to approver",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Grant resumes / deny aborts, both persisted to the audit trail",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Approval latency measured over gated actions",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-05/week-18/02-orchestration-checkpoints.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Risky action cannot execute without approval",
+        "Grant/deny both recorded; approval latency measured"
+      ],
+      "checkpoint": [
+        "Metric: approval latency (with completion/duplicates at step 5)."
+      ],
+      "prerequisites": [
+        "m5-w18-d3-lab-step3-idempotency-key",
+        "m5-w18-d4-theory-1-5-human-approval"
+      ]
+    },
+    {
+      "id": "m5-w18-d4-core-cs-structured-logs-failures",
+      "week": 18,
+      "day": 4,
+      "order": 3,
+      "type": "core-cs",
+      "title": "Core CS: structured logs and failure handling",
+      "details": "Structured logs and failure handling for the graph: every node transition, checkpoint, retry and approval emits a structured event (run id, node, state, decision) so a resumed run can be reconstructed from the log; failures route to retry (idempotent steps), resume (checkpointed steps) or abort (approval denied) - never to silent restart.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Structured event per transition/checkpoint/retry/approval",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Failure-routing rule written (retry vs resume vs abort)",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Run reconstructable from structured logs; failure routing recorded"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m5-w18-d4-lab-step4-approval-gate"
+      ]
+    },
+    {
+      "id": "m5-w18-d4-dsa-number-of-connected-components-in-an-undirected-graph",
+      "week": 18,
+      "day": 4,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Number of Connected Components in an Undirected Graph",
+      "details": "Solve 'Number of Connected Components in an Undirected Graph' (Medium) in Python. Pattern: Graphs (union-find). Invariant: Each successful union merges two components into one, so components = node count minus successful unions over all edges; isolated nodes count as their own components. Complexity target: O(V+E alpha(V)) time, O(V) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Number of Connected Components in an Undirected Graph",
+          "url": "https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Number of Connected Components in an Undirected Graph solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Each successful union merges two components into one, so components = node count minus successful unions over all edges; isolated nodes count as their own components.) and complexity target (O(V+E alpha(V)) time, O(V) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m5-w18-d4-ielts-writing-t2",
+      "week": 18,
+      "day": 4,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Writing T2: advantages and disadvantages",
+      "details": "Complete the timed IELTS Writing T2 task 'advantages and disadvantages' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (40 min): advantages and disadvantages",
+          "plannedMinutes": 40
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Assessment criteria (IELTS.org)",
+          "url": "https://ielts.org/cdn/Guides/ielts-writing-key-assessment-criteria.pdf",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T2 task completed: advantages and disadvantages",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1), in four paragraphs, with a 3-minute error check?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m5-w18-d5-lab-step5-duplicate-proof-writeup",
+      "week": 18,
+      "day": 5,
+      "order": 1,
+      "type": "lab",
+      "title": "Lab step 5: Inject a duplicate delivery and prove only one action occurs; lab write-up",
+      "details": "Inject a duplicate delivery of the side-effecting step (and a failure + resume) and prove exactly one action occurs, with completion rate, duplicate actions (target 0), resume success and approval latency recorded against the Day 2/4 numbers. Draw the sequence diagram (planner/executor, checkpoint store, approval gate) as part of the artifact. Write the one-page lab write-up and run the fresh-clone/repro check.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Duplicate delivery injected; exactly one side effect proven in the log",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Sequence diagram drawn (planner/executor/checkpoint/approval)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Metrics recorded + one-page write-up + fresh-clone/repro check",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-05/week-18/02-orchestration-checkpoints.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Artifact saved: Sequence diagram and a working two-step orchestration with retries",
+        "Baseline and changed metrics recorded (completion, duplicates, resume success, approval latency)",
+        "One failure explained with its fix; fresh-clone/repro check passes"
+      ],
+      "checkpoint": [
+        "Metric: completion rate, duplicate actions, resume success and approval latency (record actuals).",
+        "Failure modes to avoid: lost state on retry, duplicate side effects, memory poisoned by an earlier bad observation."
+      ],
+      "prerequisites": [
+        "m5-w18-d4-lab-step4-approval-gate"
+      ]
+    },
+    {
+      "id": "m5-w18-d5-software-resume-smoke",
+      "week": 18,
+      "day": 5,
+      "order": 2,
+      "type": "software",
+      "title": "Software: resume + duplicate-proof smoke check",
+      "details": "End-to-end smoke test of the Day 1/Day 3 contracts: kill the run mid-graph, resume from checkpoint, approve the gated step, redeliver the side-effecting step - the service completes with one effect and a full audit trail. This is the runnable demo behind the sequence diagram.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Mid-graph kill -> checkpoint resume completes the run",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Redelivery after resume still yields exactly one effect",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Resume + dedupe + approval proven end to end through the service boundary"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m5-w18-d3-software-checkpoint-approval-store",
+        "m5-w18-d5-lab-step5-duplicate-proof-writeup"
+      ]
+    },
+    {
+      "id": "m5-w18-d5-core-cs-idempotency-applied",
+      "week": 18,
+      "day": 5,
+      "order": 3,
+      "type": "core-cs",
+      "title": "Core CS: idempotency at the boundary (applied)",
+      "details": "Idempotency applied: audit the step 5 log for the idempotency key's lifecycle (assigned at first delivery, recorded with the result, replayed on redelivery) and state the key's scope (per run + per intended action) so a different intended action is never swallowed by an old key.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Key lifecycle audited in the step 5 log",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Key scope (run + intended action) written down",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Idempotency audit recorded against the duplicate-proof run"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m5-w18-d5-lab-step5-duplicate-proof-writeup"
+      ]
+    },
+    {
+      "id": "m5-w18-d5-dsa-graph-valid-tree",
+      "week": 18,
+      "day": 5,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Graph Valid Tree",
+      "details": "Solve 'Graph Valid Tree' (Medium) in Python. Pattern: Graphs (connectivity + edge count). Invariant: A tree is connected and acyclic: BFS/DFS must visit every node, and edges must equal nodes-1 (any extra edge creates a cycle, any missing edge disconnects). Complexity target: O(V+E) time, O(V) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Graph Valid Tree",
+          "url": "https://leetcode.com/problems/graph-valid-tree/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Graph Valid Tree solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (A tree is connected and acyclic: BFS/DFS must visit every node, and edges must equal nodes-1 (any extra edge creates a cycle, any missing edge disconnects).) and complexity target (O(V+E) time, O(V) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m5-w18-d5-ielts-speaking",
+      "week": 18,
+      "day": 5,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Speaking: Part 3 compare",
+      "details": "Complete the timed IELTS Speaking task 'Part 3 compare' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (12 min): Part 3 compare",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Self-score recording against fluency/coherence, lexical resource, grammatical range/accuracy, pronunciation; include a 2-minute long turn; fix one repeated error",
+          "plannedMinutes": 33
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Speaking mock (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/speaking",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed speaking recorded: Part 3 compare",
+        "Recording self-scored against the four criteria; one repeated error identified for fixing"
+      ],
+      "checkpoint": [
+        "Record a 2-minute long turn and name one repeated error to fix next session."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m5-w18-d6-review-dsa-resolve",
+      "week": 18,
+      "day": 6,
+      "order": 1,
+      "type": "review",
+      "title": "Review: DSA re-solve and error log",
+      "details": "Re-solve from memory, timed and explained aloud, one earlier problem: Number of Islands (two weeks earlier) (origin: Week 16 Day 4 (Week 16 Day 5 Clone Graph was an optional gate-day problem)). Then complete the weekly error log tagged by pattern, and fill the DSA log row (hardest problem, failure mode, re-solve).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Re-solve earlier problem from memory, timed, explaining aloud",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "20-minute error log tagged by pattern (not by problem); fill DSA log row",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Earlier problem re-solved from memory within the block",
+        "Error log entries tagged by pattern; DSA log row for this week completed"
+      ],
+      "checkpoint": [
+        "Name the pattern and invariant of the re-solved problem and the failure mode logged."
+      ],
+      "prerequisites": [
+        "m5-w18-d5-lab-step5-duplicate-proof-writeup"
+      ]
+    },
+    {
+      "id": "m5-w18-d6-review-writing-speaking",
+      "week": 18,
+      "day": 6,
+      "order": 2,
+      "type": "review",
+      "title": "Review: writing rewrite and speaking fix",
+      "details": "Rewrite one paragraph of this week's Writing Task 2 from feedback/checklist errors, listen back to this week's speaking recording, fix one repeated error, and update the weekly 1-9 band sheet for all skills attempted this week.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Rewrite one Task 2 paragraph (or one Task 1 paragraph if Task 2 feedback is unavailable)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Listen to speaking recording; drill the one repeated error",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Update weekly band sheet and note the one fix per skill",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "One paragraph rewritten",
+        "One speaking error drilled; band sheet updated"
+      ],
+      "checkpoint": [
+        "What is the single fix you will carry into next week's writing and speaking?"
+      ],
+      "prerequisites": [
+        "m5-w18-d5-lab-step5-duplicate-proof-writeup"
+      ]
+    },
+    {
+      "id": "m5-w18-d6-review-mock-checkpoint",
+      "week": 18,
+      "day": 6,
+      "order": 3,
+      "type": "review",
+      "title": "Review: checkpoint questions and interview-focus rehearsal",
+      "details": "Answer this week's checkpoint questions aloud without notes, then rehearse a 90-second outline for each interview-focus item (per the week page: three items in full, the other two are stretch - rehearse all five at outline level; say one aloud in full) (rehearse the full set at outline level; say one aloud in full).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Answer this week's checkpoint questions aloud",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "90-second outline rehearsal: Explain planner-executor orchestration",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Compare a graph versus a free-form agent",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Debug a duplicate action after retry",
+          "plannedMinutes": 3
+        },
+        {
+          "title": "90-second outline rehearsal: Measure resume success and duplicate actions",
+          "plannedMinutes": 3
+        },
+        {
+          "title": "90-second outline rehearsal: Design an approval gate",
+          "plannedMinutes": 4
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "All checkpoint questions answered in your own words",
+        "A 90-second outline written for every interview-focus item this week"
+      ],
+      "checkpoint": [
+        "When is a graph better than a loop?",
+        "What must be persisted to resume?",
+        "Which actions require approval?"
+      ],
+      "prerequisites": [
+        "m5-w18-d5-lab-step5-duplicate-proof-writeup"
+      ]
+    },
+    {
+      "id": "m5-w18-d7-rest",
+      "week": 18,
+      "day": 7,
+      "order": 1,
+      "type": "rest",
+      "title": "Rest day",
+      "details": "No study planned. Rest is the task; do not make up missed hours here.",
+      "plannedMinutes": 0,
+      "subSteps": [
+        {
+          "title": "Rest - no study planned",
+          "plannedMinutes": 0
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Rest day taken with no planned study tasks"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    }
+  ]
+}
