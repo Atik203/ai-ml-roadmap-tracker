@@ -1,0 +1,6 @@
+# Week 12 data
+
+- Nothing dataset-sized is committed in this folder. The default text in `../04-small-gpt.ipynb` is a small built-in sample generated in-notebook at runtime -- no download is needed to run or validate the lab (generation/timing demos included).
+- Optional real run: download tiny Shakespeare at runtime (only when you set `allow_download=True`) into this folder as `tinyshakespeare.txt`. verified tiny-Shakespeare URL used by the notebooks (HTTP 200 when scaffolded): https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt (1.1 MB). Use the SAME contiguous 90/10 char split discipline as Week 11; val text must stay held out of training (the memorization check compares generations against TRAINING text specifically).
+- Downloaded/generated text and any trained checkpoint files are local-only artifacts: treat them as gitignored and never commit them (the repo `.gitignore` ignores generated `labs/**/data/*.csv|*.parquet`; downloaded `.txt`/checkpoint files must likewise never be committed -- re-download/retrain anytime).
+- Record in `../reports/week-12.md`: source (built-in vs download), train/val split, fixed prompts, model version/checkpoint name, and sampling params for every scored sample.

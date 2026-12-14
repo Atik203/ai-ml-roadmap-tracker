@@ -1,0 +1,1322 @@
+{
+  "week": 11,
+  "month": 3,
+  "theme": "Transformer architecture",
+  "goal": "Assemble the transformer block, add positions and residuals, and train a tiny stack so the architecture stops being a diagram. Mental model: pre-norm block x = x + Attention(LayerNorm(x)); x = x + FeedForward(LayerNorm(x)) - shape and width are preserved.",
+  "weekBudgetMinutes": {
+    "read": 150,
+    "lab": 300,
+    "dsa": 225,
+    "ielts": 210,
+    "software": 90,
+    "core": 90,
+    "review": 120,
+    "buffer": 150,
+    "theoryMathPlanned": 120,
+    "plannedTaskTotal": 1305
+  },
+  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 (prescribed set uses buffer 150 - see assumptions). Planned tasks match lab/DSA/software/core/review exactly; reading tasks sum to 135 (PDF rows: Raschka Ch 4 90 + Geron Ch 15 45), 15 min under the 150 line - absorbed as flex/buffer, not tasked; IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Buffer is not a task; unfilled focus-block time is flex/buffer. Day 1 AI/ML sub-block is 170 min (+20 over the 150 sub-block); day totals stay at or under the 300-min ceiling (290/265/220/200/210).",
+  "keyModel": "Pre-norm block: x = x + Attention(LayerNorm(x)); x = x + FeedForward(LayerNorm(x)). Shape and width are preserved.",
+  "workedExample": "For d=512 and a 4d feed-forward, one block has about 4 x 512 x 512 attention parameters plus 2 x 512 x 2048 feed-forward parameters, roughly 3.1M before biases.",
+  "checkpointQuestions": [
+    "Why does attention need positional information?",
+    "Compare pre-norm and post-norm.",
+    "Where do most parameters in a block live?"
+  ],
+  "labSetup": "Tiny Shakespeare or a small character corpus; context 128; two to four layers; CPU or one GPU; seed 42.",
+  "labBaseline": "Bigram character language model.",
+  "labMetric": "Validation loss and perplexity, plus parameter count.",
+  "labFailure": "Shape drift through the stack, unstable post-norm training, or position IDs that ignore padding.",
+  "productionNote": "Record context length, tokenizer and position scheme with the checkpoint.",
+  "interviewFocus": [
+    {
+      "label": "Explain",
+      "text": "a transformer block end to end",
+      "taskIds": [
+        "m3-w11-d1-theory-1-2-residuals",
+        "m3-w11-d2-theory-1-3-layernorm",
+        "m3-w11-d1-lab-step1-pre-norm-block",
+        "m3-w11-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Compare",
+      "text": "pre-norm versus post-norm",
+      "taskIds": [
+        "m3-w11-d2-theory-1-3-layernorm",
+        "m3-w11-d5-lab-step5-postnorm-diagram-writeup",
+        "m3-w11-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Debug",
+      "text": "a shape error inside the stack",
+      "taskIds": [
+        "m3-w11-d2-lab-step2-stack-two-blocks",
+        "m3-w11-d1-lab-step1-pre-norm-block",
+        "m3-w11-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Measure",
+      "text": "parameter count and perplexity",
+      "taskIds": [
+        "m3-w11-d2-math-block-params",
+        "m3-w11-d5-lab-step5-postnorm-diagram-writeup",
+        "m3-w11-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Design",
+      "text": "a small transformer stack",
+      "taskIds": [
+        "m3-w11-d4-theory-1-5-stacking",
+        "m3-w11-d3-theory-1-1-positional-info",
+        "m3-w11-d6-review-mock-checkpoint"
+      ]
+    }
+  ],
+  "artifact": "Transformer block implementation and architecture diagram.",
+  "minimumViableWeek": "If the week collapses: keep the lab, one DSA problem, one speaking recording and the artifact. Drop the extra reading, not sleep.",
+  "assumptions": [
+    "Budget-value flag (prescribed set vs PDF): weekBudgetMinutes uses the prescribed Month 3 set (read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 150), which sums to 1335 min (22.25h) - 15 min over the PDF 22h week line, whose buffer is 135 min (PDF pp.21/23/25/27). Buffer is not tasked and plannedTaskTotal is computed from the tasks; the main agent should set buffer to 135 if a strict 22h sum is required.",
+    "Reading shortfall (flagged): the PDF reading rows sum to 135 min (Raschka Ch 4: 90 + Geron Ch 15: 45) against the 150-min read line; the 15-min gap is flex/buffer, not tasked.",
+    "Theory is scheduled by lab dependency rather than numeric order (1.2 Residuals Day 1 before lab step 1; 1.3 LayerNorm Day 2 before lab steps 2-3; 1.1 Positional information + 1.4 Feed-forward Day 3 before lab step 3 trains; 1.5 Stacking Day 4 before the lab step 4 ablation), because a pre-norm block cannot be built before residuals/norms exist; all five theory items are covered and Day 3 carries two theory tasks.",
+    "Day 1 AI/ML sub-block overrun (flagged): Raschka Ch 4 (90) + theory 1.2 (20) + lab step 1 (60) = 170 min (+20 over the 150-min sub-block); the Day 1 total is 290 min, at or under the 300-min ceiling. All book page fields are null pending TODO_VERIFY_FROM_BOOK_TOC - no pages invented; the main agent merges verified pages from books.json (geron/raschka are in books.json). DSA pattern/invariant/complexity are derived per problem (practice sheet p.29 gives the generic instruction and week-level pattern 'Trees').",
+    "External URLs: Raschka Ch 4 Manning LiveBook verified by fetch on 2026-12-14 (exact title '4 Implementing a GPT model from scratch to generate text'); Geron Ch 15 resource reuses the O'Reilly book URL already used for Geron readings in Months 1-2."
+  ],
+  "tasks": [
+    {
+      "id": "m3-w11-d1-read-raschka-ch4",
+      "week": 11,
+      "day": 1,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: Raschka Ch 4 - Implementing a GPT Model",
+      "details": "Read Raschka chapter 4 on implementing a GPT model (normalization, shortcut connections, transformer blocks, assembling GPT variants that generate text), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it. This reading is the prerequisite for lab steps 1-2.",
+      "plannedMinutes": 90,
+      "subSteps": [
+        {
+          "title": "Read chapter 4",
+          "plannedMinutes": 80
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "raschka",
+        "chapter": 4,
+        "sectionLabel": "Implementing a GPT model from scratch to generate text",
+        "pagePrinted": "pp. 92–127",
+        "pagePdf": "pp. 114–149",
+        "note": "Verified vs purchased copy (First edition (copyright 2025)); printed = PDF − 22"
+      },
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "local-book",
+          "label": "Build a Large Language Model (From Scratch) Ch 4 - Implementing a GPT model from scratch to generate text (Manning LiveBook)",
+          "url": "https://livebook.manning.com/book/build-a-large-language-model-from-scratch/chapter-4",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Chapter 4 read; purpose note written"
+      ],
+      "checkpoint": [
+        "Where do most parameters in a block live, per this chapter?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w11-d1-theory-1-2-residuals",
+      "week": 11,
+      "day": 1,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1-2: Residual connections",
+      "details": "x + sublayer(x) gives gradients a direct path. Removing residuals makes deep stacks unstable. Scheduled first (before lab step 1) by lab dependency - see assumptions.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can state the residual gradient path and predict the effect of removing it in a deep stack"
+      ],
+      "checkpoint": [
+        "Checkpoint link: shape/width preservation through x + sublayer(x)"
+      ],
+      "prerequisites": [
+        "m3-w11-d1-read-raschka-ch4"
+      ]
+    },
+    {
+      "id": "m3-w11-d1-lab-step1-pre-norm-block",
+      "week": 11,
+      "day": 1,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 1: One pre-norm transformer block with explicit shape checks",
+      "details": "Setup: Tiny Shakespeare or a small character corpus; context 128; two to four layers; CPU or one GPU; seed 42. Implement one pre-norm transformer block (x = x + Attention(LayerNorm(x)); x = x + FeedForward(LayerNorm(x))) reusing Week 10 attention, with explicit shape checks at every stage. Record context length, tokenizer and position scheme alongside the block.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Pre-norm block: LayerNorm -> attention (Week 10) -> residual add",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Feed-forward sublayer (expand ~4d, nonlinearity, project back) + residual add",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Shape asserts at every stage (width preserved); record position scheme",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-03/week-11/03-transformer-block.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "One pre-norm block implemented with shape checks at every stage",
+        "Width preservation asserted through both sublayers"
+      ],
+      "checkpoint": [
+        "Baseline (week): bigram character language model (trained and recorded at lab step 3).",
+        "Checkpoint: why does attention need positional information? (formalised Day 3; applied via the recorded position scheme)"
+      ],
+      "prerequisites": [
+        "m3-w11-d1-read-raschka-ch4",
+        "m3-w11-d1-theory-1-2-residuals"
+      ]
+    },
+    {
+      "id": "m3-w11-d1-software-migration-review",
+      "week": 11,
+      "day": 1,
+      "order": 4,
+      "type": "software",
+      "title": "Software: review database migrations (expand-contract)",
+      "details": "Review database migration practice in the existing product: expand -> deploy -> contract, backward-compatible migrations, and a rollback path. Read one real migration and judge it against that pattern (review only - do not rewrite history).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Read one existing migration end to end",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Judge expand/contract and rollback safety; note findings",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "One migration reviewed against expand-contract with findings written"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w11-d1-dsa-lowest-common-ancestor-of-a-binary-search-tree",
+      "week": 11,
+      "day": 1,
+      "order": 5,
+      "type": "dsa",
+      "title": "DSA: Lowest Common Ancestor of a BST",
+      "details": "Solve 'Lowest Common Ancestor of a BST' (Medium) in Python. Pattern: Trees (BST search). Invariant: Descend from the root: while p and q lie in the same subtree go that way; the first node that splits them (or equals p or q) is the lowest common ancestor. Complexity target: O(h) time, O(1) space (iterative; h = tree height). Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Lowest Common Ancestor of a BST",
+          "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Lowest Common Ancestor of a BST solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Descend from the root: while p and q lie in the same subtree go that way; the first node that splits them (or equals p or q) is the lowest common ancestor.) and complexity target (O(h) time, O(1) space (iterative; h = tree height)) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w11-d1-ielts-writing-t1",
+      "week": 11,
+      "day": 1,
+      "order": 6,
+      "type": "ielts",
+      "title": "IELTS Writing T1: table",
+      "details": "Complete the timed IELTS Writing T1 task 'table' using only the official task time (20 min / 150 words), then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): table",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Official samples with band scores (IELTS.org)",
+          "url": "https://ielts.org/cdn/computer-delivered-sample-tests-academic-writing/ielts-academic-writing-example-responses-to-parts-1-and-2-with-band-scores-and-examiner-comments.pdf",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T1 task completed: table",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w11-d2-read-geron-ch15",
+      "week": 11,
+      "day": 2,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: Geron Ch 15 - Transformers for NLP",
+      "details": "Read Geron chapter 15 on transformers for natural language processing and chatbots (original transformer architecture, positional encodings, multi-head attention, encoder-only and decoder-only models), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Read chapter 15 sections for this week",
+          "plannedMinutes": 35
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "geron",
+        "chapter": 15,
+        "sectionLabel": "Transformers for Natural Language Processing and Chatbots",
+        "pagePrinted": "pp. 577–642",
+        "pagePdf": "pp. 607–672",
+        "note": "Verified vs purchased copy (First edition of the PyTorch edition (Oct 2025; copyright 2026)); printed = PDF − 30"
+      },
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "local-book",
+          "label": "Geron Ch 15 - Transformers for Natural Language Processing and Chatbots (O'Reilly)",
+          "url": "https://www.oreilly.com/library/view/hands-on-machine-learning/9798341607972",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Chapter 15 assigned sections read; purpose note written"
+      ],
+      "checkpoint": [
+        "How does Geron's block diagram match your lab step 1 block?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w11-d2-theory-1-3-layernorm",
+      "week": 11,
+      "day": 2,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1-3: Layer normalization",
+      "details": "LayerNorm normalizes each token across features. Pre-norm is easier to train; post-norm needs careful warmup. Scheduled Day 2 before lab step 2 (stacking) by lab dependency - see assumptions.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can state the LayerNorm axis (per token, across features) and the pre-norm vs post-norm trade-off"
+      ],
+      "checkpoint": [
+        "Checkpoint: compare pre-norm and post-norm."
+      ],
+      "prerequisites": [
+        "m3-w11-d1-theory-1-2-residuals"
+      ]
+    },
+    {
+      "id": "m3-w11-d2-math-block-params",
+      "week": 11,
+      "day": 2,
+      "order": 3,
+      "type": "math",
+      "title": "Math: block parameter count for d=512 (about 3.1M)",
+      "details": "Worked example: for d=512 and a 4d feed-forward, one block has about 4 x 512 x 512 attention parameters (1,048,576) plus 2 x 512 x 2048 feed-forward parameters (2,097,152) - roughly 3.1M before biases, most of them in the feed-forward layer. Recompute the count for this week's lab width/depth and verify it against the code's parameter count.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Attention parameters: 4 x d x d for the lab width",
+          "plannedMinutes": 7
+        },
+        {
+          "title": "Feed-forward parameters: 2 x d x 4d; total ~3.1M at d=512",
+          "plannedMinutes": 7
+        },
+        {
+          "title": "Verify hand count against the lab model's parameter count",
+          "plannedMinutes": 6
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Block parameter count derived by hand and matched to the code"
+      ],
+      "checkpoint": [
+        "Worked example: where do most parameters in a block live?"
+      ],
+      "prerequisites": [
+        "m3-w11-d2-theory-1-3-layernorm"
+      ]
+    },
+    {
+      "id": "m3-w11-d2-lab-step2-stack-two-blocks",
+      "week": 11,
+      "day": 2,
+      "order": 4,
+      "type": "lab",
+      "title": "Lab step 2: Stack two blocks; verify output shape at every stage",
+      "details": "Stack two copies of the lab step 1 pre-norm block and verify the output shape at every stage (after each sublayer and each block). Any shape drift here is the named failure mode - fix it before training.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Stack two blocks (context 128, seed 42)",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Shape verification after every sublayer/block; fix any drift",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Record parameter count (check against the math task)",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-03/week-11/03-transformer-block.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Two-block stack implemented; output shape verified at every stage",
+        "Parameter count recorded and matches the hand count"
+      ],
+      "checkpoint": [
+        "Failure to avoid: shape drift through the stack."
+      ],
+      "prerequisites": [
+        "m3-w11-d1-lab-step1-pre-norm-block",
+        "m3-w11-d2-theory-1-3-layernorm",
+        "m3-w11-d2-math-block-params"
+      ]
+    },
+    {
+      "id": "m3-w11-d2-core-cs-storage-indexing",
+      "week": 11,
+      "day": 2,
+      "order": 5,
+      "type": "core-cs",
+      "title": "Core CS: storage and indexing concepts",
+      "details": "Storage/indexing concepts: how rows/pages are laid out on disk and what an index buys (lookup without scan), setting up Day 4's relational-vs-vector comparison for experiment/document metadata.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Storage layout and index purpose (lookup vs scan)",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Index cost: build/storage vs query saving",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain what an index trades (space/build time) for lookup speed"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w11-d2-dsa-binary-tree-level-order-traversal",
+      "week": 11,
+      "day": 2,
+      "order": 6,
+      "type": "dsa",
+      "title": "DSA: Binary Tree Level Order Traversal",
+      "details": "Solve 'Binary Tree Level Order Traversal' (Medium) in Python. Pattern: Trees (BFS by level). Invariant: Process nodes level by level: snapshot the queue size, then drain exactly that many nodes as one level. Complexity target: O(n) time, O(n) space (queue width). Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Binary Tree Level Order Traversal",
+          "url": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Binary Tree Level Order Traversal solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Process nodes level by level: snapshot the queue size, then drain exactly that many nodes as one level.) and complexity target (O(n) time, O(n) space (queue width)) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w11-d2-ielts-listening",
+      "week": 11,
+      "day": 2,
+      "order": 7,
+      "type": "ielts",
+      "title": "IELTS Listening: S3 matching",
+      "details": "Complete the timed IELTS Listening task 'S3 matching' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (30 min): S3 matching",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Review answers; log error types; note band estimate",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Four-skill mocks (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed listening completed: S3 matching",
+        "Errors logged by type; band estimate recorded"
+      ],
+      "checkpoint": [
+        "Which error types (spelling, missed instruction, distractor) caused lost marks?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w11-d3-theory-1-1-positional-info",
+      "week": 11,
+      "day": 3,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1-1: Positional information",
+      "details": "Attention is permutation-invariant. Sinusoidal, learned or rotary encodings inject order; position IDs must match the tokenizer and padding. Scheduled Day 3 before lab step 3 trains the character model - see assumptions.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can state why attention alone cannot see order and where position IDs must stay consistent"
+      ],
+      "checkpoint": [
+        "Checkpoint: why does attention need positional information?"
+      ],
+      "prerequisites": [
+        "m3-w11-d2-theory-1-3-layernorm"
+      ]
+    },
+    {
+      "id": "m3-w11-d3-theory-1-4-feed-forward",
+      "week": 11,
+      "day": 3,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1-4: Feed-forward layer",
+      "details": "The block expands to about 4d, applies a nonlinearity, then projects back. Most block parameters live here.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can give the feed-forward shapes (d -> 4d -> d) and its share of block parameters"
+      ],
+      "checkpoint": [
+        "Checkpoint link: where do most parameters in a block live? (see math task)"
+      ],
+      "prerequisites": [
+        "m3-w11-d3-theory-1-1-positional-info"
+      ]
+    },
+    {
+      "id": "m3-w11-d3-lab-step3-train-char-lm",
+      "week": 11,
+      "day": 3,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 3: Train a character language model; bigram baseline",
+      "details": "Train the two-block stack as a character language model on Tiny Shakespeare (context 128) for a few hundred steps with the recorded position scheme; plot validation loss. Train/record the bigram baseline on the same split first for the lab step 4-5 comparisons.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Bigram baseline on the same split; record validation loss",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Transformer-stack training run (a few hundred steps, fixed seed)",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Plot validation loss; record perplexity",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-03/week-11/03-transformer-block.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Character LM trained for a few hundred steps; validation loss plotted",
+        "Bigram baseline validation loss recorded on the same split"
+      ],
+      "checkpoint": [
+        "Baseline (week): bigram character language model.",
+        "Metric preview: validation loss and perplexity (finalised at lab step 5)."
+      ],
+      "prerequisites": [
+        "m3-w11-d2-lab-step2-stack-two-blocks",
+        "m3-w11-d3-theory-1-1-positional-info",
+        "m3-w11-d3-theory-1-4-feed-forward"
+      ]
+    },
+    {
+      "id": "m3-w11-d3-software-server-side-fetching",
+      "week": 11,
+      "day": 3,
+      "order": 4,
+      "type": "software",
+      "title": "Software: server-side data fetching in Next.js",
+      "details": "Review server-side data fetching patterns (server components / fetch caching and invalidation) in the existing product codebase: where data is fetched, how it is cached, and what invalidates it - review and note, do not rewrite.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Map where server-side fetching and caching happen",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Note invalidation behaviour and any stale-data risk",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Server-side fetching/caching mapped with invalidation behaviour noted"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m3-w11-d1-software-migration-review"
+      ]
+    },
+    {
+      "id": "m3-w11-d3-dsa-binary-tree-right-side-view",
+      "week": 11,
+      "day": 3,
+      "order": 5,
+      "type": "dsa",
+      "title": "DSA: Binary Tree Right Side View",
+      "details": "Solve 'Binary Tree Right Side View' (Medium) in Python. Pattern: Trees (DFS, right first). Invariant: The rightmost node visited at each depth is the visible one: a right-first DFS records the first node seen at each depth. Complexity target: O(n) time, O(h) space (h = tree height). Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Binary Tree Right Side View",
+          "url": "https://leetcode.com/problems/binary-tree-right-side-view/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Binary Tree Right Side View solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (The rightmost node visited at each depth is the visible one: a right-first DFS records the first node seen at each depth.) and complexity target (O(n) time, O(h) space (h = tree height)) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w11-d3-ielts-reading",
+      "week": 11,
+      "day": 3,
+      "order": 6,
+      "type": "ielts",
+      "title": "IELTS Reading: P2 summary",
+      "details": "Complete the timed IELTS Reading task 'P2 summary' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): P2 summary",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Review answers; log question types and vocabulary gaps; note band estimate",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Reading practice (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/reading",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed reading completed: P2 summary",
+        "Question-type errors logged; band estimate recorded"
+      ],
+      "checkpoint": [
+        "Which question types took longest, and were they attempted in timed order?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w11-d4-theory-1-5-stacking",
+      "week": 11,
+      "day": 4,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1-5: Stacking",
+      "details": "Depth, width and head count trade capacity for memory. A two-layer stack is enough to learn the mechanics and debug shapes.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can state the depth/width/head-count trade-off against memory for a stated context length"
+      ],
+      "checkpoint": [
+        "Checkpoint link: what changes when the stack grows from two to four layers?"
+      ],
+      "prerequisites": [
+        "m3-w11-d3-theory-1-4-feed-forward"
+      ]
+    },
+    {
+      "id": "m3-w11-d4-lab-step4-remove-positional",
+      "week": 11,
+      "day": 4,
+      "order": 2,
+      "type": "lab",
+      "title": "Lab step 4: Remove positional encoding; compare validation loss",
+      "details": "Ablation (run-table row 2 - change one variable): remove the positional encoding from the lab step 3 model, retrain identically, and compare validation loss/perplexity against the with-position run. One variable only - same seed, split and steps.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Positional encoding removed (only change vs lab step 3)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Identical retrain (same seed/split/steps)",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Compare validation loss/perplexity with vs without positions",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-03/week-11/03-transformer-block.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "No-position ablation trained; validation-loss difference recorded on the same split/seed"
+      ],
+      "checkpoint": [
+        "Compare: with-position versus without-position validation loss - what did order buy?"
+      ],
+      "prerequisites": [
+        "m3-w11-d3-lab-step3-train-char-lm",
+        "m3-w11-d4-theory-1-5-stacking"
+      ]
+    },
+    {
+      "id": "m3-w11-d4-core-cs-relational-vs-vector-indexes",
+      "week": 11,
+      "day": 4,
+      "order": 3,
+      "type": "core-cs",
+      "title": "Core CS: relational indexes versus vector indexes",
+      "details": "Compare relational indexes with vector indexes at a high level: exact key lookup (B-tree) versus approximate nearest-neighbour search over embeddings (ANN: recall/latency trade-off, no exactness guarantee).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Relational (B-tree) exact lookup properties",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Vector (ANN) approximate search: recall/latency trade-off",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can state when exact lookup is required and when approximate vector search is acceptable"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m3-w11-d2-core-cs-storage-indexing"
+      ]
+    },
+    {
+      "id": "m3-w11-d4-dsa-count-good-nodes-in-binary-tree",
+      "week": 11,
+      "day": 4,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Count Good Nodes in Binary Tree",
+      "details": "Solve 'Count Good Nodes in Binary Tree' (Medium) in Python. Pattern: Trees (DFS with path maximum). Invariant: A node is good only if it is >= every value on the path from the root to its parent; carry the running path maximum down the DFS. Complexity target: O(n) time, O(h) space (h = tree height). Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Count Good Nodes in Binary Tree",
+          "url": "https://leetcode.com/problems/count-good-nodes-in-binary-tree/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Count Good Nodes in Binary Tree solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (A node is good only if it is >= every value on the path from the root to its parent; carry the running path maximum down the DFS.) and complexity target (O(n) time, O(h) space (h = tree height)) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w11-d4-ielts-writing-t2",
+      "week": 11,
+      "day": 4,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Writing T2: opinion essay",
+      "details": "Complete the timed IELTS Writing T2 task 'opinion essay' using only the official task time (40 min / 250 words), then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (40 min): opinion essay",
+          "plannedMinutes": 40
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Band descriptors (IELTS.org)",
+          "url": "https://ielts.org/cdn/Guides/ielts-writing-band-descriptors.pdf",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T2 task completed: opinion essay",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w11-d5-lab-step5-postnorm-diagram-writeup",
+      "week": 11,
+      "day": 5,
+      "order": 1,
+      "type": "lab",
+      "title": "Lab step 5: Pre-norm to post-norm switch; architecture diagram and lab write-up",
+      "details": "Switch the stack from pre-norm to post-norm, retrain identically, and record the stability difference (loss curve / divergence). Draw the architecture diagram for the lab stack (blocks, residuals, norms, position scheme, context/tokenizer recorded with the checkpoint). Write the one-page lab write-up and run the fresh-clone/repro check.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Post-norm switch + identical retrain; record stability difference",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Architecture diagram (stack, residuals, norms, position scheme)",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "One-page write-up + metric table (val loss, perplexity, parameter count)",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Fresh-clone/repro check: notebook re-runs end to end",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-03/week-11/03-transformer-block.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Artifact saved: transformer block implementation and architecture diagram",
+        "Pre-norm vs post-norm stability difference recorded; baseline and changed metrics recorded (validation loss, perplexity, parameter count)",
+        "One failure explained in the write-up (shape drift, unstable post-norm training, or position IDs ignoring padding); fresh-clone/repro check passes"
+      ],
+      "checkpoint": [
+        "Metric: validation loss and perplexity, plus parameter count (record actuals).",
+        "Production note: record context length, tokenizer and position scheme with the checkpoint."
+      ],
+      "prerequisites": [
+        "m3-w11-d4-lab-step4-remove-positional"
+      ]
+    },
+    {
+      "id": "m3-w11-d5-software-migration-fetch-smoke",
+      "week": 11,
+      "day": 5,
+      "order": 2,
+      "type": "software",
+      "title": "Software: migration and fetching smoke check",
+      "details": "Applied check on the product: run the reviewed migration path on a scratch database (up, then rollback where supported) and confirm the server-side fetching path still returns fresh data after invalidation - the Day 1+3 reviews as one smoke test.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Scratch-database migration up/down smoke run",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Server-fetch freshness check after invalidation",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Migration smoke run passes (incl. rollback where supported); fetched data verified fresh"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m3-w11-d3-software-server-side-fetching",
+        "m3-w11-d5-lab-step5-postnorm-diagram-writeup"
+      ]
+    },
+    {
+      "id": "m3-w11-d5-core-cs-index-choice-applied",
+      "week": 11,
+      "day": 5,
+      "order": 3,
+      "type": "core-cs",
+      "title": "Core CS: index choice for lab metadata (applied)",
+      "details": "Applied consolidation: choose indexes for this month's experiment/document metadata - which lookups are exact (relational key) and which, if any, are similarity searches (vector index over chunk embeddings) - with the Day 4 trade-offs as the rationale.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Classify each lab lookup: exact vs similarity",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Write the index decision with rationale",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Index decision for lab metadata written (exact vs vector per lookup, with rationale)"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m3-w11-d4-core-cs-relational-vs-vector-indexes"
+      ]
+    },
+    {
+      "id": "m3-w11-d5-dsa-validate-binary-search-tree",
+      "week": 11,
+      "day": 5,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Validate Binary Search Tree",
+      "details": "Solve 'Validate Binary Search Tree' (Medium) in Python. Pattern: Trees (DFS with bounds). Invariant: Every node must lie strictly inside the (low, high) bounds inherited from its ancestors; children tighten one bound each. Complexity target: O(n) time, O(h) space (h = tree height). Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Validate Binary Search Tree",
+          "url": "https://leetcode.com/problems/validate-binary-search-tree/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Validate Binary Search Tree solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Every node must lie strictly inside the (low, high) bounds inherited from its ancestors; children tighten one bound each.) and complexity target (O(n) time, O(h) space (h = tree height)) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w11-d5-ielts-speaking",
+      "week": 11,
+      "day": 5,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Speaking: Part 2 object",
+      "details": "Complete the timed IELTS Speaking task 'Part 2 object' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (12 min): Part 2 object",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Self-score recording against fluency/coherence, lexical resource, grammatical range/accuracy, pronunciation; include a 2-minute long turn; fix one repeated error",
+          "plannedMinutes": 33
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Speaking mock (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/speaking",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed speaking recorded: Part 2 object",
+        "Recording self-scored against the four criteria; one repeated error identified for fixing"
+      ],
+      "checkpoint": [
+        "Record a 2-minute long turn and name one repeated error to fix next session."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w11-d6-review-dsa-resolve",
+      "week": 11,
+      "day": 6,
+      "order": 1,
+      "type": "review",
+      "title": "Review: DSA re-solve and error log",
+      "details": "Re-solve from memory, timed and explained aloud, one earlier problem: Invert Binary Tree (two weeks earlier) (origin: Week 9 Day 5). Then complete the weekly error log tagged by pattern, and fill the DSA log row (hardest problem, failure mode, re-solve).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Re-solve earlier problem from memory, timed, explaining aloud",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "20-minute error log tagged by pattern (not by problem); fill DSA log row",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Earlier problem re-solved from memory within the block",
+        "Error log entries tagged by pattern; DSA log row for this week completed"
+      ],
+      "checkpoint": [
+        "Name the pattern and invariant of the re-solved problem and the failure mode logged."
+      ],
+      "prerequisites": [
+        "m3-w11-d5-lab-step5-postnorm-diagram-writeup"
+      ]
+    },
+    {
+      "id": "m3-w11-d6-review-writing-speaking",
+      "week": 11,
+      "day": 6,
+      "order": 2,
+      "type": "review",
+      "title": "Review: writing rewrite and speaking fix",
+      "details": "Rewrite one paragraph of this week's Writing Task 2 from feedback/checklist errors, listen back to this week's speaking recording, fix one repeated error, and update the weekly 1-9 band sheet for all skills attempted this week.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Rewrite one Task 2 paragraph (or one Task 1 paragraph if Task 2 feedback is unavailable)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Listen to speaking recording; drill the one repeated error",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Update weekly band sheet and note the one fix per skill",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "One paragraph rewritten",
+        "One speaking error drilled; band sheet updated"
+      ],
+      "checkpoint": [
+        "What is the single fix you will carry into next week's writing and speaking?"
+      ],
+      "prerequisites": [
+        "m3-w11-d5-lab-step5-postnorm-diagram-writeup"
+      ]
+    },
+    {
+      "id": "m3-w11-d6-review-mock-checkpoint",
+      "week": 11,
+      "day": 6,
+      "order": 3,
+      "type": "review",
+      "title": "Review: checkpoint questions and interview-focus rehearsal",
+      "details": "Answer this week's checkpoint questions aloud without notes, then rehearse a 90-second outline for each interview-focus item (per the week page: three items in full, the other two are stretch - rehearse all five at outline level; say one aloud in full).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Answer this week's checkpoint questions aloud",
+          "plannedMinutes": 10
+        },
+        {
+          "title": "90-second outline rehearsal: Explain a transformer block end to end",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Compare pre-norm versus post-norm",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Debug a shape error inside the stack",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Measure parameter count and perplexity",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Design a small transformer stack",
+          "plannedMinutes": 4
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "All checkpoint questions answered in your own words",
+        "A 90-second outline written for every interview-focus item this week (three in full, two stretch outlines)"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m3-w11-d5-lab-step5-postnorm-diagram-writeup"
+      ]
+    },
+    {
+      "id": "m3-w11-d7-rest",
+      "week": 11,
+      "day": 7,
+      "order": 1,
+      "type": "rest",
+      "title": "Rest day",
+      "details": "No study planned. Rest is the task; do not make up missed hours here.",
+      "plannedMinutes": 0,
+      "subSteps": [
+        {
+          "title": "Rest - no study planned",
+          "plannedMinutes": 0
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Rest day taken with no planned study tasks"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    }
+  ]
+}

@@ -293,4 +293,9 @@ is defensible from `books.json` structure. Everywhere else `bookRef` is null rat
 (notably W7, and nield Ch 7 backpropagation material, which the brief's scope excludes). All page
 fields remain null pending `TODO_VERIFY_FROM_BOOK_TOC` for the main agent's merge.
 
-No other Weeks 5–8 or Month-2 practice-sheet item was found unmapped.
+No other Weeks 5-8 or Month-2 practice-sheet item was found unmapped.
+
+**Resolution (main agent, 2026-12-14):** U1 (Raschka Appendix A, chapter map p.ix -> W5) is now
+tasked as optional task `m2-w5-d1-read-raschka-appendix-a` (30m, Day 1; pages merged from
+`books.json`: printed pp. 251-288, PDF pp. 273-310 of the purchased ©2025 copy). All
+`TODO_VERIFY_FROM_BOOK_TOC` page fields for Months 1-2 were then merged from `books.json`.

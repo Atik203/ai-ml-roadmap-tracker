@@ -82,7 +82,8 @@
     "Book chapter map (p. ix) also maps Raschka Appendix A (Introduction to PyTorch) to W5, but the Week 5 page does not assign it; the week page governs ('the week page gives the assignment'), so Raschka A is not tasked this week (listed partial in coverage-checklist.md).",
     "Theory is scheduled by lab dependency rather than numeric order (1.5 DataLoader on Day 3 before 1.4 Autograd on Day 4, because lab step 3 implements the loader); all five theory items are covered. Day totals stay at or under the 300-min block ceiling; AI/ML sub-blocks: Day 1 145, Day 2 145, Day 3 80, Day 4 80, Day 5 60.",
     "OPTIONAL support ref: the math task carries nield Ch 4 (Matrix Multiplication) for matmul shape checks only; all other theory/math bookRefs are null. All book page fields are null pending TODO_VERIFY_FROM_BOOK_TOC - no pages invented; the main agent merges verified pages from books.json.",
-    "GPU timing in lab step 2 is recorded where the setup provides a GPU (setup allows one CPU or GPU); transfer time is recorded separately wherever both sides exist. DSA pattern/invariant/complexity are derived per problem (practice sheet p. 19 gives the generic 'state the invariant before coding' instruction)."
+    "GPU timing in lab step 2 is recorded where the setup provides a GPU (setup allows one CPU or GPU); transfer time is recorded separately wherever both sides exist. DSA pattern/invariant/complexity are derived per problem (practice sheet p. 19 gives the generic 'state the invariant before coding' instruction).",
+    "Raschka Appendix A (chapter map p.ix -> W5) added post-hoc as an optional 30m Day-1 support reading (pages merged from books.json); Géron Ch. 10 remains the governing reading."
   ],
   "tasks": [
     {
@@ -131,10 +132,56 @@
       "prerequisites": []
     },
     {
-      "id": "m2-w5-d1-theory-1-1-tensor-anatomy",
+      "id": "m2-w5-d1-read-raschka-appendix-a",
       "week": 5,
       "day": 1,
       "order": 2,
+      "type": "reading",
+      "title": "Optional: Raschka Appendix A — Introduction to PyTorch",
+      "details": "Chapter map (p.ix) assigns Raschka Appendix A to Week 5. Skim selectively for tensor/autograd basics that back this week's Tensor/DataLoader lab — the Géron Ch. 10 reading governs; treat this as a 30-minute support skim, not cover-to-cover.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Skim Appendix A sections used by the lab (tensors, autograd, DataLoader)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Note which sections you used and any gap vs Géron Ch. 10",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "raschka",
+        "chapter": "A",
+        "sectionLabel": "Introduction to PyTorch",
+        "pagePrinted": "pp. 251–288",
+        "pagePdf": "pp. 273–310",
+        "note": "Verified vs purchased copy (First edition (copyright 2025)); printed = PDF − 22"
+      },
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "local-book",
+          "label": "Raschka Appendix A - Introduction to PyTorch (your copy)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Appendix A skimmed for lab-relevant sections; used-sections noted (optional task)"
+      ],
+      "checkpoint": [
+        "Which Appendix A sections back this week's tensor/DataLoader lab?"
+      ],
+      "prerequisites": [],
+      "optional": true
+    },
+    {
+      "id": "m2-w5-d1-theory-1-1-tensor-anatomy",
+      "week": 5,
+      "day": 1,
+      "order": 3,
       "type": "theory",
       "title": "Theory 1-1: Tensor anatomy",
       "details": "A tensor is storage plus shape, stride, dtype and device. view() needs contiguous memory; reshape() copies when it must. Check every shape explicitly in the lab.",
@@ -164,7 +211,7 @@
       "id": "m2-w5-d1-theory-1-2-broadcasting",
       "week": 5,
       "day": 1,
-      "order": 3,
+      "order": 4,
       "type": "theory",
       "title": "Theory 1-2: Broadcasting",
       "details": "Align shapes from the right; a dimension of size 1 stretches. (32,1,64,64) plus (1,3,1,1) gives (32,3,64,64). Broadcasting errors are silent until shapes are asserted.",
@@ -196,7 +243,7 @@
       "id": "m2-w5-d1-lab-step1-tensor-ops",
       "week": 5,
       "day": 1,
-      "order": 4,
+      "order": 5,
       "type": "lab",
       "title": "Lab step 1: Tensor operations - broadcasting, matmul, einsum, manual linear layer",
       "details": "Setup: CIFAR-10 subset or a synthetic (N,3,32,32) tensor; one CPU or GPU; PyTorch 2.x; seed 42; assertions on shape, dtype and device. Build tensor operations: broadcasting, matmul, einsum and a manual linear layer. Run 1 of the run table is the NumPy/loop baseline for the same operation (recorded here).",
@@ -244,7 +291,7 @@
       "id": "m2-w5-d1-software-product-meaningful-test",
       "week": 5,
       "day": 1,
-      "order": 5,
+      "order": 6,
       "type": "software",
       "title": "Software: keep the product running - one meaningful test",
       "details": "Keep the existing product running: add or improve one meaningful test (a test that would fail if the behaviour regressed, not a tautology) and run the surrounding suite.",
@@ -273,7 +320,7 @@
       "id": "m2-w5-d1-dsa-valid-parentheses",
       "week": 5,
       "day": 1,
-      "order": 6,
+      "order": 7,
       "type": "dsa",
       "title": "DSA: Valid Parentheses",
       "details": "Solve 'Valid Parentheses' (Easy) in Python. Pattern: Stack. Invariant: LIFO matching: the stack holds unmatched opening brackets in order. Complexity target: O(n) time, O(n) space. Before coding write the invariant, target complexity and two edge cases.",
@@ -320,7 +367,7 @@
       "id": "m2-w5-d1-ielts-writing-t1",
       "week": 5,
       "day": 1,
-      "order": 7,
+      "order": 8,
       "type": "ielts",
       "title": "IELTS Writing T1: process diagram",
       "details": "Complete the timed IELTS Writing T1 task 'process diagram' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",

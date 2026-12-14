@@ -30,6 +30,10 @@ const WEEK_SHORT_LABELS: Record<number, string> = {
   6: "Backprop & MLPs",
   7: "Training & CNNs",
   8: "Reproducibility",
+  9: "Text & tokenizers",
+  10: "Attention",
+  11: "Transformer blocks",
+  12: "Small GPT & decoding",
 };
 
 function Logo() {

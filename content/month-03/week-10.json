@@ -1,0 +1,1313 @@
+{
+  "week": 10,
+  "month": 3,
+  "theme": "Attention from first principles",
+  "goal": "Implement attention from the equation, check it against PyTorch, and make masking and multi-head behaviour explicit - attention is the core operation of every transformer. Mental model: Attention(Q,K,V) = softmax(QK^T / sqrt(dk) + M) V, with M = 0 allowed / -inf masked.",
+  "weekBudgetMinutes": {
+    "read": 150,
+    "lab": 300,
+    "dsa": 225,
+    "ielts": 210,
+    "software": 90,
+    "core": 90,
+    "review": 120,
+    "buffer": 150,
+    "theoryMathPlanned": 120,
+    "plannedTaskTotal": 1320
+  },
+  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 (prescribed set uses buffer 150 - see assumptions). Planned tasks match read/lab/DSA/software/core/review exactly (reading rows: Raschka Ch 3 90 + Karpathy 60 = 150); IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Buffer is not a task; unfilled focus-block time is flex/buffer. Day 1 AI/ML sub-block is 170 min (+20) and Day 2 is 160 min (+10) over the 150-min sub-block; day totals stay at or under the 300-min ceiling (290/280/220/200/210).",
+  "keyModel": "Attention(Q,K,V) = softmax(QK^T / sqrt(dk) + M) V, where M is 0 for allowed positions and negative infinity for masked ones.",
+  "workedExample": "With three tokens and dk=2, build a 3x3 score matrix; apply softmax row-wise; multiply by V. Add a causal mask and show that row 1 only attends to token 1.",
+  "checkpointQuestions": [
+    "Why divide by sqrt(dk)?",
+    "What exactly does the causal mask prevent?",
+    "Why use multiple heads instead of one wider head?"
+  ],
+  "labSetup": "Synthetic sequences and a tiny copy task; CPU is enough; sequence length 16-64; seed 42.",
+  "labBaseline": "Mean pooling over tokens.",
+  "labMetric": "Loss on a toy copy task and peak memory versus sequence length.",
+  "labFailure": "Future-token leakage from a bad mask, or NaNs from an all-masked row.",
+  "productionNote": "Cap sequence length and monitor attention memory; quadratic cost is a product decision, not only an implementation detail.",
+  "interviewFocus": [
+    {
+      "label": "Explain",
+      "text": "scaled dot-product attention",
+      "taskIds": [
+        "m3-w10-d1-theory-1-1-qkv",
+        "m3-w10-d2-theory-1-2-scaled-dot-product",
+        "m3-w10-d1-lab-step1-scaled-dot-product",
+        "m3-w10-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Compare",
+      "text": "single-head versus multi-head attention",
+      "taskIds": [
+        "m3-w10-d4-theory-1-5-multi-head",
+        "m3-w10-d4-lab-step4-multi-head",
+        "m3-w10-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Debug",
+      "text": "a mask that leaks the future",
+      "taskIds": [
+        "m3-w10-d3-theory-1-4-causal-mask",
+        "m3-w10-d3-lab-step3-causal-mask-test",
+        "m3-w10-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Measure",
+      "text": "memory and latency versus sequence length",
+      "taskIds": [
+        "m3-w10-d2-core-cs-memory-allocation",
+        "m3-w10-d5-lab-step5-visualize-writeup",
+        "m3-w10-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Design",
+      "text": "an attention layer for a new model",
+      "taskIds": [
+        "m3-w10-d4-lab-step4-multi-head",
+        "m3-w10-d2-lab-step2-verify-sdpa",
+        "m3-w10-d6-review-mock-checkpoint"
+      ]
+    }
+  ],
+  "artifact": "Attention notebook with tensor-shape annotations.",
+  "minimumViableWeek": "If the week collapses: keep the lab, one DSA problem, one speaking recording and the artifact. Drop the extra reading, not sleep.",
+  "assumptions": [
+    "Budget-value flag (prescribed set vs PDF): weekBudgetMinutes uses the prescribed Month 3 set (read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 150), which sums to 1335 min (22.25h) - 15 min over the PDF 22h week line, whose buffer is 135 min (PDF pp.21/23/25/27). Buffer is not tasked and plannedTaskTotal is computed from the tasks; the main agent should set buffer to 135 if a strict 22h sum is required.",
+    "Theory follows numeric order (1.1 Day 1 -> lab step 1; 1.2 Day 2 -> lab step 2; 1.5 Day 4 -> lab step 4) except that 1.3 Softmax/masking and 1.4 Causal mask both sit on Day 3 (two theory tasks) so the causal mask is formalised before lab step 3 tests it; all five theory items are covered.",
+    "Day 1 AI/ML sub-block is 170 min (+20 over the 150-min sub-block) and Day 2 is 160 min (+10); day totals are 290/280 min, at or under the 300-min ceiling. No reading shortfall this week (90 + 60 = 150 exactly).",
+    "Karpathy video URL verified by web search/fetch on 2026-12-14: 'Let's build GPT: from scratch, in code, spelled out.' by Andrej Karpathy (YouTube, 2023-01-17, 1:56:20). The Week 10 page assigns a 60-min attention-in-code slice with NO segment timestamps, so startSec/endSec are null and no timestamps are tasked (per brief: timestamps only if the task text specifies them). Raschka Ch 3 Manning LiveBook URL verified by fetch (exact title '3 Coding attention mechanisms').",
+    "All book page fields are null pending TODO_VERIFY_FROM_BOOK_TOC - no pages invented; the main agent merges verified pages from books.json. DSA pattern/invariant/complexity are derived per problem (practice sheet p.29 gives the generic instruction and week-level pattern 'Trees')."
+  ],
+  "tasks": [
+    {
+      "id": "m3-w10-d1-read-raschka-ch3",
+      "week": 10,
+      "day": 1,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: Raschka Ch 3 - Coding Attention Mechanisms",
+      "details": "Read Raschka chapter 3 on coding attention mechanisms (self-attention framework, causal attention, masking, multi-head attention), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it. Followed into lab steps 1-4 this week.",
+      "plannedMinutes": 90,
+      "subSteps": [
+        {
+          "title": "Read chapter 3",
+          "plannedMinutes": 80
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "raschka",
+        "chapter": 3,
+        "sectionLabel": "Coding attention mechanisms",
+        "pagePrinted": "pp. 50–91",
+        "pagePdf": "pp. 72–113",
+        "note": "Verified vs purchased copy (First edition (copyright 2025)); printed = PDF − 22"
+      },
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "local-book",
+          "label": "Build a Large Language Model (From Scratch) Ch 3 - Coding attention mechanisms (Manning LiveBook)",
+          "url": "https://livebook.manning.com/book/build-a-large-language-model-from-scratch/chapter-3",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Chapter 3 read; purpose note written"
+      ],
+      "checkpoint": [
+        "Where does the sqrt(dk) scale enter the chapter's attention code?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w10-d1-theory-1-1-qkv",
+      "week": 10,
+      "day": 1,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1-1: Queries, keys, values",
+      "details": "Project the input three ways: Q = XWq, K = XWk, V = XWv. The score matrix compares every query with every key.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can write Q/K/V projections with shapes for a given (batch, time, dim) input"
+      ],
+      "checkpoint": [
+        "Checkpoint link: what are the shapes of Q, K, V and the score matrix? (see math task)"
+      ],
+      "prerequisites": [
+        "m3-w10-d1-read-raschka-ch3"
+      ]
+    },
+    {
+      "id": "m3-w10-d1-lab-step1-scaled-dot-product",
+      "week": 10,
+      "day": 1,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 1: Scaled dot-product attention in NumPy and PyTorch",
+      "details": "Setup: synthetic sequences and a tiny copy task; CPU is enough; sequence length 16-64; seed 42; annotate every tensor shape. Implement scaled dot-product attention in NumPy and in raw PyTorch tensor operations. Record the mean-pooling baseline copy-task loss on the same task (baseline for lab step 5).",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "NumPy scaled dot-product attention with shape annotations",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Raw-PyTorch implementation (QK^T / sqrt(dk), softmax, @V)",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Mean-pooling baseline on the tiny copy task; record baseline loss",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-03/week-10/02-attention.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Scaled dot-product attention implemented in NumPy and PyTorch with shape annotations",
+        "Mean-pooling baseline loss recorded on the copy task"
+      ],
+      "checkpoint": [
+        "Baseline (week): mean pooling over tokens.",
+        "Checkpoint: why divide by sqrt(dk)? (formalised in theory 1.2 / math task)"
+      ],
+      "prerequisites": [
+        "m3-w10-d1-read-raschka-ch3",
+        "m3-w10-d1-theory-1-1-qkv"
+      ]
+    },
+    {
+      "id": "m3-w10-d1-software-typed-client",
+      "week": 10,
+      "day": 1,
+      "order": 4,
+      "type": "software",
+      "title": "Software: typed API client for the model service",
+      "details": "Implement or review a typed API client for this week's model service shape: typed request (sequences/config, timeout) and response (outputs, shapes/metadata), with explicit types at the boundary instead of dicts.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Typed request/response definitions for the client",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Timeout configuration and typed error surface",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Typed client request/response in place; timeout and error types explicit"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w10-d1-dsa-maximum-depth-of-binary-tree",
+      "week": 10,
+      "day": 1,
+      "order": 5,
+      "type": "dsa",
+      "title": "DSA: Maximum Depth of Binary Tree",
+      "details": "Solve 'Maximum Depth of Binary Tree' (Easy) in Python. Pattern: Trees (DFS recursion). Invariant: Depth of a node is 1 + max(depth of its children); a null node has depth 0. Complexity target: O(n) time, O(h) space (h = tree height). Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Maximum Depth of Binary Tree",
+          "url": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Maximum Depth of Binary Tree solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Depth of a node is 1 + max(depth of its children); a null node has depth 0.) and complexity target (O(n) time, O(h) space (h = tree height)) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w10-d1-ielts-writing-t1",
+      "week": 10,
+      "day": 1,
+      "order": 6,
+      "type": "ielts",
+      "title": "IELTS Writing T1: pie chart",
+      "details": "Complete the timed IELTS Writing T1 task 'pie chart' using only the official task time (20 min / 150 words), then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): pie chart",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Write & Improve",
+          "url": "https://writeandimprove.com/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T1 task completed: pie chart",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w10-d2-read-karpathy-gpt-attention",
+      "week": 10,
+      "day": 2,
+      "order": 1,
+      "type": "reading",
+      "title": "Watch: Karpathy - Let's build GPT (attention in code)",
+      "details": "Watch Andrej Karpathy's 'Let's build GPT: from scratch, in code, spelled out.' attention-in-code portion (the assigned 60-min slice centred on the self-attention implementation, multi-head attention and scaling): pause to re-derive the softmax/scale step by hand, then write the read-with-purpose note (problem / assumption / what would break it). No segment timestamps are assigned in the week page, so none are tasked (see assumptions).",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Watch the assigned attention-in-code slice (60 min assigned)",
+          "plannedMinutes": 50
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "youtube",
+          "label": "Let's build GPT: from scratch, in code, spelled out. (Andrej Karpathy) - attention in code, 60 min assigned slice",
+          "url": "https://www.youtube.com/watch?v=kCc8FmEb1nY",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Assigned attention slice watched; purpose note written"
+      ],
+      "checkpoint": [
+        "How does the video's scaled self-attention match your lab step 1 code?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w10-d2-theory-1-2-scaled-dot-product",
+      "week": 10,
+      "day": 2,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1-2: Scaled dot product",
+      "details": "Scores are QK^T divided by sqrt(dk). The scale keeps logits in a range where softmax gradients survive.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain why unscaled scores saturate softmax and what sqrt(dk) does to the logit range"
+      ],
+      "checkpoint": [
+        "Checkpoint: why divide by sqrt(dk)?"
+      ],
+      "prerequisites": [
+        "m3-w10-d1-theory-1-1-qkv"
+      ]
+    },
+    {
+      "id": "m3-w10-d2-math-attention-3x3",
+      "week": 10,
+      "day": 2,
+      "order": 3,
+      "type": "math",
+      "title": "Math: 3x3 score matrix, row-wise softmax and the sqrt(dk) scale",
+      "details": "Worked example: with three tokens and dk=2, build the 3x3 score matrix QK^T/sqrt(2), apply softmax row-wise, multiply by V; then add a causal mask and show row 1 attends only to token 1. Repeat one row without the scale to show the logit growth softmax must absorb.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "3x3 score matrix with three tokens, dk=2 (shapes asserted)",
+          "plannedMinutes": 8
+        },
+        {
+          "title": "Row-wise softmax; multiply by V",
+          "plannedMinutes": 6
+        },
+        {
+          "title": "Causal-mask row check + unscaled-logit growth",
+          "plannedMinutes": 6
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "3x3 worked example recorded (scores, softmax rows, masked row)"
+      ],
+      "checkpoint": [
+        "Worked example: why does the causal mask leave row 1 attending only to token 1?"
+      ],
+      "prerequisites": [
+        "m3-w10-d2-theory-1-2-scaled-dot-product"
+      ]
+    },
+    {
+      "id": "m3-w10-d2-lab-step2-verify-sdpa",
+      "week": 10,
+      "day": 2,
+      "order": 4,
+      "type": "lab",
+      "title": "Lab step 2: Verify against torch.nn.functional.scaled_dot_product_attention",
+      "details": "Verify the raw implementation from lab step 1 against torch.nn.functional.scaled_dot_product_attention on identical inputs (same seed/shapes): report the maximum absolute difference. A mismatch here is a mask, scale or softmax-dimension bug - find it before lab step 3.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Identical inputs to hand implementation and F.scaled_dot_product_attention",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Compare outputs; record maximum absolute difference",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Diagnose any mismatch (scale / softmax dimension / dtype)",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-03/week-10/02-attention.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Hand attention verified against F.scaled_dot_product_attention (max abs diff recorded)"
+      ],
+      "checkpoint": [
+        "Compare: your softmax rows versus the reference - which dimension, and why does it matter?"
+      ],
+      "prerequisites": [
+        "m3-w10-d1-lab-step1-scaled-dot-product",
+        "m3-w10-d2-theory-1-2-scaled-dot-product",
+        "m3-w10-d2-math-attention-3x3"
+      ]
+    },
+    {
+      "id": "m3-w10-d2-core-cs-memory-allocation",
+      "week": 10,
+      "day": 2,
+      "order": 5,
+      "type": "core-cs",
+      "title": "Core CS: memory allocation concepts",
+      "details": "Memory allocation concepts (stack vs heap, contiguous tensor storage) applied to attention: the (time x time) score matrix dominates allocation as sequence length grows - the allocation the production note caps.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Stack/heap and contiguous storage for lab tensors",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Score-matrix allocation: size vs sequence length in the lab",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can predict the lab's largest allocation at a stated sequence length"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w10-d2-dsa-diameter-of-binary-tree",
+      "week": 10,
+      "day": 2,
+      "order": 6,
+      "type": "dsa",
+      "title": "DSA: Diameter of Binary Tree",
+      "details": "Solve 'Diameter of Binary Tree' (Easy) in Python. Pattern: Trees (DFS recursion). Invariant: For each node track its height; the diameter candidate through that node is leftHeight + rightHeight (in edges). Complexity target: O(n) time, O(h) space (h = tree height). Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Diameter of Binary Tree",
+          "url": "https://leetcode.com/problems/diameter-of-binary-tree/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Diameter of Binary Tree solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (For each node track its height; the diameter candidate through that node is leftHeight + rightHeight (in edges).) and complexity target (O(n) time, O(h) space (h = tree height)) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w10-d2-ielts-listening",
+      "week": 10,
+      "day": 2,
+      "order": 7,
+      "type": "ielts",
+      "title": "IELTS Listening: S4 notes",
+      "details": "Complete the timed IELTS Listening task 'S4 notes' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (30 min): S4 notes",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Review answers; log error types; note band estimate",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Four-skill mocks (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed listening completed: S4 notes",
+        "Errors logged by type; band estimate recorded"
+      ],
+      "checkpoint": [
+        "Which error types (spelling, missed instruction, distractor) caused lost marks?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w10-d3-theory-1-3-softmax-masking",
+      "week": 10,
+      "day": 3,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1-3: Softmax and masking",
+      "details": "Softmax normalizes each query row. Add negative infinity to masked positions before softmax so future tokens receive zero weight.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can state the softmax dimension and why masked positions are set before (not after) softmax"
+      ],
+      "checkpoint": [
+        "Checkpoint link: what goes wrong if softmax runs over the wrong dimension?"
+      ],
+      "prerequisites": [
+        "m3-w10-d2-theory-1-2-scaled-dot-product"
+      ]
+    },
+    {
+      "id": "m3-w10-d3-theory-1-4-causal-mask",
+      "week": 10,
+      "day": 3,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1-4: Causal mask",
+      "details": "A lower-triangular mask prevents position t from seeing t+1 and beyond. Wrong dtype or broadcast shape leaks the future silently.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can construct the causal mask with correct dtype/shape and state the broadcast rule"
+      ],
+      "checkpoint": [
+        "Checkpoint: what exactly does the causal mask prevent?"
+      ],
+      "prerequisites": [
+        "m3-w10-d3-theory-1-3-softmax-masking"
+      ]
+    },
+    {
+      "id": "m3-w10-d3-lab-step3-causal-mask-test",
+      "week": 10,
+      "day": 3,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 3: Causal mask - future weights exactly zero",
+      "details": "Add the causal mask to the lab step 1-2 implementation and test that future positions receive exactly zero attention weight (assert the masked weights are 0.0, not merely small) on several sequence lengths in 16-64. Include the all-masked-row guard so no row is entirely -inf before softmax.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Causal mask added (correct dtype and broadcast shape)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Exact-zero future-weight assertions across sequence lengths",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "All-masked-row guard; NaN check",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-03/week-10/02-attention.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Future-token attention weights exactly zero under the causal mask",
+        "No NaN rows (all-masked-row guard in place)"
+      ],
+      "checkpoint": [
+        "Failure to avoid: future-token leakage from a bad mask, or NaNs from an all-masked row."
+      ],
+      "prerequisites": [
+        "m3-w10-d2-lab-step2-verify-sdpa",
+        "m3-w10-d3-theory-1-3-softmax-masking",
+        "m3-w10-d3-theory-1-4-causal-mask"
+      ]
+    },
+    {
+      "id": "m3-w10-d3-software-loading-states",
+      "week": 10,
+      "day": 3,
+      "order": 4,
+      "type": "software",
+      "title": "Software: reliable loading states for the typed client",
+      "details": "Add loading states to the typed client from Day 1: a pending state tied to the request lifecycle (with cancellation on unmount/new request) so the UI never shows stale or blank results while attention inference is in flight.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Pending/loading state bound to the request lifecycle",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Cancellation on superseded requests; no stale results rendered",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Loading state renders during requests; superseded responses cannot overwrite newer ones"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m3-w10-d1-software-typed-client"
+      ]
+    },
+    {
+      "id": "m3-w10-d3-dsa-balanced-binary-tree",
+      "week": 10,
+      "day": 3,
+      "order": 5,
+      "type": "dsa",
+      "title": "DSA: Balanced Binary Tree",
+      "details": "Solve 'Balanced Binary Tree' (Easy) in Python. Pattern: Trees (DFS recursion). Invariant: A subtree is balanced only if both children are balanced and |height(left) - height(right)| <= 1; propagate the height upward, or a failure sentinel. Complexity target: O(n) time, O(h) space (h = tree height). Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Balanced Binary Tree",
+          "url": "https://leetcode.com/problems/balanced-binary-tree/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Balanced Binary Tree solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (A subtree is balanced only if both children are balanced and |height(left) - height(right)| <= 1; propagate the height upward, or a failure sentinel.) and complexity target (O(n) time, O(h) space (h = tree height)) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w10-d3-ielts-reading",
+      "week": 10,
+      "day": 3,
+      "order": 6,
+      "type": "ielts",
+      "title": "IELTS Reading: P2 features",
+      "details": "Complete the timed IELTS Reading task 'P2 features' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): P2 features",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Review answers; log question types and vocabulary gaps; note band estimate",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Reading practice (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/reading",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed reading completed: P2 features",
+        "Question-type errors logged; band estimate recorded"
+      ],
+      "checkpoint": [
+        "Which question types took longest, and were they attempted in timed order?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w10-d4-theory-1-5-multi-head",
+      "week": 10,
+      "day": 4,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1-5: Multi-head attention",
+      "details": "Split the model dimension across heads, attend independently, concatenate, then project with Wo. Each head can learn a different relation.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can state head splitting/concatenation shapes and why one wider head is not equivalent"
+      ],
+      "checkpoint": [
+        "Checkpoint: why use multiple heads instead of one wider head?"
+      ],
+      "prerequisites": [
+        "m3-w10-d3-theory-1-4-causal-mask"
+      ]
+    },
+    {
+      "id": "m3-w10-d4-lab-step4-multi-head",
+      "week": 10,
+      "day": 4,
+      "order": 2,
+      "type": "lab",
+      "title": "Lab step 4: Multi-head attention - output shape equals input shape",
+      "details": "Implement multi-head attention (split, attend per head, concatenate, output projection Wo) on lab step 3's masked implementation and assert the output shape equals the input shape at every stage.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Head split / per-head causal attention / concatenation",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Output projection Wo; shape asserts at every stage",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Record parameter shapes for the layer",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-03/week-10/02-attention.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Multi-head attention implemented; output shape equals input shape (asserted)"
+      ],
+      "checkpoint": [
+        "Compare: single-head versus multi-head - what can each head see that the others cannot?"
+      ],
+      "prerequisites": [
+        "m3-w10-d3-lab-step3-causal-mask-test",
+        "m3-w10-d4-theory-1-5-multi-head"
+      ]
+    },
+    {
+      "id": "m3-w10-d4-core-cs-concurrency-hazards",
+      "week": 10,
+      "day": 4,
+      "order": 3,
+      "type": "core-cs",
+      "title": "Core CS: concurrency hazards",
+      "details": "Concurrency hazards (race conditions, hazards on shared buffers/caches) reviewed against the attention lab: which lab buffers (KV/score storage) would corrupt if two requests shared them.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Race conditions and shared-buffer hazards",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Map hazards onto the lab's shared tensors/caches",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can name one concrete race on lab buffers and its visible symptom"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m3-w10-d2-core-cs-memory-allocation"
+      ]
+    },
+    {
+      "id": "m3-w10-d4-dsa-same-tree",
+      "week": 10,
+      "day": 4,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Same Tree",
+      "details": "Solve 'Same Tree' (Easy) in Python. Pattern: Trees (DFS recursion). Invariant: Two trees are equal only if the roots match and both the left pair and the right pair of subtrees are equal. Complexity target: O(n) time, O(h) space (h = tree height). Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Same Tree",
+          "url": "https://leetcode.com/problems/same-tree/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Same Tree solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Two trees are equal only if the roots match and both the left pair and the right pair of subtrees are equal.) and complexity target (O(n) time, O(h) space (h = tree height)) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w10-d4-ielts-writing-t2",
+      "week": 10,
+      "day": 4,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Writing T2: two-part question",
+      "details": "Complete the timed IELTS Writing T2 task 'two-part question' using only the official task time (40 min / 250 words), then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (40 min): two-part question",
+          "plannedMinutes": 40
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Assessment criteria (IELTS.org)",
+          "url": "https://ielts.org/cdn/Guides/ielts-writing-key-assessment-criteria.pdf",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T2 task completed: two-part question",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w10-d5-lab-step5-visualize-writeup",
+      "week": 10,
+      "day": 5,
+      "order": 1,
+      "type": "lab",
+      "title": "Lab step 5: Visualize one attention map; baseline comparison and lab write-up",
+      "details": "Visualize one attention map from lab step 4 and explain one head's pattern in words. Record baseline (mean pooling) versus changed (attention) copy-task loss and peak memory versus sequence length, write the one-page lab write-up, and run the fresh-clone/repro check.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Attention-map visualization for one head",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Explain one head's pattern; baseline vs changed copy-task loss + memory vs length",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "One-page write-up: question/setup; baseline vs changed; one failure and fix; what at 10x",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Fresh-clone/repro check: notebook re-runs end to end",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-03/week-10/02-attention.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Artifact saved: attention notebook with tensor-shape annotations",
+        "One head's pattern explained; baseline and changed metrics recorded (copy-task loss, peak memory vs sequence length)",
+        "One failure explained in the write-up (future-token leakage or NaN row); fresh-clone/repro check passes"
+      ],
+      "checkpoint": [
+        "Metric: loss on a toy copy task and peak memory versus sequence length (record actuals).",
+        "Production note: cap sequence length and monitor attention memory; quadratic cost is a product decision."
+      ],
+      "prerequisites": [
+        "m3-w10-d4-lab-step4-multi-head"
+      ]
+    },
+    {
+      "id": "m3-w10-d5-software-error-states",
+      "week": 10,
+      "day": 5,
+      "order": 2,
+      "type": "software",
+      "title": "Software: error states and retry surfacing in the client",
+      "details": "Complete the client from Days 1-3 with error states: timeout/server/validation errors render distinct, actionable states with retry where safe; a failed request never leaves the loading state stuck.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Distinct error states (timeout / server / validation) with retry policy",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Regression check: error path and loading path both exercised",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Error states render correctly; no stuck loading state after a failure"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m3-w10-d3-software-loading-states",
+        "m3-w10-d5-lab-step5-visualize-writeup"
+      ]
+    },
+    {
+      "id": "m3-w10-d5-core-cs-synchronization-review",
+      "week": 10,
+      "day": 5,
+      "order": 3,
+      "type": "core-cs",
+      "title": "Core CS: synchronization review (applied)",
+      "details": "Synchronization review applied: locks/atomics/queues as the fix for the Day 4 hazards - which lab sharing pattern needs a lock, which needs per-request isolation instead (no lock can fix shared mutable KV).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Lock vs isolation decision for each Day 4 hazard",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Write the synchronization decision for the lab serving shape",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Each Day 4 hazard matched to a lock or isolation fix with rationale"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m3-w10-d4-core-cs-concurrency-hazards"
+      ]
+    },
+    {
+      "id": "m3-w10-d5-dsa-subtree-of-another-tree",
+      "week": 10,
+      "day": 5,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Subtree of Another Tree",
+      "details": "Solve 'Subtree of Another Tree' (Easy) in Python. Pattern: Trees (DFS recursion). Invariant: Every node of s is a candidate root: check for a full structural match against t rooted at that node. Complexity target: O(n*m) worst-case time (n = |s|, m = |t|), O(h) space (h = tree height). Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Subtree of Another Tree",
+          "url": "https://leetcode.com/problems/subtree-of-another-tree/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Subtree of Another Tree solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Every node of s is a candidate root: check for a full structural match against t rooted at that node.) and complexity target (O(n*m) worst-case time (n = |s|, m = |t|), O(h) space (h = tree height)) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w10-d5-ielts-speaking",
+      "week": 10,
+      "day": 5,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Speaking: Part 2 place",
+      "details": "Complete the timed IELTS Speaking task 'Part 2 place' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (12 min): Part 2 place",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Self-score recording against fluency/coherence, lexical resource, grammatical range/accuracy, pronunciation; include a 2-minute long turn; fix one repeated error",
+          "plannedMinutes": 33
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Speaking mock (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/speaking",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed speaking recorded: Part 2 place",
+        "Recording self-scored against the four criteria; one repeated error identified for fixing"
+      ],
+      "checkpoint": [
+        "Record a 2-minute long turn and name one repeated error to fix next session."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w10-d6-review-dsa-resolve",
+      "week": 10,
+      "day": 6,
+      "order": 1,
+      "type": "review",
+      "title": "Review: DSA re-solve and error log",
+      "details": "Re-solve from memory, timed and explained aloud, one earlier problem: Add Two Numbers (two weeks earlier) (origin: Week 8 Day 5). Then complete the weekly error log tagged by pattern, and fill the DSA log row (hardest problem, failure mode, re-solve).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Re-solve earlier problem from memory, timed, explaining aloud",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "20-minute error log tagged by pattern (not by problem); fill DSA log row",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Earlier problem re-solved from memory within the block",
+        "Error log entries tagged by pattern; DSA log row for this week completed"
+      ],
+      "checkpoint": [
+        "Name the pattern and invariant of the re-solved problem and the failure mode logged."
+      ],
+      "prerequisites": [
+        "m3-w10-d5-lab-step5-visualize-writeup"
+      ]
+    },
+    {
+      "id": "m3-w10-d6-review-writing-speaking",
+      "week": 10,
+      "day": 6,
+      "order": 2,
+      "type": "review",
+      "title": "Review: writing rewrite and speaking fix",
+      "details": "Rewrite one paragraph of this week's Writing Task 2 from feedback/checklist errors, listen back to this week's speaking recording, fix one repeated error, and update the weekly 1-9 band sheet for all skills attempted this week.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Rewrite one Task 2 paragraph (or one Task 1 paragraph if Task 2 feedback is unavailable)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Listen to speaking recording; drill the one repeated error",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Update weekly band sheet and note the one fix per skill",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "One paragraph rewritten",
+        "One speaking error drilled; band sheet updated"
+      ],
+      "checkpoint": [
+        "What is the single fix you will carry into next week's writing and speaking?"
+      ],
+      "prerequisites": [
+        "m3-w10-d5-lab-step5-visualize-writeup"
+      ]
+    },
+    {
+      "id": "m3-w10-d6-review-mock-checkpoint",
+      "week": 10,
+      "day": 6,
+      "order": 3,
+      "type": "review",
+      "title": "Review: checkpoint questions and interview-focus rehearsal",
+      "details": "Answer this week's checkpoint questions aloud without notes, then rehearse a 90-second outline for each interview-focus item (per the week page: three items in full, the other two are stretch - rehearse all five at outline level; say one aloud in full).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Answer this week's checkpoint questions aloud",
+          "plannedMinutes": 10
+        },
+        {
+          "title": "90-second outline rehearsal: Explain scaled dot-product attention",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Compare single-head versus multi-head attention",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Debug a mask that leaks the future",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Measure memory and latency versus sequence length",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Design an attention layer for a new model",
+          "plannedMinutes": 4
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "All checkpoint questions answered in your own words",
+        "A 90-second outline written for every interview-focus item this week (three in full, two stretch outlines)"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m3-w10-d5-lab-step5-visualize-writeup"
+      ]
+    },
+    {
+      "id": "m3-w10-d7-rest",
+      "week": 10,
+      "day": 7,
+      "order": 1,
+      "type": "rest",
+      "title": "Rest day",
+      "details": "No study planned. Rest is the task; do not make up missed hours here.",
+      "plannedMinutes": 0,
+      "subSteps": [
+        {
+          "title": "Rest - no study planned",
+          "plannedMinutes": 0
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Rest day taken with no planned study tasks"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    }
+  ]
+}

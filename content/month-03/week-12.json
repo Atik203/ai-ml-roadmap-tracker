@@ -1,0 +1,1274 @@
+{
+  "week": 12,
+  "month": 3,
+  "theme": "Small GPT and generation",
+  "goal": "Train a small GPT, implement the sampling controls, and measure quality, speed and failure modes - generation is where a language model becomes a product. Mental model: L = -(1/T) sum log p(x_t | x_<t); generation samples one token at a time and appends it to the context. DELOAD WEEK (see assumptions).",
+  "weekBudgetMinutes": {
+    "read": 150,
+    "lab": 300,
+    "dsa": 225,
+    "ielts": 210,
+    "software": 90,
+    "core": 90,
+    "review": 120,
+    "buffer": 150,
+    "theoryMathPlanned": 120,
+    "plannedTaskTotal": 1260
+  },
+  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 (prescribed set uses buffer 150 - see assumptions). DELOAD REALISATION (flagged tension): the deload cycle (4 focus days x 5h + 2h gate = 22h before buffer) leaves no room for the buffer line, so planned tasks follow the deload structure: reading tasks sum to 135 (PDF rows: Raschka Ch 5 90 + Reasoning Model Ch 2 45), 15 min under the read line, absorbed as flex; lab/DSA/software/core match their lines; IELTS = T1 45 + Listening 45 + Reading 45 + T2 45 + Speaking 30 (inside the gate block) = 210 exactly; the review line is realised as the 90-min gate task inside the 120-min Day 5 block (speaking 30 completes the block), and DSA problem 5 (45) is optional outside that block. theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Worked day totals: 290/265/280/260 (AI/ML sub-blocks 170/145/160/80 - Day 1 +20 and Day 3 +10 over the 150 sub-block, flagged). Buffer is not a task.",
+  "keyModel": "L = -(1/T) sum log p(x_t | x_<t). Generation samples one token at a time and appends it to the context.",
+  "workedExample": "For logits [2, 1, 0.5, 0.1], softmax at temperature 1 gives about [0.57, 0.21, 0.13, 0.09]. At temperature 0.5 it sharpens toward the first token; top-k 2 removes the tail.",
+  "checkpointQuestions": [
+    "How does temperature change the next-token distribution?",
+    "Compare top-k and top-p.",
+    "What does the KV cache store, and what does it cost?"
+  ],
+  "labSetup": "Tiny Shakespeare with a character tokenizer; two to four layer GPT; context 128; seed 42; fixed prompts for comparison.",
+  "labBaseline": "Bigram model with greedy decoding.",
+  "labMetric": "Validation loss, perplexity, tokens per second, and a small human quality rubric.",
+  "labFailure": "NaNs, repetition loops, or evaluation that leaks training text.",
+  "productionNote": "Log prompt version, model version and sampling parameters for every generated response.",
+  "interviewFocus": [
+    {
+      "label": "Explain",
+      "text": "next-token prediction",
+      "taskIds": [
+        "m3-w12-d1-theory-1-1-next-token",
+        "m3-w12-d1-lab-step1-train-small-gpt",
+        "m3-w12-d5-gate-month3-review"
+      ]
+    },
+    {
+      "label": "Compare",
+      "text": "top-k versus top-p sampling",
+      "taskIds": [
+        "m3-w12-d2-theory-1-2-decoding",
+        "m3-w12-d2-lab-step2-decoding-strategies",
+        "m3-w12-d5-gate-month3-review"
+      ]
+    },
+    {
+      "label": "Debug",
+      "text": "a model that repeats itself",
+      "taskIds": [
+        "m3-w12-d3-lab-step4-temperature-samples",
+        "m3-w12-d4-theory-1-5-evaluation",
+        "m3-w12-d5-gate-month3-review"
+      ]
+    },
+    {
+      "label": "Measure",
+      "text": "tokens per second and perplexity",
+      "taskIds": [
+        "m3-w12-d3-lab-step3-kv-cache-speed",
+        "m3-w12-d2-math-temperature-perplexity",
+        "m3-w12-d5-gate-month3-review"
+      ]
+    },
+    {
+      "label": "Design",
+      "text": "a generation endpoint",
+      "taskIds": [
+        "m3-w12-d1-software-endpoint-contract",
+        "m3-w12-d4-software-endpoint-smoke-test",
+        "m3-w12-d5-gate-month3-review"
+      ]
+    }
+  ],
+  "artifact": "Small GPT experiment, generation demo and Month 3 oral/coding assessment.",
+  "minimumViableWeek": "If the week collapses: keep the lab, one DSA problem, one speaking recording and the artifact. Drop the extra reading, not sleep.",
+  "assumptions": [
+    "DELOAD ASSUMPTION (explicit, PDF p.iv): every fourth week is a deload - four focus days, one 2h gate/review block, two rest days; the monthly gate runs in that block. Week 12 therefore has Days 1-4 focus, Day 5 gate (120 min: gate task 90 + IELTS speaking 30), Days 6-7 rest. There is no Day 6 review day this week; the writing-rewrite/speaking-fix and band-sheet update are compressed into the gate task's evidence substep (flagged partial in coverage-checklist.md).",
+    "Budget-value flag (prescribed set vs PDF): weekBudgetMinutes uses the prescribed Month 3 set (read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 150), which sums to 1335 min (22.25h) - 15 min over the PDF 22h week line, whose buffer is 135 min (PDF pp.21/23/25/27). Buffer is not tasked and plannedTaskTotal is computed from the tasks; the main agent should set buffer to 135 if a strict 22h sum is required.",
+    "Week 12 budget tension in the source (flagged): the week card still budgets 22h including a buffer line, while the deload cycle allows 4x5h + 2h = 22h before buffer. Planned tasks follow the deload structure; reading tasks sum to 135 min (PDF rows) against the 150-min read line. Focus-day totals stay at or under the 300-min ceiling (290/265/280/260).",
+    "DSA problem 5 (Implement Trie, Medium) sits on gate Day 5 as an OPTIONAL 45-min task outside the 120-min gate block, per brief; Days 1-4 carry problems 1-4. IELTS Speaking (Part 2 event, timed 12 min) sits inside the gate block at 30 min (12 timed + 18 review/self-score), preserving slot order Writing T1 D1 / Listening D2 / Reading D3 / Writing T2 D4 / Speaking D5.",
+    "Practice-sheet cadence 'every fourth week: mixed set of 10 problems from prior patterns' cannot fit a 2h gate alongside the Month 3 gate demo and oral/coding assessment; the gate task samples a mixed Months 1-3 pattern set plus the two-weeks-earlier re-solve (10 min inside the gate task) and the full 10-problem set is listed as partially mapped / optional extension in coverage-checklist.md (same treatment as Months 1-2 deloads).",
+    "Theory follows numeric order (1.1 Day 1 -> lab step 1; 1.2 Day 2 -> lab step 2; 1.3+1.4 Day 3 -> lab steps 3-4; 1.5 Day 4 -> lab step 5), so no dependency swap was needed. Lab steps 3 and 4 share Day 3 (two 60-min labs, deload pattern from Week 8). Day 1 and Day 3 AI/ML sub-blocks overrun the 150-min sub-block by 20/10 min (flagged in budgetReconciliation); day totals stay <= 300.",
+    "All book page fields are null pending TODO_VERIFY_FROM_BOOK_TOC - no pages invented; the main agent merges verified pages from books.json. Reasoning Model Ch 2 has no slug in books.json (slugs: geron, nield, beck, raschka, bruce), so its bookRef is null and it is carried as a verified resource only: 'Build a Reasoning Model (From Scratch)' Ch 2 'Generating text with a pretrained LLM' by Sebastian Raschka (Manning LiveBook), verified by fetch on 2026-12-14. Raschka Ch 5 Manning URL verified by fetch the same day. DSA pattern/invariant/complexity are derived per problem (practice sheet p.29: week-level pattern 'Trees & Tries' + generic instruction)."
+  ],
+  "tasks": [
+    {
+      "id": "m3-w12-d1-read-raschka-ch5",
+      "week": 12,
+      "day": 1,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: Raschka Ch 5 - Pretraining on Unlabeled Data",
+      "details": "Read Raschka chapter 5 on pretraining on unlabeled data (training/validation losses, the training loop, saving/loading weights, generating text from the pretrained model), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it. This reading frames lab step 1's training/objective choices.",
+      "plannedMinutes": 90,
+      "subSteps": [
+        {
+          "title": "Read chapter 5",
+          "plannedMinutes": 80
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "raschka",
+        "chapter": 5,
+        "sectionLabel": "Pretraining on unlabeled data",
+        "pagePrinted": "pp. 128–168",
+        "pagePdf": "pp. 150–190",
+        "note": "Verified vs purchased copy (First edition (copyright 2025)); printed = PDF − 22"
+      },
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "local-book",
+          "label": "Build a Large Language Model (From Scratch) Ch 5 - Pretraining on unlabeled data (Manning LiveBook)",
+          "url": "https://livebook.manning.com/book/build-a-large-language-model-from-scratch/chapter-5",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Chapter 5 read; purpose note written"
+      ],
+      "checkpoint": [
+        "How does this chapter judge generation quality during pretraining?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w12-d1-theory-1-1-next-token",
+      "week": 12,
+      "day": 1,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1-1: Next-token prediction",
+      "details": "The model learns p(x_t | x_<t) with cross-entropy. Teacher forcing during training differs from autoregressive inference.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can state the next-token objective and the teacher-forcing vs autoregressive difference"
+      ],
+      "checkpoint": [
+        "Checkpoint link: where does train/inference mismatch enter? (see theory 1.5)"
+      ],
+      "prerequisites": [
+        "m3-w12-d1-read-raschka-ch5"
+      ]
+    },
+    {
+      "id": "m3-w12-d1-lab-step1-train-small-gpt",
+      "week": 12,
+      "day": 1,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 1: Train or load a small GPT; record validation loss",
+      "details": "Setup: Tiny Shakespeare with a character tokenizer; two to four layer GPT; context 128; seed 42; fixed prompts for comparison. Train (or load) the small GPT assembled from Weeks 10-11 and record validation loss (and perplexity). Record the bigram-with-greedy-decoding baseline validation loss on the same split first.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Bigram baseline (greedy decoding) on the same split; record validation loss",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Train/load the small GPT (context 128, seed 42); record validation loss/perplexity",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Save checkpoint with context/tokenizer/position scheme (Week 11 production note)",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-03/week-12/04-small-gpt.ipynb",
+      "resources": [
+        {
+          "kind": "dataset",
+          "label": "Tiny Shakespeare, character tokenizer, context 128 (seed 42, fixed prompts)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Small GPT trained or loaded; validation loss recorded",
+        "Bigram baseline validation loss recorded on the same split"
+      ],
+      "checkpoint": [
+        "Baseline (week): bigram model with greedy decoding.",
+        "Checkpoint: teacher forcing in training vs autoregressive generation - which of your runs uses which?"
+      ],
+      "prerequisites": [
+        "m3-w12-d1-read-raschka-ch5",
+        "m3-w12-d1-theory-1-1-next-token"
+      ]
+    },
+    {
+      "id": "m3-w12-d1-software-endpoint-contract",
+      "week": 12,
+      "day": 1,
+      "order": 4,
+      "type": "software",
+      "title": "Software: Python model endpoint contract",
+      "details": "Design the generation endpoint contract: a small Python model endpoint behind a clear API boundary - typed request (prompt, model version, sampling parameters: strategy/temperature/top-k/top-p, max tokens) and typed response (generated text, tokens/sec or latency meta, finish reason). This is the boundary the web app integrates on Day 3.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Typed generate request (prompt + sampling parameters + versions)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Typed response + error/limit behaviour (max-token cap, timeout)",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Endpoint contract written with typed request/response and sampling-parameter fields"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w12-d1-dsa-kth-smallest-element-in-a-bst",
+      "week": 12,
+      "day": 1,
+      "order": 5,
+      "type": "dsa",
+      "title": "DSA: Kth Smallest Element in a BST",
+      "details": "Solve 'Kth Smallest Element in a BST' (Medium) in Python. Pattern: Trees (BST inorder DFS). Invariant: Inorder traversal of a BST visits values in sorted order; stop as soon as the kth visited node is reached. Complexity target: O(h + k) time, O(h) space (h = tree height). Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Kth Smallest Element in a BST",
+          "url": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Kth Smallest Element in a BST solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Inorder traversal of a BST visits values in sorted order; stop as soon as the kth visited node is reached.) and complexity target (O(h + k) time, O(h) space (h = tree height)) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w12-d1-ielts-writing-t1",
+      "week": 12,
+      "day": 1,
+      "order": 6,
+      "type": "ielts",
+      "title": "IELTS Writing T1: process diagram",
+      "details": "Complete the timed IELTS Writing T1 task 'process diagram' using only the official task time (20 min / 150 words), then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): process diagram",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Write & Improve",
+          "url": "https://writeandimprove.com/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T1 task completed: process diagram",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w12-d2-read-reasoning-ch2",
+      "week": 12,
+      "day": 2,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: Reasoning Model Ch 2 - Generating Text with a Pretrained LLM",
+      "details": "Read Chapter 2 of Build a Reasoning Model (From Scratch) - 'Generating text with a pretrained LLM' (environment setup, tokenizer preparation, the sequential generation process, KV caching and compilation for faster generation), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it. Directly supports lab steps 2-3 today.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Read chapter 2",
+          "plannedMinutes": 35
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "local-book",
+          "label": "Build a Reasoning Model (From Scratch) Ch 2 - Generating text with a pretrained LLM (Manning LiveBook)",
+          "url": "https://livebook.manning.com/book/build-a-reasoning-model-from-scratch/chapter-2",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Reasoning Model Ch 2 read; purpose note written"
+      ],
+      "checkpoint": [
+        "What does the KV cache store, and what does it cost? (formalised in theory 1.3)"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w12-d2-theory-1-2-decoding",
+      "week": 12,
+      "day": 2,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1-2: Decoding",
+      "details": "Greedy is deterministic but repetitive; temperature flattens or sharpens the distribution; top-k and top-p cut the tail.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can contrast greedy, temperature, top-k and top-p on one stated distribution"
+      ],
+      "checkpoint": [
+        "Checkpoint: compare top-k and top-p."
+      ],
+      "prerequisites": [
+        "m3-w12-d1-theory-1-1-next-token"
+      ]
+    },
+    {
+      "id": "m3-w12-d2-math-temperature-perplexity",
+      "week": 12,
+      "day": 2,
+      "order": 3,
+      "type": "math",
+      "title": "Math: temperature softmax worked example and perplexity",
+      "details": "Worked example: for logits [2, 1, 0.5, 0.1], softmax at temperature 1 gives about [0.57, 0.21, 0.13, 0.09]; at temperature 0.5 the distribution sharpens toward the first token; top-k 2 removes the tail. Perplexity is exp(mean cross-entropy) - compute it for a toy mean loss and state why it only compares models on the same tokenizer.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Temperature 1 vs 0.5 softmax on logits [2, 1, 0.5, 0.1]; top-k 2 tail cut",
+          "plannedMinutes": 10
+        },
+        {
+          "title": "Perplexity = exp(mean cross-entropy): numeric check + same-tokenizer caveat",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Temperature/top-k derivations recorded by hand",
+        "Perplexity computed for a toy mean loss with the same-tokenizer caveat stated"
+      ],
+      "checkpoint": [
+        "Checkpoint: how does temperature change the next-token distribution?"
+      ],
+      "prerequisites": [
+        "m3-w12-d2-theory-1-2-decoding"
+      ]
+    },
+    {
+      "id": "m3-w12-d2-lab-step2-decoding-strategies",
+      "week": 12,
+      "day": 2,
+      "order": 4,
+      "type": "lab",
+      "title": "Lab step 2: Greedy, temperature, top-k and top-p decoding",
+      "details": "Implement greedy, temperature, top-k and top-p decoding on the lab step 1 GPT (fixed prompts, recorded sampling parameters per the production note). Generate the same prompt under each strategy and keep the outputs for lab step 4's temperature comparison.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Greedy + temperature decoding implemented",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Top-k and top-p decoding implemented (tail truncation)",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Fixed-prompt generations under each strategy recorded with sampling params",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-03/week-12/04-small-gpt.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "All four decoding strategies implemented",
+        "Fixed-prompt outputs recorded with their sampling parameters"
+      ],
+      "checkpoint": [
+        "Checkpoint: how does temperature change the next-token distribution in your samples?"
+      ],
+      "prerequisites": [
+        "m3-w12-d1-lab-step1-train-small-gpt",
+        "m3-w12-d2-theory-1-2-decoding",
+        "m3-w12-d2-math-temperature-perplexity"
+      ]
+    },
+    {
+      "id": "m3-w12-d2-core-cs-sorting-searching-complexity",
+      "week": 12,
+      "day": 2,
+      "order": 5,
+      "type": "core-cs",
+      "title": "Core CS: sorting/searching complexity",
+      "details": "Review sorting/searching complexity (O(n log n) sort vs O(n log k) top-k selection vs O(n) linear scan) tied to lab step 2: top-k decoding needs the k largest logits, not a full sort - state the cost of each choice at vocab size.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Sort vs top-k selection vs scan complexity",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Apply to top-k decoding at this lab's vocabulary size",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can justify top-k selection over a full sort for lab step 2 (or state when a sort is fine)"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w12-d2-dsa-construct-binary-tree-from-preorder-and-inorder-traversal",
+      "week": 12,
+      "day": 2,
+      "order": 6,
+      "type": "dsa",
+      "title": "DSA: Construct Binary Tree from Preorder and Inorder Traversal",
+      "details": "Solve 'Construct Binary Tree from Preorder and Inorder Traversal' (Medium) in Python. Pattern: Trees (divide and conquer). Invariant: preorder[0] is the root; its position in inorder splits the left/right subtrees, and the preorder segment follows the same split sizes recursively. Complexity target: O(n) time, O(n) space (index map + recursion). Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Construct Binary Tree from Preorder and Inorder Traversal",
+          "url": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Construct Binary Tree from Preorder and Inorder Traversal solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (preorder[0] is the root; its position in inorder splits the left/right subtrees, and the preorder segment follows the same split sizes recursively.) and complexity target (O(n) time, O(n) space (index map + recursion)) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w12-d2-ielts-listening",
+      "week": 12,
+      "day": 2,
+      "order": 7,
+      "type": "ielts",
+      "title": "IELTS Listening: S4 table",
+      "details": "Complete the timed IELTS Listening task 'S4 table' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (30 min): S4 table",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Review answers; log error types; note band estimate",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Four-skill mocks (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed listening completed: S4 table",
+        "Errors logged by type; band estimate recorded"
+      ],
+      "checkpoint": [
+        "Which error types (spelling, missed instruction, distractor) caused lost marks?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w12-d3-theory-1-3-kv-cache",
+      "week": 12,
+      "day": 3,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1-3: KV cache",
+      "details": "Caching keys and values avoids recomputing the prefix. Memory grows with context and batch size; it is the main serving lever.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can state what the KV cache stores and how its memory scales with context and batch"
+      ],
+      "checkpoint": [
+        "Checkpoint: what does the KV cache store, and what does it cost?"
+      ],
+      "prerequisites": [
+        "m3-w12-d2-theory-1-2-decoding"
+      ]
+    },
+    {
+      "id": "m3-w12-d3-theory-1-4-perplexity",
+      "week": 12,
+      "day": 3,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1-4: Perplexity",
+      "details": "Perplexity is exp(mean cross-entropy). It compares models on the same tokenizer, not across tokenizers.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can compute perplexity from a mean loss and state the same-tokenizer restriction"
+      ],
+      "checkpoint": [
+        "Checkpoint link: why can perplexity not rank the Week 9 BPE model against this character model?"
+      ],
+      "prerequisites": [
+        "m3-w12-d3-theory-1-3-kv-cache",
+        "m3-w12-d2-math-temperature-perplexity"
+      ]
+    },
+    {
+      "id": "m3-w12-d3-lab-step3-kv-cache-speed",
+      "week": 12,
+      "day": 3,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 3: KV cache - tokens per second with and without it",
+      "details": "Add a KV cache to generation and measure tokens per second with and without it on the same fixed prompt/length (run-table row 2: one changed variable). Record cache memory growth with context length alongside the speed numbers.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "KV cache implemented for autoregressive generation",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Tokens/sec with vs without cache (same prompt/length/seed)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Record cache memory vs context length",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-03/week-12/04-small-gpt.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "KV cache implemented; with/without tokens-per-second recorded on identical settings",
+        "Cache memory growth with context recorded"
+      ],
+      "checkpoint": [
+        "Failure to avoid: no KV cache causing slow generation."
+      ],
+      "prerequisites": [
+        "m3-w12-d2-lab-step2-decoding-strategies",
+        "m3-w12-d3-theory-1-3-kv-cache"
+      ]
+    },
+    {
+      "id": "m3-w12-d3-lab-step4-temperature-samples",
+      "week": 12,
+      "day": 3,
+      "order": 4,
+      "type": "lab",
+      "title": "Lab step 4: Samples at three temperatures on the same prompt",
+      "details": "Generate from the same fixed prompt at three temperatures (sampling parameters logged per the production note) and score the samples with a small human quality rubric (0-2 per sample: fluency, coherence, repetition). Repetition loops at any setting are recorded as failures, not hidden.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Same-prompt generations at three temperatures",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Human quality rubric scored (fluency/coherence/repetition)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Log prompt version, model version and sampling parameters for every sample",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-03/week-12/04-small-gpt.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Three-temperature samples on one prompt recorded with sampling parameters",
+        "Human quality rubric scores recorded"
+      ],
+      "checkpoint": [
+        "Checkpoint: how does temperature change the next-token distribution in these samples?"
+      ],
+      "prerequisites": [
+        "m3-w12-d3-lab-step3-kv-cache-speed",
+        "m3-w12-d3-theory-1-4-perplexity"
+      ]
+    },
+    {
+      "id": "m3-w12-d3-software-web-app-integration",
+      "week": 12,
+      "day": 3,
+      "order": 5,
+      "type": "software",
+      "title": "Software: integrate the endpoint with a small web app",
+      "details": "Integrate the Day 1 Python endpoint with a small web app through the typed boundary: the app sends prompt + sampling parameters, shows loading/error states (Week 10 patterns), and renders the generated text with its model/sampling metadata.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Web app calls the endpoint through the typed contract",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Loading/error states wired to the generation request",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Web app generates through the endpoint contract with loading/error states"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m3-w12-d1-software-endpoint-contract"
+      ]
+    },
+    {
+      "id": "m3-w12-d3-dsa-binary-tree-maximum-path-sum",
+      "week": 12,
+      "day": 3,
+      "order": 6,
+      "type": "dsa",
+      "title": "DSA: Binary Tree Maximum Path Sum",
+      "details": "Solve 'Binary Tree Maximum Path Sum' (Hard) in Python. Pattern: Trees (DFS max-gain). Invariant: gain(node) = val + max(0, gain(left), gain(right)); the best path through a node is val plus the positive child gains on both sides. Complexity target: O(n) time, O(h) space (h = tree height). Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Binary Tree Maximum Path Sum",
+          "url": "https://leetcode.com/problems/binary-tree-maximum-path-sum/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Binary Tree Maximum Path Sum solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (gain(node) = val + max(0, gain(left), gain(right)); the best path through a node is val plus the positive child gains on both sides.) and complexity target (O(n) time, O(h) space (h = tree height)) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w12-d3-ielts-reading",
+      "week": 12,
+      "day": 3,
+      "order": 7,
+      "type": "ielts",
+      "title": "IELTS Reading: P2 T/F/NG",
+      "details": "Complete the timed IELTS Reading task 'P2 T/F/NG' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): P2 T/F/NG",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Review answers; log question types and vocabulary gaps; note band estimate",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Reading practice (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/reading",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed reading completed: P2 T/F/NG",
+        "Question-type errors logged; band estimate recorded"
+      ],
+      "checkpoint": [
+        "Which question types took longest, and were they attempted in timed order?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w12-d4-theory-1-5-evaluation",
+      "week": 12,
+      "day": 4,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1-5: Evaluation",
+      "details": "Use held-out loss, sample quality and a memorization check. A low loss with copied training text is not success.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can name the three evaluation legs (held-out loss, sample quality, memorization check) and what each catches"
+      ],
+      "checkpoint": [
+        "Checkpoint link: what would a low loss with copied text falsely claim?"
+      ],
+      "prerequisites": [
+        "m3-w12-d3-theory-1-4-perplexity"
+      ]
+    },
+    {
+      "id": "m3-w12-d4-lab-step5-memorization-writeup",
+      "week": 12,
+      "day": 4,
+      "order": 2,
+      "type": "lab",
+      "title": "Lab step 5: Memorization check; limitation note and lab write-up",
+      "details": "Check for memorization by prompting with training prefixes and comparing against held-out prefixes (near-verbatim continuation of training text = memorized, not quality). Write the one-page lab write-up including the Month 3 limitation note (what this small GPT cannot do), and run the fresh-clone/repro check.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Memorization check: training-prefix vs held-out-prefix prompts",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "One-page write-up + limitation note (baseline vs changed; one failure and fix; what at 10x)",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Fresh-clone/repro check: notebook + demo re-run from a clean checkout",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-03/week-12/04-small-gpt.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Artifact saved: small GPT experiment, generation demo and Month 3 oral/coding assessment (rehearsed at the Day 5 gate)",
+        "Memorization check recorded; limitation note written",
+        "Baseline and changed metrics recorded; one failure explained (NaN, repetition loop, or leaked evaluation); fresh-clone/repro check passes"
+      ],
+      "checkpoint": [
+        "Metric: validation loss, perplexity, tokens per second, and a small human quality rubric (record actuals).",
+        "Production note: log prompt version, model version and sampling parameters for every generated response."
+      ],
+      "prerequisites": [
+        "m3-w12-d3-lab-step4-temperature-samples",
+        "m3-w12-d4-theory-1-5-evaluation"
+      ]
+    },
+    {
+      "id": "m3-w12-d4-software-endpoint-smoke-test",
+      "week": 12,
+      "day": 4,
+      "order": 3,
+      "type": "software",
+      "title": "Software: endpoint-webapp integration smoke test",
+      "details": "End-to-end smoke test of the Day 1 contract + Day 3 integration: one fixed prompt through web app -> endpoint -> model returns generated text with model/sampling metadata; one invalid request returns the contract's structured error. Log prompt/model/sampling versions with the result.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Fixed-prompt end-to-end generation through the web app",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Invalid-request structured-error check",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Fixed-prompt generation returns text + metadata end to end",
+        "Invalid request returns the structured contract error"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m3-w12-d3-software-web-app-integration",
+        "m3-w12-d4-lab-step5-memorization-writeup"
+      ]
+    },
+    {
+      "id": "m3-w12-d4-core-cs-process-thread-behavior",
+      "week": 12,
+      "day": 4,
+      "order": 4,
+      "type": "core-cs",
+      "title": "Core CS: process versus thread behavior",
+      "details": "Process/thread behaviour for a model server: processes isolate memory (separate KV caches, no accidental sharing) at higher memory/IPC cost; threads share memory and need synchronization (Week 10) around shared caches.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Process vs thread memory/sharing model for model serving",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Map the lab endpoint: per-process cache isolation vs in-process threads",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can state the isolation/synchronization trade-off for the lab's serving shape"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m3-w12-d2-core-cs-sorting-searching-complexity"
+      ]
+    },
+    {
+      "id": "m3-w12-d4-core-cs-latency-percentiles",
+      "week": 12,
+      "day": 4,
+      "order": 5,
+      "type": "core-cs",
+      "title": "Core CS: API latency percentiles (applied)",
+      "details": "Latency percentiles applied: report generation latency as p50/p95 (and tokens/sec) rather than a single mean - a mean hides the tail users feel. Compute p50/p95 from this week's timed runs (lab step 3 settings).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Percentile reading: p50/p95 vs mean on timed runs",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Report lab generation latency as p50/p95 + tokens/sec",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Week 12 generation timings reported as percentiles with the tail stated"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m3-w12-d3-lab-step3-kv-cache-speed"
+      ]
+    },
+    {
+      "id": "m3-w12-d4-dsa-serialize-and-deserialize-binary-tree",
+      "week": 12,
+      "day": 4,
+      "order": 6,
+      "type": "dsa",
+      "title": "DSA: Serialize and Deserialize Binary Tree",
+      "details": "Solve 'Serialize and Deserialize Binary Tree' (Hard) in Python. Pattern: Trees (encoding with null markers). Invariant: Encode each node value or a null marker in a fixed traversal order; decoding rebuilds the same shapes in the same order. Complexity target: O(n) time, O(n) space (encoded string). Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Serialize and Deserialize Binary Tree",
+          "url": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Serialize and Deserialize Binary Tree solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Encode each node value or a null marker in a fixed traversal order; decoding rebuilds the same shapes in the same order.) and complexity target (O(n) time, O(n) space (encoded string)) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w12-d4-ielts-writing-t2",
+      "week": 12,
+      "day": 4,
+      "order": 7,
+      "type": "ielts",
+      "title": "IELTS Writing T2: discussion essay",
+      "details": "Complete the timed IELTS Writing T2 task 'discussion essay' using only the official task time (40 min / 250 words), then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (40 min): discussion essay",
+          "plannedMinutes": 40
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Assessment criteria (IELTS.org)",
+          "url": "https://ielts.org/cdn/Guides/ielts-writing-key-assessment-criteria.pdf",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T2 task completed: discussion essay",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w12-d5-gate-month3-review",
+      "week": 12,
+      "day": 5,
+      "order": 1,
+      "type": "gate",
+      "title": "Month 3 gate review (deload Day 5, 2h block part 1)",
+      "details": "DELOAD ASSUMPTION: Week 12 Days 1-4 focus, Day 5 = 2h Month-3 gate/review, Days 6-7 rest (PDF p.iv). Run the Month 3 gate (evidence: an attention implementation and small GPT experiment with tensor shapes, generation output, and a limitation note; gate tracker: Attention + small GPT): demo Weeks 9-12 artifacts from a clean checkout, run the Month 3 oral/coding assessment (explain next-token prediction, compare top-k/top-p, re-derive scaled attention), update evidence and the 1-9 band sheet (including one rewritten writing paragraph / one speaking fix carried from the week), decide pass-or-repair, rehearse interview-focus outlines, re-solve Subtree of Another Tree from memory (two weeks earlier, Week 10 Day 5) and sample a mixed DSA set from Months 1-3 patterns.",
+      "plannedMinutes": 90,
+      "subSteps": [
+        {
+          "title": "Clean-checkout demo: Weeks 9-12 notebooks + generation demo end to end",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Update evidence + band sheet; note one writing rewrite and one speaking fix",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Pass-or-repair decision on the Month 3 gate; repair list if needed",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Oral/coding assessment + 90-second interview-focus outlines (three in full, two stretch)",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Re-solve two-weeks-earlier problem + timed mixed-pattern DSA sample (Months 1-3)",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Month 3 gate evidence demonstrated from a clean checkout (attention implementation with tensor shapes, small GPT generation output, limitation note)",
+        "Gate tracker updated: Attention + small GPT = pass or repair list written; band sheet current (one rewrite, one speaking fix noted)"
+      ],
+      "checkpoint": [
+        "How does temperature change the next-token distribution?",
+        "Compare top-k and top-p.",
+        "What does the KV cache store, and what does it cost?"
+      ],
+      "prerequisites": [
+        "m3-w12-d4-lab-step5-memorization-writeup",
+        "m3-w12-d4-software-endpoint-smoke-test"
+      ]
+    },
+    {
+      "id": "m3-w12-d5-ielts-speaking",
+      "week": 12,
+      "day": 5,
+      "order": 2,
+      "type": "ielts",
+      "title": "IELTS Speaking: Part 2 event",
+      "details": "Complete the timed IELTS Speaking task 'Part 2 event' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Timed task (12 min): Part 2 event",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Self-score recording against fluency/coherence, lexical resource, grammatical range/accuracy, pronunciation; include a 2-minute long turn; fix one repeated error",
+          "plannedMinutes": 18
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Speaking mock (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/speaking",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed speaking recorded: Part 2 event",
+        "Recording self-scored against the four criteria; one repeated error identified for fixing"
+      ],
+      "checkpoint": [
+        "Record a 2-minute long turn and name one repeated error to fix next session."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w12-d5-dsa-implement-trie",
+      "week": 12,
+      "day": 5,
+      "order": 3,
+      "type": "dsa",
+      "title": "DSA: Implement Trie (optional)",
+      "details": "Solve 'Implement Trie' (Medium) in Python. Pattern: Trees & Tries (trie). Invariant: Each node holds child links keyed by character plus an end-of-word flag; a word exists only if the path ends at a flagged node. Complexity target: O(L) time per operation (L = word/prefix length), O(total stored characters) space. Before coding write the invariant, target complexity and two edge cases. OPTIONAL: this fifth problem sits on gate Day 5 outside the 120-min gate block (see assumptions).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Implement Trie",
+          "url": "https://leetcode.com/problems/implement-trie/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Implement Trie solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Each node holds child links keyed by character plus an end-of-word flag; a word exists only if the path ends at a flagged node.) and complexity target (O(L) time per operation (L = word/prefix length), O(total stored characters) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w12-d6-rest",
+      "week": 12,
+      "day": 6,
+      "order": 1,
+      "type": "rest",
+      "title": "Rest day",
+      "details": "No study planned. Rest is the task; do not make up missed hours here.",
+      "plannedMinutes": 0,
+      "subSteps": [
+        {
+          "title": "Rest - no study planned",
+          "plannedMinutes": 0
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Rest day taken with no planned study tasks"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w12-d7-rest",
+      "week": 12,
+      "day": 7,
+      "order": 1,
+      "type": "rest",
+      "title": "Rest day",
+      "details": "No study planned. Rest is the task; do not make up missed hours here.",
+      "plannedMinutes": 0,
+      "subSteps": [
+        {
+          "title": "Rest - no study planned",
+          "plannedMinutes": 0
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Rest day taken with no planned study tasks"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    }
+  ]
+}

@@ -1,0 +1,1364 @@
+{
+  "week": 9,
+  "month": 3,
+  "theme": "Text representations",
+  "goal": "Turn text into integers correctly - tokenization, vocabulary, embeddings and context limits - so later attention and RAG work rests on a correct representation. Mental model: text -> tokens -> IDs -> embeddings of shape (batch, time, dim) -> model; the tokenizer is part of the model contract.",
+  "weekBudgetMinutes": {
+    "read": 150,
+    "lab": 300,
+    "dsa": 225,
+    "ielts": 210,
+    "software": 90,
+    "core": 90,
+    "review": 120,
+    "buffer": 150,
+    "theoryMathPlanned": 120,
+    "plannedTaskTotal": 1305
+  },
+  "budgetReconciliation": "PDF week budget 22h = read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 135 (prescribed set uses buffer 150 - see assumptions). Planned tasks match lab/DSA/software/core/review exactly; reading tasks sum to 135 (PDF rows: Raschka Ch 2 90 + HF Ch 1 45), 15 min under the 150 line - absorbed as flex/buffer, not tasked; IELTS slot-fill gives 225 (15 over the 210 line, per slot-fill rule); theory+math (120) are AI/ML-block study not itemised in the week-budget lines. Buffer is not a task; unfilled focus-block time is flex/buffer. Day 1 AI/ML sub-block is 170 min (+20 over the 150 sub-block); day totals stay at or under the 300-min ceiling (290/265/220/200/210).",
+  "keyModel": "Text -> tokens -> IDs -> embeddings of shape (batch, time, dim) -> model. The tokenizer is part of the model contract.",
+  "workedExample": "For vocab size 10,000 and embedding dim 128, the embedding table has 1.28M parameters. Doubling vocabulary doubles that table but shortens sequences.",
+  "checkpointQuestions": [
+    "Why does BPE beat word tokenization on unseen words?",
+    "What happens to an out-of-vocabulary token?",
+    "How do padding and attention masks change the loss?"
+  ],
+  "labSetup": "Small text corpus such as IMDb subset or Shakespeare; 80/10/10; seed 42; one tokenizer version pinned for train and eval.",
+  "labBaseline": "TF-IDF with a linear classifier.",
+  "labMetric": "Accuracy or F1, mean tokens per sequence, and vocabulary coverage.",
+  "labFailure": "Out-of-vocabulary text, label loss through truncation, or a tokenizer mismatch between train and eval.",
+  "productionNote": "Version the tokenizer with the model and store its hash; a tokenizer change is a model change.",
+  "interviewFocus": [
+    {
+      "label": "Explain",
+      "text": "byte pair encoding",
+      "taskIds": [
+        "m3-w9-d1-theory-1-3-bpe",
+        "m3-w9-d1-lab-step1-bpe-merge-loop",
+        "m3-w9-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Compare",
+      "text": "word, character and subword tokenization",
+      "taskIds": [
+        "m3-w9-d2-theory-1-2-tokenization",
+        "m3-w9-d2-lab-step2-tokenize-compare",
+        "m3-w9-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Debug",
+      "text": "a tokenizer that behaves differently in serving",
+      "taskIds": [
+        "m3-w9-d4-theory-1-5-context-window",
+        "m3-w9-d2-lab-step2-tokenize-compare",
+        "m3-w9-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Measure",
+      "text": "tokens per sequence and coverage",
+      "taskIds": [
+        "m3-w9-d2-math-vocab-coverage",
+        "m3-w9-d5-lab-step5-tokenizer-card-writeup",
+        "m3-w9-d6-review-mock-checkpoint"
+      ]
+    },
+    {
+      "label": "Design",
+      "text": "a text preprocessing pipeline",
+      "taskIds": [
+        "m3-w9-d3-theory-1-1-cleaning",
+        "m3-w9-d3-theory-1-4-embeddings",
+        "m3-w9-d6-review-mock-checkpoint"
+      ]
+    }
+  ],
+  "artifact": "Small tokenizer/data-preparation experiment.",
+  "minimumViableWeek": "If the week collapses: keep the lab, one DSA problem, one speaking recording and the artifact. Drop the extra reading, not sleep.",
+  "assumptions": [
+    "Budget-value flag (prescribed set vs PDF): weekBudgetMinutes uses the prescribed Month 3 set (read 150 + lab 300 + DSA 225 + IELTS 210 + software 90 + core 90 + review 120 + buffer 150), which sums to 1335 min (22.25h) - 15 min over the PDF 22h week line, whose buffer is 135 min (PDF pp.21/23/25/27). Buffer is not tasked and plannedTaskTotal is computed from the tasks; the main agent should set buffer to 135 if a strict 22h sum is required.",
+    "Reading shortfall (flagged): the PDF reading rows sum to 135 min (Raschka Ch 2: 90 + HF Ch 1: 45) against the 150-min read line; the 15-min gap is flex/buffer, not tasked (same treatment as Month 2).",
+    "Theory is scheduled by lab dependency rather than numeric order (1.3 BPE Day 1 before lab step 1; 1.2 Tokenization Day 2 before lab step 2; 1.1 Cleaning + 1.4 Embeddings Day 3 before lab step 3; 1.5 Context window Day 4 before lab step 4), because each lab step needs that theory the same day; all five theory items are covered and Day 3 carries two theory tasks. The cleaning choice itself is applied in lab step 1 via the Raschka reading and formalised as theory 1.1 on Day 3.",
+    "Raschka Ch 1 (Understanding LLMs) is mapped to W9 in the book chapter map (p. ix) but the Week 9 page assigns only Ch 2 + HF Ch 1 and no checkpoint implies Ch 1; the week page governs ('the week page gives the assignment'), so Ch 1 is not tasked this week (listed partial in coverage-checklist.md). Raschka Appendix A (Introduction to PyTorch) is mapped to W5, not Month 3, and is not tasked here.",
+    "Day 1 AI/ML sub-block overrun (flagged): Raschka Ch 2 (90) + theory 1.3 (20) + lab step 1 (60) = 170 min (+20 over the 150-min sub-block); the Day 1 total is 290 min, at or under the 300-min ceiling. All book page fields are null pending TODO_VERIFY_FROM_BOOK_TOC - no pages invented; the main agent merges verified pages from books.json. DSA pattern/invariant/complexity are derived per problem (Month 3 practice sheet p.29 gives only the generic 'state the invariant before coding' instruction and a week-level pattern label).",
+    "External URLs verified by web search/fetch on 2026-12-14: HF LLM Course Ch 1 Introduction page (huggingface.co/learn/llm-course/en/chapter1/1 - 'In this chapter you will learn... About the Transformer architecture'); Raschka Ch 2 Manning LiveBook page (exact title '2 Working with text data').",
+    "Raschka Ch. 1 (chapter map p.ix -> W9) added post-hoc as an optional 20m Day-1 orientation skim (pages merged from books.json); Ch. 2 remains the governing reading."
+  ],
+  "tasks": [
+    {
+      "id": "m3-w9-d1-read-raschka-ch2",
+      "week": 9,
+      "day": 1,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: Raschka Ch 2 - Working with Text Data",
+      "details": "Read Raschka chapter 2 on working with text data (preparing text, word/subword tokens, byte pair encoding, sliding-window training examples, converting tokens to vectors), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it. This reading is the prerequisite for lab steps 1-2.",
+      "plannedMinutes": 90,
+      "subSteps": [
+        {
+          "title": "Read chapter 2",
+          "plannedMinutes": 80
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "raschka",
+        "chapter": 2,
+        "sectionLabel": "Working with text data",
+        "pagePrinted": "pp. 17–49",
+        "pagePdf": "pp. 39–71",
+        "note": "Verified vs purchased copy (First edition (copyright 2025)); printed = PDF − 22"
+      },
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "local-book",
+          "label": "Build a Large Language Model (From Scratch) Ch 2 - Working with text data (Manning LiveBook)",
+          "url": "https://livebook.manning.com/book/build-a-large-language-model-from-scratch/chapter-2",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Chapter 2 read; purpose note written"
+      ],
+      "checkpoint": [
+        "Why does BPE beat word tokenization on unseen words?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w9-d1-read-raschka-ch1",
+      "week": 9,
+      "day": 1,
+      "order": 2,
+      "type": "reading",
+      "title": "Optional: Raschka Ch 1 — Understanding Large Language Models",
+      "details": "Chapter map (p.ix) assigns Raschka Ch. 1 to Week 9; the week page itself assigns Ch. 2 + HF Course Ch. 1. Skim Ch. 1 (16 printed pages) as orientation before the tokenizer work — optional 20-minute support skim.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Skim Ch. 1 overview (what LLMs are, training/inference sketch)",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Note one question it raises for the tokenizer lab",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": {
+        "bookSlug": "raschka",
+        "chapter": 1,
+        "sectionLabel": "Understanding large language models",
+        "pagePrinted": "pp. 1–16",
+        "pagePdf": "pp. 23–38",
+        "note": "Verified vs purchased copy (First edition (copyright 2025)); printed = PDF − 22"
+      },
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Ch. 1 skimmed; one lab question noted (optional task)"
+      ],
+      "checkpoint": [
+        "In one sentence: what does an LLM learn during pretraining?"
+      ],
+      "prerequisites": [],
+      "optional": true
+    },
+    {
+      "id": "m3-w9-d1-theory-1-3-bpe",
+      "week": 9,
+      "day": 1,
+      "order": 3,
+      "type": "theory",
+      "title": "Theory 1-3: Byte pair encoding",
+      "details": "BPE repeatedly merges the most frequent adjacent pair. Vocabulary size trades sequence length against embedding size. Scheduled first (before lab step 1) by lab dependency - see assumptions; theory 1.1 Cleaning is formalised on Day 3.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can run the merge loop by hand on a tiny corpus and state the vocabulary-size / sequence-length trade-off"
+      ],
+      "checkpoint": [
+        "Checkpoint: why does BPE beat word tokenization on unseen words?"
+      ],
+      "prerequisites": [
+        "m3-w9-d1-read-raschka-ch2"
+      ]
+    },
+    {
+      "id": "m3-w9-d1-lab-step1-bpe-merge-loop",
+      "week": 9,
+      "day": 1,
+      "order": 4,
+      "type": "lab",
+      "title": "Lab step 1: Toy BPE merge loop on a small corpus",
+      "details": "Setup: small text corpus such as an IMDb subset or Shakespeare; 80/10/10 split; seed 42; one tokenizer version pinned for train and eval. Apply the cleaning choice recorded from the Raschka reading (normalise only what the task needs; record the choice). Implement a toy BPE merge loop on a small corpus and inspect the merges step by step. Run table: run 1 is the baseline configuration recorded here and revisited at lab step 5.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Prepare corpus (80/10/10, seed 42); record the cleaning choice",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Toy BPE merge loop: repeatedly merge the most frequent adjacent pair",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Inspect and list the merges; record vocabulary size",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-03/week-09/01-tokenizer-dataprep.ipynb",
+      "resources": [
+        {
+          "kind": "dataset",
+          "label": "Small text corpus (IMDb subset or Shakespeare, 80/10/10, seed 42)",
+          "url": null,
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Toy BPE merge loop implemented on the small corpus",
+        "Merges inspected and vocabulary size recorded"
+      ],
+      "checkpoint": [
+        "Baseline (week): TF-IDF with a linear classifier (trained and recorded at lab step 3).",
+        "Checkpoint: what happens to an out-of-vocabulary token under this BPE?"
+      ],
+      "prerequisites": [
+        "m3-w9-d1-read-raschka-ch2",
+        "m3-w9-d1-theory-1-3-bpe"
+      ]
+    },
+    {
+      "id": "m3-w9-d1-software-upload-contract",
+      "week": 9,
+      "day": 1,
+      "order": 5,
+      "type": "software",
+      "title": "Software: document upload and processing API contract (upload)",
+      "details": "Design the document upload contract for a small RAG lab: typed upload endpoint (document bytes/text, content type, metadata), response (document id, status, created-at), and the validation rules (allowed types, size cap) - the contract later weeks build on.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Typed upload request/response schema with constraints",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Document validation rules and error responses",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Upload contract written with typed request/response and validation rules"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w9-d1-dsa-linked-list-cycle",
+      "week": 9,
+      "day": 1,
+      "order": 6,
+      "type": "dsa",
+      "title": "DSA: Linked List Cycle",
+      "details": "Solve 'Linked List Cycle' (Easy) in Python. Pattern: Linked List (Floyd slow/fast pointers). Invariant: Slow and fast pointers meet inside the cycle if and only if a cycle exists; the fast pointer gains one node per step. Complexity target: O(n) time, O(1) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Linked List Cycle",
+          "url": "https://leetcode.com/problems/linked-list-cycle/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Linked List Cycle solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Slow and fast pointers meet inside the cycle if and only if a cycle exists; the fast pointer gains one node per step.) and complexity target (O(n) time, O(1) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w9-d1-ielts-writing-t1",
+      "week": 9,
+      "day": 1,
+      "order": 7,
+      "type": "ielts",
+      "title": "IELTS Writing T1: line graph",
+      "details": "Complete the timed IELTS Writing T1 task 'line graph' using only the official task time (20 min / 150 words), then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): line graph",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Official samples with band scores (IELTS.org)",
+          "url": "https://ielts.org/cdn/computer-delivered-sample-tests-academic-writing/ielts-academic-writing-example-responses-to-parts-1-and-2-with-band-scores-and-examiner-comments.pdf",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T1 task completed: line graph",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w9-d2-read-hf-ch1",
+      "week": 9,
+      "day": 2,
+      "order": 1,
+      "type": "reading",
+      "title": "Read: Hugging Face LLM Course Ch 1 - Transformer models",
+      "details": "Work through Hugging Face LLM Course Chapter 1 (Introduction; NLP and LLMs; transformer architecture overview - encoder, decoder and encoder-decoder), then write the read-with-purpose note: the problem it solves, the assumption it makes, and what would break it.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Read Chapter 1 (Introduction and transformer-models sections)",
+          "plannedMinutes": 35
+        },
+        {
+          "title": "Write purpose note: problem / assumption / what would break it",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "docs",
+          "label": "Hugging Face LLM Course Ch 1 - Introduction: Transformer models (Hugging Face)",
+          "url": "https://huggingface.co/learn/llm-course/en/chapter1/1",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "HF LLM Course Chapter 1 read; purpose note written"
+      ],
+      "checkpoint": [
+        "How does the tokenizers view in this chapter relate to this week's word/BPE comparison?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w9-d2-theory-1-2-tokenization",
+      "week": 9,
+      "day": 2,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1-2: Tokenization",
+      "details": "Word tokens are interpretable but brittle; character tokens are robust but long; subword tokens balance vocabulary and coverage.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can state the word/character/subword trade-off and predict its effect on sequence length and OOV handling"
+      ],
+      "checkpoint": [
+        "Checkpoint: what happens to an out-of-vocabulary token under each scheme?"
+      ],
+      "prerequisites": [
+        "m3-w9-d1-theory-1-3-bpe"
+      ]
+    },
+    {
+      "id": "m3-w9-d2-math-vocab-coverage",
+      "week": 9,
+      "day": 2,
+      "order": 3,
+      "type": "math",
+      "title": "Math: embedding-table size, mean tokens per sequence and vocabulary coverage",
+      "details": "Worked practice: for vocab size 10,000 and embedding dim 128 the embedding table has 10,000 x 128 = 1.28M parameters; doubling vocabulary doubles that table but shortens sequences. Compute mean tokens per sequence and vocabulary coverage for lab step 2 (the week metric).",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Embedding-table parameter count (10,000 x 128 = 1.28M); doubling-vocabulary effect",
+          "plannedMinutes": 7
+        },
+        {
+          "title": "Mean tokens per sequence for word-level vs BPE tokenisation",
+          "plannedMinutes": 7
+        },
+        {
+          "title": "Vocabulary coverage / OOV rate computation",
+          "plannedMinutes": 6
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Embedding-table size and doubling effect derived by hand",
+        "Mean-tokens and coverage formulas written before lab step 2"
+      ],
+      "checkpoint": [
+        "Worked example: why does doubling vocabulary double the table but shorten sequences?"
+      ],
+      "prerequisites": [
+        "m3-w9-d2-theory-1-2-tokenization"
+      ]
+    },
+    {
+      "id": "m3-w9-d2-lab-step2-tokenize-compare",
+      "week": 9,
+      "day": 2,
+      "order": 4,
+      "type": "lab",
+      "title": "Lab step 2: Tokenize the corpus; compare word-level and BPE sequence lengths",
+      "details": "Tokenize the corpus with the pinned tokenizer version; compare word-level and BPE sequence lengths, vocabulary coverage and the OOV rate on the held-out split. Train and serving tokenizers must be identical - record the tokenizer version/hash used for both.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Tokenize train/validation/test with the pinned tokenizer",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Compare word-level vs BPE sequence lengths (mean tokens per sequence)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Record vocabulary coverage and OOV rate on held-out text",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-03/week-09/01-tokenizer-dataprep.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Word-level and BPE length comparison recorded (mean tokens per sequence)",
+        "Vocabulary coverage / OOV rate recorded; tokenizer version pinned for train and eval"
+      ],
+      "checkpoint": [
+        "Metric preview: mean tokens per sequence and vocabulary coverage (finalised at lab step 5).",
+        "Failure to avoid: a tokenizer mismatch between train and eval."
+      ],
+      "prerequisites": [
+        "m3-w9-d1-lab-step1-bpe-merge-loop",
+        "m3-w9-d2-theory-1-2-tokenization",
+        "m3-w9-d2-math-vocab-coverage"
+      ]
+    },
+    {
+      "id": "m3-w9-d2-core-cs-http-lifecycle-tls",
+      "week": 9,
+      "day": 2,
+      "order": 5,
+      "type": "core-cs",
+      "title": "Core CS: HTTP lifecycle and TLS purpose",
+      "details": "HTTP lifecycle (request, headers, status, response) and the purpose of TLS (encryption, authentication, integrity) for the document upload API designed on Day 1: where TLS terminates and what it does not protect.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "HTTP request/response lifecycle applied to the upload endpoint",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "TLS purpose: confidentiality, integrity, peer authentication; termination point",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can trace one upload request through HTTP/TLS and name what TLS does and does not guarantee"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w9-d2-dsa-find-the-duplicate-number",
+      "week": 9,
+      "day": 2,
+      "order": 6,
+      "type": "dsa",
+      "title": "DSA: Find the Duplicate Number",
+      "details": "Solve 'Find the Duplicate Number' (Medium) in Python. Pattern: Linked List (Floyd cycle detection). Invariant: Read nums as a functional graph f(x)=nums[x]: the duplicate is the entrance of the cycle reached from index 0, so fast/slow pointers meet and a restart from the start meets again at the entrance. Complexity target: O(n) time, O(1) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Find the Duplicate Number",
+          "url": "https://leetcode.com/problems/find-the-duplicate-number/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Find the Duplicate Number solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Read nums as a functional graph f(x)=nums[x]: the duplicate is the entrance of the cycle reached from index 0, so fast/slow pointers meet and a restart from the start meets again at the entrance.) and complexity target (O(n) time, O(1) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w9-d2-ielts-listening",
+      "week": 9,
+      "day": 2,
+      "order": 7,
+      "type": "ielts",
+      "title": "IELTS Listening: S3 multiple choice",
+      "details": "Complete the timed IELTS Listening task 'S3 multiple choice' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (30 min): S3 multiple choice",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "Review answers; log error types; note band estimate",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Four-skill mocks (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed listening completed: S3 multiple choice",
+        "Errors logged by type; band estimate recorded"
+      ],
+      "checkpoint": [
+        "Which error types (spelling, missed instruction, distractor) caused lost marks?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w9-d3-theory-1-1-cleaning",
+      "week": 9,
+      "day": 3,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1-1: Cleaning",
+      "details": "Normalize only what the task needs. Lowercasing helps matching but destroys case-sensitive entities; record the choice. Formalised here (Day 3) after its application in lab step 1 - see assumptions.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can state a cleaning rule, what it destroys, and where the choice is recorded (tokenizer card)"
+      ],
+      "checkpoint": [
+        "Checkpoint: which cleaning choice in this lab could silently change labels or entities?"
+      ],
+      "prerequisites": [
+        "m3-w9-d2-theory-1-2-tokenization"
+      ]
+    },
+    {
+      "id": "m3-w9-d3-theory-1-4-embeddings",
+      "week": 9,
+      "day": 3,
+      "order": 2,
+      "type": "theory",
+      "title": "Theory 1-4: Embeddings",
+      "details": "An embedding matrix maps token IDs to vectors, giving embeddings of shape (batch, time, dim). Tied input/output weights save parameters; padding rows must be masked.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can state the embedding output shape for a batch and why padding rows must be masked"
+      ],
+      "checkpoint": [
+        "Worked example: vocab 10,000 x dim 128 = 1.28M parameters (see math task)."
+      ],
+      "prerequisites": [
+        "m3-w9-d3-theory-1-1-cleaning"
+      ]
+    },
+    {
+      "id": "m3-w9-d3-lab-step3-embedding-classifier",
+      "week": 9,
+      "day": 3,
+      "order": 3,
+      "type": "lab",
+      "title": "Lab step 3: Embedding plus classifier for one epoch; TF-IDF baseline",
+      "details": "Train an embedding plus classifier for one epoch on the tokenized corpus (80/10/10, seed 42) and inspect nearest neighbours in the embedding space. Train the week baseline - TF-IDF with a linear classifier - on the same split for the lab step 5 comparison.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Embedding + classifier, one epoch (fixed seed)",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Inspect nearest neighbours of selected tokens",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Baseline: TF-IDF + linear classifier on the same split; record accuracy/F1",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-03/week-09/01-tokenizer-dataprep.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Embedding classifier trained for one epoch; nearest neighbours inspected",
+        "TF-IDF linear baseline accuracy/F1 recorded on the same split"
+      ],
+      "checkpoint": [
+        "Baseline (week): TF-IDF with a linear classifier.",
+        "Checkpoint: do nearest neighbours look semantically plausible? What would you check if not?"
+      ],
+      "prerequisites": [
+        "m3-w9-d2-lab-step2-tokenize-compare",
+        "m3-w9-d3-theory-1-4-embeddings"
+      ]
+    },
+    {
+      "id": "m3-w9-d3-software-processing-contract",
+      "week": 9,
+      "day": 3,
+      "order": 4,
+      "type": "software",
+      "title": "Software: processing contract and status/error responses",
+      "details": "Extend the Day 1 contract with the processing side: document processing states (received -> processing -> ready/failed), a status lookup response, and structured errors for unsupported type or oversize uploads.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Processing state machine and status response",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Structured error responses for invalid uploads",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Processing states and status endpoint defined; invalid upload returns a structured error"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m3-w9-d1-software-upload-contract"
+      ]
+    },
+    {
+      "id": "m3-w9-d3-dsa-lru-cache",
+      "week": 9,
+      "day": 3,
+      "order": 5,
+      "type": "dsa",
+      "title": "DSA: LRU Cache",
+      "details": "Solve 'LRU Cache' (Medium) in Python. Pattern: Design (hash map + doubly linked list). Invariant: The map points to list nodes; most-recently-used sits at one end and the least-recently-used node is evicted from the other, so get/put touch both ends in O(1). Complexity target: O(1) time per get/put, O(capacity) space. Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - LRU Cache",
+          "url": "https://leetcode.com/problems/lru-cache/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "LRU Cache solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (The map points to list nodes; most-recently-used sits at one end and the least-recently-used node is evicted from the other, so get/put touch both ends in O(1).) and complexity target (O(1) time per get/put, O(capacity) space) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w9-d3-ielts-reading",
+      "week": 9,
+      "day": 3,
+      "order": 6,
+      "type": "ielts",
+      "title": "IELTS Reading: P2 matching",
+      "details": "Complete the timed IELTS Reading task 'P2 matching' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (20 min): P2 matching",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Review answers; log question types and vocabulary gaps; note band estimate",
+          "plannedMinutes": 25
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Reading practice (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/reading",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed reading completed: P2 matching",
+        "Question-type errors logged; band estimate recorded"
+      ],
+      "checkpoint": [
+        "Which question types took longest, and were they attempted in timed order?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w9-d4-theory-1-5-context-window",
+      "week": 9,
+      "day": 4,
+      "order": 1,
+      "type": "theory",
+      "title": "Theory 1-5: Context window",
+      "details": "Truncation, padding and attention masks decide what the model sees. A truncated label or a pad token equal to EOS silently corrupts training.",
+      "plannedMinutes": 20,
+      "subSteps": [
+        {
+          "title": "Study the concept and write a short plain-language summary",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Work the checkpoint/example for this item",
+          "plannedMinutes": 8
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can explain how truncation and padding/masking change what the loss sees, and name the pad=EOS failure"
+      ],
+      "checkpoint": [
+        "Checkpoint: how do padding and attention masks change the loss?"
+      ],
+      "prerequisites": [
+        "m3-w9-d3-theory-1-4-embeddings"
+      ]
+    },
+    {
+      "id": "m3-w9-d4-lab-step4-padding-masks",
+      "week": 9,
+      "day": 4,
+      "order": 2,
+      "type": "lab",
+      "title": "Lab step 4: Padding masks - verify padded positions do not affect the loss",
+      "details": "Add padding masks to the lab step 3 pipeline and verify that padded positions do not affect the loss: run the same batch with two different padding lengths and confirm the loss (on real tokens) is unchanged within tolerance; confirm the pad token is distinct from EOS.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Add padding mask to the batch/loss computation",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "Two-padding-length check: loss on real tokens unchanged; pad != EOS verified",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Record the mask check result in the notebook",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-03/week-09/01-tokenizer-dataprep.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Padding masks implemented; padded positions verified not to affect the loss",
+        "Pad token confirmed distinct from EOS"
+      ],
+      "checkpoint": [
+        "Failure to avoid: embeddings trained without masking padding; truncation removing the label."
+      ],
+      "prerequisites": [
+        "m3-w9-d3-lab-step3-embedding-classifier",
+        "m3-w9-d4-theory-1-5-context-window"
+      ]
+    },
+    {
+      "id": "m3-w9-d4-core-cs-pagination",
+      "week": 9,
+      "day": 4,
+      "order": 3,
+      "type": "core-cs",
+      "title": "Core CS: API pagination",
+      "details": "Pagination concepts for listing documents: offset/page-number versus cursor pagination, ordering stability under concurrent inserts/deletes, and page-size caps - applied to the Day 1-3 document API.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Offset vs cursor pagination and when each breaks",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Apply to the document listing endpoint (stable ordering, page cap)",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Can choose a pagination scheme for the document list and justify it against inserts during paging"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m3-w9-d2-core-cs-http-lifecycle-tls"
+      ]
+    },
+    {
+      "id": "m3-w9-d4-dsa-merge-k-sorted-lists",
+      "week": 9,
+      "day": 4,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Merge k Sorted Lists",
+      "details": "Solve 'Merge k Sorted Lists' (Hard) in Python. Pattern: Heap (priority queue). Invariant: The min-heap holds the current head of each list; repeatedly pop the smallest head and push its successor. Complexity target: O(n log k) time, O(k) space (output list excluded). Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Merge k Sorted Lists",
+          "url": "https://leetcode.com/problems/merge-k-sorted-lists/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Merge k Sorted Lists solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (The min-heap holds the current head of each list; repeatedly pop the smallest head and push its successor.) and complexity target (O(n log k) time, O(k) space (output list excluded)) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w9-d4-ielts-writing-t2",
+      "week": 9,
+      "day": 4,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Writing T2: problem and solution",
+      "details": "Complete the timed IELTS Writing T2 task 'problem and solution' using only the official task time (40 min / 250 words), then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (40 min): problem and solution",
+          "plannedMinutes": 40
+        },
+        {
+          "title": "Check against writing checklist (all parts answered, words/time, four paragraphs, clear position, linking words, grammar range, 3-min error check); self-score band",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Band descriptors (IELTS.org)",
+          "url": "https://ielts.org/cdn/Guides/ielts-writing-band-descriptors.pdf",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed Writing T2 task completed: problem and solution",
+        "Band self-score recorded on weekly 1-9 band sheet"
+      ],
+      "checkpoint": [
+        "Does the response answer every part within the word/time limit with one clear position (Task 2) or all data trends (Task 1)?"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w9-d5-lab-step5-tokenizer-card-writeup",
+      "week": 9,
+      "day": 5,
+      "order": 1,
+      "type": "lab",
+      "title": "Lab step 5: Tokenizer card; baseline comparison and lab write-up",
+      "details": "Write the tokenizer card (corpus, vocabulary, special tokens and limits) and version the tokenizer with the model (store its hash). Record baseline (TF-IDF linear) versus changed (embedding classifier) metrics, write the one-page lab write-up, and run the fresh-clone/repro check.",
+      "plannedMinutes": 60,
+      "subSteps": [
+        {
+          "title": "Tokenizer card: corpus, vocabulary, special tokens, limits; store tokenizer hash",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Baseline vs changed metric table (accuracy/F1, mean tokens, coverage)",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "One-page write-up: question/setup; baseline vs changed; one failure and fix; what at 10x",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Fresh-clone/repro check: notebook re-runs end to end",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": "labs/month-03/week-09/01-tokenizer-dataprep.ipynb",
+      "resources": [],
+      "doneWhen": [
+        "Artifact saved: small tokenizer/data-preparation experiment",
+        "Baseline and changed metrics recorded; tokenizer card written with hash",
+        "One failure explained in the write-up (OOV text, label loss through truncation, or tokenizer mismatch); fresh-clone/repro check passes"
+      ],
+      "checkpoint": [
+        "Metric: accuracy or F1, mean tokens per sequence, and vocabulary coverage (record actuals).",
+        "Production note: version the tokenizer with the model and store its hash - a tokenizer change is a model change."
+      ],
+      "prerequisites": [
+        "m3-w9-d4-lab-step4-padding-masks"
+      ]
+    },
+    {
+      "id": "m3-w9-d5-software-contract-tests",
+      "week": 9,
+      "day": 5,
+      "order": 2,
+      "type": "software",
+      "title": "Software: upload/processing contract tests",
+      "details": "Test the Day 1-3 upload and processing contract with a stub processor: a valid upload moves received -> ready; an unsupported type and an oversize upload return the structured errors. Run alongside the existing product tests.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Contract tests: happy path through the stub processor",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Contract tests: unsupported-type and oversize error paths",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Upload/processing contract tests pass (happy path and both error paths)"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m3-w9-d3-software-processing-contract",
+        "m3-w9-d5-lab-step5-tokenizer-card-writeup"
+      ]
+    },
+    {
+      "id": "m3-w9-d5-core-cs-rate-limiting",
+      "week": 9,
+      "day": 5,
+      "order": 3,
+      "type": "core-cs",
+      "title": "Core CS: API rate-limit concepts (applied)",
+      "details": "Rate-limit concepts (fixed/sliding window, token bucket) applied to the upload endpoint: which limit protects processing cost, what the client sees on a 429, and how Retry-After is honoured.",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Token bucket vs fixed window for the upload endpoint",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "429 + Retry-After behaviour specified for the contract",
+          "plannedMinutes": 15
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Rate-limit scheme for the upload endpoint chosen with its 429 behaviour specified"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m3-w9-d4-core-cs-pagination"
+      ]
+    },
+    {
+      "id": "m3-w9-d5-dsa-invert-binary-tree",
+      "week": 9,
+      "day": 5,
+      "order": 4,
+      "type": "dsa",
+      "title": "DSA: Invert Binary Tree",
+      "details": "Solve 'Invert Binary Tree' (Easy) in Python. Pattern: Trees (DFS recursion). Invariant: Swap the left and right children of every node; recursion visits each node once. Complexity target: O(n) time, O(h) space for the recursion stack (h = tree height). Before coding write the invariant, target complexity and two edge cases.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Restate pattern and invariant; write two edge cases",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Solve without hints",
+          "plannedMinutes": 30
+        },
+        {
+          "title": "State complexity and edge cases aloud",
+          "plannedMinutes": 5
+        },
+        {
+          "title": "Compare with optimal solution; log failure mode in one line",
+          "plannedMinutes": 5
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "leetcode",
+          "label": "LeetCode - Invert Binary Tree",
+          "url": "https://leetcode.com/problems/invert-binary-tree/",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Invert Binary Tree solved or attempted within the timed block with invariant/complexity stated before coding",
+        "Complexity and two edge cases stated aloud; one-line failure mode logged"
+      ],
+      "checkpoint": [
+        "State the invariant (Swap the left and right children of every node; recursion visits each node once.) and complexity target (O(n) time, O(h) space for the recursion stack (h = tree height)) without looking at notes."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w9-d5-ielts-speaking",
+      "week": 9,
+      "day": 5,
+      "order": 5,
+      "type": "ielts",
+      "title": "IELTS Speaking: Part 2 person",
+      "details": "Complete the timed IELTS Speaking task 'Part 2 person' using only the official task time, then spend the remaining slot time reviewing and scoring. Record the band on the weekly band sheet.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Timed task (12 min): Part 2 person",
+          "plannedMinutes": 12
+        },
+        {
+          "title": "Self-score recording against fluency/coherence, lexical resource, grammatical range/accuracy, pronunciation; include a 2-minute long turn; fix one repeated error",
+          "plannedMinutes": 33
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [
+        {
+          "kind": "ielts",
+          "label": "Speaking mock (British Council)",
+          "url": "https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/speaking",
+          "startSec": null,
+          "endSec": null
+        }
+      ],
+      "doneWhen": [
+        "Timed speaking recorded: Part 2 person",
+        "Recording self-scored against the four criteria; one repeated error identified for fixing"
+      ],
+      "checkpoint": [
+        "Record a 2-minute long turn and name one repeated error to fix next session."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "m3-w9-d6-review-dsa-resolve",
+      "week": 9,
+      "day": 6,
+      "order": 1,
+      "type": "review",
+      "title": "Review: DSA re-solve and error log",
+      "details": "Re-solve from memory, timed and explained aloud, one earlier problem: Reverse Linked List (two weeks earlier) (origin: Week 7 Day 5). Then complete the weekly error log tagged by pattern, and fill the DSA log row (hardest problem, failure mode, re-solve).",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Re-solve earlier problem from memory, timed, explaining aloud",
+          "plannedMinutes": 25
+        },
+        {
+          "title": "20-minute error log tagged by pattern (not by problem); fill DSA log row",
+          "plannedMinutes": 20
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Earlier problem re-solved from memory within the block",
+        "Error log entries tagged by pattern; DSA log row for this week completed"
+      ],
+      "checkpoint": [
+        "Name the pattern and invariant of the re-solved problem and the failure mode logged."
+      ],
+      "prerequisites": [
+        "m3-w9-d5-lab-step5-tokenizer-card-writeup"
+      ]
+    },
+    {
+      "id": "m3-w9-d6-review-writing-speaking",
+      "week": 9,
+      "day": 6,
+      "order": 2,
+      "type": "review",
+      "title": "Review: writing rewrite and speaking fix",
+      "details": "Rewrite one paragraph of this week's Writing Task 2 from feedback/checklist errors, listen back to this week's speaking recording, fix one repeated error, and update the weekly 1-9 band sheet for all skills attempted this week.",
+      "plannedMinutes": 45,
+      "subSteps": [
+        {
+          "title": "Rewrite one Task 2 paragraph (or one Task 1 paragraph if Task 2 feedback is unavailable)",
+          "plannedMinutes": 20
+        },
+        {
+          "title": "Listen to speaking recording; drill the one repeated error",
+          "plannedMinutes": 15
+        },
+        {
+          "title": "Update weekly band sheet and note the one fix per skill",
+          "plannedMinutes": 10
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "One paragraph rewritten",
+        "One speaking error drilled; band sheet updated"
+      ],
+      "checkpoint": [
+        "What is the single fix you will carry into next week's writing and speaking?"
+      ],
+      "prerequisites": [
+        "m3-w9-d5-lab-step5-tokenizer-card-writeup"
+      ]
+    },
+    {
+      "id": "m3-w9-d6-review-mock-checkpoint",
+      "week": 9,
+      "day": 6,
+      "order": 3,
+      "type": "review",
+      "title": "Review: checkpoint questions and interview-focus rehearsal",
+      "details": "Answer this week's checkpoint questions aloud without notes, then rehearse a 90-second outline for each interview-focus item (per the week page: three items in full, the other two are stretch - rehearse all five at outline level; say one aloud in full).",
+      "plannedMinutes": 30,
+      "subSteps": [
+        {
+          "title": "Answer this week's checkpoint questions aloud",
+          "plannedMinutes": 10
+        },
+        {
+          "title": "90-second outline rehearsal: Explain byte pair encoding",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Compare word, character and subword tokenization",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Debug a tokenizer that behaves differently in serving",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Measure tokens per sequence and coverage",
+          "plannedMinutes": 4
+        },
+        {
+          "title": "90-second outline rehearsal: Design a text preprocessing pipeline",
+          "plannedMinutes": 4
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "All checkpoint questions answered in your own words",
+        "A 90-second outline written for every interview-focus item this week (three in full, two stretch outlines)"
+      ],
+      "checkpoint": [],
+      "prerequisites": [
+        "m3-w9-d5-lab-step5-tokenizer-card-writeup"
+      ]
+    },
+    {
+      "id": "m3-w9-d7-rest",
+      "week": 9,
+      "day": 7,
+      "order": 1,
+      "type": "rest",
+      "title": "Rest day",
+      "details": "No study planned. Rest is the task; do not make up missed hours here.",
+      "plannedMinutes": 0,
+      "subSteps": [
+        {
+          "title": "Rest - no study planned",
+          "plannedMinutes": 0
+        }
+      ],
+      "bookRef": null,
+      "labPath": null,
+      "resources": [],
+      "doneWhen": [
+        "Rest day taken with no planned study tasks"
+      ],
+      "checkpoint": [],
+      "prerequisites": []
+    }
+  ]
+}

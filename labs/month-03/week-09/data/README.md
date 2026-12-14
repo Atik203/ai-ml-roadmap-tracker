@@ -1,0 +1,6 @@
+# Week 09 data
+
+- Nothing dataset-sized is committed in this folder. The default corpus in `../01-tokenizer-dataprep.ipynb` is a small built-in text sample (repeated/varied sentences), generated in-notebook at runtime -- no download is needed to run or validate the lab.
+- Optional swap-in: the notebook can download tiny Shakespeare at runtime (only when you set `allow_download=True`) into this folder as `tinyshakespeare.txt`, or you may drop in your own small corpus subset (e.g. an IMDb-style labelled subset). verified tiny-Shakespeare URL used by the notebooks (HTTP 200 when scaffolded): https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt (1.1 MB).
+- Downloaded/generated corpus files are local-only artifacts of YOUR machine: treat them as gitignored and never commit them (the repo `.gitignore` ignores generated `labs/**/data/*.csv|*.parquet`; downloaded text files must likewise never be committed -- they can be re-downloaded/regenerated anytime). Delete `tinyshakespeare.txt` to return to the built-in default.
+- Record the corpus hash from the tokenizer card in `../reports/week-09.md`; a changed corpus with an unchanged recorded hash invalidates the run comparison.
