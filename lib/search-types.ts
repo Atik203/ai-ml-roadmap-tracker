@@ -7,6 +7,9 @@ export type SearchTask = {
   order: number;
   blockDay: number;
   blockOrder: number;
+  /** Block day/order for each focus count, indexed by layoutIndex(): 5, 4, 3. */
+  blockDays: number[];
+  blockOrders: number[];
   minutes: number;
   optional?: boolean;
   nc150?: boolean;

@@ -1,21 +1,38 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { Beaker, Lightbulb, PackageCheck } from "lucide-react";
-import type { ScheduleMode, ScheduledWeek } from "@/lib/schedule";
-import { useScheduleMode } from "@/lib/use-schedule-mode";
+import type { Task } from "@/lib/content";
+import {
+  slotWeekdayMap,
+  weekdayShort,
+  type FocusDays,
+  type ScheduleMode,
+} from "@/lib/schedule";
+import { useStudyLayout } from "@/lib/use-schedule-mode";
 import DayOverviewCard from "./DayOverviewCard";
 import TaskCard from "./TaskCard";
 import TaskShell from "./TaskShell";
 import { WeekDayNav, DayTodayBadge, type DayNavItem } from "./WeekDayNav";
 
+export type PlanDay = {
+  day: number;
+  label: string;
+  compactLabel: string;
+  minutes: number;
+  taskIds: string[];
+};
+
+export type PlanSchedule = Record<ScheduleMode, PlanDay[]>;
+
 /**
- * Day-plan surface for a week. Static pages pass both schedules; this island
- * picks the active device layout (default block, switches after mount when the
- * learner chose balanced) so week pages stay statically generated.
+ * Day-plan surface for a week. Static pages pass every schedule combination
+ * (3/4/5 focus days × block/balanced) as compact day lists; this island picks
+ * the device's study layout so week pages stay statically generated.
  */
 export default function WeekPlan({
   week,
+  tasks,
   schedules,
   keyModel,
   artifact,
@@ -24,21 +41,24 @@ export default function WeekPlan({
   labMetric,
 }: {
   week: number;
-  schedules: Record<ScheduleMode, ScheduledWeek>;
+  tasks: Task[];
+  schedules: Record<FocusDays, PlanSchedule>;
   keyModel?: string | null;
   artifact?: string | null;
   labSetup?: string | null;
   labBaseline?: string | null;
   labMetric?: string | null;
 }) {
-  const { mode, ready } = useScheduleMode();
-  const schedule = schedules[mode] ?? schedules.block;
+  const { mode, focusDays, weekShape, ready } = useStudyLayout();
+  const schedule = schedules[focusDays]?.[mode] ?? schedules[5].block;
+  const byId = useMemo(() => new Map(tasks.map((t) => [t.id, t])), [tasks]);
+  const weekdayForSlot = useMemo(() => slotWeekdayMap(weekShape), [weekShape]);
 
-  // Static HTML defaults to the block layout; if this device prefers
-  // balanced, the day sections move after hydration. Re-scroll instantly to
-  // the hash target once the real layout is on screen, then once more after
-  // the next frame because content-visibility:auto sections above the target
-  // can expand once they become relevant.
+  // Static HTML defaults to the block layout of a 5-day week; when the device
+  // prefers another layout, the day sections move after hydration. Re-scroll
+  // instantly to the hash target once the real layout is on screen, then once
+  // more after the next frame because content-visibility sections above it can
+  // expand once they become relevant.
   useEffect(() => {
     if (!ready) return;
     const hash = window.location.hash;
@@ -62,15 +82,19 @@ export default function WeekPlan({
       window.cancelAnimationFrame(raf1);
       window.cancelAnimationFrame(raf2);
     };
-  }, [ready, mode]);
+  }, [ready, mode, focusDays]);
 
-  const navDays: DayNavItem[] = schedule.days.map((d) => ({
+  const resolved = schedule.map((d) => ({
+    ...d,
+    weekday: weekdayForSlot[d.day] ?? d.day,
+    tasks: d.taskIds.map((id) => byId.get(id)).filter((t): t is Task => Boolean(t)),
+  }));
+
+  const navDays: DayNavItem[] = resolved.map((d) => ({
     day: d.day,
-    label: d.compactLabel,
+    label: `${weekdayShort(d.weekday)} · ${d.compactLabel}`,
     minutes: d.minutes,
-    taskIds: d.tasks
-      .filter((t) => t.type !== "rest" && !t.optional)
-      .map((t) => t.id),
+    taskIds: d.tasks.filter((t) => t.type !== "rest" && !t.optional).map((t) => t.id),
   }));
 
   return (
@@ -87,12 +111,12 @@ export default function WeekPlan({
           className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4"
           style={{ animationDelay: "60ms" }}
         >
-          {schedule.days.map((d) => (
+          {resolved.map((d) => (
             <DayOverviewCard
               key={d.day}
               week={week}
               day={d.day}
-              label={d.label}
+              label={`${weekdayShort(d.weekday)} · ${d.label}`}
               minutes={d.minutes}
               tasks={d.tasks.map((t, index) => ({
                 id: t.id,
@@ -155,9 +179,9 @@ export default function WeekPlan({
       {/* Sticky day navigator with today highlight */}
       <WeekDayNav week={week} days={navDays} />
 
-      {schedule.days.map((d) => (
+      {resolved.map((d) => (
         <section
-          key={`${mode}-${d.day}`}
+          key={`${mode}-${focusDays}-${d.day}`}
           id={`day-${d.day}`}
           className="day-section mt-10 scroll-mt-36"
         >
@@ -175,7 +199,8 @@ export default function WeekPlan({
             <div className="min-w-0 flex-1">
               <h2 className="font-display flex flex-wrap items-center justify-between gap-2 text-xl font-semibold text-ink">
                 <span className="flex flex-wrap items-center gap-2">
-                  Day {d.day} <span className="text-ink-3">— {d.label}</span>
+                  Day {d.day} <span className="text-ink-3">· {weekdayShort(d.weekday)}</span>
+                  <span className="text-ink-3">— {d.label}</span>
                   <DayTodayBadge week={week} day={d.day} />
                 </span>
                 <span className="font-sans text-sm font-normal text-ink-4 tabular-nums">

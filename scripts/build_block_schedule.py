@@ -2,20 +2,23 @@
 """Generate and validate the block-week study schedule.
 
 The block layout keeps every task, minute, resource and prerequisite in
-content/month-*/week-*.json untouched and only derives which focus day each
-task is scheduled on:
+content/month-*/week-*.json untouched and only derives which study day each
+task is scheduled on. The weekly study pattern is configurable:
 
-  Days 1, 3, 4 : AI/ML deep block + DSA + IELTS
-  Days 2, 5    : AI/ML deep block + Software + Core CS
-  Day 6        : Review (or Rest on deload weeks)
-  Day 7        : Rest
-  Gate tasks stay on Day 5.
+  5 focus days  Day 1/3/4: AI/ML + DSA + IELTS, Day 2/5: AI/ML + Software + Core CS
+  4 focus days  Day 1/2/3: AI/ML + DSA + IELTS, Day 4: AI/ML + Software + Core CS
+  3 focus days  Day 1/2:   AI/ML + DSA + IELTS, Day 3: AI/ML + Software + Core CS
+  Review day    Day <focus + 1>   (review tasks and the monthly gate)
+  Rest days     every remaining day
 
-Output: content/block-schedule.json — week -> day -> ordered task IDs.
+Outputs (one file per focus count):
+  content/block-schedule.json   5 focus days
+  content/block-schedule-4.json 4 focus days
+  content/block-schedule-3.json 3 focus days
 
 Usage:
-  python scripts/build_block_schedule.py --write   # regenerate JSON
-  python scripts/build_block_schedule.py --check   # validate committed JSON
+  python scripts/build_block_schedule.py --write [--focus-days 5]
+  python scripts/build_block_schedule.py --check [--focus-days 5]
 """
 
 from __future__ import annotations
@@ -30,18 +33,52 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SCHEDULE_PATH = ROOT / "content" / "block-schedule.json"
+SCHEDULE_PATHS = {
+    5: ROOT / "content" / "block-schedule.json",
+    4: ROOT / "content" / "block-schedule-4.json",
+    3: ROOT / "content" / "block-schedule-3.json",
+}
+# Backwards-compatible alias for tooling/tests that target the default 5-day file.
+SCHEDULE_PATH = SCHEDULE_PATHS[5]
 
 AI_TYPES = {"reading", "theory", "lab", "math"}
 SW_TYPES = {"software", "core-cs"}
 SKILL_TYPES = {"dsa", "ielts"}
-FOCUS_DAYS = (1, 2, 3, 4, 5)
 ALL_DAYS = (1, 2, 3, 4, 5, 6, 7)
-MAX_CHUNK_MINUTES = 220
-MAX_FOCUS_MINUTES = 300
-# Week 32 Day 5: DSA mock 9 depends on a Core CS assessment that can only run
-# on Day 5, so that single day carries AI/ML + Software + Core CS + DSA.
-ALLOWED_FOUR_SUBJECT_DAYS = {(32, 5)}
+
+# Focus-day templates per weekly focus count:
+# - 5 focus days: skills on 1/3/4, Software+Core CS on 2/5
+# - 4 focus days: skills on 1/2/3, Software+Core CS on 4
+# - 3 focus days: skills on 1/2, Software+Core CS on 3
+# Review/gate tasks sit on the review slot (N+1); rest tasks on rest slots.
+# Minute caps grow as focus days shrink because the same syllabus is
+# redistributed into fewer days (5 days ~4h, 4 days ~5h, 3 days ~6.5h).
+FOCUS_CONFIG = {
+    5: {"skill_days": (1, 3, 4), "sw_days": (2, 5), "chunk_cap": 220, "focus_min_cap": 300},
+    4: {"skill_days": (1, 2, 3), "sw_days": (4,), "chunk_cap": 340, "focus_min_cap": 480},
+    3: {"skill_days": (1, 2), "sw_days": (3,), "chunk_cap": 420, "focus_min_cap": 540},
+}
+FOCUS_COUNTS = tuple(sorted(FOCUS_CONFIG))
+
+
+def review_day_for(focus_count: int) -> int:
+    return focus_count + 1
+
+
+def rest_days_for(focus_count: int) -> list[int]:
+    # Day 6/7 are the calendar's weekend and always carry at least one rest
+    # task; with fewer focus days the days between the review day and the
+    # weekend are rest as well.
+    review_day = review_day_for(focus_count)
+    return sorted(set(range(review_day + 1, 8)) | {6, 7})
+
+
+def allowed_four_subject_day(focus_count: int) -> tuple[int, int]:
+    # Week 32: the timed DSA mock depends on a Core CS assessment, and all
+    # Software/Core CS tasks share the last SW day, so Week 32's last SW day
+    # carries four subjects (AI/ML, Software, Core CS, DSA).
+    return (32, FOCUS_CONFIG[focus_count]["sw_days"][-1])
+
 
 SUBJECT_GROUP = {
     "reading": "AI/ML",
@@ -138,7 +175,22 @@ def subject_groups(tasks: list[dict]) -> set[str]:
     return {SUBJECT_GROUP[t["type"]] for t in tasks if t["type"] not in ("review", "gate", "rest")}
 
 
-def solve_week(week: dict) -> dict[int, list[str]]:
+def expected_groups(focus_count: int, day: int, week: int) -> set[str]:
+    if (week, day) == allowed_four_subject_day(focus_count):
+        return {"AI/ML", "Software", "Core CS", "DSA"}
+    if day in FOCUS_CONFIG[focus_count]["sw_days"]:
+        return {"AI/ML", "Software", "Core CS"}
+    return {"AI/ML", "DSA", "IELTS"}
+
+
+def solve_week(week: dict, focus_count: int = 5) -> dict[int, list[str]]:
+    config = FOCUS_CONFIG[focus_count]
+    skill_days: tuple[int, ...] = config["skill_days"]
+    sw_days: tuple[int, ...] = config["sw_days"]
+    chunk_cap: int = config["chunk_cap"]
+    focus_days = tuple(range(1, focus_count + 1))
+    review_day = review_day_for(focus_count)
+
     tasks = canonical_order(week)
     by_id = {t["id"]: t for t in tasks}
     cidx = {t["id"]: i for i, t in enumerate(tasks)}
@@ -150,21 +202,23 @@ def solve_week(week: dict) -> dict[int, list[str]]:
     fixed: dict[str, int] = {}
     for t in tasks:
         if t["type"] == "review":
-            fixed[t["id"]] = 6
+            fixed[t["id"]] = review_day
         elif t["type"] == "rest":
-            # Deload weeks carry rest tasks on both Day 6 and Day 7; keep each
-            # rest task on its canonical day so weekend structure is unchanged.
+            # Deload weeks carry rest tasks on multiple days; keep each rest
+            # task on its canonical day so the weekend structure is unchanged.
             fixed[t["id"]] = t["day"]
         elif t["type"] == "gate":
-            fixed[t["id"]] = 5
+            # Month gate stays on the last focus day (deload Friday for 5 days).
+            fixed[t["id"]] = sw_days[-1]
     if not aiml:
         raise RuntimeError(f"Week {week['week']}: no AI/ML tasks")
 
     best_score: tuple | None = None
     best_assignment: dict[str, int] | None = None
 
-    # Canonical index lookup for SW and skill tasks inside the recursive solver.
-    for cuts in itertools.combinations(range(1, len(aiml)), 4):
+    # Partition the AI/ML chain (canonical order) into `focus_count` contiguous
+    # non-empty chunks, one per focus day.
+    for cuts in itertools.combinations(range(1, len(aiml)), focus_count - 1):
         starts = (0,) + cuts
         ends = cuts + (len(aiml),)
         assignment: dict[str, int] = {}
@@ -177,7 +231,7 @@ def solve_week(week: dict) -> dict[int, list[str]]:
                 mins += t["plannedMinutes"]
             chunk_mins.append(mins)
             base_load[day] += mins
-        if max(chunk_mins) > MAX_CHUNK_MINUTES:
+        if max(chunk_mins) > chunk_cap:
             continue
         for tid, day in fixed.items():
             base_load[day] += by_id[tid]["plannedMinutes"]
@@ -188,9 +242,9 @@ def solve_week(week: dict) -> dict[int, list[str]]:
                 days = dict(fixed)
                 days.update(assignment)
                 days.update(sw_assign)
-                # Both Tuesday and Friday must carry Software and Core CS so every
-                # focus day has its template's three learning subjects.
-                for day in (2, 5):
+                # Every SW day must carry Software and Core CS so each focus
+                # day has its template's three learning subjects.
+                for day in sw_days:
                     day_types = {
                         by_id[tid]["type"] for tid, assigned in sw_assign.items() if assigned == day
                     }
@@ -204,12 +258,12 @@ def solve_week(week: dict) -> dict[int, list[str]]:
                     for p in prereqs[t["id"]]:
                         if p in days and days[p] > days[t["id"]]:
                             return
-                # Seed one DSA and one IELTS on each of Days 1/3/4 (so every
-                # focus day has 3 subjects), then balance remaining tasks by load.
+                # Seed one DSA and one IELTS on each skill day (so every focus
+                # day has 3 subjects), then balance remaining tasks by load.
                 skill_loads = Counter(loads)
                 for skill_type in ("dsa", "ielts"):
                     remaining = [t for t in skills if t["type"] == skill_type]
-                    for seed_day in (1, 3, 4):
+                    for seed_day in skill_days:
                         eligible = []
                         for t in remaining:
                             earliest = max((days[p] for p in prereqs[t["id"]]), default=1)
@@ -227,10 +281,10 @@ def solve_week(week: dict) -> dict[int, list[str]]:
                     )
                     for t in remaining:
                         earliest = max((days[p] for p in prereqs[t["id"]]), default=1)
-                        candidates = [d for d in (1, 3, 4) if d >= earliest]
+                        candidates = [d for d in skill_days if d >= earliest]
                         if not candidates:
-                            if earliest <= 5:
-                                candidates = [5]
+                            if earliest <= sw_days[-1]:
+                                candidates = [sw_days[-1]]
                             else:
                                 return
                         day = min(candidates, key=lambda d: (skill_loads[d], d))
@@ -240,8 +294,8 @@ def solve_week(week: dict) -> dict[int, list[str]]:
                     for p in prereqs[t["id"]]:
                         if days[p] > days[t["id"]]:
                             return
-                focus_loads = tuple(skill_loads[d] for d in FOCUS_DAYS)
-                mean = sum(focus_loads) / len(FOCUS_DAYS)
+                focus_loads = tuple(skill_loads[d] for d in focus_days)
+                mean = sum(focus_loads) / len(focus_loads)
                 score = (
                     max(focus_loads),
                     sum((x - mean) ** 2 for x in focus_loads),
@@ -263,7 +317,7 @@ def solve_week(week: dict) -> dict[int, list[str]]:
                     earliest = max(earliest, fixed[p])
                 else:
                     return  # prerequisite is a skill, impossible for this template
-            for day in (2, 5):
+            for day in sw_days:
                 if day < earliest:
                     continue
                 next_assign = dict(sw_assign)
@@ -275,7 +329,7 @@ def solve_week(week: dict) -> dict[int, list[str]]:
         solve_sw(0, {}, base_load)
 
     if best_assignment is None:
-        raise RuntimeError(f"Week {week['week']}: no feasible block schedule")
+        raise RuntimeError(f"Week {week['week']}: no feasible block schedule ({focus_count} focus days)")
 
     day_lists: dict[int, list[str]] = {d: [] for d in ALL_DAYS}
     for tid, day in best_assignment.items():
@@ -283,15 +337,16 @@ def solve_week(week: dict) -> dict[int, list[str]]:
     return {day: order_day(ids, by_id, cidx) for day, ids in day_lists.items()}
 
 
-def build_schedule(weeks: list[dict]) -> dict:
+def build_schedule(weeks: list[dict], focus_count: int = 5) -> dict:
     weeks_out: dict[str, dict] = {}
     for week in weeks:
-        days = solve_week(week)
+        days = solve_week(week, focus_count)
         weeks_out[str(week["week"])] = {"days": {str(d): days[d] for d in ALL_DAYS}}
     return {
         "version": 1,
         "source": "content/month-*/week-*.json",
-        "template": "block-3-subject-v1",
+        "template": f"block-3-subject-v1-focus{focus_count}",
+        "focusDays": focus_count,
         "weeks": weeks_out,
     }
 
@@ -306,13 +361,24 @@ def _day_of_week(week: dict, day_map: dict[str, list[str]]) -> tuple[dict[str, i
     return day_of, pos_of
 
 
-def validate_schedule(weeks: list[dict], schedule: dict) -> dict:
+def validate_schedule(weeks: list[dict], schedule: dict, focus_count: int = 5) -> dict:
     """Validate content invariants and block constraints; return summary stats."""
     if schedule.get("weeks") is None:
         raise AssertionError("Schedule is missing 'weeks'")
+    if schedule.get("focusDays", focus_count) != focus_count:
+        raise AssertionError(
+            f"Schedule focusDays {schedule.get('focusDays')} != expected {focus_count}"
+        )
     week_keys = {str(w["week"]) for w in weeks}
     if set(schedule["weeks"].keys()) != week_keys:
         raise AssertionError("Schedule week keys do not match content weeks")
+
+    config = FOCUS_CONFIG[focus_count]
+    focus_days = tuple(range(1, focus_count + 1))
+    review_day = review_day_for(focus_count)
+    rest_days = rest_days_for(focus_count)
+    sw_days: tuple[int, ...] = config["sw_days"]
+    focus_cap: int = config["focus_min_cap"]
 
     total_tasks = 0
     total_minutes = 0
@@ -329,8 +395,10 @@ def validate_schedule(weeks: list[dict], schedule: dict) -> dict:
         if set(raw_days.keys()) != {str(d) for d in ALL_DAYS}:
             raise AssertionError(f"Week {wn}: schedule days must be 1..7")
         for d in ALL_DAYS:
-            if not isinstance(raw_days[str(d)], list) or not raw_days[str(d)]:
-                raise AssertionError(f"Week {wn} day {d}: must be a non-empty list")
+            if not isinstance(raw_days[str(d)], list):
+                raise AssertionError(f"Week {wn} day {d}: must be a list")
+            if d in focus_days and not raw_days[str(d)]:
+                raise AssertionError(f"Week {wn} day {d}: focus day must be non-empty")
 
         flat = [tid for d in ALL_DAYS for tid in raw_days[str(d)]]
         if len(flat) != len(set(flat)):
@@ -362,35 +430,32 @@ def validate_schedule(weeks: list[dict], schedule: dict) -> dict:
                         f"Week {wn}: {tid} ordered before prerequisite {p} on day {day_of[tid]}"
                     )
             ty = t["type"]
-            expected_day = {"review": 6, "gate": 5}.get(ty)
+            expected_day = {"review": review_day, "gate": sw_days[-1]}.get(ty)
             if ty == "rest":
                 expected_day = t["day"]
-                if day_of[tid] not in (6, 7):
-                    raise AssertionError(f"Week {wn}: rest task {tid} must stay on a weekend day")
+                if day_of[tid] not in rest_days:
+                    raise AssertionError(
+                        f"Week {wn}: rest task {tid} must be on a rest day {rest_days}"
+                    )
             if expected_day is not None and day_of[tid] != expected_day:
                 raise AssertionError(f"Week {wn}: {ty} task {tid} must be on day {expected_day}")
-            if ty in AI_TYPES and day_of[tid] not in FOCUS_DAYS:
+            if ty in AI_TYPES and day_of[tid] not in focus_days:
                 raise AssertionError(f"Week {wn}: AI/ML task {tid} must be on a focus day")
 
         focus_minutes: dict[int, int] = {}
-        for d in FOCUS_DAYS:
+        for d in focus_days:
             ids = raw_days[str(d)]
             mins = sum(by_id[tid].get("plannedMinutes", 0) for tid in ids)
             focus_minutes[d] = mins
-            if mins > MAX_FOCUS_MINUTES:
-                raise AssertionError(f"Week {wn} day {d}: {mins}m exceeds {MAX_FOCUS_MINUTES}m cap")
+            if mins > focus_cap:
+                raise AssertionError(f"Week {wn} day {d}: {mins}m exceeds {focus_cap}m cap")
             if not any(by_id[tid]["type"] in AI_TYPES for tid in ids):
                 raise AssertionError(f"Week {wn} day {d}: missing AI/ML deep block")
             groups = subject_groups([by_id[tid] for tid in ids])
-            if (wn, d) in ALLOWED_FOUR_SUBJECT_DAYS:
-                expected_groups = {"AI/ML", "Software", "Core CS", "DSA"}
-            elif d in (2, 5):
-                expected_groups = {"AI/ML", "Software", "Core CS"}
-            else:
-                expected_groups = {"AI/ML", "DSA", "IELTS"}
-            if groups != expected_groups:
+            expected = expected_groups(focus_count, d, wn)
+            if groups != expected:
                 raise AssertionError(
-                    f"Week {wn} day {d}: subjects {sorted(groups)} do not match template {sorted(expected_groups)}"
+                    f"Week {wn} day {d}: subjects {sorted(groups)} do not match template {sorted(expected)}"
                 )
         wk_max = max(focus_minutes.values())
         weekly_max.append(wk_max)
@@ -408,51 +473,61 @@ def validate_schedule(weeks: list[dict], schedule: dict) -> dict:
     }
 
 
-def summary_line(stats: dict) -> str:
+def summary_line(stats: dict, focus_count: int) -> str:
     return (
-        f"block schedule VALID: {stats['weeks']} weeks, {stats['tasks']} tasks, "
-        f"max focus day {stats['max_focus']}m, avg weekly max {stats['avg_weekly_max']}m"
+        f"block schedule ({focus_count} focus days) VALID: {stats['weeks']} weeks, "
+        f"{stats['tasks']} tasks, max focus day {stats['max_focus']}m, "
+        f"avg weekly max {stats['avg_weekly_max']}m"
     )
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Build or validate content/block-schedule.json")
+    parser = argparse.ArgumentParser(description="Build or validate the block schedule JSON")
     group = parser.add_mutually_exclusive_group(required=True)
-    group.add_argument("--write", action="store_true", help="Regenerate content/block-schedule.json")
+    group.add_argument("--write", action="store_true", help="Regenerate the schedule JSON")
     group.add_argument("--check", action="store_true", help="Validate committed schedule matches content")
+    parser.add_argument(
+        "--focus-days",
+        type=int,
+        choices=FOCUS_COUNTS,
+        default=5,
+        help="Focus days per week (default 5; also 4 or 3)",
+    )
     args = parser.parse_args(argv)
+    schedule_path = SCHEDULE_PATHS[args.focus_days]
 
     try:
         weeks = load_weeks()
-        generated = build_schedule(weeks)
-        validate_schedule(weeks, generated)
+        generated = build_schedule(weeks, args.focus_days)
+        validate_schedule(weeks, generated, args.focus_days)
 
         if args.write:
-            SCHEDULE_PATH.write_text(
+            schedule_path.write_text(
                 json.dumps(generated, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
             )
             # Re-read and validate what was actually written.
-            written = json.loads(SCHEDULE_PATH.read_text(encoding="utf-8"))
-            print(summary_line(validate_schedule(weeks, written)))
+            written = json.loads(schedule_path.read_text(encoding="utf-8"))
+            print(summary_line(validate_schedule(weeks, written, args.focus_days), args.focus_days))
             return 0
 
-        if not SCHEDULE_PATH.exists():
-            print(f"ERROR: {SCHEDULE_PATH} is missing; run --write.", file=sys.stderr)
+        if not schedule_path.exists():
+            print(f"ERROR: {schedule_path} is missing; run --write.", file=sys.stderr)
             return 1
         try:
-            committed = json.loads(SCHEDULE_PATH.read_text(encoding="utf-8"))
+            committed = json.loads(schedule_path.read_text(encoding="utf-8"))
         except (json.JSONDecodeError, OSError) as exc:
             print(f"ERROR: could not read block schedule JSON: {exc}", file=sys.stderr)
             return 1
-        committed_stats = validate_schedule(weeks, committed)
+        committed_stats = validate_schedule(weeks, committed, args.focus_days)
         if committed != generated:
             print(
-                "ERROR: content/block-schedule.json is out of date with content; "
-                "run python scripts/build_block_schedule.py --write",
+                f"ERROR: {schedule_path.name} is out of date with content; "
+                "run python scripts/build_block_schedule.py --write "
+                f"--focus-days {args.focus_days}",
                 file=sys.stderr,
             )
             return 1
-        print(summary_line(committed_stats))
+        print(summary_line(committed_stats, args.focus_days))
         return 0
     except (AssertionError, ValueError, RuntimeError, OSError, json.JSONDecodeError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)

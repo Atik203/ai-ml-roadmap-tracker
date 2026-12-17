@@ -5,6 +5,8 @@ import { ArrowRight, CalendarClock, CheckCircle2, Moon, Sparkles } from "lucide-
 import { countByStatus, useTaskProgress } from "@/lib/progress";
 import { useSettings } from "@/lib/settings";
 import { useScheduleMode } from "@/lib/use-schedule-mode";
+import { positionForDate } from "@/lib/today";
+import { scheduleDayLabels, scheduledDayOf, scheduledOrderOf } from "@/lib/schedule";
 import { dayDiffISO, formatPrettyDate, localDateStr } from "@/lib/dates";
 import ProgressBar from "./ProgressBar";
 import StatusToggle from "./StatusToggle";
@@ -14,6 +16,8 @@ export type SlimTask = {
   day: number;
   blockDay: number;
   blockOrder: number;
+  blockDays?: number[];
+  blockOrders?: number[];
   order: number;
   title: string;
   type: string;
@@ -41,11 +45,15 @@ const TYPE_CHIP: Record<string, { label: string; chip: string }> = {
   rest: { label: "Rest", chip: "chip-neutral" },
 };
 
-function dayLabel(week: number, cycleDay: number) {
-  if (cycleDay === 6) return "Review";
-  if (cycleDay === 7) return "Rest";
-  if (week % 4 === 0 && cycleDay === 5) return "Month gate";
-  return "Focus day";
+function dayLabel(week: number, cycleDay: number, tasks: SlimTask[], focusDays: number) {
+  const { label } = scheduleDayLabels(
+    week,
+    cycleDay,
+    tasks,
+    false,
+    focusDays === 4 || focusDays === 3 ? focusDays : 5,
+  );
+  return label === `Focus day ${cycleDay}` ? "Focus day" : label;
 }
 
 export default function TodayCard({ weeks }: { weeks: SlimWeek[] }) {
@@ -105,16 +113,20 @@ export default function TodayCard({ weeks }: { weeks: SlimWeek[] }) {
   }
 
   const today = localDateStr();
-  const elapsed = dayDiffISO(settings.startDate, today);
+  const shape = settings.weekShape;
+  const focusDays = shape?.focusDays ?? 5;
+  const pos = positionForDate(settings.startDate, today, shape, weeks.length);
 
-  if (elapsed < 0) {
+  if (!pos.started) {
+    const startsOn = pos.planStart ?? settings.startDate;
+    const waitDays = dayDiffISO(today, startsOn);
     return (
       <section className="animate-rise mt-6 rounded-3xl border border-line bg-surface p-5 sm:p-6">
         <p className="text-[11px] font-bold tracking-[0.18em] text-accent uppercase">
-          Starts {formatPrettyDate(settings.startDate)}
+          Starts {formatPrettyDate(startsOn)}
         </p>
         <h2 className="font-display mt-1 text-xl font-semibold text-ink">
-          Month 1 begins in {-elapsed} day{-elapsed === 1 ? "" : "s"}
+          Your plan begins in {Math.max(0, waitDays)} day{waitDays === 1 ? "" : "s"}
         </h2>
         <Link
           href="/week/1"
@@ -126,8 +138,7 @@ export default function TodayCard({ weeks }: { weeks: SlimWeek[] }) {
     );
   }
 
-  const weekIdx = Math.floor(elapsed / 7);
-  if (weekIdx >= weeks.length) {
+  if (pos.finished) {
     return (
       <section className="animate-rise mt-6 rounded-3xl bg-[#0b130f] p-5 text-white sm:p-6">
         <p className="text-[11px] font-bold tracking-[0.18em] text-emerald-300 uppercase">
@@ -149,10 +160,10 @@ export default function TodayCard({ weeks }: { weeks: SlimWeek[] }) {
     );
   }
 
-  const cycleDay = (elapsed % 7) + 1;
-  const week = weeks[weekIdx];
-  const dayOf = (t: SlimTask) => (mode === "block" ? t.blockDay : t.day);
-  const orderOf = (t: SlimTask) => (mode === "block" ? t.blockOrder : t.order);
+  const cycleDay = pos.day ?? 1;
+  const week = weeks[(pos.week ?? 1) - 1];
+  const dayOf = (t: SlimTask) => scheduledDayOf(t, mode, focusDays);
+  const orderOf = (t: SlimTask) => scheduledOrderOf(t, mode, focusDays);
   const dayTasks = week.tasks
     .filter((t) => dayOf(t) === cycleDay)
     .sort((a, b) => orderOf(a) - orderOf(b) || a.order - b.order);
@@ -162,7 +173,7 @@ export default function TodayCard({ weeks }: { weeks: SlimWeek[] }) {
   const covered = counts.done + counts.skipped;
   const mins = dayTasks.reduce((n, t) => n + t.plannedMinutes, 0);
   const optionalCount = dayTasks.filter((t) => t.optional).length;
-  const isRest = cycleDay === 7 || allRest;
+  const isRest = allRest || (!dayTasks.some((t) => t.type !== "rest") && cycleDay > focusDays);
 
   return (
     <section
@@ -179,7 +190,7 @@ export default function TodayCard({ weeks }: { weeks: SlimWeek[] }) {
         <div className="min-w-48 flex-1">
           <p className="text-xs font-medium text-ink-4">{formatPrettyDate(today)}</p>
           <h2 className="font-display text-lg font-semibold text-ink">
-            {isRest ? "Rest" : dayLabel(week.week, cycleDay)}
+            {isRest ? "Rest" : dayLabel(week.week, cycleDay, dayTasks, focusDays)}
             {!isRest && <span className="font-sans text-base font-normal text-ink-3"> — {week.theme}</span>}
           </h2>
           {isRest ? (

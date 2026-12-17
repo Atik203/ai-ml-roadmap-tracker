@@ -155,24 +155,28 @@ export function tasksByDay(week: WeekFile, day: number): Task[] {
     .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 }
 
-let blockScheduleCache: BlockScheduleFile | null = null;
+const blockScheduleCache: Partial<Record<number, BlockScheduleFile>> = {};
 
 /**
- * Generated block-week schedule (content/block-schedule.json). Never mutates
- * content JSON; missing/invalid file returns an empty mapping so callers fall
- * back to canonical days.
+ * Generated block-week schedule for one focus count (5 → block-schedule.json,
+ * 4 → block-schedule-4.json, 3 → block-schedule-3.json). Never mutates content
+ * JSON; a missing/invalid file returns an empty mapping so callers fall back to
+ * canonical days.
  */
-export function getBlockSchedule(): BlockScheduleFile {
-  if (blockScheduleCache) return blockScheduleCache;
+export function getBlockSchedule(focusDays: number = 5): BlockScheduleFile {
+  const key = focusDays === 4 || focusDays === 3 ? focusDays : 5;
+  const cached = blockScheduleCache[key];
+  if (cached) return cached;
   const fallback: BlockScheduleFile = { version: 1, source: "", template: "", weeks: {} };
+  const file = key === 5 ? "block-schedule.json" : `block-schedule-${key}.json`;
+  let resolved = fallback;
   try {
-    const raw = JSON.parse(
-      readFileSync(join(root, "content", "block-schedule.json"), "utf-8"),
-    ) as BlockScheduleFile;
-    blockScheduleCache = raw && typeof raw === "object" && raw.weeks ? raw : fallback;
+    const raw = JSON.parse(readFileSync(join(root, "content", file), "utf-8")) as BlockScheduleFile;
+    if (raw && typeof raw === "object" && raw.weeks) resolved = raw;
   } catch {
-    blockScheduleCache = fallback;
+    /* fall back to canonical days */
   }
-  return blockScheduleCache;
+  blockScheduleCache[key] = resolved;
+  return resolved;
 }
 

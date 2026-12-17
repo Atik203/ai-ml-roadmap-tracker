@@ -33,6 +33,19 @@ export function addDaysStr(ymd: string, days: number): string {
   return d.toISOString().slice(0, 10);
 }
 
+/** One-based weekday of a date, Monday = 1 … Sunday = 7. */
+export function weekdayOfYmd(ymd: string): number {
+  const p = parseYmd(ymd);
+  if (!p) return 1;
+  const day = new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay(); // 0 = Sunday
+  return ((day + 6) % 7) + 1;
+}
+
+/** Monday of the calendar week containing `ymd`. */
+export function mondayOfYmd(ymd: string): string {
+  return addDaysStr(ymd, -(weekdayOfYmd(ymd) - 1));
+}
+
 /** Whole calendar days from `startYmd` to `endYmd` (negative if end is earlier). */
 export function dayDiffISO(startYmd: string, endYmd: string = localDateStr()): number {
   const a = parseYmd(startYmd);

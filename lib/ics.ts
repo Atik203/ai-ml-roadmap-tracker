@@ -30,15 +30,18 @@ export function compactYmd(ymd: string): string {
 export type CalendarDay = {
   week: number;
   day: number;
+  /** Calendar date (yyyy-mm-dd) this study slot falls on. */
+  date: string;
   theme: string;
   titles: { title: string; minutes: number }[];
 };
 
 /**
- * Build an all-day calendar for the 224-day plan starting at `startDate`.
- * Each study day is one all-day event listing that day's tasks in the notes.
+ * Build an all-day calendar for the 32-week plan. The caller supplies the
+ * calendar date of every study slot (it depends on the learner's chosen
+ * weekdays), so each study day is one all-day event listing its tasks.
  */
-export function buildScheduleIcs(startDate: string, days: CalendarDay[]): string {
+export function buildScheduleIcs(days: CalendarDay[]): string {
   const dtstamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
   const lines: string[] = [
     "BEGIN:VCALENDAR",
@@ -49,8 +52,7 @@ export function buildScheduleIcs(startDate: string, days: CalendarDay[]): string
     "X-WR-CALNAME:AI/ML Engineer Roadmap · 32 weeks",
   ];
   for (const d of days) {
-    const date = addDaysYmd(startDate, (d.week - 1) * 7 + (d.day - 1));
-    const next = addDaysYmd(startDate, (d.week - 1) * 7 + d.day);
+    const next = addDaysYmd(d.date, 1);
     const total = d.titles.reduce((n, t) => n + t.minutes, 0);
     const summary = `W${d.week}·D${d.day} — ${d.theme}`;
     const description = [
@@ -64,7 +66,7 @@ export function buildScheduleIcs(startDate: string, days: CalendarDay[]): string
       "BEGIN:VEVENT",
       `UID:w${d.week}-d${d.day}-roadmap@ai-ml-roadmap-tracker`,
       `DTSTAMP:${dtstamp}`,
-      `DTSTART;VALUE=DATE:${compactYmd(date)}`,
+      `DTSTART;VALUE=DATE:${compactYmd(d.date)}`,
       `DTEND;VALUE=DATE:${compactYmd(next)}`,
       `SUMMARY:${icsEscape(summary)}`,
       `DESCRIPTION:${icsEscape(description)}`,

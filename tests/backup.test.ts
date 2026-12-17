@@ -21,16 +21,13 @@ test("balanced scheduleMode is preserved and invalid values normalise to block",
 });
 
 test("non-object settings export safe defaults", () => {
-  assert.deepEqual(normalizeSettingsForBackup(null), {
+  const defaults = {
     startDate: null,
     weeklyHours: null,
     ieltsTarget: null,
     scheduleMode: "block",
-  });
-  assert.deepEqual(normalizeSettingsForBackup("broken"), {
-    startDate: null,
-    weeklyHours: null,
-    ieltsTarget: null,
-    scheduleMode: "block",
-  });
+    weekShape: { focusDays: 5, focusWeekdays: [1, 2, 3, 4, 5], reviewWeekday: 6 },
+  };
+  assert.deepEqual(normalizeSettingsForBackup(null), defaults);
+  assert.deepEqual(normalizeSettingsForBackup("broken"), defaults);
 });

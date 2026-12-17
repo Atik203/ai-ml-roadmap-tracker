@@ -15,7 +15,8 @@ import {
 import { dayDiffISO, formatShortDate } from "@/lib/dates";
 import { toast } from "sonner";
 import { useClientToday } from "@/lib/today";
-import { useScheduleMode } from "@/lib/use-schedule-mode";
+import { useStudyLayout } from "@/lib/use-schedule-mode";
+import { layoutIndex } from "@/lib/schedule";
 
 const GRADES: { grade: ReviewGrade; label: string; hint: string }[] = [
   { grade: "again", label: "Again", hint: "Reset to 1 day" },
@@ -35,11 +36,11 @@ export default function DsaReviewQueue({
   locations,
 }: {
   labels?: Record<string, string>;
-  locations?: Record<string, { week: number; day: number; blockDay: number }>;
+  locations?: Record<string, { week: number; day: number; blockDays: number[] }>;
 }) {
   const [reviews, setReviews] = useState<Record<string, ReviewEntry>>({});
   const [flash, setFlash] = useState<string | null>(null);
-  const { mode } = useScheduleMode();
+  const { mode, focusDays } = useStudyLayout();
 
   useEffect(() => {
     const refresh = () => setReviews(loadReviews());
@@ -96,7 +97,13 @@ export default function DsaReviewQueue({
               {due.map((e) => {
                 const loc = locations?.[e.taskId];
                 const wd = loc
-                  ? { week: loc.week, day: mode === "block" ? loc.blockDay : loc.day }
+                  ? {
+                      week: loc.week,
+                      day:
+                        mode === "block"
+                          ? (loc.blockDays[layoutIndex(focusDays)] ?? loc.day)
+                          : loc.day,
+                    }
                   : weekDayFromId(e.taskId);
                 const overdue = Math.max(0, dayDiffISO(e.due, today));
                 const label = labelFor(e);

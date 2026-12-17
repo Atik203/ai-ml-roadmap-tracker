@@ -3,6 +3,8 @@ export type DashTask = {
   day: number;
   blockDay: number;
   blockOrder: number;
+  blockDays?: number[];
+  blockOrders?: number[];
   order: number;
   title: string;
   type: string;

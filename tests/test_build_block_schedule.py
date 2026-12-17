@@ -32,14 +32,14 @@ class BuildBlockScheduleTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmpdir:
             tmp = Path(tmpdir) / "block-schedule.json"
             tmp.write_text("{not valid json", encoding="utf-8")
-            old = m.SCHEDULE_PATH
-            m.SCHEDULE_PATH = tmp
+            old = m.SCHEDULE_PATHS[5]
+            m.SCHEDULE_PATHS[5] = tmp
             try:
                 err = io.StringIO()
                 with contextlib.redirect_stderr(err):
                     rc = m.main(["--check"])
             finally:
-                m.SCHEDULE_PATH = old
+                m.SCHEDULE_PATHS[5] = old
             self.assertEqual(rc, 1)
             self.assertIn("ERROR:", err.getvalue())
             self.assertNotIn("Traceback", err.getvalue())

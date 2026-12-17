@@ -4,11 +4,16 @@ import fs from "node:fs";
 import path from "node:path";
 import {
   DEFAULT_SCHEDULE_MODE,
+  DEFAULT_WEEK_SHAPE,
   compareScheduledTasks,
   normalizeScheduleMode,
+  normalizeWeekShape,
   scheduleDayLabels,
   scheduleWeek,
+  slotWeekdayMap,
   taskLocationMap,
+  validateWeekShape,
+  weekdaySlotMap,
   type BlockScheduleFile,
 } from "../lib/schedule";
 import type { Task, WeekFile } from "../lib/content";
@@ -220,9 +225,69 @@ test("taskLocationMap resolves block day/order and falls back per task", () => {
     weeks: { "1": { days: { "1": ["b", "a"], "3": ["c"] } } },
   };
   const map = taskLocationMap([week], block);
-  assert.deepEqual(map.a, { week: 1, day: 1, blockDay: 1, blockOrder: 2 });
-  assert.deepEqual(map.b, { week: 1, day: 1, blockDay: 1, blockOrder: 1 });
-  assert.deepEqual(map.c, { week: 1, day: 2, blockDay: 3, blockOrder: 1 });
+  assert.deepEqual(map.a, {
+    week: 1,
+    day: 1,
+    blockDay: 1,
+    blockOrder: 2,
+    blockDays: [1, 1, 1],
+    blockOrders: [2, 1, 1],
+  });
+  assert.deepEqual(map.b, {
+    week: 1,
+    day: 1,
+    blockDay: 1,
+    blockOrder: 1,
+    blockDays: [1, 1, 1],
+    blockOrders: [1, 2, 2],
+  });
+  assert.deepEqual(map.c, {
+    week: 1,
+    day: 2,
+    blockDay: 3,
+    blockOrder: 1,
+    blockDays: [3, 2, 2],
+    blockOrders: [1, 1, 1],
+  });
   // d is missing from the map: fall back to its canonical day and order.
-  assert.deepEqual(map.d, { week: 1, day: 2, blockDay: 2, blockOrder: 2 });
+  assert.deepEqual(map.d, {
+    week: 1,
+    day: 2,
+    blockDay: 2,
+    blockOrder: 2,
+    blockDays: [2, 2, 2],
+    blockOrders: [2, 2, 2],
+  });
+});
+
+test("week shape maps focus weekdays, review and rest onto study slots", () => {
+  const shape = normalizeWeekShape({
+    focusDays: 3,
+    focusWeekdays: [1, 3, 5],
+    reviewWeekday: 6,
+  });
+  assert.deepEqual(shape, { focusDays: 3, focusWeekdays: [1, 3, 5], reviewWeekday: 6 });
+  assert.equal(validateWeekShape(shape), null);
+  // slots 1..3 = focus Mon/Wed/Fri, slot 4 = review Sat, slots 5..7 = rest Tue/Thu/Sun
+  assert.deepEqual(slotWeekdayMap(shape), [0, 1, 3, 5, 6, 2, 4, 7]);
+  assert.deepEqual(weekdaySlotMap(shape), { 1: 1, 3: 2, 5: 3, 6: 4, 2: 5, 4: 6, 7: 7 });
+});
+
+test("week shape normalises bad values and rejects a review day before focus days", () => {
+  assert.deepEqual(normalizeWeekShape(undefined), DEFAULT_WEEK_SHAPE);
+  assert.deepEqual(
+    normalizeWeekShape({ focusDays: 9, focusWeekdays: [3, 3, 8], reviewWeekday: 3 }),
+    { focusDays: 5, focusWeekdays: [1, 2, 3, 4, 5], reviewWeekday: 6 },
+  );
+  const midday = normalizeWeekShape({
+    focusDays: 3,
+    focusWeekdays: [2, 5, 6],
+    reviewWeekday: 3,
+  });
+  // A review day that is not after the last focus day is moved after it.
+  assert.deepEqual(midday, { focusDays: 3, focusWeekdays: [2, 5, 6], reviewWeekday: 7 });
+  assert.match(
+    validateWeekShape({ focusDays: 3, focusWeekdays: [2, 4, 6], reviewWeekday: 3 }) ?? "",
+    /review day after/,
+  );
 });

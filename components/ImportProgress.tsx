@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { EVENTS, STORAGE_KEYS, emit } from "@/lib/storage-keys";
 import { requestSync, type TaskStatus } from "@/lib/progress";
 import { parseYmd } from "@/lib/dates";
-import { normalizeScheduleMode } from "@/lib/schedule";
+import { normalizeScheduleMode, normalizeWeekShape } from "@/lib/schedule";
 
 const VALID_STATUSES: TaskStatus[] = ["todo", "in_progress", "done", "skipped"];
 
@@ -91,7 +91,8 @@ export default function ImportProgress() {
           ? rawSettings.ieltsTarget
           : null;
       const scheduleMode = normalizeScheduleMode(rawSettings.scheduleMode);
-      const nextSettings = { startDate, weeklyHours, ieltsTarget, scheduleMode };
+      const weekShape = normalizeWeekShape(rawSettings.weekShape);
+      const nextSettings = { startDate, weeklyHours, ieltsTarget, scheduleMode, weekShape };
       localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(nextSettings));
       const settingsOwner = readMetaOwner(STORAGE_KEYS.settingsMeta);
       localStorage.setItem(

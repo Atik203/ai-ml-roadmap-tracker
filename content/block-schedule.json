@@ -1,7 +1,8 @@
 {
   "version": 1,
   "source": "content/month-*/week-*.json",
-  "template": "block-3-subject-v1",
+  "template": "block-3-subject-v1-focus5",
+  "focusDays": 5,
   "weeks": {
     "1": {
       "days": {

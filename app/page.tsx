@@ -7,8 +7,15 @@ import DsaReviewQueue from "@/components/DsaReviewQueue";
 import BooksLibrary, { type BookView } from "@/components/BooksLibrary";
 import WeekProgress from "@/components/WeekProgress";
 import MonthProgress from "@/components/MonthProgress";
+import WeeklyRhythm from "@/components/WeeklyRhythm";
 import { MONTH_NAMES, getAvailableWeeks, getBlockSchedule, getBooks } from "@/lib/content";
-import { taskLocationMap } from "@/lib/schedule";
+import {
+  FOCUS_DAY_OPTIONS,
+  taskLocationMap,
+  type FocusDays,
+  type ScheduleMode,
+} from "@/lib/schedule";
+import { buildRhythmSummary, type RhythmSummary } from "@/lib/rhythm";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -42,10 +49,21 @@ export default function Home() {
     (n, w) => n + w.tasks.filter((t) => t.type === "ielts").length,
     0,
   );
-  const block = getBlockSchedule();
-  const locations = taskLocationMap(weeks, block);
+  const block = getBlockSchedule(5);
+  const block4 = getBlockSchedule(4);
+  const block3 = getBlockSchedule(3);
+  const locations = taskLocationMap(weeks, block, { 4: block4, 3: block3 });
+  const rhythmSummaries = Object.fromEntries(
+    FOCUS_DAY_OPTIONS.map((focusDays) => [
+      focusDays,
+      {
+        block: buildRhythmSummary(weeks, getBlockSchedule(focusDays), "block", focusDays),
+        balanced: buildRhythmSummary(weeks, getBlockSchedule(focusDays), "balanced", focusDays),
+      },
+    ]),
+  ) as Record<FocusDays, Record<ScheduleMode, RhythmSummary>>;
   const dsaLabels: Record<string, string> = {};
-  const dsaLocations: Record<string, { week: number; day: number; blockDay: number }> = {};
+  const dsaLocations: Record<string, { week: number; day: number; blockDays: number[] }> = {};
   for (const w of weeks) {
     for (const t of w.tasks) {
       if (t.type === "dsa") {
@@ -53,7 +71,7 @@ export default function Home() {
         dsaLocations[t.id] = {
           week: w.week,
           day: t.day,
-          blockDay: locations[t.id]?.blockDay ?? t.day,
+          blockDays: locations[t.id]?.blockDays ?? [t.day, t.day, t.day],
         };
       }
     }
@@ -74,6 +92,8 @@ export default function Home() {
       day: t.day,
       blockDay: locations[t.id]?.blockDay ?? t.day,
       blockOrder: locations[t.id]?.blockOrder ?? t.order,
+      blockDays: locations[t.id]?.blockDays,
+      blockOrders: locations[t.id]?.blockOrders,
       order: t.order,
       title: t.title,
       type: t.type,
@@ -174,8 +194,10 @@ export default function Home() {
 
       <DsaReviewQueue labels={dsaLabels} locations={dsaLocations} />
 
+      <WeeklyRhythm summaries={rhythmSummaries} />
+
       {/* Months & weeks */}
-      <section id="weeks" className="mt-12 scroll-mt-24">
+      <section id="weeks" className="mt-10 scroll-mt-24">
         <CurrentWeekSpotlight />
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <div>

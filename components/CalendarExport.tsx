@@ -5,16 +5,16 @@ import { CalendarPlus } from "lucide-react";
 import { toast } from "sonner";
 import { useSettings } from "@/lib/settings";
 import { useScheduleMode } from "@/lib/use-schedule-mode";
-import { compareScheduledTasks } from "@/lib/schedule";
 import { useTodayPosition } from "@/lib/today";
-import { parseYmd } from "@/lib/dates";
+import { addDaysStr, mondayOfYmd, parseYmd } from "@/lib/dates";
+import { compareScheduledTasks, slotWeekdayMap, type WeekShape } from "@/lib/schedule";
 import { buildScheduleIcs, type CalendarDay } from "@/lib/ics";
 import type { SearchIndex } from "@/lib/search-types";
 
 /**
- * Downloads the 224-day plan as an .ics calendar (all-day events, one per study
- * day, with that day's task list in the notes). Dates come from the start date
- * in Settings; the task index is fetched lazily on click.
+ * Downloads the plan as an .ics calendar (all-day events, one per study
+ * day, with that day's task list in the notes). Dates follow the start date
+ * and the learner's chosen focus weekdays.
  */
 export default function CalendarExport() {
   const { settings, ready } = useSettings();
@@ -40,26 +40,33 @@ export default function CalendarExport() {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const index = (await res.json()) as SearchIndex;
       const themeByWeek = new Map(index.weeks.map((w) => [w.week, w.theme]));
+      const focusDays = settings.weekShape?.focusDays ?? 5;
+      const shape: WeekShape = settings.weekShape;
+      const anchorMonday = mondayOfYmd(pos.planStart ?? settings.startDate);
+      const weekdayForSlot = slotWeekdayMap(shape);
       const byDay = new Map<string, CalendarDay>();
       const orderedTasks = [...index.tasks]
         .filter((t) => t.type !== "rest")
-        .sort((a, b) => a.week - b.week || compareScheduledTasks(a, b, mode));
+        .sort((a, b) => a.week - b.week || compareScheduledTasks(a, b, mode, focusDays));
       for (const t of orderedTasks) {
-        const day = mode === "block" ? (t.blockDay ?? t.day) : t.day;
-        const key = `${t.week}:${day}`;
+        const slot = mode === "block" ? t.blockDays?.[5 - focusDays] ?? t.day : t.day;
+        const weekday = weekdayForSlot[slot] ?? slot;
+        const date = addDaysStr(anchorMonday, (t.week - 1) * 7 + (weekday - 1));
+        const key = `${t.week}:${slot}`;
         const existing = byDay.get(key);
         if (existing) existing.titles.push({ title: t.title, minutes: t.minutes });
         else {
           byDay.set(key, {
             week: t.week,
-            day,
+            day: slot,
+            date,
             theme: themeByWeek.get(t.week) ?? `Week ${t.week}`,
             titles: [{ title: t.title, minutes: t.minutes }],
           });
         }
       }
-      const days = [...byDay.values()].sort((a, b) => a.week - b.week || a.day - b.day);
-      const ics = buildScheduleIcs(settings.startDate, days);
+      const days = [...byDay.values()].sort((a, b) => a.date.localeCompare(b.date) || a.day - b.day);
+      const ics = buildScheduleIcs(days);
       const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");

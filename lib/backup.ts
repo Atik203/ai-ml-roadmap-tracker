@@ -1,10 +1,11 @@
-import { normalizeScheduleMode, type ScheduleMode } from "./schedule";
+import { normalizeScheduleMode, normalizeWeekShape, type ScheduleMode } from "./schedule";
 
 export type BackupSettings = {
   startDate: string | null;
   weeklyHours: number | null;
   ieltsTarget: number | null;
   scheduleMode: ScheduleMode;
+  weekShape: ReturnType<typeof normalizeWeekShape>;
   [key: string]: unknown;
 };
 
@@ -24,5 +25,6 @@ export function normalizeSettingsForBackup(raw: unknown): BackupSettings {
     weeklyHours: typeof record.weeklyHours === "number" ? record.weeklyHours : null,
     ieltsTarget: typeof record.ieltsTarget === "number" ? record.ieltsTarget : null,
     scheduleMode: normalizeScheduleMode(record.scheduleMode),
+    weekShape: normalizeWeekShape(record.weekShape),
   };
 }

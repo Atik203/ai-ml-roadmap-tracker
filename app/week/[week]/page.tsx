@@ -5,12 +5,17 @@ import { ArrowLeft, ArrowRight, Flag } from "lucide-react";
 import { WeekRing } from "@/components/ProgressRing";
 import ViewControls from "@/components/ViewControls";
 import ScheduleModeBadge from "@/components/ScheduleModeBadge";
-import WeekPlan from "@/components/WeekPlan";
+import WeekPlan, { type PlanDay, type PlanSchedule } from "@/components/WeekPlan";
 import CheckpointQuiz from "@/components/CheckpointQuiz";
 import WeeklyReview from "@/components/WeeklyReview";
 import WeekProgress from "@/components/WeekProgress";
 import { MONTH_NAMES, getAvailableWeeks, getBlockSchedule, getWeek } from "@/lib/content";
-import { scheduleWeek, type ScheduleMode, type ScheduledWeek } from "@/lib/schedule";
+import {
+  FOCUS_DAY_OPTIONS,
+  scheduleWeek,
+  type FocusDays,
+  type ScheduledWeek,
+} from "@/lib/schedule";
 
 export function generateStaticParams() {
   return getAvailableWeeks().map((w) => ({ week: String(w.week) }));
@@ -63,11 +68,27 @@ export default async function WeekPage({
     tasks.filter((t) => t.type !== "rest" && !t.optional).map((t) => t.id);
   const requiredWeekIds = requiredIds(data.tasks);
 
-  const block = getBlockSchedule();
-  const schedules: Record<ScheduleMode, ScheduledWeek> = {
-    balanced: scheduleWeek(data, "balanced", block),
-    block: scheduleWeek(data, "block", block),
-  };
+  const scheduleBlocks = Object.fromEntries(
+    FOCUS_DAY_OPTIONS.map((focusDays) => [focusDays, getBlockSchedule(focusDays)]),
+  ) as Record<FocusDays, ReturnType<typeof getBlockSchedule>>;
+  const toPlan = (scheduled: ScheduledWeek): PlanDay[] =>
+    scheduled.days.map((day) => ({
+      day: day.day,
+      label: day.label,
+      compactLabel: day.compactLabel,
+      minutes: day.minutes,
+      taskIds: day.tasks.map((t) => t.id),
+    }));
+  const schedules = Object.fromEntries(
+    FOCUS_DAY_OPTIONS.map((focusDays) => {
+      const block = scheduleBlocks[focusDays];
+      const perMode: PlanSchedule = {
+        balanced: toPlan(scheduleWeek(data, "balanced", block, focusDays)),
+        block: toPlan(scheduleWeek(data, "block", block, focusDays)),
+      };
+      return [focusDays, perMode];
+    }),
+  ) as Record<FocusDays, PlanSchedule>;
 
   const taskCheckpoints = data.tasks
     .filter((t) => Array.isArray(t.checkpoint) && t.checkpoint.length > 0)
@@ -100,7 +121,7 @@ export default async function WeekPage({
             <div className="mt-5 flex flex-wrap items-center gap-2 text-xs font-medium">
               <span className="chip chip-neutral">{data.tasks.length} tasks</span>
               <span className="chip chip-neutral">{totalMins}m planned</span>
-              {isDeload && <span className="chip chip-lime">Deload week · gate on Day 5</span>}
+              {isDeload && <span className="chip chip-lime">Deload week · gate on your last focus day</span>}
             </div>
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
               <ViewControls />
@@ -122,6 +143,7 @@ export default async function WeekPage({
 
       <WeekPlan
         week={week}
+        tasks={data.tasks}
         schedules={schedules}
         keyModel={data.keyModel}
         artifact={data.artifact}

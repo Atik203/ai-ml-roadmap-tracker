@@ -3,7 +3,17 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { CheckCircle2, Save } from "lucide-react";
 import { useSettings } from "@/lib/settings";
-import { DEFAULT_SCHEDULE_MODE, type ScheduleMode } from "@/lib/schedule";
+import {
+  DEFAULT_FOCUS_DAYS,
+  DEFAULT_WEEK_SHAPE,
+  FOCUS_DAY_OPTIONS,
+  WEEKDAY_SHORT,
+  normalizeWeekShape,
+  validateWeekShape,
+  type FocusDays,
+  type ScheduleMode,
+} from "@/lib/schedule";
+import { DEFAULT_SCHEDULE_MODE } from "@/lib/schedule";
 import { localDateStr, parseYmd } from "@/lib/dates";
 import { toast } from "sonner";
 
@@ -13,6 +23,9 @@ export default function SettingsForm() {
   const [weeklyHours, setWeeklyHours] = useState("");
   const [ieltsTarget, setIeltsTarget] = useState("");
   const [scheduleMode, setScheduleMode] = useState<ScheduleMode>(DEFAULT_SCHEDULE_MODE);
+  const [focusDays, setFocusDays] = useState<FocusDays>(DEFAULT_FOCUS_DAYS);
+  const [focusWeekdays, setFocusWeekdays] = useState<number[]>(DEFAULT_WEEK_SHAPE.focusWeekdays);
+  const [reviewWeekday, setReviewWeekday] = useState<number>(DEFAULT_WEEK_SHAPE.reviewWeekday);
   const [dirty, setDirty] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -26,7 +39,17 @@ export default function SettingsForm() {
     setWeeklyHours(settings.weeklyHours != null ? String(settings.weeklyHours) : "");
     setIeltsTarget(settings.ieltsTarget != null ? String(settings.ieltsTarget) : "");
     setScheduleMode(settings.scheduleMode);
-  }, [settings.startDate, settings.weeklyHours, settings.ieltsTarget, settings.scheduleMode, dirty]);
+    setFocusDays(settings.weekShape.focusDays);
+    setFocusWeekdays(settings.weekShape.focusWeekdays);
+    setReviewWeekday(settings.weekShape.reviewWeekday);
+  }, [
+    settings.startDate,
+    settings.weeklyHours,
+    settings.ieltsTarget,
+    settings.scheduleMode,
+    settings.weekShape,
+    dirty,
+  ]);
 
   useEffect(() => {
     return () => {
@@ -36,6 +59,28 @@ export default function SettingsForm() {
 
   const inputCls =
     "mt-1.5 min-h-11 w-full rounded-xl border border-line-2 bg-surface px-3 py-2.5 text-sm text-ink placeholder:text-ink-4 focus:border-accent focus:ring-2 focus:ring-accent/30 focus:outline-none";
+
+  const toggleFocusWeekday = (weekday: number) => {
+    setDirty(true);
+    setFocusWeekdays((current) => {
+      if (current.includes(weekday)) return current.filter((d) => d !== weekday);
+      const next = [...current, weekday].sort((a, b) => a - b);
+      // Keep exactly focusDays selected: adding one drops the earliest pick.
+      return next.length > focusDays ? next.slice(next.length - focusDays) : next;
+    });
+  };
+
+  const changeFocusDays = (count: FocusDays) => {
+    setDirty(true);
+    setFocusDays(count);
+    setFocusWeekdays((current) => {
+      const next = [...current].slice(0, count);
+      for (let weekday = 1; next.length < count && weekday <= 7; weekday += 1) {
+        if (!next.includes(weekday)) next.push(weekday);
+      }
+      return next.sort((a, b) => a - b);
+    });
+  };
 
   return (
     <form
@@ -67,14 +112,22 @@ export default function SettingsForm() {
             return;
           }
         }
+        const weekShape = normalizeWeekShape({ focusDays, focusWeekdays, reviewWeekday });
+        const shapeError = validateWeekShape(weekShape);
+        if (shapeError) {
+          setError(shapeError);
+          toast.error("Check your study week", { description: shapeError });
+          return;
+        }
         save({
           startDate: startDate || null,
           weeklyHours: wh,
           ieltsTarget: it,
           scheduleMode,
+          weekShape,
         });
         toast.success("Settings saved", {
-          description: "Today’s plan, study-day layout and pace projection updated.",
+          description: "Today’s plan, study week and pace projection updated.",
         });
         setDirty(false);
         setSaved(true);
@@ -100,7 +153,7 @@ export default function SettingsForm() {
             className={inputCls}
           />
           <p id={`${baseId}-start-help`} className="mt-1 text-xs leading-relaxed text-ink-4">
-            Day 1 of Week 1 is your first focus day; the cycle runs Day 1–7.{" "}
+            Your plan starts on the first focus day on/after this date.{" "}
             <button
               type="button"
               onClick={() => {
@@ -167,6 +220,7 @@ export default function SettingsForm() {
           </p>
         </div>
       </div>
+
       <fieldset
         id="study-layout"
         className="mt-6 scroll-mt-28 rounded-2xl border border-line-2 bg-surface-2 p-4"
@@ -187,11 +241,11 @@ export default function SettingsForm() {
             />
             <span>
               <span className="block text-sm font-semibold text-ink">
-                Block week — 3 subjects/day (recommended)
+                Block week — 2–3 subjects/day (recommended)
               </span>
               <span className="mt-0.5 block text-xs leading-relaxed text-ink-3">
-                AI/ML every day, plus DSA + IELTS on Mon/Wed/Thu and Software + Core CS on
-                Tue/Fri. Weekends are review (or rest on deload weeks) and rest.
+                AI/ML every focus day, grouped with DSA + IELTS or Software + Core CS. Fewer
+                context switches, deeper blocks.
               </span>
             </span>
           </label>
@@ -223,6 +277,97 @@ export default function SettingsForm() {
           prerequisites and your completed work stay the same.
         </p>
       </fieldset>
+
+      <fieldset
+        id="study-week"
+        aria-describedby={`${baseId}-week-help`}
+        className="mt-4 scroll-mt-28 rounded-2xl border border-line-2 bg-surface-2 p-4"
+      >
+        <legend className="px-1 text-sm font-semibold text-ink-2">Study week</legend>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-xs font-semibold text-ink-3">Focus days per week:</span>
+          {FOCUS_DAY_OPTIONS.map((count) => (
+            <label
+              key={count}
+              className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-line-2 bg-surface px-3 text-xs font-semibold text-ink-2 transition has-[:checked]:border-accent has-[:checked]:bg-accent-soft has-[:checked]:text-accent"
+            >
+              <input
+                type="radio"
+                name="focusDays"
+                value={count}
+                checked={focusDays === count}
+                onChange={() => changeFocusDays(count)}
+                className="size-3.5 accent-emerald-600"
+              />
+              {count}
+            </label>
+          ))}
+        </div>
+        <div className="mt-3">
+          <span id={`${baseId}-weekdays-label`} className="text-xs font-semibold text-ink-3">
+            Focus weekdays ({focusWeekdays.length}/{focusDays})
+          </span>
+          <div
+            role="group"
+            aria-labelledby={`${baseId}-weekdays-label`}
+            className="mt-1.5 flex flex-wrap gap-1.5"
+          >
+            {WEEKDAY_SHORT.map((label, index) => {
+              const weekday = index + 1;
+              const checked = focusWeekdays.includes(weekday);
+              return (
+                <label
+                  key={weekday}
+                  className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-line-2 bg-surface px-3 text-xs font-semibold text-ink-2 transition has-[:checked]:border-accent has-[:checked]:bg-accent-soft has-[:checked]:text-accent"
+                >
+                  <input
+                    type="checkbox"
+                    name="focusWeekdays"
+                    value={weekday}
+                    checked={checked}
+                    onChange={() => toggleFocusWeekday(weekday)}
+                    className="size-3.5 accent-emerald-600"
+                  />
+                  {label}
+                </label>
+              );
+            })}
+          </div>
+        </div>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <label htmlFor={`${baseId}-review`} className="text-xs font-semibold text-ink-3">
+            Review day:
+          </label>
+          <select
+            id={`${baseId}-review`}
+            name="reviewWeekday"
+            value={reviewWeekday}
+            onChange={(e) => {
+              setReviewWeekday(Number(e.target.value));
+              setDirty(true);
+            }}
+            className="min-h-9 rounded-full border border-line-2 bg-surface px-3 text-xs font-semibold text-ink-2 focus:border-accent focus:ring-2 focus:ring-accent/30 focus:outline-none"
+          >
+            {WEEKDAY_SHORT.map((label, index) => {
+              const weekday = index + 1;
+              return (
+                <option key={weekday} value={weekday} disabled={focusWeekdays.includes(weekday)}>
+                  {label}
+                </option>
+              );
+            })}
+          </select>
+          <span className="text-xs text-ink-4">
+            after your last focus day
+          </span>
+        </div>
+        <p id={`${baseId}-week-help`} className="mt-2 text-xs leading-relaxed text-ink-4">
+          Your focus days carry the same weekly syllabus redistributed across the days you pick.
+          Fewer focus days means longer days (5 days ≈ 4 h/day, 4 days ≈ 5 h/day, 3 days ≈ 6.5 h/day).
+          Every other weekday is rest; the review day holds review tasks and the monthly gate.
+        </p>
+      </fieldset>
+
       {error && (
         <p role="alert" className="mt-4 rounded-xl border border-danger/30 bg-danger/5 px-3 py-2 text-sm font-medium text-danger">
           {error}

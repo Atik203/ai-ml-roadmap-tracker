@@ -3,13 +3,22 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createClient, isSupabaseConfigured } from "./supabase/client";
 import { EVENTS, STORAGE_KEYS, emit, removeKeys } from "./storage-keys";
-import { DEFAULT_SCHEDULE_MODE, normalizeScheduleMode, type ScheduleMode } from "./schedule";
+import {
+  DEFAULT_SCHEDULE_MODE,
+  DEFAULT_WEEK_SHAPE,
+  normalizeScheduleMode,
+  normalizeWeekShape,
+  type ScheduleMode,
+  type WeekShape,
+} from "./schedule";
 
 export type RoadmapSettings = {
   startDate: string | null; // yyyy-mm-dd
   weeklyHours: number | null;
   ieltsTarget: number | null; // overall target band, e.g. 7.0
   scheduleMode: ScheduleMode;
+  /** Focus-day count, chosen weekdays and review day. */
+  weekShape: WeekShape;
 };
 
 type SettingsMeta = { updatedAt?: string; owner?: string };
@@ -48,6 +57,7 @@ function loadLocal(): RoadmapSettings {
       weeklyHours: typeof raw.weeklyHours === "number" ? raw.weeklyHours : null,
       ieltsTarget: typeof raw.ieltsTarget === "number" ? raw.ieltsTarget : null,
       scheduleMode: normalizeScheduleMode(raw.scheduleMode),
+      weekShape: normalizeWeekShape(raw.weekShape),
     };
   } catch {
     return {
@@ -55,6 +65,7 @@ function loadLocal(): RoadmapSettings {
       weeklyHours: null,
       ieltsTarget: null,
       scheduleMode: DEFAULT_SCHEDULE_MODE,
+      weekShape: DEFAULT_WEEK_SHAPE,
     };
   }
 }
@@ -65,6 +76,7 @@ export function useSettings() {
     weeklyHours: null,
     ieltsTarget: null,
     scheduleMode: DEFAULT_SCHEDULE_MODE,
+    weekShape: DEFAULT_WEEK_SHAPE,
   });
   const [ready, setReady] = useState(false);
   const userIdRef = useRef<string | null>(null);
@@ -114,6 +126,7 @@ export function useSettings() {
                 weeklyHours: localSettings.weeklyHours,
                 ieltsTarget: localSettings.ieltsTarget,
                 scheduleMode: localSettings.scheduleMode,
+                weekShape: localSettings.weekShape,
               },
               updated_at: localTs ?? new Date().toISOString(),
             },
@@ -123,13 +136,19 @@ export function useSettings() {
         };
         if (row && !(localTs && remoteTs && localTs > remoteTs)) {
           const sched = row.schedule as
-            | { weeklyHours?: number; ieltsTarget?: number; scheduleMode?: unknown }
+            | {
+                weeklyHours?: number;
+                ieltsTarget?: number;
+                scheduleMode?: unknown;
+                weekShape?: unknown;
+              }
             | null;
           const next: RoadmapSettings = {
             startDate: row.start_date ? String(row.start_date).slice(0, 10) : null,
             weeklyHours: typeof sched?.weeklyHours === "number" ? sched.weeklyHours : null,
             ieltsTarget: typeof sched?.ieltsTarget === "number" ? sched.ieltsTarget : null,
             scheduleMode: normalizeScheduleMode(sched?.scheduleMode),
+            weekShape: normalizeWeekShape(sched?.weekShape),
           };
           localStorage.setItem(KEY, JSON.stringify(next));
           if (remoteTs) writeMeta({ updatedAt: remoteTs, owner: userId });
@@ -169,6 +188,7 @@ export function useSettings() {
               weeklyHours: next.weeklyHours,
               ieltsTarget: next.ieltsTarget,
               scheduleMode: next.scheduleMode,
+              weekShape: next.weekShape,
             },
             updated_at: new Date().toISOString(),
           },

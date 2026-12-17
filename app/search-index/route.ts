@@ -3,7 +3,6 @@ import { join } from "node:path";
 import { getAvailableWeeks, getBlockSchedule, getBooks } from "@/lib/content";
 import { taskLocationMap } from "@/lib/schedule";
 import type { SearchIndex } from "@/lib/search-types";
-
 type ProjectsFile = {
   tier1: { id: string; title: string; objective: string };
   tier2: { id: string; month: number; title: string; objective: string }[];
@@ -17,7 +16,10 @@ type ProjectsFile = {
 export async function GET() {
   const weeks = getAvailableWeeks();
   const books = getBooks();
-  const locations = taskLocationMap(weeks, getBlockSchedule());
+  const locations = taskLocationMap(weeks, getBlockSchedule(5), {
+    4: getBlockSchedule(4),
+    3: getBlockSchedule(3),
+  });
   let projects: ProjectsFile = { tier1: { id: "", title: "", objective: "" }, tier2: [] };
   try {
     projects = JSON.parse(
@@ -37,6 +39,8 @@ export async function GET() {
         order: t.order ?? 0,
         blockDay: locations[t.id]?.blockDay ?? t.day,
         blockOrder: locations[t.id]?.blockOrder ?? t.order ?? 1,
+        blockDays: locations[t.id]?.blockDays ?? [t.day, t.day, t.day],
+        blockOrders: locations[t.id]?.blockOrders ?? [t.order ?? 1, t.order ?? 1, t.order ?? 1],
         minutes: t.plannedMinutes,
         optional: t.optional === true,
         nc150: t.neetcode150 === true,

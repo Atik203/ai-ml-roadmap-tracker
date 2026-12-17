@@ -13,7 +13,8 @@ import {
 } from "lucide-react";
 import { PALETTE_EVENT } from "@/lib/palette";
 import { useTodayPosition } from "@/lib/today";
-import { useScheduleMode } from "@/lib/use-schedule-mode";
+import { useStudyLayout } from "@/lib/use-schedule-mode";
+import { scheduledDayOf, scheduledOrderOf } from "@/lib/schedule";
 import { formatPrettyDate } from "@/lib/dates";
 import type { SearchIndex, SearchTask } from "@/lib/search-types";
 import type { LucideIcon } from "lucide-react";
@@ -55,7 +56,7 @@ export default function CommandPalette() {
   const router = useRouter();
   const pathname = usePathname();
   const pos = useTodayPosition();
-  const { mode } = useScheduleMode();
+  const { mode, focusDays } = useStudyLayout();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
@@ -184,8 +185,8 @@ export default function CommandPalette() {
       if (matchAll(`${a.title} ${a.subtitle}`.toLowerCase())) out.push(a);
     }
 
-    const taskDay = (t: SearchTask) =>
-      mode === "block" && typeof t.blockDay === "number" ? t.blockDay : t.day;
+    const taskDay = (t: SearchTask) => scheduledDayOf(t, mode, focusDays);
+    const taskOrder = (t: SearchTask) => scheduledOrderOf(t, mode, focusDays);
     const tasks = index.tasks
       .map((t) => {
         const hay = `${t.title} ${t.summary ?? ""} ${t.type} week ${t.week} day ${taskDay(t)} ${t.optional ? "optional" : ""} ${t.nc150 ? "neetcode 150" : ""}`.toLowerCase();
@@ -197,9 +198,7 @@ export default function CommandPalette() {
           a.s - b.s ||
           a.t.week - b.t.week ||
           taskDay(a.t) - taskDay(b.t) ||
-          (mode === "block"
-            ? (a.t.blockOrder ?? 0) - (b.t.blockOrder ?? 0)
-            : a.t.day - b.t.day),
+          taskOrder(a.t) - taskOrder(b.t),
       )
       .slice(0, 8);
     for (const { t } of tasks) {
@@ -271,7 +270,7 @@ export default function CommandPalette() {
     }
 
     return out;
-  }, [query, index, pos.started, pos.href, pos.week, pos.day, pos.hasStart, pos.today, mode]);
+  }, [query, index, pos.started, pos.href, pos.week, pos.day, pos.hasStart, pos.today, mode, focusDays]);
 
   const safeActive = Math.min(active, Math.max(0, items.length - 1));
 

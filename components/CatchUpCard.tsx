@@ -5,7 +5,8 @@ import { ArrowRight, CheckCircle2, LifeBuoy } from "lucide-react";
 import type { DashTask, DashWeek } from "@/lib/dashboard-types";
 import { useTaskProgress } from "@/lib/progress";
 import { useTodayPosition } from "@/lib/today";
-import { useScheduleMode } from "@/lib/use-schedule-mode";
+import { useStudyLayout } from "@/lib/use-schedule-mode";
+import { scheduledDayOf } from "@/lib/schedule";
 
 /**
  * Catch-up planner: when earlier days of the current week still have open
@@ -15,8 +16,8 @@ import { useScheduleMode } from "@/lib/use-schedule-mode";
 export default function CatchUpCard({ weeks }: { weeks: DashWeek[] }) {
   const { map } = useTaskProgress();
   const pos = useTodayPosition();
-  const { mode } = useScheduleMode();
-  const schedDay = (t: DashTask) => (mode === "block" ? t.blockDay : t.day);
+  const { mode, focusDays } = useStudyLayout();
+  const schedDay = (t: DashTask) => scheduledDayOf(t, mode, focusDays);
 
   if (!pos.started || pos.finished || !pos.week || !pos.day) return null;
   const currentWeek = pos.week;
