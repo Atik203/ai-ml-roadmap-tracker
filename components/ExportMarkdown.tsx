@@ -5,6 +5,7 @@ import { FileText } from "lucide-react";
 import { toast } from "sonner";
 import { STORAGE_KEYS, readJson } from "@/lib/storage-keys";
 import { useScheduleMode } from "@/lib/use-schedule-mode";
+import { compareScheduledTasks } from "@/lib/schedule";
 import { localDateStr, formatDuration, parseYmd } from "@/lib/dates";
 import type { SearchIndex } from "@/lib/search-types";
 
@@ -143,12 +144,7 @@ export default function ExportMarkdown() {
             const s = taskStatus(t.id);
             return s === "done" || s === "skipped";
           })
-          .sort(
-            (a, b) =>
-              scheduledDay(a) - scheduledDay(b) ||
-              a.day - b.day ||
-              (a.blockOrder ?? 0) - (b.blockOrder ?? 0),
-          );
+          .sort((a, b) => compareScheduledTasks(a, b, mode));
         if (items.length === 0) continue;
         if (!anyTask) anyTask = true;
         lines.push(`### Week ${w.week} — ${w.theme}`, "");

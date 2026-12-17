@@ -4,6 +4,7 @@ export type SearchTask = {
   type: string;
   week: number;
   day: number;
+  order: number;
   blockDay: number;
   blockOrder: number;
   minutes: number;

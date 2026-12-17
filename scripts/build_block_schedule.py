@@ -39,7 +39,6 @@ FOCUS_DAYS = (1, 2, 3, 4, 5)
 ALL_DAYS = (1, 2, 3, 4, 5, 6, 7)
 MAX_CHUNK_MINUTES = 220
 MAX_FOCUS_MINUTES = 300
-SUBJECT_CAP = 3
 # Week 32 Day 5: DSA mock 9 depends on a Core CS assessment that can only run
 # on Day 5, so that single day carries AI/ML + Software + Core CS + DSA.
 ALLOWED_FOUR_SUBJECT_DAYS = {(32, 5)}
@@ -90,6 +89,14 @@ def canonical_order(week: dict) -> list[dict]:
             if index[p] >= i:
                 raise ValueError(
                     f"Week {week['week']}: canonical order is not topological ({t['id']} before {p})"
+                )
+            ptype = tasks[index[p]]["type"]
+            if (t["type"] in SW_TYPES and ptype in SKILL_TYPES) or (
+                t["type"] in SKILL_TYPES and ptype in SKILL_TYPES
+            ):
+                raise ValueError(
+                    f"Week {week['week']}: unsupported prerequisite direction "
+                    f"({ptype} {p} -> {t['type']} {t['id']})"
                 )
         if t["type"] not in SUBJECT_GROUP:
             raise ValueError(f"Week {week['week']} task {t['id']} has unknown type {t['type']!r}")
@@ -415,38 +422,41 @@ def main(argv: list[str] | None = None) -> int:
     group.add_argument("--check", action="store_true", help="Validate committed schedule matches content")
     args = parser.parse_args(argv)
 
-    weeks = load_weeks()
-    generated = build_schedule(weeks)
-    stats = validate_schedule(weeks, generated)
-
-    if args.write:
-        SCHEDULE_PATH.write_text(
-            json.dumps(generated, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
-        )
-        # Re-read and validate what was actually written.
-        written = json.loads(SCHEDULE_PATH.read_text(encoding="utf-8"))
-        final_stats = validate_schedule(weeks, written)
-        print(summary_line(final_stats))
-        return 0
-
-    if not SCHEDULE_PATH.exists():
-        print(f"ERROR: {SCHEDULE_PATH.relative_to(ROOT)} is missing; run --write.", file=sys.stderr)
-        return 1
-    committed = json.loads(SCHEDULE_PATH.read_text(encoding="utf-8"))
     try:
+        weeks = load_weeks()
+        generated = build_schedule(weeks)
+        validate_schedule(weeks, generated)
+
+        if args.write:
+            SCHEDULE_PATH.write_text(
+                json.dumps(generated, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+            )
+            # Re-read and validate what was actually written.
+            written = json.loads(SCHEDULE_PATH.read_text(encoding="utf-8"))
+            print(summary_line(validate_schedule(weeks, written)))
+            return 0
+
+        if not SCHEDULE_PATH.exists():
+            print(f"ERROR: {SCHEDULE_PATH} is missing; run --write.", file=sys.stderr)
+            return 1
+        try:
+            committed = json.loads(SCHEDULE_PATH.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError) as exc:
+            print(f"ERROR: could not read block schedule JSON: {exc}", file=sys.stderr)
+            return 1
         committed_stats = validate_schedule(weeks, committed)
-    except AssertionError as exc:
-        print(f"ERROR: committed block schedule is invalid: {exc}", file=sys.stderr)
+        if committed != generated:
+            print(
+                "ERROR: content/block-schedule.json is out of date with content; "
+                "run python scripts/build_block_schedule.py --write",
+                file=sys.stderr,
+            )
+            return 1
+        print(summary_line(committed_stats))
+        return 0
+    except (AssertionError, ValueError, RuntimeError, OSError, json.JSONDecodeError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
         return 1
-    if committed != generated:
-        print(
-            "ERROR: content/block-schedule.json is out of date with content; "
-            "run python scripts/build_block_schedule.py --write",
-            file=sys.stderr,
-        )
-        return 1
-    print(summary_line(committed_stats))
-    return 0
 
 
 if __name__ == "__main__":

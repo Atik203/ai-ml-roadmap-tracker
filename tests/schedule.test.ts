@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import {
   DEFAULT_SCHEDULE_MODE,
+  compareScheduledTasks,
   normalizeScheduleMode,
   scheduleDayLabels,
   scheduleWeek,
@@ -166,6 +167,43 @@ test("block mode falls back to canonical grouping when block map is missing", ()
       { day: 2, ids: ["c"] },
     ],
   );
+});
+
+test("compareScheduledTasks orders by scheduled day then active-mode order", () => {
+  const a = { week: 1, day: 1, order: 2, blockDay: 1, blockOrder: 3 };
+  const b = { week: 1, day: 1, order: 1, blockDay: 1, blockOrder: 1 };
+  assert.deepEqual(
+    [a, b].sort((x, y) => compareScheduledTasks(x, y, "balanced")).map((t) => t.order),
+    [1, 2],
+  );
+  assert.deepEqual(
+    [a, b].sort((x, y) => compareScheduledTasks(x, y, "block")).map((t) => t.blockOrder),
+    [1, 3],
+  );
+  const c = { week: 1, day: 4, order: 1, blockDay: 1, blockOrder: 2 };
+  const d = { week: 1, day: 2, order: 1, blockDay: 3, blockOrder: 1 };
+  assert.deepEqual(
+    [c, d].sort((x, y) => compareScheduledTasks(x, y, "block")).map((t) => t.day),
+    [4, 2],
+  );
+  assert.deepEqual(
+    [c, d].sort((x, y) => compareScheduledTasks(x, y, "balanced")).map((t) => t.day),
+    [2, 4],
+  );
+});
+
+test("deload week block schedule keeps Month gate on Day 5 and Rest on Days 6 and 7", () => {
+  const weeks = loadWeekFiles();
+  const week4 = weeks.find((w) => w.week === 4);
+  assert.ok(week4);
+  const block = JSON.parse(
+    fs.readFileSync(path.join(ROOT, "content", "block-schedule.json"), "utf-8"),
+  ) as BlockScheduleFile;
+  const scheduled = scheduleWeek(week4, "block", block);
+  assert.equal(scheduled.days.length, 7);
+  assert.equal(scheduled.days.find((d) => d.day === 5)?.label, "Month gate");
+  assert.equal(scheduled.days.find((d) => d.day === 6)?.label, "Rest");
+  assert.equal(scheduled.days.find((d) => d.day === 7)?.label, "Rest");
 });
 
 test("taskLocationMap resolves block day/order and falls back per task", () => {

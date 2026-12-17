@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Download } from "lucide-react";
 import { toast } from "sonner";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
+import { normalizeSettingsForBackup } from "@/lib/backup";
 import { localDateStr } from "@/lib/dates";
 
 function safeParse(key: string, fallback: unknown): unknown {
@@ -28,7 +29,7 @@ export default function ExportProgress() {
         exportedAt: new Date().toISOString(),
         progress: safeParse(STORAGE_KEYS.progress, {}),
         notes: safeParse(STORAGE_KEYS.notes, {}),
-        settings: safeParse(STORAGE_KEYS.settings, {}),
+        settings: normalizeSettingsForBackup(safeParse(STORAGE_KEYS.settings, {})),
         reviews: safeParse(STORAGE_KEYS.reviews, {}),
         ieltsScores: safeParse(STORAGE_KEYS.ielts, []),
         activity: safeParse(STORAGE_KEYS.activity, {}),

@@ -5,6 +5,7 @@ import { CalendarPlus } from "lucide-react";
 import { toast } from "sonner";
 import { useSettings } from "@/lib/settings";
 import { useScheduleMode } from "@/lib/use-schedule-mode";
+import { compareScheduledTasks } from "@/lib/schedule";
 import { useTodayPosition } from "@/lib/today";
 import { parseYmd } from "@/lib/dates";
 import { buildScheduleIcs, type CalendarDay } from "@/lib/ics";
@@ -40,8 +41,10 @@ export default function CalendarExport() {
       const index = (await res.json()) as SearchIndex;
       const themeByWeek = new Map(index.weeks.map((w) => [w.week, w.theme]));
       const byDay = new Map<string, CalendarDay>();
-      for (const t of index.tasks) {
-        if (t.type === "rest") continue;
+      const orderedTasks = [...index.tasks]
+        .filter((t) => t.type !== "rest")
+        .sort((a, b) => a.week - b.week || compareScheduledTasks(a, b, mode));
+      for (const t of orderedTasks) {
         const day = mode === "block" ? (t.blockDay ?? t.day) : t.day;
         const key = `${t.week}:${day}`;
         const existing = byDay.get(key);

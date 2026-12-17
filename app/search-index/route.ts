@@ -34,6 +34,7 @@ export async function GET() {
         type: t.type,
         week: w.week,
         day: t.day,
+        order: t.order ?? 0,
         blockDay: locations[t.id]?.blockDay ?? t.day,
         blockOrder: locations[t.id]?.blockOrder ?? t.order ?? 1,
         minutes: t.plannedMinutes,

@@ -35,6 +35,35 @@ export function normalizeScheduleMode(value: unknown): ScheduleMode {
   return value === "balanced" ? "balanced" : DEFAULT_SCHEDULE_MODE;
 }
 
+export type SchedulableTask = {
+  week?: number;
+  day: number;
+  order?: number;
+  blockDay?: number;
+  blockOrder?: number;
+};
+
+/**
+ * Compare two tasks within the same week by their scheduled day and within-day
+ * order for the active layout (canonical order for balanced, block order for
+ * block). Used by exports so same-day ordering matches the visible day plan.
+ */
+export function compareScheduledTasks(
+  a: SchedulableTask,
+  b: SchedulableTask,
+  mode: ScheduleMode,
+): number {
+  const dayA = mode === "block" && typeof a.blockDay === "number" ? a.blockDay : a.day;
+  const dayB = mode === "block" && typeof b.blockDay === "number" ? b.blockDay : b.day;
+  if (dayA !== dayB) return dayA - dayB;
+  const orderA =
+    mode === "block" && typeof a.blockOrder === "number" ? a.blockOrder : (a.order ?? 0);
+  const orderB =
+    mode === "block" && typeof b.blockOrder === "number" ? b.blockOrder : (b.order ?? 0);
+  if (orderA !== orderB) return orderA - orderB;
+  return a.day - b.day;
+}
+
 export function scheduleDayLabels(
   week: number,
   day: number,

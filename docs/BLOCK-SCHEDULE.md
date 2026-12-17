@@ -60,6 +60,8 @@ For each week:
 5. Review → Day 6, gate → Day 5, rest → its canonical day (6 or 7).
 6. Candidate assignments are scored by `(max focus-day minutes, load variance, day-load tuple)`; the deterministic best is ordered within each day via Kahn's topological sort with subject-block priority.
 
+Supported prerequisite directions are AI/SW → AI, AI/SW → SW and AI/SW → skill (plus fixed review/gate dependencies). A prerequisite where a skill task depends on another skill task, or a Software/Core CS task depends on a skill task, is rejected with a clear `unsupported prerequisite direction` error rather than a crash; extend the solver if future content adds such edges.
+
 ## Service worker note
 
 `/search-index` now carries `blockDay`/`blockOrder`, so `public/sw.js` serves `/search-index` **network-first** (cache fallback when offline) and the cache version is bumped to `roadmap-v2`. This prevents installed PWAs from keeping an old index without block days.
