@@ -121,7 +121,9 @@ export default function BooksLibrary({ books }: { books: BookView[] }) {
 
       {filtered.length === 0 && (
         <p role="status" className="mt-5 rounded-2xl border border-dashed border-line-2 bg-surface px-5 py-6 text-center text-sm text-ink-3">
-          No books match “{query.trim()}” on this shelf.
+          {query.trim()
+            ? `No books match “${query.trim()}” on this shelf.`
+            : "No books on this shelf yet."}
         </p>
       )}
 

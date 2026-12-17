@@ -47,7 +47,7 @@ export default function ViewControls() {
             : "border-line-2 bg-surface text-ink-2 hover:border-accent hover:text-accent"
         }`}
       >
-        {prefs.hideDone ? <Eye className="size-3.5" aria-hidden /> : <EyeOff className="size-3.5" aria-hidden />}
+        {prefs.hideDone ? <EyeOff className="size-3.5" aria-hidden /> : <Eye className="size-3.5" aria-hidden />}
         Hide completed
       </button>
     </div>

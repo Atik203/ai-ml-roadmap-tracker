@@ -399,6 +399,24 @@ a,
   .day-section {
     content-visibility: visible;
   }
+  /* Flatten dark feature panels so their light text stays readable on paper. */
+  [class*="bg-[#0b130f]"],
+  .bg-grid-dark {
+    background: #fff !important;
+    box-shadow: none !important;
+    border: 1px solid #bbb !important;
+  }
+  [class*="bg-[#0b130f]"] *,
+  .bg-grid-dark * {
+    color: #111 !important;
+    border-color: #bbb !important;
+  }
+  [class*="bg-[#0b130f]"] .chip,
+  .bg-grid-dark .chip {
+    background: #fff !important;
+    color: #111 !important;
+    box-shadow: inset 0 0 0 1px #999 !important;
+  }
   article {
     break-inside: avoid;
   }

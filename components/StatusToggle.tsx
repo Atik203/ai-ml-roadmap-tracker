@@ -13,7 +13,7 @@ import { toast } from "sonner";
 
 const OPTIONS: { value: TaskStatus; label: string; short: string; icon: typeof Circle }[] = [
   { value: "todo", label: "Todo", short: "Todo", icon: Circle },
-  { value: "in_progress", label: "In Progress", short: "Doing", icon: LoaderCircle },
+  { value: "in_progress", label: "In Progress", short: "In Progress", icon: LoaderCircle },
   { value: "done", label: "Done", short: "Done", icon: Check },
   { value: "skipped", label: "Known", short: "Known", icon: FastForward },
 ];

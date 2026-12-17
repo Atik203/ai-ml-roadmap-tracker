@@ -81,7 +81,7 @@ export default function MomentumSection({ weeks }: { weeks: DashWeek[] }) {
         <div>
           <p className="text-[11px] font-bold tracking-[0.18em] text-accent uppercase">Momentum</p>
           <h2 id="momentum-heading" className="font-display mt-1 text-2xl font-semibold text-ink">
-            Rhythm, pace &amp; catch-up
+            Pace &amp; catch-up
           </h2>
         </div>
         <ShareProgressButton stats={stats} />

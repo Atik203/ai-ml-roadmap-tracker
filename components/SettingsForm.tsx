@@ -160,7 +160,7 @@ export default function SettingsForm() {
                 setStartDate(localDateStr());
                 setDirty(true);
               }}
-              className="min-h-6 font-semibold text-accent underline-offset-2 hover:underline focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+              className="min-h-9 font-semibold text-accent underline-offset-2 hover:underline focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
             >
               Use today
             </button>
@@ -289,7 +289,7 @@ export default function SettingsForm() {
           {FOCUS_DAY_OPTIONS.map((count) => (
             <label
               key={count}
-              className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-line-2 bg-surface px-3 text-xs font-semibold text-ink-2 transition has-[:checked]:border-accent has-[:checked]:bg-accent-soft has-[:checked]:text-accent"
+              className="inline-flex min-h-11 sm:min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-line-2 bg-surface px-3 text-xs font-semibold text-ink-2 transition has-[:checked]:border-accent has-[:checked]:bg-accent-soft has-[:checked]:text-accent"
             >
               <input
                 type="radio"
@@ -318,7 +318,7 @@ export default function SettingsForm() {
               return (
                 <label
                   key={weekday}
-                  className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-line-2 bg-surface px-3 text-xs font-semibold text-ink-2 transition has-[:checked]:border-accent has-[:checked]:bg-accent-soft has-[:checked]:text-accent"
+                  className="inline-flex min-h-11 sm:min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-line-2 bg-surface px-3 text-xs font-semibold text-ink-2 transition has-[:checked]:border-accent has-[:checked]:bg-accent-soft has-[:checked]:text-accent"
                 >
                   <input
                     type="checkbox"
@@ -346,7 +346,7 @@ export default function SettingsForm() {
               setReviewWeekday(Number(e.target.value));
               setDirty(true);
             }}
-            className="min-h-9 rounded-full border border-line-2 bg-surface px-3 text-xs font-semibold text-ink-2 focus:border-accent focus:ring-2 focus:ring-accent/30 focus:outline-none"
+            className="min-h-11 sm:min-h-9 rounded-full border border-line-2 bg-surface px-3 text-xs font-semibold text-ink-2 focus:border-accent focus:ring-2 focus:ring-accent/30 focus:outline-none"
           >
             {WEEKDAY_SHORT.map((label, index) => {
               const weekday = index + 1;

@@ -107,7 +107,7 @@ export default async function WeekPage({
         <div className="flex items-start justify-between gap-6">
           <div className="min-w-0 flex-1">
             <p className="text-xs font-medium text-ink-4">
-              Dashboard <span aria-hidden>/</span> Month {data.month} · {MONTH_NAMES[data.month]}{" "}
+              Month {data.month} · {MONTH_NAMES[data.month]}{" "}
               <span aria-hidden>/</span>{" "}
               <span className="font-semibold text-ink-3">Week {week}</span>
             </p>
