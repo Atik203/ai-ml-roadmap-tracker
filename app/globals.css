@@ -431,3 +431,22 @@ a,
     display: block !important;
   }
 }
+
+@media (forced-colors: active) {
+  /* Pure background colour states disappear in forced-colors mode:
+     give chips, progress and current items visible structure instead. */
+  .chip {
+    background: Canvas !important;
+    color: CanvasText !important;
+    box-shadow: none !important;
+    border: 1px solid CanvasText !important;
+  }
+  [role="progressbar"],
+  [aria-pressed="true"],
+  [aria-current],
+  .week-card[data-current="true"],
+  .month-chapter[data-current="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: 1px;
+  }
+}
