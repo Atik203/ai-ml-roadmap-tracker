@@ -64,7 +64,12 @@ export default function SettingsForm() {
             return;
           }
         }
-        save({ startDate: startDate || null, weeklyHours: wh, ieltsTarget: it });
+        save({
+          startDate: startDate || null,
+          weeklyHours: wh,
+          ieltsTarget: it,
+          scheduleMode: settings.scheduleMode,
+        });
         toast.success("Settings saved", { description: "Today’s plan and pace projection updated." });
         setDirty(false);
         setSaved(true);

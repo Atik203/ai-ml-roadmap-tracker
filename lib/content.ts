@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import type { BlockScheduleFile } from "./schedule";
 export { GITHUB_REPO } from "./repo";
 
 export type SubStep = { title: string; plannedMinutes: number };
@@ -152,5 +153,26 @@ export function tasksByDay(week: WeekFile, day: number): Task[] {
   return week.tasks
     .filter((t) => t.day === day)
     .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+}
+
+let blockScheduleCache: BlockScheduleFile | null = null;
+
+/**
+ * Generated block-week schedule (content/block-schedule.json). Never mutates
+ * content JSON; missing/invalid file returns an empty mapping so callers fall
+ * back to canonical days.
+ */
+export function getBlockSchedule(): BlockScheduleFile {
+  if (blockScheduleCache) return blockScheduleCache;
+  const fallback: BlockScheduleFile = { version: 1, source: "", template: "", weeks: {} };
+  try {
+    const raw = JSON.parse(
+      readFileSync(join(root, "content", "block-schedule.json"), "utf-8"),
+    ) as BlockScheduleFile;
+    blockScheduleCache = raw && typeof raw === "object" && raw.weeks ? raw : fallback;
+  } catch {
+    blockScheduleCache = fallback;
+  }
+  return blockScheduleCache;
 }
 

@@ -1,0 +1,190 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import {
+  DEFAULT_SCHEDULE_MODE,
+  normalizeScheduleMode,
+  scheduleDayLabels,
+  scheduleWeek,
+  taskLocationMap,
+  type BlockScheduleFile,
+} from "../lib/schedule";
+import type { Task, WeekFile } from "../lib/content";
+
+const ROOT = process.cwd();
+
+function loadWeekFiles(): WeekFile[] {
+  const weeks: WeekFile[] = [];
+  for (let month = 1; month <= 8; month += 1) {
+    const dir = path.join(ROOT, "content", `month-${String(month).padStart(2, "0")}`);
+    if (!fs.existsSync(dir)) continue;
+    for (const file of fs.readdirSync(dir).filter((f) => /^week-\d+\.json$/.test(f))) {
+      weeks.push(JSON.parse(fs.readFileSync(path.join(dir, file), "utf-8")) as WeekFile);
+    }
+  }
+  return weeks.sort((a, b) => a.week - b.week);
+}
+
+function makeTask(partial: Partial<Task> & { id: string }): Task {
+  return {
+    week: 1,
+    day: 1,
+    order: 1,
+    type: "theory",
+    title: partial.id,
+    plannedMinutes: 10,
+    bookRef: null,
+    labPath: null,
+    ...partial,
+  };
+}
+
+function makeWeek(tasks: Task[]): WeekFile {
+  return { week: 1, month: 1, theme: "Test week", goal: "Test goal", tasks };
+}
+
+test("normalizeScheduleMode defaults unknown values to block", () => {
+  assert.equal(DEFAULT_SCHEDULE_MODE, "block");
+  assert.equal(normalizeScheduleMode(undefined), "block");
+  assert.equal(normalizeScheduleMode(null), "block");
+  assert.equal(normalizeScheduleMode(""), "block");
+  assert.equal(normalizeScheduleMode("BLOCK"), "block");
+  assert.equal(normalizeScheduleMode("balanced"), "balanced");
+  assert.equal(normalizeScheduleMode("block"), "block");
+});
+
+test("scheduleDayLabels matches existing day-label rules", () => {
+  assert.deepEqual(scheduleDayLabels(4, 5, [{ type: "gate" }]), {
+    label: "Month gate",
+    compactLabel: "Gate",
+  });
+  assert.deepEqual(scheduleDayLabels(1, 6, [{ type: "review" }]), {
+    label: "Review",
+    compactLabel: "Review",
+  });
+  assert.deepEqual(scheduleDayLabels(1, 7, [{ type: "rest" }]), {
+    label: "Rest",
+    compactLabel: "Rest",
+  });
+  assert.deepEqual(scheduleDayLabels(1, 6, [{ type: "rest" }]), {
+    label: "Rest",
+    compactLabel: "Rest",
+  });
+  assert.deepEqual(scheduleDayLabels(2, 2, [{ type: "theory" }]), {
+    label: "Focus day 2",
+    compactLabel: "Day 2",
+  });
+});
+
+test("balanced schedule reproduces canonical grouping for all 32 weeks", () => {
+  const weeks = loadWeekFiles();
+  assert.equal(weeks.length, 32);
+  for (const week of weeks) {
+    const scheduled = scheduleWeek(week, "balanced", null);
+    assert.equal(scheduled.mode, "balanced");
+    const tasks = scheduled.days.flatMap((d) => d.tasks);
+    assert.equal(tasks.length, week.tasks.length, `week ${week.week} task count`);
+    assert.deepEqual(
+      [...tasks.map((t) => t.id)].sort(),
+      week.tasks.map((t) => t.id).sort(),
+      `week ${week.week} task IDs`,
+    );
+    assert.equal(
+      tasks.reduce((n, t) => n + t.plannedMinutes, 0),
+      week.tasks.reduce((n, t) => n + t.plannedMinutes, 0),
+      `week ${week.week} minutes`,
+    );
+    for (const day of scheduled.days) {
+      const expected = week.tasks
+        .filter((t) => t.day === day.day)
+        .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+        .map((t) => t.id);
+      assert.deepEqual(
+        day.tasks.map((t) => t.id),
+        expected,
+        `week ${week.week} day ${day.day} order`,
+      );
+      assert.equal(
+        day.minutes,
+        day.tasks.reduce((n, t) => n + t.plannedMinutes, 0),
+        `week ${week.week} day ${day.day} minutes`,
+      );
+    }
+    assert.deepEqual(
+      scheduled.days.map((d) => d.day),
+      [...new Set(week.tasks.map((t) => t.day))].sort((a, b) => a - b),
+    );
+  }
+});
+
+test("block schedule follows mapping order and appends unmapped tasks to canonical day", () => {
+  const week = makeWeek([
+    makeTask({ id: "a", day: 1, order: 1, type: "reading", plannedMinutes: 45 }),
+    makeTask({ id: "b", day: 1, order: 2, type: "lab", plannedMinutes: 60 }),
+    makeTask({ id: "c", day: 2, order: 1, type: "dsa", plannedMinutes: 45 }),
+    makeTask({ id: "d", day: 2, order: 2, type: "ielts", plannedMinutes: 30 }),
+  ]);
+  const block: BlockScheduleFile = {
+    version: 1,
+    source: "test",
+    template: "test",
+    weeks: {
+      "1": {
+        days: {
+          "1": ["b"],
+          "2": ["c", "a"],
+        },
+      },
+    },
+  };
+  const scheduled = scheduleWeek(week, "block", block);
+  assert.equal(scheduled.mode, "block");
+  assert.deepEqual(
+    scheduled.days.map((d) => ({ day: d.day, ids: d.tasks.map((t) => t.id) })),
+    [
+      { day: 1, ids: ["b"] },
+      { day: 2, ids: ["c", "a", "d"] },
+    ],
+  );
+  assert.equal(scheduled.days[0].label, "Focus day 1");
+  assert.equal(scheduled.days[1].minutes, 45 + 45 + 30);
+});
+
+test("block mode falls back to canonical grouping when block map is missing", () => {
+  const week = makeWeek([
+    makeTask({ id: "a", day: 1, order: 2, type: "reading" }),
+    makeTask({ id: "b", day: 1, order: 1, type: "theory" }),
+    makeTask({ id: "c", day: 2, order: 1, type: "lab" }),
+  ]);
+  const scheduled = scheduleWeek(week, "block", null);
+  assert.equal(scheduled.mode, "block");
+  assert.deepEqual(
+    scheduled.days.map((d) => ({ day: d.day, ids: d.tasks.map((t) => t.id) })),
+    [
+      { day: 1, ids: ["b", "a"] },
+      { day: 2, ids: ["c"] },
+    ],
+  );
+});
+
+test("taskLocationMap resolves block day/order and falls back per task", () => {
+  const week = makeWeek([
+    makeTask({ id: "a", day: 1, order: 1, type: "reading" }),
+    makeTask({ id: "b", day: 1, order: 2, type: "lab" }),
+    makeTask({ id: "c", day: 2, order: 1, type: "dsa" }),
+    makeTask({ id: "d", day: 2, order: 2, type: "ielts" }),
+  ]);
+  const block: BlockScheduleFile = {
+    version: 1,
+    source: "test",
+    template: "test",
+    weeks: { "1": { days: { "1": ["b", "a"], "3": ["c"] } } },
+  };
+  const map = taskLocationMap([week], block);
+  assert.deepEqual(map.a, { week: 1, day: 1, blockDay: 1, blockOrder: 2 });
+  assert.deepEqual(map.b, { week: 1, day: 1, blockDay: 1, blockOrder: 1 });
+  assert.deepEqual(map.c, { week: 1, day: 2, blockDay: 3, blockOrder: 1 });
+  // d is missing from the map: fall back to its canonical day and order.
+  assert.deepEqual(map.d, { week: 1, day: 2, blockDay: 2, blockOrder: 2 });
+});
