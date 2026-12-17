@@ -117,7 +117,7 @@ export default async function WeekPage({
             <h1 className="font-display mt-2 text-3xl leading-tight font-semibold text-balance text-ink sm:text-4xl">
               {data.theme}
             </h1>
-            <p className="mt-3 max-w-3xl leading-relaxed text-ink-3">{data.goal}</p>
+            <p className="mt-3 line-clamp-2 max-w-3xl leading-relaxed text-ink-3">{data.goal}</p>
             <div className="mt-5 flex flex-wrap items-center gap-2 text-xs font-medium">
               <span className="chip chip-neutral">{data.tasks.length} tasks</span>
               <span className="chip chip-neutral">{totalMins}m planned</span>
@@ -126,10 +126,15 @@ export default async function WeekPage({
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
               <ViewControls />
               <ScheduleModeBadge />
-              <p className="text-xs leading-relaxed text-ink-4">
-                Done asks for a logged attempt + verification · Known skips with evidence · both
-                count separately.
-              </p>
+              <details className="text-xs leading-relaxed text-ink-4">
+                <summary className="min-h-9 cursor-pointer font-semibold text-ink-3 underline-offset-2 hover:underline focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none">
+                  How statuses work
+                </summary>
+                <p className="mt-1 max-w-md">
+                  Done asks for a logged attempt + verification · Known skips with evidence ·
+                  both count separately.
+                </p>
+              </details>
             </div>
           </div>
           <div className="hidden shrink-0 pt-1 sm:block">

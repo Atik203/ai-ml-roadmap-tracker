@@ -29,21 +29,46 @@ export default function SettingsPage() {
         original balanced layout anytime without losing progress.
       </p>
 
-      <div className="mt-6">
+      <nav
+        aria-label="Settings sections"
+        className="no-print sticky top-[65px] z-20 mt-5 -mx-4 overflow-x-auto border-y border-line bg-page/90 px-4 py-2 backdrop-blur [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:top-0"
+      >
+        <ul className="flex gap-1.5 text-xs font-semibold">
+          {[
+            ["study", "Study"],
+            ["account", "Account"],
+            ["ielts", "IELTS"],
+            ["protocol", "AI protocol"],
+            ["backup", "Backup"],
+            ["app", "App"],
+          ].map(([id, label]) => (
+            <li key={id}>
+              <a
+                href={`#${id}`}
+                className="inline-flex min-h-9 items-center rounded-full px-3 text-ink-2 ring-1 ring-line transition hover:text-accent hover:ring-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+              >
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div id="study" className="mt-6 scroll-mt-28">
         <SettingsForm />
       </div>
 
-      <div className="mt-6">
+      <div id="account" className="mt-6 scroll-mt-28">
         <AccountCard />
       </div>
 
-      <div className="mt-6 grid gap-6">
+      <div id="ielts" className="mt-6 grid scroll-mt-28 gap-6">
         <IeltsScores />
         <LocalIeltsCourseCard />
         <IeltsWritingCoach />
       </div>
 
-      <section className="mt-6 rounded-3xl border border-line bg-surface p-5 shadow-sm sm:p-6">
+      <section id="protocol" className="mt-6 scroll-mt-28 rounded-3xl border border-line bg-surface p-5 shadow-sm sm:p-6">
         <h2 className="font-display text-xl font-semibold text-ink">AI-native learning protocol</h2>
         <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink-3">
           <li>
@@ -71,7 +96,7 @@ export default function SettingsPage() {
         </ul>
       </section>
 
-      <section className="mt-6 rounded-3xl border border-line bg-surface p-5 shadow-sm sm:p-6">
+      <section id="backup" className="mt-6 scroll-mt-28 rounded-3xl border border-line bg-surface p-5 shadow-sm sm:p-6">
         <h2 className="font-display text-xl font-semibold text-ink">Backup &amp; export</h2>
         <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-ink-3">
           Download everything as one JSON file — task statuses, reflections and Known evidence,
@@ -90,7 +115,7 @@ export default function SettingsPage() {
         </div>
       </section>
 
-      <section className="mt-6 rounded-3xl border border-line bg-surface p-5 shadow-sm sm:p-6">
+      <section id="app" className="mt-6 scroll-mt-28 rounded-3xl border border-line bg-surface p-5 shadow-sm sm:p-6">
         <h2 className="font-display text-xl font-semibold text-ink">App &amp; offline</h2>
         <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-ink-3">
           Install the tracker as an app for a full-screen, offline-capable shell. Progress edits
