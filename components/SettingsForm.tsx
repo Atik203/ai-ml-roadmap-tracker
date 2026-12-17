@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { CheckCircle2, Save } from "lucide-react";
 import { useSettings } from "@/lib/settings";
+import { DEFAULT_SCHEDULE_MODE, type ScheduleMode } from "@/lib/schedule";
 import { localDateStr, parseYmd } from "@/lib/dates";
 import { toast } from "sonner";
 
@@ -11,6 +12,7 @@ export default function SettingsForm() {
   const [startDate, setStartDate] = useState("");
   const [weeklyHours, setWeeklyHours] = useState("");
   const [ieltsTarget, setIeltsTarget] = useState("");
+  const [scheduleMode, setScheduleMode] = useState<ScheduleMode>(DEFAULT_SCHEDULE_MODE);
   const [dirty, setDirty] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -23,7 +25,8 @@ export default function SettingsForm() {
     setStartDate(settings.startDate ?? "");
     setWeeklyHours(settings.weeklyHours != null ? String(settings.weeklyHours) : "");
     setIeltsTarget(settings.ieltsTarget != null ? String(settings.ieltsTarget) : "");
-  }, [settings.startDate, settings.weeklyHours, settings.ieltsTarget, dirty]);
+    setScheduleMode(settings.scheduleMode);
+  }, [settings.startDate, settings.weeklyHours, settings.ieltsTarget, settings.scheduleMode, dirty]);
 
   useEffect(() => {
     return () => {
@@ -68,9 +71,11 @@ export default function SettingsForm() {
           startDate: startDate || null,
           weeklyHours: wh,
           ieltsTarget: it,
-          scheduleMode: settings.scheduleMode,
+          scheduleMode,
         });
-        toast.success("Settings saved", { description: "Today’s plan and pace projection updated." });
+        toast.success("Settings saved", {
+          description: "Today’s plan, study-day layout and pace projection updated.",
+        });
         setDirty(false);
         setSaved(true);
         if (savedTimer.current) window.clearTimeout(savedTimer.current);
@@ -162,6 +167,62 @@ export default function SettingsForm() {
           </p>
         </div>
       </div>
+      <fieldset
+        id="study-layout"
+        className="mt-6 scroll-mt-28 rounded-2xl border border-line-2 bg-surface-2 p-4"
+      >
+        <legend className="px-1 text-sm font-semibold text-ink-2">Study-day layout</legend>
+        <div className="mt-1 grid gap-2 sm:grid-cols-2">
+          <label className="flex min-h-11 cursor-pointer items-start gap-2.5 rounded-xl border border-line-2 bg-surface p-3 transition hover:border-accent focus-within:ring-2 focus-within:ring-accent has-[:checked]:border-accent has-[:checked]:bg-accent-soft">
+            <input
+              type="radio"
+              name="scheduleMode"
+              value="block"
+              checked={scheduleMode === "block"}
+              onChange={() => {
+                setScheduleMode("block");
+                setDirty(true);
+              }}
+              className="mt-0.5 size-4 shrink-0 accent-emerald-600"
+            />
+            <span>
+              <span className="block text-sm font-semibold text-ink">
+                Block week — 3 subjects/day (recommended)
+              </span>
+              <span className="mt-0.5 block text-xs leading-relaxed text-ink-3">
+                AI/ML every day, plus DSA + IELTS on Mon/Wed/Thu and Software + Core CS on
+                Tue/Fri. Saturday is review, Sunday rest.
+              </span>
+            </span>
+          </label>
+          <label className="flex min-h-11 cursor-pointer items-start gap-2.5 rounded-xl border border-line-2 bg-surface p-3 transition hover:border-accent focus-within:ring-2 focus-within:ring-accent has-[:checked]:border-accent has-[:checked]:bg-accent-soft">
+            <input
+              type="radio"
+              name="scheduleMode"
+              value="balanced"
+              checked={scheduleMode === "balanced"}
+              onChange={() => {
+                setScheduleMode("balanced");
+                setDirty(true);
+              }}
+              className="mt-0.5 size-4 shrink-0 accent-emerald-600"
+            />
+            <span>
+              <span className="block text-sm font-semibold text-ink">
+                Balanced week — all tracks daily
+              </span>
+              <span className="mt-0.5 block text-xs leading-relaxed text-ink-3">
+                The original layout: AI/ML, Software, Core CS, DSA and IELTS spread across each
+                focus day.
+              </span>
+            </span>
+          </label>
+        </div>
+        <p className="mt-2 text-xs leading-relaxed text-ink-4">
+          Only the day each task appears on changes — all 1,066 tasks, planned minutes, resources,
+          prerequisites and your completed work stay the same.
+        </p>
+      </fieldset>
       {error && (
         <p role="alert" className="mt-4 rounded-xl border border-danger/30 bg-danger/5 px-3 py-2 text-sm font-medium text-danger">
           {error}

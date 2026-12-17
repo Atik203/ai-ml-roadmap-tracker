@@ -23,8 +23,10 @@ export default function SettingsPage() {
       <p className="text-[11px] font-bold tracking-[0.22em] text-accent uppercase">Settings</p>
       <h1 className="font-display mt-2 text-3xl font-semibold text-ink">Your study rhythm</h1>
       <p className="mt-2 max-w-2xl leading-relaxed text-ink-3">
-        Set your start date, weekly hours target and IELTS target band — the dashboard opens on
-        today’s tasks, your momentum, pace projection and catch-up plan follow automatically.
+        Set your start date, weekly hours target, IELTS target band and study-day layout — the
+        dashboard opens on today’s tasks, and your momentum, pace projection and catch-up plan
+        follow automatically. The default block week fits 3 subjects per day; switch to the
+        original balanced layout anytime without losing progress.
       </p>
 
       <div className="mt-6">
