@@ -114,10 +114,16 @@ function validateBlockSchedule(weeks: WeekFile[], schedule: BlockScheduleFile) {
       const subjects = new Set(
         tasks.map((t) => learningSubject(t.type)).filter((s): s is string => s !== null),
       );
-      const cap = week.week === 32 && d === 5 ? 4 : 3;
-      assert.ok(
-        subjects.size <= cap,
-        `week ${week.week} day ${d} subjects ${[...subjects].join(",")} <= ${cap}`,
+      const expectedSubjects =
+        d === 2 || d === 5
+          ? week.week === 32 && d === 5
+            ? ["AI/ML", "Core CS", "DSA", "Software"]
+            : ["AI/ML", "Core CS", "Software"]
+          : ["AI/ML", "DSA", "IELTS"];
+      assert.deepEqual(
+        [...subjects].sort(),
+        [...expectedSubjects].sort(),
+        `week ${week.week} day ${d} subjects ${[...subjects].join(",")} match block template`,
       );
     }
   }

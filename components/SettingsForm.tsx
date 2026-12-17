@@ -191,7 +191,7 @@ export default function SettingsForm() {
               </span>
               <span className="mt-0.5 block text-xs leading-relaxed text-ink-3">
                 AI/ML every day, plus DSA + IELTS on Mon/Wed/Thu and Software + Core CS on
-                Tue/Fri. Saturday is review, Sunday rest.
+                Tue/Fri. Weekends are review (or rest on deload weeks) and rest.
               </span>
             </span>
           </label>

@@ -181,6 +181,14 @@ def solve_week(week: dict) -> dict[int, list[str]]:
                 days = dict(fixed)
                 days.update(assignment)
                 days.update(sw_assign)
+                # Both Tuesday and Friday must carry Software and Core CS so every
+                # focus day has its template's three learning subjects.
+                for day in (2, 5):
+                    day_types = {
+                        by_id[tid]["type"] for tid, assigned in sw_assign.items() if assigned == day
+                    }
+                    if "software" not in day_types or "core-cs" not in day_types:
+                        return
                 # Check every edge whose dependent is not a skill yet; skill
                 # prerequisites are enforced while picking their day below.
                 for t in tasks:
@@ -189,23 +197,38 @@ def solve_week(week: dict) -> dict[int, list[str]]:
                     for p in prereqs[t["id"]]:
                         if p in days and days[p] > days[t["id"]]:
                             return
-                # Assign DSA + IELTS greedily to days 1/3/4 by lowest load.
+                # Seed one DSA and one IELTS on each of Days 1/3/4 (so every
+                # focus day has 3 subjects), then balance remaining tasks by load.
                 skill_loads = Counter(loads)
-                skill_order = sorted(
-                    skills,
-                    key=lambda t: (-t["plannedMinutes"], -len(prereqs[t["id"]]), cidx[t["id"]]),
-                )
-                for t in skill_order:
-                    earliest = max((days[p] for p in prereqs[t["id"]]), default=1)
-                    candidates = [d for d in (1, 3, 4) if d >= earliest]
-                    if not candidates:
-                        if earliest <= 5:
-                            candidates = [5]
-                        else:
+                for skill_type in ("dsa", "ielts"):
+                    remaining = [t for t in skills if t["type"] == skill_type]
+                    for seed_day in (1, 3, 4):
+                        eligible = []
+                        for t in remaining:
+                            earliest = max((days[p] for p in prereqs[t["id"]]), default=1)
+                            if earliest <= seed_day:
+                                eligible.append((earliest, -t["plannedMinutes"], -cidx[t["id"]], t))
+                        if not eligible:
                             return
-                    day = min(candidates, key=lambda d: (skill_loads[d], d))
-                    days[t["id"]] = day
-                    skill_loads[day] += t["plannedMinutes"]
+                        eligible.sort(key=lambda item: (-item[0], item[1], item[2]))
+                        chosen = eligible[0][3]
+                        remaining.remove(chosen)
+                        days[chosen["id"]] = seed_day
+                        skill_loads[seed_day] += chosen["plannedMinutes"]
+                    remaining.sort(
+                        key=lambda t: (-t["plannedMinutes"], -len(prereqs[t["id"]]), cidx[t["id"]])
+                    )
+                    for t in remaining:
+                        earliest = max((days[p] for p in prereqs[t["id"]]), default=1)
+                        candidates = [d for d in (1, 3, 4) if d >= earliest]
+                        if not candidates:
+                            if earliest <= 5:
+                                candidates = [5]
+                            else:
+                                return
+                        day = min(candidates, key=lambda d: (skill_loads[d], d))
+                        days[t["id"]] = day
+                        skill_loads[day] += t["plannedMinutes"]
                 for t in tasks:
                     for p in prereqs[t["id"]]:
                         if days[p] > days[t["id"]]:
@@ -352,10 +375,15 @@ def validate_schedule(weeks: list[dict], schedule: dict) -> dict:
             if not any(by_id[tid]["type"] in AI_TYPES for tid in ids):
                 raise AssertionError(f"Week {wn} day {d}: missing AI/ML deep block")
             groups = subject_groups([by_id[tid] for tid in ids])
-            cap = 4 if (wn, d) in ALLOWED_FOUR_SUBJECT_DAYS else SUBJECT_CAP
-            if len(groups) > cap:
+            if (wn, d) in ALLOWED_FOUR_SUBJECT_DAYS:
+                expected_groups = {"AI/ML", "Software", "Core CS", "DSA"}
+            elif d in (2, 5):
+                expected_groups = {"AI/ML", "Software", "Core CS"}
+            else:
+                expected_groups = {"AI/ML", "DSA", "IELTS"}
+            if groups != expected_groups:
                 raise AssertionError(
-                    f"Week {wn} day {d}: {len(groups)} learning subjects {sorted(groups)} exceeds cap {cap}"
+                    f"Week {wn} day {d}: subjects {sorted(groups)} do not match template {sorted(expected_groups)}"
                 )
         wk_max = max(focus_minutes.values())
         weekly_max.append(wk_max)

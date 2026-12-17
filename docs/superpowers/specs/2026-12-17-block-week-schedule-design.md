@@ -1,7 +1,7 @@
 # Block Week Schedule — Design Spec
 
 **Date:** 2026-12-17
-**Status:** Approved for planning (execution pending)
+**Status:** Implemented (review fixes applied 2026-12-17)
 
 ## Problem
 
@@ -26,7 +26,7 @@ The 32-week roadmap currently spreads all five tracks (AI/ML, DSA, IELTS, Softwa
 - Deload weeks (`week % 4 === 0`) keep the Month gate task on Day 5; Day 5 is labelled "Month gate".
 - **Exception (Week 32, Day 5):** `m8-w32-d4-dsa-mock-timed-assessment` depends on a Core CS assessment that can only run Day 5, so Week 32 Day 5 carries 4 learning subjects (AI/ML, Software, Core CS, DSA) plus the Month gate. This is validated and explicitly allowed.
 - **Within-day order:** stable topological sort respecting prerequisites, prioritising subject blocks in this order: AI/ML → DSA → IELTS → Software → Core CS → Gate → Review → Rest. Cross-subject same-day prerequisites (e.g. a lab depending on a Software/Core CS task) are placed before their dependent even if that breaks block contiguity for that one task.
-- **Daily load:** focus-day planned minutes ≤ 300 (solver targets the minimum possible maximum; expected data result max 280 min on Week 32 Day 2, weekly max average ≈251 min).
+- **Daily load:** focus-day planned minutes ≤ 300 (generated data: max 285 min, weekly max average ≈251 min). Every focus day carries its template's full subject set (3 subjects; 4 only on Week 32 Day 5).
 
 ## Solver (generator)
 

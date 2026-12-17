@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { Beaker, Lightbulb, PackageCheck } from "lucide-react";
 import type { ScheduleMode, ScheduledWeek } from "@/lib/schedule";
 import { useScheduleMode } from "@/lib/use-schedule-mode";
@@ -30,8 +31,38 @@ export default function WeekPlan({
   labBaseline?: string | null;
   labMetric?: string | null;
 }) {
-  const { mode } = useScheduleMode();
+  const { mode, ready } = useScheduleMode();
   const schedule = schedules[mode] ?? schedules.block;
+
+  // Static HTML defaults to the block layout; if this device prefers
+  // balanced, the day sections move after hydration. Re-scroll instantly to
+  // the hash target once the real layout is on screen, then once more after
+  // the next frame because content-visibility:auto sections above the target
+  // can expand once they become relevant.
+  useEffect(() => {
+    if (!ready) return;
+    const hash = window.location.hash;
+    if (!hash || hash.length < 2) return;
+    let id = hash.slice(1);
+    try {
+      id = decodeURIComponent(id);
+    } catch {
+      /* keep raw hash */
+    }
+    const jump = () => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ block: "start", behavior: "instant" });
+    };
+    let raf2 = 0;
+    const raf1 = window.requestAnimationFrame(() => {
+      jump();
+      raf2 = window.requestAnimationFrame(jump);
+    });
+    return () => {
+      window.cancelAnimationFrame(raf1);
+      window.cancelAnimationFrame(raf2);
+    };
+  }, [ready, mode]);
 
   const navDays: DayNavItem[] = schedule.days.map((d) => ({
     day: d.day,
