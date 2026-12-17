@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { countByStatus, useTaskProgress } from "@/lib/progress";
 import { useTodayPosition } from "@/lib/today";
@@ -10,6 +11,16 @@ export type DayNavItem = { day: number; label: string; minutes: number; taskIds:
 export function WeekDayNav({ week, days }: { week: number; days: DayNavItem[] }) {
   const pos = useTodayPosition();
   const { map } = useTaskProgress();
+  const activeRef = useRef<HTMLAnchorElement | null>(null);
+
+  // Keep today's pill visible in the horizontally scrolling rail on mobile.
+  useEffect(() => {
+    const el = activeRef.current;
+    if (!el) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ inline: "center", block: "nearest", behavior: reduce ? "auto" : "smooth" });
+  }, [pos.week, pos.day]);
+
   return (
     <nav
       aria-label="Days of this week"
@@ -23,8 +34,9 @@ export function WeekDayNav({ week, days }: { week: number; days: DayNavItem[] })
           return (
             <a
               key={day}
+              ref={isToday ? activeRef : undefined}
               href={`#day-${day}`}
-              aria-current={isToday ? "true" : undefined}
+              aria-current={isToday ? "location" : undefined}
               className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none ${
                 isToday
                   ? "bg-emerald-700 text-white ring-1 ring-emerald-700"

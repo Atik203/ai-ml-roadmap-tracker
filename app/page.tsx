@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BookOpen, CalendarRange, CloudUpload } from "lucide-react";
 import Dashboard from "@/components/Dashboard";
+import HomeHero from "@/components/HomeHero";
 import CurrentWeekSpotlight from "@/components/CurrentWeekSpotlight";
 import DsaReviewQueue from "@/components/DsaReviewQueue";
 import BooksLibrary, { type BookView } from "@/components/BooksLibrary";
@@ -134,60 +135,15 @@ export default function Home() {
 
   return (
     <main id="main-content" className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-      {/* Hero */}
-      <section className="animate-rise bg-grid-dark relative overflow-hidden rounded-[28px] bg-[#0b130f] px-6 py-9 text-[#f3efe4] sm:px-10 sm:py-12">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-40 -right-32 size-96 rounded-full bg-emerald-500/15 blur-3xl"
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -bottom-48 left-1/3 size-80 rounded-full bg-amber-400/5 blur-3xl"
-        />
-        <div className="relative">
-          <p className="text-[11px] font-bold tracking-[0.22em] text-emerald-300 uppercase">
-            {weeks.length > 0
-              ? `Months ${weeks[0].month}–${weeks[weeks.length - 1].month} · Live now`
-              : "Roadmap"}
-          </p>
-          <h1 className="font-display mt-3 max-w-2xl text-4xl leading-[1.05] font-semibold text-balance sm:text-5xl">
-            Know where you stand. Then move, day by day.
-          </h1>
-          <p className="mt-4 max-w-2xl leading-relaxed text-white/70">
-            Every roadmap item broken into timed daily tasks — theory, exact book sections
-            with page numbers, labs linked to GitHub notebooks, DSA and IELTS. Mark each
-            task <span className="text-white/90">Todo</span>,{" "}
-            <span className="text-amber-300">In Progress</span>,{" "}
-            <span className="text-emerald-300">Done</span> (with a logged attempt) or{" "}
-            <span className="text-slate-300">Known</span> (proof of prior mastery);
-            after GitHub login your progress syncs across devices.
-          </p>
-          <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/10 ring-1 ring-white/10 sm:grid-cols-4">
-            {stats.map((s) => (
-              <div key={s.label} className="bg-white/[0.04] px-4 py-4">
-                <dt className="mt-0.5 block text-[11px] font-medium tracking-wide text-white/65 uppercase">
-                  {s.label}
-                </dt>
-                <dd className="font-display text-2xl font-semibold tabular-nums">{s.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Link
-              href="/week/1"
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-emerald-500 px-5 text-sm font-semibold text-emerald-950 transition hover:bg-emerald-400 focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:outline-none"
-            >
-              Start Week 1 <ArrowRight className="size-4" aria-hidden />
-            </Link>
-            <a
-              href="#weeks"
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-5 text-sm font-medium text-white/80 transition hover:border-white/40 hover:text-white focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:outline-none"
-            >
-              Browse 32 weeks
-            </a>
-          </div>
-        </div>
-      </section>
+      <HomeHero
+        stats={stats}
+        weeksLabel={
+          weeks.length > 0
+            ? `Months ${weeks[0].month}–${weeks[weeks.length - 1].month} · Live now`
+            : "Roadmap"
+        }
+        themes={Object.fromEntries(weeks.map((w) => [w.week, w.theme]))}
+      />
 
       {/* Personalised surface: Today + momentum (heatmap, pace, catch-up, share) */}
       <Dashboard weeks={dashWeeks} />
