@@ -1,29 +1,16 @@
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Beaker,
-  Flag,
-  Lightbulb,
-  PackageCheck,
-} from "lucide-react";
-import DayOverviewCard from "@/components/DayOverviewCard";
+import { ArrowLeft, ArrowRight, Flag } from "lucide-react";
 import { WeekRing } from "@/components/ProgressRing";
-import TaskCard from "@/components/TaskCard";
-import TaskShell from "@/components/TaskShell";
 import ViewControls from "@/components/ViewControls";
-import { WeekDayNav, DayTodayBadge, type DayNavItem } from "@/components/WeekDayNav";
+import ScheduleModeBadge from "@/components/ScheduleModeBadge";
+import WeekPlan from "@/components/WeekPlan";
 import CheckpointQuiz from "@/components/CheckpointQuiz";
 import WeeklyReview from "@/components/WeeklyReview";
 import WeekProgress from "@/components/WeekProgress";
-import {
-  MONTH_NAMES,
-  getAvailableWeeks,
-  getWeek,
-  tasksByDay,
-} from "@/lib/content";
+import { MONTH_NAMES, getAvailableWeeks, getBlockSchedule, getWeek } from "@/lib/content";
+import { scheduleWeek, type ScheduleMode, type ScheduledWeek } from "@/lib/schedule";
 
 export function generateStaticParams() {
   return getAvailableWeeks().map((w) => ({ week: String(w.week) }));
@@ -52,13 +39,6 @@ export async function generateMetadata({
   }
 }
 
-function dayLabelFor(week: number, day: number, compact = false): string {
-  if (day === 6) return "Review";
-  if (day === 7) return "Rest";
-  if (week % 4 === 0 && day === 5) return compact ? "Gate" : "Month gate";
-  return compact ? `Day ${day}` : `Focus day ${day}`;
-}
-
 export default async function WeekPage({
   params,
 }: {
@@ -82,25 +62,12 @@ export default async function WeekPage({
   const requiredIds = (tasks: typeof data.tasks) =>
     tasks.filter((t) => t.type !== "rest" && !t.optional).map((t) => t.id);
   const requiredWeekIds = requiredIds(data.tasks);
-  const labelForDay = (day: number, tasks: typeof data.tasks) => {
-    if (tasks.length > 0 && tasks.every((t) => t.type === "rest")) return "Rest";
-    return dayLabelFor(week, day);
-  };
 
-  const navDays: DayNavItem[] = [];
-  for (let day = 1; day <= 7; day += 1) {
-    const tasks = tasksByDay(data, day);
-    if (tasks.length === 0) continue;
-    navDays.push({
-      day,
-      label:
-        tasks.length > 0 && tasks.every((t) => t.type === "rest")
-          ? "Rest"
-          : dayLabelFor(week, day, true),
-      minutes: tasks.reduce((n, t) => n + t.plannedMinutes, 0),
-      taskIds: requiredIds(tasks),
-    });
-  }
+  const block = getBlockSchedule();
+  const schedules: Record<ScheduleMode, ScheduledWeek> = {
+    balanced: scheduleWeek(data, "balanced", block),
+    block: scheduleWeek(data, "block", block),
+  };
 
   const taskCheckpoints = data.tasks
     .filter((t) => Array.isArray(t.checkpoint) && t.checkpoint.length > 0)
@@ -137,6 +104,7 @@ export default async function WeekPage({
             </div>
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
               <ViewControls />
+              <ScheduleModeBadge />
               <p className="text-xs leading-relaxed text-ink-4">
                 Done asks for a logged attempt + verification · Known skips with evidence · both
                 count separately.
@@ -152,122 +120,15 @@ export default async function WeekPage({
         </div>
       </header>
 
-      {/* Week at a glance */}
-      <div className="animate-rise mt-8">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-display text-xl font-semibold text-ink">Week at a glance</h2>
-          <p className="text-xs text-ink-4">
-            Ring = required tasks complete · bar = planned time by task type
-          </p>
-        </div>
-        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4" style={{ animationDelay: "60ms" }}>
-          {[1, 2, 3, 4, 5, 6, 7].map((day) => {
-            const tasks = tasksByDay(data, day);
-            if (tasks.length === 0) return null;
-            return (
-              <DayOverviewCard
-                key={day}
-                week={week}
-                day={day}
-                label={labelForDay(day, tasks)}
-                minutes={tasks.reduce((n, t) => n + t.plannedMinutes, 0)}
-                tasks={tasks.map((t) => ({
-                  id: t.id,
-                  title: t.title,
-                  type: t.type,
-                  plannedMinutes: t.plannedMinutes,
-                  optional: t.optional === true,
-                  order: t.order,
-                }))}
-              />
-            );
-          })}
-        </div>
-      </div>
-
-      <div className="animate-rise mt-8 grid gap-3 md:grid-cols-2" style={{ animationDelay: "80ms" }}>
-        {data.keyModel && (
-          <div className="flex gap-3 rounded-2xl border border-line bg-surface p-4">
-            <Lightbulb className="mt-0.5 size-5 shrink-0 text-warn" aria-hidden />
-            <p className="text-sm leading-relaxed text-ink-2">
-              <span className="font-semibold text-ink">Key model. </span>
-              {data.keyModel}
-            </p>
-          </div>
-        )}
-        {data.artifact && (
-          <div className="flex gap-3 rounded-2xl border border-accent-line bg-accent-soft p-4">
-            <PackageCheck className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden />
-            <p className="text-sm leading-relaxed text-ink-2">
-              <span className="font-semibold text-ink">Week artifact. </span>
-              {data.artifact}
-            </p>
-          </div>
-        )}
-        {data.labSetup && (
-          <div className="flex gap-3 rounded-2xl border border-line bg-surface p-4 md:col-span-2">
-            <Beaker className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden />
-            <p className="text-sm leading-relaxed text-ink-2">
-              <span className="font-semibold text-ink">Lab setup. </span>
-              {data.labSetup}
-              {data.labBaseline && (
-                <>
-                  {" "}
-                  <span className="font-semibold text-ink">Baseline:</span> {data.labBaseline}
-                </>
-              )}
-              {data.labMetric && (
-                <>
-                  {" "}
-                  <span className="font-semibold text-ink">Metric:</span> {data.labMetric}
-                </>
-              )}
-            </p>
-          </div>
-        )}
-      </div>
-
-      {/* Sticky day navigator with today highlight */}
-      <WeekDayNav week={week} days={navDays} />
-
-      {[1, 2, 3, 4, 5, 6, 7].map((day) => {
-        const tasks = tasksByDay(data, day);
-        if (tasks.length === 0) return null;
-        const mins = tasks.reduce((n, t) => n + t.plannedMinutes, 0);
-        const dayLabel = labelForDay(day, tasks);
-        return (
-          <section key={day} id={`day-${day}`} className="day-section mt-10 scroll-mt-36">
-            <div className="flex gap-4 sm:gap-5">
-              <div className="hidden flex-col items-center sm:flex" aria-hidden>
-                <span
-                  className={`font-display grid size-11 shrink-0 place-items-center rounded-full text-lg font-semibold ${
-                    dayLabel === "Rest" ? "bg-surface-3 text-ink-3" : "bg-[#0b130f] text-emerald-300"
-                  }`}
-                >
-                  {day}
-                </span>
-                <span className="mt-2 w-px flex-1 bg-line" />
-              </div>
-              <div className="min-w-0 flex-1">
-                <h2 className="font-display flex flex-wrap items-center justify-between gap-2 text-xl font-semibold text-ink">
-                  <span className="flex flex-wrap items-center gap-2">
-                    Day {day} <span className="text-ink-3">— {dayLabel}</span>
-                    <DayTodayBadge week={week} day={day} />
-                  </span>
-                  <span className="font-sans text-sm font-normal text-ink-4 tabular-nums">{mins}m planned</span>
-                </h2>
-                <div className="mt-4 grid gap-3">
-                  {tasks.map((t) => (
-                    <TaskShell key={t.id} taskId={t.id}>
-                      <TaskCard task={t} />
-                    </TaskShell>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </section>
-        );
-      })}
+      <WeekPlan
+        week={week}
+        schedules={schedules}
+        keyModel={data.keyModel}
+        artifact={data.artifact}
+        labSetup={data.labSetup}
+        labBaseline={data.labBaseline}
+        labMetric={data.labMetric}
+      />
 
       {data.interviewFocus && data.interviewFocus.length > 0 && (
         <section className="bg-grid-dark mt-14 rounded-3xl bg-[#0b130f] p-6 text-white sm:p-8">

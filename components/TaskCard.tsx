@@ -18,7 +18,8 @@ import {
   Trophy,
   type LucideIcon,
 } from "lucide-react";
-import { GITHUB_REPO, type Task } from "@/lib/content";
+import { GITHUB_REPO } from "@/lib/repo";
+import type { Task } from "@/lib/content";
 import StatusToggle from "./StatusToggle";
 import TaskReflection from "./TaskReflection";
 import YoutubeEmbed from "./YoutubeEmbed";
