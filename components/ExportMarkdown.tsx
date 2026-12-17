@@ -4,6 +4,7 @@ import { useState } from "react";
 import { FileText } from "lucide-react";
 import { toast } from "sonner";
 import { STORAGE_KEYS, readJson } from "@/lib/storage-keys";
+import { useScheduleMode } from "@/lib/use-schedule-mode";
 import { localDateStr, formatDuration, parseYmd } from "@/lib/dates";
 import type { SearchIndex } from "@/lib/search-types";
 
@@ -43,6 +44,7 @@ function sum(values: number[]): number {
  * trackers, DSA reviews and the last 14 days of focus time.
  */
 export default function ExportMarkdown() {
+  const { mode } = useScheduleMode();
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -73,6 +75,8 @@ export default function ExportMarkdown() {
 
       const taskById = new Map(index.tasks.map((t) => [t.id, t]));
       const taskStatus = (id: string): string => (progress[id] && progress[id] !== "todo" ? progress[id] : "todo");
+      const scheduledDay = (t: SearchIndex["tasks"][number]) =>
+        mode === "block" ? (t.blockDay ?? t.day) : t.day;
 
       let done = 0;
       let known = 0;
@@ -92,6 +96,7 @@ export default function ExportMarkdown() {
       lines.push(`- Start date: ${settings.startDate && parseYmd(settings.startDate) ? settings.startDate : "not set"}`);
       lines.push(`- Weekly hours target: ${settings.weeklyHours ?? "not set (roadmap default 22 h/week)"}`);
       lines.push(`- IELTS target band: ${settings.ieltsTarget != null ? settings.ieltsTarget.toFixed(1) : "not set"}`);
+      lines.push(`- Schedule layout: ${mode === "block" ? "Block week (3 subjects/day)" : "Balanced week (all tracks daily)"}`);
       lines.push("");
       lines.push("## Progress");
       lines.push(`- **Done:** ${done} / ${index.tasks.length}`);
@@ -138,7 +143,12 @@ export default function ExportMarkdown() {
             const s = taskStatus(t.id);
             return s === "done" || s === "skipped";
           })
-          .sort((a, b) => a.day - b.day);
+          .sort(
+            (a, b) =>
+              scheduledDay(a) - scheduledDay(b) ||
+              a.day - b.day ||
+              (a.blockOrder ?? 0) - (b.blockOrder ?? 0),
+          );
         if (items.length === 0) continue;
         if (!anyTask) anyTask = true;
         lines.push(`### Week ${w.week} — ${w.theme}`, "");
@@ -146,13 +156,13 @@ export default function ExportMarkdown() {
           const s = taskStatus(t.id);
           const n = notes[t.id];
           if (s === "done") {
-            lines.push(`- [x] **${t.title}** _(Day ${t.day}, ${t.minutes}m)_`);
+            lines.push(`- [x] **${t.title}** _(Day ${scheduledDay(t)}, ${t.minutes}m)_`);
             if (n?.attempt || n?.verified) {
               if (n?.attempt) lines.push(`  - Attempt: ${oneLine(n.attempt)}`);
               if (n?.verified) lines.push(`  - Verified: ${oneLine(n.verified)}`);
             }
           } else {
-            lines.push(`- [Known] **${t.title}** _(Day ${t.day}, ${t.minutes}m)_`);
+            lines.push(`- [Known] **${t.title}** _(Day ${scheduledDay(t)}, ${t.minutes}m)_`);
             if (n?.knownEvidence) lines.push(`  - Evidence: ${oneLine(n.knownEvidence)}`);
           }
         }

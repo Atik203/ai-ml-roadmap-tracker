@@ -15,6 +15,7 @@ import {
 import { dayDiffISO, formatShortDate } from "@/lib/dates";
 import { toast } from "sonner";
 import { useClientToday } from "@/lib/today";
+import { useScheduleMode } from "@/lib/use-schedule-mode";
 
 const GRADES: { grade: ReviewGrade; label: string; hint: string }[] = [
   { grade: "again", label: "Again", hint: "Reset to 1 day" },
@@ -29,9 +30,16 @@ function weekDayFromId(taskId: string): { week: number; day: number } | null {
   return { week: Number(m[1]), day: Number(m[2]) };
 }
 
-export default function DsaReviewQueue({ labels }: { labels?: Record<string, string> }) {
+export default function DsaReviewQueue({
+  labels,
+  locations,
+}: {
+  labels?: Record<string, string>;
+  locations?: Record<string, { week: number; day: number; blockDay: number }>;
+}) {
   const [reviews, setReviews] = useState<Record<string, ReviewEntry>>({});
   const [flash, setFlash] = useState<string | null>(null);
+  const { mode } = useScheduleMode();
 
   useEffect(() => {
     const refresh = () => setReviews(loadReviews());
@@ -86,7 +94,10 @@ export default function DsaReviewQueue({ labels }: { labels?: Record<string, str
           {due.length > 0 && (
             <ul className="mt-3 space-y-2">
               {due.map((e) => {
-                const wd = weekDayFromId(e.taskId);
+                const loc = locations?.[e.taskId];
+                const wd = loc
+                  ? { week: loc.week, day: mode === "block" ? loc.blockDay : loc.day }
+                  : weekDayFromId(e.taskId);
                 const overdue = Math.max(0, dayDiffISO(e.due, today));
                 const label = labelFor(e);
                 const step = e.step ?? 3;
@@ -104,7 +115,7 @@ export default function DsaReviewQueue({ labels }: { labels?: Record<string, str
                       </div>
                       {wd && (
                         <Link
-                          href={`/week/${wd.week}#day-${wd.day}`}
+                          href={`/week/${wd.week}#task-${e.taskId}`}
                           aria-label={`Open ${label} in Week ${wd.week}, Day ${wd.day}`}
                           className="inline-flex min-h-11 items-center gap-1 rounded-full bg-surface px-3 text-xs font-semibold text-accent ring-1 ring-accent-line transition hover:ring-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
                         >

@@ -4,6 +4,8 @@ export type SearchTask = {
   type: string;
   week: number;
   day: number;
+  blockDay: number;
+  blockOrder: number;
   minutes: number;
   optional?: boolean;
   nc150?: boolean;

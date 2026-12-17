@@ -2,7 +2,7 @@
    Network-first for navigations (falls back to /offline.html), cache-first for
    fingerprinted Next static assets. Never intercepts RSC data requests or
    cross-origin traffic (Supabase, YouTube thumbnails, GitHub). */
-const VERSION = "roadmap-v1";
+const VERSION = "roadmap-v2";
 const SHELL = ["/offline.html", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -53,9 +53,25 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // Search index changes whenever content or the block schedule changes:
+  // network-first with cache fallback so installed PWAs never keep stale days.
+  if (url.pathname === "/search-index") {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(VERSION).then((cache) => cache.put(req, copy)).catch(() => undefined);
+          }
+          return res;
+        })
+        .catch(() => caches.match(req).then((hit) => hit || Response.error())),
+    );
+    return;
+  }
+
   const isStatic =
     url.pathname.startsWith("/_next/static/") ||
-    url.pathname === "/search-index" ||
     url.pathname.startsWith("/icon-") ||
     url.pathname === "/apple-icon.png" ||
     url.pathname === "/favicon-64.png";

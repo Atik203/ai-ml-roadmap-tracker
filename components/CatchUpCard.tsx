@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, LifeBuoy } from "lucide-react";
-import type { DashWeek } from "@/lib/dashboard-types";
+import type { DashTask, DashWeek } from "@/lib/dashboard-types";
 import { useTaskProgress } from "@/lib/progress";
 import { useTodayPosition } from "@/lib/today";
+import { useScheduleMode } from "@/lib/use-schedule-mode";
 
 /**
  * Catch-up planner: when earlier days of the current week still have open
@@ -14,6 +15,8 @@ import { useTodayPosition } from "@/lib/today";
 export default function CatchUpCard({ weeks }: { weeks: DashWeek[] }) {
   const { map } = useTaskProgress();
   const pos = useTodayPosition();
+  const { mode } = useScheduleMode();
+  const schedDay = (t: DashTask) => (mode === "block" ? t.blockDay : t.day);
 
   if (!pos.started || pos.finished || !pos.week || !pos.day) return null;
   const currentWeek = pos.week;
@@ -26,14 +29,14 @@ export default function CatchUpCard({ weeks }: { weeks: DashWeek[] }) {
     return s !== "done" && s !== "skipped";
   };
   const overdue = week.tasks
-    .filter((t) => t.day < currentDay && isOpen(t.id))
-    .sort((a, b) => a.day - b.day || a.order - b.order);
+    .filter((t) => schedDay(t) < currentDay && isOpen(t.id))
+    .sort((a, b) => schedDay(a) - schedDay(b) || a.order - b.order);
   const overdueMins = overdue.reduce((n, t) => n + t.plannedMinutes, 0);
   const dropCandidates = week.tasks
     .filter((t) => t.optional === true && isOpen(t.id))
-    .sort((a, b) => a.day - b.day || a.order - b.order);
+    .sort((a, b) => schedDay(a) - schedDay(b) || a.order - b.order);
   const dropMins = dropCandidates.reduce((n, t) => n + t.plannedMinutes, 0);
-  const todayOpen = week.tasks.filter((t) => t.day === currentDay && isOpen(t.id));
+  const todayOpen = week.tasks.filter((t) => schedDay(t) === currentDay && isOpen(t.id));
   const todayMins = todayOpen.reduce((n, t) => n + t.plannedMinutes, 0);
 
   if (overdue.length === 0) {
@@ -91,7 +94,7 @@ export default function CatchUpCard({ weeks }: { weeks: DashWeek[] }) {
           <ul className="mt-2 space-y-1.5">
             {overdue.slice(0, 6).map((t) => (
               <li key={t.id} className="flex flex-wrap items-center gap-2 rounded-xl bg-surface-2 px-3 py-2 text-sm">
-                <span className="chip chip-neutral">D{t.day}</span>
+                <span className="chip chip-neutral">D{schedDay(t)}</span>
                 <Link
                   href={`/week/${week.week}#task-${t.id}`}
                   className="min-w-32 flex-1 leading-snug font-medium text-ink underline-offset-2 hover:underline focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
@@ -125,7 +128,7 @@ export default function CatchUpCard({ weeks }: { weeks: DashWeek[] }) {
                       href={`/week/${week.week}#task-${t.id}`}
                       className="chip chip-amber min-h-9 underline-offset-2 hover:underline"
                     >
-                      D{t.day} · {t.title.length > 46 ? `${t.title.slice(0, 43)}…` : t.title} · {t.plannedMinutes}m
+                      D{schedDay(t)} · {t.title.length > 46 ? `${t.title.slice(0, 43)}…` : t.title} · {t.plannedMinutes}m
                     </Link>
                   </li>
                 ))}

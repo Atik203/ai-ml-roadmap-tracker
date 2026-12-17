@@ -7,7 +7,8 @@ import DsaReviewQueue from "@/components/DsaReviewQueue";
 import BooksLibrary, { type BookView } from "@/components/BooksLibrary";
 import WeekProgress from "@/components/WeekProgress";
 import MonthProgress from "@/components/MonthProgress";
-import { MONTH_NAMES, getAvailableWeeks, getBooks } from "@/lib/content";
+import { MONTH_NAMES, getAvailableWeeks, getBlockSchedule, getBooks } from "@/lib/content";
+import { taskLocationMap } from "@/lib/schedule";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -41,10 +42,20 @@ export default function Home() {
     (n, w) => n + w.tasks.filter((t) => t.type === "ielts").length,
     0,
   );
+  const block = getBlockSchedule();
+  const locations = taskLocationMap(weeks, block);
   const dsaLabels: Record<string, string> = {};
+  const dsaLocations: Record<string, { week: number; day: number; blockDay: number }> = {};
   for (const w of weeks) {
     for (const t of w.tasks) {
-      if (t.type === "dsa") dsaLabels[t.id] = t.title;
+      if (t.type === "dsa") {
+        dsaLabels[t.id] = t.title;
+        dsaLocations[t.id] = {
+          week: w.week,
+          day: t.day,
+          blockDay: locations[t.id]?.blockDay ?? t.day,
+        };
+      }
     }
   }
   const grouped = [...new Set(weeks.map((w) => w.month))]
@@ -61,6 +72,8 @@ export default function Home() {
     tasks: w.tasks.map((t) => ({
       id: t.id,
       day: t.day,
+      blockDay: locations[t.id]?.blockDay ?? t.day,
+      blockOrder: locations[t.id]?.blockOrder ?? t.order,
       order: t.order,
       title: t.title,
       type: t.type,
@@ -159,7 +172,7 @@ export default function Home() {
       {/* Personalised surface: Today + momentum (heatmap, pace, catch-up, share) */}
       <Dashboard weeks={dashWeeks} />
 
-      <DsaReviewQueue labels={dsaLabels} />
+      <DsaReviewQueue labels={dsaLabels} locations={dsaLocations} />
 
       {/* Months & weeks */}
       <section id="weeks" className="mt-12 scroll-mt-24">

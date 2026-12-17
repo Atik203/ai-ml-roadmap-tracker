@@ -4,6 +4,7 @@ import { useState } from "react";
 import { CalendarPlus } from "lucide-react";
 import { toast } from "sonner";
 import { useSettings } from "@/lib/settings";
+import { useScheduleMode } from "@/lib/use-schedule-mode";
 import { useTodayPosition } from "@/lib/today";
 import { parseYmd } from "@/lib/dates";
 import { buildScheduleIcs, type CalendarDay } from "@/lib/ics";
@@ -16,6 +17,7 @@ import type { SearchIndex } from "@/lib/search-types";
  */
 export default function CalendarExport() {
   const { settings, ready } = useSettings();
+  const { mode } = useScheduleMode();
   const pos = useTodayPosition();
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
@@ -40,13 +42,14 @@ export default function CalendarExport() {
       const byDay = new Map<string, CalendarDay>();
       for (const t of index.tasks) {
         if (t.type === "rest") continue;
-        const key = `${t.week}:${t.day}`;
+        const day = mode === "block" ? (t.blockDay ?? t.day) : t.day;
+        const key = `${t.week}:${day}`;
         const existing = byDay.get(key);
         if (existing) existing.titles.push({ title: t.title, minutes: t.minutes });
         else {
           byDay.set(key, {
             week: t.week,
-            day: t.day,
+            day,
             theme: themeByWeek.get(t.week) ?? `Week ${t.week}`,
             titles: [{ title: t.title, minutes: t.minutes }],
           });

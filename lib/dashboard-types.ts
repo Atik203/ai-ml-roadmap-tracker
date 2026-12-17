@@ -1,6 +1,8 @@
 export type DashTask = {
   id: string;
   day: number;
+  blockDay: number;
+  blockOrder: number;
   order: number;
   title: string;
   type: string;

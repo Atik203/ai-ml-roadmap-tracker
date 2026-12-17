@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight, CalendarClock, CheckCircle2, Moon, Sparkles } from "lucide-react";
 import { countByStatus, useTaskProgress } from "@/lib/progress";
 import { useSettings } from "@/lib/settings";
+import { useScheduleMode } from "@/lib/use-schedule-mode";
 import { dayDiffISO, formatPrettyDate, localDateStr } from "@/lib/dates";
 import ProgressBar from "./ProgressBar";
 import StatusToggle from "./StatusToggle";
@@ -11,6 +12,8 @@ import StatusToggle from "./StatusToggle";
 export type SlimTask = {
   id: string;
   day: number;
+  blockDay: number;
+  blockOrder: number;
   order: number;
   title: string;
   type: string;
@@ -47,6 +50,7 @@ function dayLabel(week: number, cycleDay: number) {
 
 export default function TodayCard({ weeks }: { weeks: SlimWeek[] }) {
   const { settings, save, ready } = useSettings();
+  const { mode } = useScheduleMode();
   const { map } = useTaskProgress();
 
   // Avoid flashing "Set your start date" for returning learners while
@@ -147,9 +151,11 @@ export default function TodayCard({ weeks }: { weeks: SlimWeek[] }) {
 
   const cycleDay = (elapsed % 7) + 1;
   const week = weeks[weekIdx];
+  const dayOf = (t: SlimTask) => (mode === "block" ? t.blockDay : t.day);
+  const orderOf = (t: SlimTask) => (mode === "block" ? t.blockOrder : t.order);
   const dayTasks = week.tasks
-    .filter((t) => t.day === cycleDay)
-    .sort((a, b) => a.order - b.order);
+    .filter((t) => dayOf(t) === cycleDay)
+    .sort((a, b) => orderOf(a) - orderOf(b) || a.order - b.order);
   const allRest = dayTasks.length > 0 && dayTasks.every((t) => t.type === "rest");
   const requiredTasks = dayTasks.filter((t) => t.type !== "rest" && !t.optional);
   const counts = countByStatus(map, requiredTasks.map((t) => t.id));

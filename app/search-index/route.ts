@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { getAvailableWeeks, getBooks } from "@/lib/content";
+import { getAvailableWeeks, getBlockSchedule, getBooks } from "@/lib/content";
+import { taskLocationMap } from "@/lib/schedule";
 import type { SearchIndex } from "@/lib/search-types";
 
 type ProjectsFile = {
@@ -16,6 +17,7 @@ type ProjectsFile = {
 export async function GET() {
   const weeks = getAvailableWeeks();
   const books = getBooks();
+  const locations = taskLocationMap(weeks, getBlockSchedule());
   let projects: ProjectsFile = { tier1: { id: "", title: "", objective: "" }, tier2: [] };
   try {
     projects = JSON.parse(
@@ -32,6 +34,8 @@ export async function GET() {
         type: t.type,
         week: w.week,
         day: t.day,
+        blockDay: locations[t.id]?.blockDay ?? t.day,
+        blockOrder: locations[t.id]?.blockOrder ?? t.order ?? 1,
         minutes: t.plannedMinutes,
         optional: t.optional === true,
         nc150: t.neetcode150 === true,
