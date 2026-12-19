@@ -84,7 +84,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <div className="flex min-h-screen">
+        <div id="app-shell" className="flex min-h-screen">
           <DesktopSidebar groups={groups} futureMonths={futureMonths} />
           <div className="min-w-0 flex-1">
             <MobileHeader groups={groups} futureMonths={futureMonths} />
@@ -98,11 +98,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <kbd className="rounded bg-surface-2 px-1 py-0.5 font-sans font-semibold text-ink-3">Ctrl K</kbd>
               <span className="mx-1">to search.</span>
             </footer>
-            <CommandPalette />
-            <AppToaster />
             <ServiceWorkerRegister />
           </div>
         </div>
+        {/* Body siblings: the inert app shell must not disable dialogs or toasts. */}
+        <CommandPalette />
+        <AppToaster />
       </body>
     </html>
   );

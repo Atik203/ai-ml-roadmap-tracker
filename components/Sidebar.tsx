@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -11,6 +12,8 @@ import {
   LayoutDashboard,
   Lock,
   Menu,
+  PanelLeftClose,
+  PanelLeftOpen,
   Route,
   Search,
   Settings as SettingsIcon,
@@ -20,6 +23,8 @@ import { countByStatus, getSyncStatus, SYNC_EVENT, useTaskProgress } from "@/lib
 import { useTodayPosition } from "@/lib/today";
 import { PALETTE_EVENT, openPalette } from "@/lib/palette";
 import { useAuthEmail } from "@/lib/use-auth";
+import { useSidebarCollapsed } from "@/lib/sidebar-prefs";
+import { useInertBackground, useOverlayLayer } from "@/lib/overlay-stack";
 import AuthButton from "./AuthButton";
 import ProgressBar from "./ProgressBar";
 import ThemeToggle from "./ThemeToggle";
@@ -130,9 +135,14 @@ export function SyncLiveRegion() {
 export function SidebarNav({
   groups,
   futureMonths,
+  navId,
+  collapseToggle,
 }: {
   groups: NavGroup[];
   futureMonths: FutureMonth[];
+  /** Only the desktop instance owns the stable id targeted by the toggle. */
+  navId?: string;
+  collapseToggle?: ReactNode;
 }) {
   const pathname = usePathname();
   const { map } = useTaskProgress();
@@ -168,7 +178,7 @@ export function SidebarNav({
       </div>
 
       <div className="relative min-h-0 flex-1">
-        <nav aria-label="Primary" className="sidebar-scroll h-full overflow-y-auto overscroll-contain px-3 pt-3 pb-4">
+        <nav id={navId} aria-label="Primary" className="sidebar-scroll h-full overflow-y-auto overscroll-contain px-3 pt-3 pb-4">
           <Link
             href="/"
             aria-current={pathname === "/" ? "page" : undefined}
@@ -207,29 +217,6 @@ export function SidebarNav({
               ⌘K
             </kbd>
           </button>
-
-          <Link
-            href="/settings"
-            aria-current={pathname === "/settings" ? "page" : undefined}
-            className={`mt-1 flex min-h-11 items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium transition focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none ${
-              pathname === "/settings"
-                ? "bg-emerald-500/15 text-emerald-300"
-                : "text-white/70 hover:bg-white/5 hover:text-white"
-            }`}
-          >
-            <SettingsIcon className="size-4" aria-hidden /> Settings &amp; backup
-          </Link>
-          <Link
-            href="/projects"
-            aria-current={pathname === "/projects" ? "page" : undefined}
-            className={`mt-1 flex min-h-11 items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium transition focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none ${
-              pathname === "/projects"
-                ? "bg-emerald-500/15 text-emerald-300"
-                : "text-white/70 hover:bg-white/5 hover:text-white"
-            }`}
-          >
-            <FolderGit2 className="size-4" aria-hidden /> Tier projects
-          </Link>
 
           {groups.map((group) => {
             const monthIds = group.weeks.flatMap((w) => w.taskIds);
@@ -348,17 +335,6 @@ export function SidebarNav({
             </>
           )}
 
-          <div className="px-3 pt-6">
-            <a
-              href="https://github.com/Atik203/ai-ml-roadmap-tracker"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-xs font-medium text-white/70 transition hover:text-emerald-300 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
-            >
-              GitHub repo <ExternalLink className="size-3.5" aria-hidden />
-              <span className="sr-only">(opens in new tab)</span>
-            </a>
-          </div>
         </nav>
         <div
           aria-hidden="true"
@@ -386,6 +362,46 @@ export function SidebarNav({
         <p role="status" className="mt-1.5 text-xs leading-snug text-white/55">
           {syncLabel(online, syncState, !!email, configured)}
         </p>
+
+        {/* Utility links live with the account/theme controls, not in Primary. */}
+        <div className="mt-4 border-t border-white/10 pt-3">
+          <h2 className="sr-only">More</h2>
+          <nav aria-label="More" className="flex flex-col">
+            <Link
+              href="/settings"
+              aria-current={pathname === "/settings" ? "page" : undefined}
+              className={`mt-1 flex min-h-11 items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium transition focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none ${
+                pathname === "/settings"
+                  ? "bg-emerald-500/15 text-emerald-300"
+                  : "text-white/70 hover:bg-white/5 hover:text-white"
+              }`}
+            >
+              <SettingsIcon className="size-4" aria-hidden /> Settings &amp; backup
+            </Link>
+            <Link
+              href="/projects"
+              aria-current={pathname === "/projects" ? "page" : undefined}
+              className={`mt-1 flex min-h-11 items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium transition focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none ${
+                pathname === "/projects"
+                  ? "bg-emerald-500/15 text-emerald-300"
+                  : "text-white/70 hover:bg-white/5 hover:text-white"
+              }`}
+            >
+              <FolderGit2 className="size-4" aria-hidden /> Tier projects
+            </Link>
+            <a
+              href="https://github.com/Atik203/ai-ml-roadmap-tracker"
+              target="_blank"
+              rel="noreferrer"
+              className="mt-1 inline-flex min-h-11 items-center gap-1.5 rounded-md px-3 text-xs font-medium text-white/70 transition hover:text-emerald-300 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
+            >
+              GitHub repo <ExternalLink className="size-3.5" aria-hidden />
+              <span className="sr-only">(opens in new tab)</span>
+            </a>
+          </nav>
+        </div>
+
+        {collapseToggle && <div className="mt-2">{collapseToggle}</div>}
         <div className="mt-3">
           <AuthButton />
         </div>
@@ -398,9 +414,62 @@ export function SidebarNav({
 }
 
 export function DesktopSidebar(props: { groups: NavGroup[]; futureMonths: FutureMonth[] }) {
+  const { collapsed, setCollapsed } = useSidebarCollapsed();
+
+  const collapseToggle = (
+    <button
+      type="button"
+      onClick={() => setCollapsed(true)}
+      aria-expanded={true}
+      aria-controls="desktop-nav"
+      aria-label="Collapse navigation"
+      title="Collapse navigation"
+      className="flex min-h-11 w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium text-white/70 transition hover:bg-white/5 hover:text-white focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
+    >
+      <PanelLeftClose className="size-4" aria-hidden /> Collapse navigation
+    </button>
+  );
+
   return (
-    <aside className="sticky top-0 hidden h-screen w-72 shrink-0 border-r border-white/10 bg-[#0b130f] lg:block">
-      <SidebarNav {...props} />
+    <aside
+      className={`sticky top-0 hidden h-screen shrink-0 border-r border-white/10 bg-[#0b130f] transition-[width] duration-300 motion-reduce:transition-none lg:block ${
+        collapsed ? "w-16" : "w-72"
+      }`}
+    >
+      {collapsed ? (
+        <div className="flex h-full flex-col items-center gap-2 py-6">
+          <Link
+            href="/"
+            aria-label="Roadmap home"
+            title="Roadmap home"
+            className="grid size-10 shrink-0 place-items-center rounded-xl bg-emerald-500 text-emerald-950 shadow-lg shadow-emerald-500/20 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
+          >
+            <Route className="size-5" aria-hidden />
+          </Link>
+          <button
+            type="button"
+            onClick={openPalette}
+            aria-label="Search roadmap"
+            title="Search roadmap (Ctrl/⌘ K)"
+            className="grid size-11 place-items-center rounded-xl text-white/70 transition hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
+          >
+            <Search className="size-4" aria-hidden />
+          </button>
+          <button
+            type="button"
+            onClick={() => setCollapsed(false)}
+            aria-expanded={false}
+            aria-controls="desktop-nav"
+            aria-label="Expand navigation"
+            title="Expand navigation"
+            className="grid size-11 place-items-center rounded-xl text-white/70 transition hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
+          >
+            <PanelLeftOpen className="size-5" aria-hidden />
+          </button>
+        </div>
+      ) : (
+        <SidebarNav {...props} navId="desktop-nav" collapseToggle={collapseToggle} />
+      )}
     </aside>
   );
 }
@@ -411,10 +480,14 @@ export function MobileHeader(props: { groups: NavGroup[]; futureMonths: FutureMo
   const closeRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
-  const close = () => {
-    setOpen(false);
-    triggerRef.current?.focus();
-  };
+  const close = () => setOpen(false);
+
+  const { isTop } = useOverlayLayer(open, close);
+  useInertBackground(open);
+  const isTopRef = useRef(isTop);
+  useEffect(() => {
+    isTopRef.current = isTop;
+  }, [isTop]);
 
   // Opening the command palette from inside the drawer closes the drawer so
   // the two overlays never stack.
@@ -426,15 +499,11 @@ export function MobileHeader(props: { groups: NavGroup[]; futureMonths: FutureMo
 
   useEffect(() => {
     if (!open) return;
+    const trigger = triggerRef.current;
     closeRef.current?.focus();
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setOpen(false);
-        triggerRef.current?.focus();
-        return;
-      }
+      // Topmost-only focus trap: Escape is handled by the overlay stack.
+      if (!isTopRef.current) return;
       if (e.key !== "Tab") return;
       const panel = panelRef.current;
       if (!panel) return;
@@ -455,7 +524,9 @@ export function MobileHeader(props: { groups: NavGroup[]; futureMonths: FutureMo
     window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prevOverflow;
+      // useInertBackground's cleanup lifts inert before this runs, so the
+      // trigger can take focus again.
+      trigger?.focus();
     };
   }, [open]);
 
@@ -497,7 +568,7 @@ export function MobileHeader(props: { groups: NavGroup[]; futureMonths: FutureMo
           </button>
         </span>
       </header>
-      {open && (
+      {open && typeof document !== "undefined" && createPortal(
         <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation">
           <div
             aria-hidden="true"
@@ -528,7 +599,8 @@ export function MobileHeader(props: { groups: NavGroup[]; futureMonths: FutureMo
               <SidebarNav {...props} />
             </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );

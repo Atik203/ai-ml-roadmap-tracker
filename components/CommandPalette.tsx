@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { PALETTE_EVENT } from "@/lib/palette";
+import { useInertBackground, useOverlayLayer } from "@/lib/overlay-stack";
 import { useTodayPosition } from "@/lib/today";
 import { useStudyLayout } from "@/lib/use-schedule-mode";
 import { scheduledDayOf, scheduledOrderOf } from "@/lib/schedule";
@@ -68,6 +69,10 @@ export default function CommandPalette() {
   const indexRef = useRef<SearchIndex | null>(null);
   const loadingRef = useRef(false);
   const openRef = useRef(false);
+
+  const close = useCallback(() => setOpen(false), []);
+  useOverlayLayer(open, close);
+  useInertBackground(open);
 
   useEffect(() => {
     openRef.current = open;
@@ -127,22 +132,18 @@ export default function CommandPalette() {
     };
   }, []);
 
-  // On open: lock scroll, load index once, focus the input; restore on close.
+  // On open: load the index once and focus the input; Escape, scroll lock and
+  // inert are owned by lib/overlay-stack.
   useEffect(() => {
     if (!open) return;
     restoreRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     void loadIndexRef.current();
     const timer = window.setTimeout(() => inputRef.current?.focus(), 0);
     return () => {
       window.clearTimeout(timer);
-      document.body.style.overflow = prevOverflow;
       restoreRef.current?.focus?.();
     };
   }, [open]);
-
-  const close = useCallback(() => setOpen(false), []);
 
   const items = useMemo<PaletteItem[]>(() => {
     const q = query.trim().toLowerCase();
@@ -301,11 +302,7 @@ export default function CommandPalette() {
   );
 
   const onInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Escape") {
-      e.preventDefault();
-      close();
-      return;
-    }
+    // Escape is handled centrally by the topmost overlay layer only.
     if (e.key === "Tab") {
       e.preventDefault();
       inputRef.current?.focus();

@@ -25,6 +25,9 @@ export const STORAGE_KEYS = {
   quiz: "roadmap-quiz-v1",
   view: "roadmap-view-v1",
   theme: "roadmap-theme-v1",
+  // UI-only preference: deliberately NOT in USER_DATA_KEYS so it survives
+  // sign-out and never enters account backups.
+  sidebar: "roadmap-sidebar-v1",
 } as const;
 
 export const EVENTS = {
@@ -40,6 +43,7 @@ export const EVENTS = {
   quiz: "roadmap:quiz",
   ielts: "roadmap:ielts",
   view: "roadmap:view",
+  sidebar: "roadmap:sidebar",
 } as const;
 
 /** Local keys holding per-account study data (cleared on sign-out). */
