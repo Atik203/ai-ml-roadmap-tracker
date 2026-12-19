@@ -92,7 +92,7 @@ export default function PaceCard({
   return (
     <section className="flex flex-col rounded-3xl border border-line bg-surface p-5 shadow-[0_1px_2px_rgba(16,24,20,0.05)] sm:p-6">
       <div>
-        <p className="text-[11px] font-bold tracking-[0.18em] text-accent uppercase">Pace</p>
+        <p className="text-xs font-bold tracking-[0.18em] text-accent uppercase">Pace</p>
         <h3 className="font-display mt-1 text-xl font-semibold text-ink">Finishing projection</h3>
       </div>
 
@@ -151,7 +151,7 @@ export default function PaceCard({
       </div>
 
       <div className="mt-4 rounded-2xl bg-surface-2 px-3.5 py-3">
-        <p className="flex items-center gap-1.5 text-[11px] font-bold tracking-wide text-ink-4 uppercase">
+        <p className="flex items-center gap-1.5 text-xs font-bold tracking-wide text-ink-4 uppercase">
           <Timer className="size-3.5" aria-hidden /> Focus logged
         </p>
         <p className="mt-1 text-sm text-ink-2">
@@ -161,7 +161,7 @@ export default function PaceCard({
           <span className="tabular-nums">{formatDuration(model.focusToday)}</span>{" "}
           <span className="text-ink-4">today</span>
         </p>
-        <p className="mt-0.5 text-[11px] text-ink-4">
+        <p className="mt-0.5 text-xs text-ink-4">
           Logged automatically by the attempt-first focus timer on task cards.
         </p>
       </div>

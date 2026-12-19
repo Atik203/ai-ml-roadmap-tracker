@@ -50,7 +50,7 @@ export function ProgressRing({
         />
       </svg>
       {showLabel && (
-        <span className="absolute inset-0 grid place-items-center text-[11px] font-bold text-ink-2 tabular-nums">
+        <span className="absolute inset-0 grid place-items-center text-xs font-bold text-ink-2 tabular-nums">
           {pct}%
         </span>
       )}
@@ -65,7 +65,7 @@ export function WeekRing({ taskIds }: { taskIds: string[] }) {
   return (
     <div className="flex flex-col items-center gap-1.5">
       <ProgressRing done={counts.done} known={counts.skipped} total={taskIds.length} size={84} stroke={7} />
-      <span className="text-[11px] font-medium text-ink-3 tabular-nums">
+      <span className="text-xs font-medium text-ink-3 tabular-nums">
         {covered}/{taskIds.length} complete
         {counts.skipped > 0 ? ` · ${counts.skipped} known` : ""}
       </span>

@@ -150,8 +150,8 @@ export default function TaskReflection({
   const canCopy = promptAttempt.length >= 10;
 
   return (
-    <div className="mt-3 rounded-xl border border-dashed border-accent/40 bg-accent-soft/60 p-3">
-      <p className="flex items-center gap-1.5 text-[11px] font-bold tracking-wide text-accent uppercase">
+    <div className="task-reflection mt-3 rounded-xl border border-dashed border-accent/40 bg-accent-soft/60 p-3">
+      <p className="flex items-center gap-1.5 text-xs font-bold tracking-wide text-accent uppercase">
         <Sparkles className="size-3.5" aria-hidden />
         {status === "in_progress"
           ? "AI protocol — log your attempt before using AI"

@@ -7,7 +7,7 @@ export default function NotFound() {
       id="main-content"
       className="mx-auto w-full max-w-xl px-4 py-16 text-center sm:px-6"
     >
-      <p className="text-[11px] font-bold tracking-[0.22em] text-accent uppercase">404</p>
+      <p className="text-xs font-bold tracking-[0.22em] text-accent uppercase">404</p>
       <h1 className="font-display mt-2 text-3xl font-semibold text-ink">Page not found</h1>
       <p className="mt-3 text-sm leading-relaxed text-ink-3">
         That week or page doesn’t exist in this roadmap. Weeks run 1-32 (Months 1-8).

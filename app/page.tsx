@@ -157,7 +157,7 @@ export default function Home() {
         <CurrentWeekSpotlight />
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <div>
-            <p className="text-[11px] font-bold tracking-[0.18em] text-accent uppercase">Curriculum map</p>
+            <p className="text-xs font-bold tracking-[0.18em] text-accent uppercase">Curriculum map</p>
             <h2 className="font-display mt-1 text-2xl font-semibold text-ink">Eight months, four weeks each</h2>
           </div>
           <p className="text-sm text-ink-4">Open any week → day plan → tasks</p>
@@ -184,7 +184,7 @@ export default function Home() {
                     {String(month).padStart(2, "0")}
                   </span>
                   <div className="min-w-0">
-                    <p className="flex flex-wrap items-center gap-2 text-[10px] font-bold tracking-[0.18em] text-ink-4 uppercase">
+                    <p className="flex flex-wrap items-center gap-2 text-xs font-bold tracking-[0.18em] text-ink-4 uppercase">
                       Phase {month} · Weeks {(month - 1) * 4 + 1}–{month * 4}
                       <span className="month-now chip chip-emerald hidden">Current month</span>
                     </p>
@@ -196,7 +196,7 @@ export default function Home() {
                 </div>
                 <div className="flex flex-wrap items-center gap-4">
                   <MonthProgress taskIds={monthRequiredIds} label={`Month ${month} progress`} />
-                  <div className="text-right text-[11px] text-ink-4 tabular-nums">
+                  <div className="text-right text-xs text-ink-4 tabular-nums">
                     <p>{monthTasks} tasks</p>
                     <p>{Math.round(monthMins / 60)}h planned</p>
                   </div>
@@ -214,7 +214,7 @@ export default function Home() {
                       style={{ animationDelay: `${i * 60}ms` }}
                       className="week-card animate-rise group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-surface p-4 shadow-[0_1px_2px_rgba(16,24,20,0.04)] transition hover:-translate-y-0.5 hover:border-accent/70 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
                     >
-                      <p className="flex flex-wrap items-center gap-1.5 text-[10px] font-bold tracking-[0.16em] text-accent uppercase">
+                      <p className="flex flex-wrap items-center gap-1.5 text-xs font-bold tracking-[0.16em] text-accent uppercase">
                         Week {w.week} · {w.tasks.length} tasks · {mins}m
                         <span className="week-now chip chip-emerald hidden">This week</span>
                       </p>
@@ -229,7 +229,7 @@ export default function Home() {
                             .map((t) => t.id)}
                         />
                       </div>
-                      <span className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-semibold text-accent">
+                      <span className="mt-2.5 inline-flex items-center gap-1 text-xs font-semibold text-accent">
                         Open week
                         <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
                       </span>

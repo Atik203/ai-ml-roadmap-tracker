@@ -178,7 +178,7 @@ export default function StatusToggle({
                   : label
             }
             onClick={() => select(value)}
-            className={`inline-flex min-h-11 items-center gap-1 px-2.5 text-[11px] font-semibold whitespace-nowrap transition focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none focus-visible:ring-inset lg:min-h-0 lg:px-3 lg:py-1.5 lg:text-xs ${
+            className={`inline-flex min-h-11 items-center gap-1 px-2.5 text-xs font-semibold whitespace-nowrap transition focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none focus-visible:ring-inset lg:min-h-0 lg:px-3 lg:py-1.5 ${
               status === value ? ACTIVE[value] : "text-ink-4 hover:bg-surface-2 hover:text-ink"
             }`}
           >

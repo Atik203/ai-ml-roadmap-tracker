@@ -8,6 +8,53 @@ export type ViewPrefs = { density: Density; hideDone: boolean };
 
 const DEFAULT_PREFS: ViewPrefs = { density: "comfortable", hideDone: false };
 
+// Nodes compact mode removes from layout. Moving focus out of them first keeps
+// keyboard focus on a visible control instead of letting it fall back to <body>.
+const COMPACT_HIDDEN_SELECTORS = [
+  ".task-details",
+  ".task-bookref",
+  ".task-substeps",
+  ".task-checklist",
+  ".task-timer",
+  ".task-lab",
+  ".task-resources",
+  ".task-ielts",
+  ".task-chip-extra",
+  ".task-minutes",
+  ".task-reflection",
+  ".day-secondary",
+];
+
+function focusTarget(el: HTMLElement | null): boolean {
+  if (!el) return false;
+  if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
+  el.focus();
+  return document.activeElement === el;
+}
+
+function moveFocusBeforeCompact(): void {
+  if (typeof document === "undefined") return;
+  const active = document.activeElement as HTMLElement | null;
+  if (!active || active === document.body || typeof active.closest !== "function") return;
+  if (!COMPACT_HIDDEN_SELECTORS.some((selector) => active.closest(selector))) return;
+
+  const card = active.closest("article, a[href^='#day-']") as HTMLElement | null;
+  const inCard = (selector: string) =>
+    card ? (card.querySelector<HTMLElement>(selector) ?? null) : null;
+
+  // Prefer the primary status control (its active option), then the heading.
+  const toggle = "button[aria-label^='Mark ']";
+  if (
+    focusTarget(inCard(`${toggle}[tabindex='0']`)) ||
+    focusTarget(inCard(toggle)) ||
+    focusTarget(inCard("h3, .font-display"))
+  ) {
+    return;
+  }
+  focusTarget(document.querySelector<HTMLElement>(`${toggle}[tabindex='0']`));
+  focusTarget(document.querySelector<HTMLElement>("h1"));
+}
+
 function applyViewPrefs(p: ViewPrefs) {
   if (typeof document === "undefined") return;
   document.documentElement.dataset.density = p.density;
@@ -43,6 +90,7 @@ export function useViewPrefs() {
   }, []);
 
   const update = useCallback((patch: Partial<ViewPrefs>) => {
+    if (patch.density === "compact") moveFocusBeforeCompact();
     const next: ViewPrefs = { ...readPrefs(), ...patch };
     writeJson(STORAGE_KEYS.view, next);
     applyViewPrefs(next);

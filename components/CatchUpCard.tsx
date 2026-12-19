@@ -73,7 +73,7 @@ export default function CatchUpCard({ weeks }: { weeks: DashWeek[] }) {
         <div className="flex items-start gap-3">
           <LifeBuoy className="mt-0.5 size-5 shrink-0 text-warn" aria-hidden />
           <div>
-            <p className="text-[11px] font-bold tracking-[0.18em] text-warn uppercase">Catch-up plan</p>
+            <p className="text-xs font-bold tracking-[0.18em] text-warn uppercase">Catch-up plan</p>
             <h3 className="font-display mt-1 text-xl font-semibold text-ink">
               Behind this week? {overdue.length} open task{overdue.length === 1 ? "" : "s"} from earlier days ({overdueMins}m)
             </h3>

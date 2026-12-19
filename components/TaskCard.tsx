@@ -57,14 +57,14 @@ export default function TaskCard({ task }: { task: Task }) {
     <article className="group relative overflow-hidden rounded-2xl border border-line bg-surface p-4 pl-5 shadow-[0_1px_2px_rgba(16,24,20,0.05)] transition hover:shadow-md sm:p-5 sm:pl-6">
       <span className={`absolute inset-y-0 left-0 w-1.5 ${style.bar}`} aria-hidden />
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="task-meta flex flex-wrap items-center gap-2">
           <span className={style.chip}>
             <Icon className="size-3.5" aria-hidden />
             {style.label}
           </span>
           {task.aiMode === "attempt-first" && (
             <span
-              className="chip chip-rose"
+              className="task-chip-extra chip chip-rose"
               title="Attempt 20-30 min AI-off before any AI help"
             >
               Attempt first
@@ -72,28 +72,30 @@ export default function TaskCard({ task }: { task: Task }) {
           )}
           {task.aiMode === "full-send-verify" && (
             <span
-              className="chip chip-sky"
+              className="task-chip-extra chip chip-sky"
               title="AI may generate boilerplate; you must run/test/measure the output"
             >
               Full-send + verify
             </span>
           )}
           {task.neetcode150 && (
-            <span className="chip chip-orange" title="Part of the NeetCode 150 problem set">
+            <span className="task-chip-extra chip chip-orange" title="Part of the NeetCode 150 problem set">
               NeetCode 150
             </span>
           )}
-          {task.optional && <span className="chip chip-neutral">Optional</span>}
-          <span className="inline-flex items-center gap-1 text-xs font-medium text-ink-4 tabular-nums">
+          {task.optional && <span className="task-chip-extra chip chip-neutral">Optional</span>}
+          <span className="task-minutes inline-flex items-center gap-1 text-xs font-medium text-ink-4 tabular-nums">
             <Clock3 className="size-3.5" aria-hidden /> {task.plannedMinutes}m
           </span>
           {(task.type === "dsa" || task.type === "lab" || task.type === "theory") && (
-            <FocusTimer
-              key={task.id}
-              taskId={task.id}
-              taskTitle={task.title}
-              minutes={task.plannedMinutes}
-            />
+            <span className="task-timer inline-flex">
+              <FocusTimer
+                key={task.id}
+                taskId={task.id}
+                taskTitle={task.title}
+                minutes={task.plannedMinutes}
+              />
+            </span>
           )}
         </div>
         <StatusToggle taskId={task.id} title={task.title} taskType={task.type} />
@@ -121,7 +123,7 @@ export default function TaskCard({ task }: { task: Task }) {
         <ol className="task-substeps mt-3 space-y-1.5">
           {task.subSteps.map((s, i) => (
             <li key={i} className="flex items-center gap-2.5 text-sm text-ink-2">
-              <span className="grid size-5 shrink-0 place-items-center rounded-full bg-surface-2 text-[10px] font-bold text-ink-3">
+              <span className="grid size-6 shrink-0 place-items-center rounded-full bg-surface-2 text-xs font-bold text-ink-3">
                 {i + 1}
               </span>
               <span className="flex-1">{s.title}</span>
@@ -132,7 +134,7 @@ export default function TaskCard({ task }: { task: Task }) {
       )}
 
       {task.labPath && (
-        <div className="mt-4 flex flex-wrap items-center gap-2 rounded-xl bg-[#0b130f] px-3.5 py-2.5">
+        <div className="task-lab mt-4 flex flex-wrap items-center gap-2 rounded-xl bg-[#0b130f] px-3.5 py-2.5">
           <NotebookPen className="size-4 text-emerald-400" aria-hidden />
           <a
             className="inline-flex min-h-11 items-center rounded-md text-xs font-semibold text-white underline-offset-2 hover:underline focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none lg:min-h-8"
@@ -143,7 +145,7 @@ export default function TaskCard({ task }: { task: Task }) {
             Notebook on GitHub
             <span className="sr-only">(opens in new tab)</span>
           </a>
-          <span className="hidden text-[11px] text-white/70 sm:inline">{task.labPath}</span>
+          <span className="hidden text-xs text-white/70 sm:inline">{task.labPath}</span>
           <a
             className="ml-auto inline-flex min-h-11 items-center gap-1 rounded-md text-xs font-medium text-emerald-300 hover:text-emerald-200 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none lg:min-h-8"
             href={`https://colab.research.google.com/github/Atik203/ai-ml-roadmap-tracker/blob/main/${task.labPath}`}
@@ -168,7 +170,7 @@ export default function TaskCard({ task }: { task: Task }) {
       )}
 
       {task.resources && task.resources.length > 0 && (
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="task-resources mt-3 flex flex-wrap gap-2">
           {task.resources.map((r, i) =>
             r.kind === "youtube" && r.url ? (
               <YoutubeEmbed
@@ -224,7 +226,9 @@ export default function TaskCard({ task }: { task: Task }) {
       )}
 
       {task.type === "ielts" && (
-        <LocalIeltsTaskChip taskId={task.id} title={task.title} />
+        <div className="task-ielts">
+          <LocalIeltsTaskChip taskId={task.id} title={task.title} />
+        </div>
       )}
 
       <TaskReflection

@@ -44,7 +44,7 @@ export default function WeeklyReview({ week }: { week: number }) {
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <p className="flex items-center gap-2 text-[11px] font-bold tracking-[0.18em] text-accent uppercase">
+          <p className="flex items-center gap-2 text-xs font-bold tracking-[0.18em] text-accent uppercase">
             <NotebookPen className="size-3.5" aria-hidden /> Weekly review
           </p>
           <h2 id={`${baseId}-title`} className="font-display mt-1 text-xl font-semibold text-ink">

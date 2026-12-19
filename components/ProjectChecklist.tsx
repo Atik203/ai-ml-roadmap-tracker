@@ -77,7 +77,7 @@ export default function ProjectChecklist({
 
   return (
     <div className="mt-4">
-      <div className="flex items-center justify-between gap-2 text-[11px] font-semibold tracking-wide uppercase">
+      <div className="flex items-center justify-between gap-2 text-xs font-semibold tracking-wide uppercase">
         <span className={dark ? "text-white/60" : "text-ink-4"}>Checklist</span>
         <span className={`tabular-nums ${dark ? "text-emerald-300" : "text-accent"}`}>
           {done}/{items.length} done

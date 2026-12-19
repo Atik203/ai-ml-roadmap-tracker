@@ -72,7 +72,7 @@ export default function BooksLibrary({ books }: { books: BookView[] }) {
     <section id="books" aria-labelledby="books-heading" className="mt-12 scroll-mt-24">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-[11px] font-bold tracking-[0.18em] text-accent uppercase">Library</p>
+          <p className="text-xs font-bold tracking-[0.18em] text-accent uppercase">Library</p>
           <h2 id="books-heading" className="font-display mt-1 flex items-center gap-2.5 text-2xl font-semibold text-ink">
             <Library className="size-5 text-accent" aria-hidden /> Books library
           </h2>
@@ -132,7 +132,7 @@ export default function BooksLibrary({ books }: { books: BookView[] }) {
         if (group.length === 0) return null;
         return (
           <div key={key} className="mt-6">
-            <h3 className="text-[11px] font-bold tracking-[0.18em] text-ink-4 uppercase">
+            <h3 className="text-xs font-bold tracking-[0.18em] text-ink-4 uppercase">
               {heading} · {group.length}
             </h3>
             <ul className="mt-3 divide-y divide-line overflow-hidden rounded-3xl border border-line bg-surface shadow-[0_1px_2px_rgba(16,24,20,0.05)]">
@@ -174,7 +174,7 @@ export default function BooksLibrary({ books }: { books: BookView[] }) {
                               barClassName="bg-accent"
                               label={`${b.title} chapters read`}
                             />
-                            <span className="text-[11px] font-medium text-ink-4 tabular-nums">
+                            <span className="text-xs font-medium text-ink-4 tabular-nums">
                               {readCount}/{chapters.length} ch.
                             </span>
                           </div>
@@ -237,7 +237,7 @@ export default function BooksLibrary({ books }: { books: BookView[] }) {
                                     <span className="font-semibold">Ch. {c.number}</span>
                                     {c.title ? ` — ${c.title}` : ""}
                                     {c.printedPages ? (
-                                      <span className="block text-[11px] text-ink-4">printed pp. {c.printedPages}</span>
+                                      <span className="block text-xs text-ink-4">printed pp. {c.printedPages}</span>
                                     ) : null}
                                   </span>
                                 </label>
@@ -246,7 +246,7 @@ export default function BooksLibrary({ books }: { books: BookView[] }) {
                           })}
                         </ul>
                         <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-line px-2 pt-2.5">
-                          <span className="text-[11px] text-ink-4">
+                          <span className="text-xs text-ink-4">
                             {readCount} of {chapters.length} chapters ticked — reading tasks in the weekly plan point to exact pages.
                           </span>
                           <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-ink-2">

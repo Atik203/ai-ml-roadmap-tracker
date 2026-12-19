@@ -111,7 +111,7 @@ export default async function WeekPage({
               <span aria-hidden>/</span>{" "}
               <span className="font-semibold text-ink-3">Week {week}</span>
             </p>
-            <p className="mt-3 text-[11px] font-bold tracking-[0.22em] text-accent uppercase">
+            <p className="mt-3 text-xs font-bold tracking-[0.22em] text-accent uppercase">
               Week {week} · Month {data.month} — {MONTH_NAMES[data.month]} (week {weekInMonth} of month)
             </p>
             <h1 className="font-display mt-2 text-3xl leading-tight font-semibold text-balance text-ink sm:text-4xl">

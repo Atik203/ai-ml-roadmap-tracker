@@ -198,7 +198,7 @@ export default function ShareProgressButton({ stats }: { stats: ShareStats }) {
           </p>
 
           <div className="bg-grid-dark mt-4 overflow-hidden rounded-2xl bg-[#0b130f] p-5 text-[#f3efe4]">
-            <p className="text-[10px] font-bold tracking-[0.2em] text-emerald-300 uppercase">
+            <p className="text-xs font-bold tracking-[0.2em] text-emerald-300 uppercase">
               AI/ML Engineer Roadmap · 32 weeks
             </p>
             <p className="font-display mt-1 text-5xl leading-none font-semibold">{pct}%</p>

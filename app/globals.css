@@ -321,7 +321,15 @@ a,
 [data-density="compact"] .task-details,
 [data-density="compact"] .task-bookref,
 [data-density="compact"] .task-substeps,
-[data-density="compact"] .task-checklist {
+[data-density="compact"] .task-checklist,
+[data-density="compact"] .task-timer,
+[data-density="compact"] .task-lab,
+[data-density="compact"] .task-resources,
+[data-density="compact"] .task-ielts,
+[data-density="compact"] .task-chip-extra,
+[data-density="compact"] .task-minutes,
+[data-density="compact"] .task-reflection,
+[data-density="compact"] .day-secondary {
   display: none;
 }
 [data-density="compact"] .task-shell article {
@@ -428,6 +436,19 @@ a,
   [data-density="compact"] .task-bookref,
   [data-density="compact"] .task-substeps,
   [data-density="compact"] .task-checklist {
+    display: block !important;
+  }
+  [data-density="compact"] .task-resources,
+  [data-density="compact"] .task-lab {
+    display: flex !important;
+  }
+  [data-density="compact"] .task-timer,
+  [data-density="compact"] .task-minutes,
+  [data-density="compact"] .task-chip-extra {
+    display: inline-flex !important;
+  }
+  [data-density="compact"] .task-reflection,
+  [data-density="compact"] .day-secondary {
     display: block !important;
   }
 }

@@ -419,7 +419,7 @@ export default function CommandPalette() {
                 <div key={item.key}>
                   {showGroup && (
                     <p
-                      className="px-3 pt-3 pb-1 text-[10px] font-bold tracking-[0.16em] text-ink-4 uppercase"
+                      className="px-3 pt-3 pb-1 text-xs font-bold tracking-[0.16em] text-ink-4 uppercase"
                       aria-hidden="true"
                     >
                       {item.group}
@@ -459,7 +459,7 @@ export default function CommandPalette() {
             })}
         </div>
 
-        <div className="hidden items-center justify-between gap-2 border-t border-line px-4 py-2.5 text-[11px] text-ink-4 sm:flex">
+        <div className="hidden items-center justify-between gap-2 border-t border-line px-4 py-2.5 text-xs text-ink-4 sm:flex">
           <span className="flex items-center gap-3">
             <span><kbd className="rounded bg-surface-2 px-1.5 py-0.5 font-sans font-semibold">↑↓</kbd> navigate</span>
             <span><kbd className="rounded bg-surface-2 px-1.5 py-0.5 font-sans font-semibold">↵</kbd> open</span>

@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 export default function SettingsPage() {
   return (
     <main id="main-content" className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
-      <p className="text-[11px] font-bold tracking-[0.22em] text-accent uppercase">Settings</p>
+      <p className="text-xs font-bold tracking-[0.22em] text-accent uppercase">Settings</p>
       <h1 className="font-display mt-2 text-3xl font-semibold text-ink">Your study rhythm</h1>
       <p className="mt-2 max-w-2xl leading-relaxed text-ink-3">
         Set your start date, weekly hours target, IELTS target band and study-day layout — the

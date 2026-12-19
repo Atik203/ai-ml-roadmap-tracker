@@ -81,7 +81,7 @@ export default function LocalIeltsTaskChip({
         >
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="flex items-center gap-1.5 text-[11px] font-bold tracking-wide text-accent uppercase">
+              <p className="flex items-center gap-1.5 text-xs font-bold tracking-wide text-accent uppercase">
                 <HardDrive className="size-3.5" aria-hidden /> Local lesson · owner-only
               </p>
               <h3 id={titleId} className="mt-1 text-base font-semibold text-ink">
@@ -110,7 +110,7 @@ export default function LocalIeltsTaskChip({
               <span className="chip chip-neutral">{format}</span>
               <span className="text-xs font-semibold text-ink-2">{entry.title}</span>
             </div>
-            <p className="mt-1.5 break-all text-[11px] leading-relaxed text-ink-4">{lessonPath}</p>
+            <p className="mt-1.5 break-all text-xs leading-relaxed text-ink-4">{lessonPath}</p>
           </div>
 
           <div className="mt-4 grid gap-2 sm:grid-cols-2">
@@ -173,7 +173,7 @@ export default function LocalIeltsTaskChip({
             </a>
           </div>
 
-          <p className="mt-3 text-[11px] leading-relaxed text-ink-4">
+          <p className="mt-3 text-xs leading-relaxed text-ink-4">
             “Open” uses the local bridge at <code>127.0.0.1:8765</code>; start the bridge launcher
             from Settings → IELTS once per session. If it is not running, double-click the
             downloaded <strong>.url</strong> shortcut or paste the copied path into Explorer/VLC.
@@ -185,7 +185,7 @@ export default function LocalIeltsTaskChip({
               {msg}
             </p>
           )}
-          <p className="mt-2 break-all text-[10px] text-ink-4">
+          <p className="mt-2 break-all text-xs text-ink-4">
             Module: {folderPath} · Index: {indexPath}
           </p>
         </Modal>

@@ -79,7 +79,7 @@ export default function MomentumSection({ weeks }: { weeks: DashWeek[] }) {
     <section aria-labelledby="momentum-heading" className="mt-8">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-[11px] font-bold tracking-[0.18em] text-accent uppercase">Momentum</p>
+          <p className="text-xs font-bold tracking-[0.18em] text-accent uppercase">Momentum</p>
           <h2 id="momentum-heading" className="font-display mt-1 text-2xl font-semibold text-ink">
             Pace &amp; catch-up
           </h2>

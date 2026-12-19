@@ -33,7 +33,7 @@ export default function HomeHero({
       />
       <div className="relative flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
         <div className="min-w-0">
-          <p className="text-[11px] font-bold tracking-[0.22em] text-emerald-300 uppercase">
+          <p className="text-xs font-bold tracking-[0.22em] text-emerald-300 uppercase">
             {started && pos.started && pos.week
               ? `Week ${pos.week} · Day ${pos.day ?? 1}${themes[pos.week] ? ` · ${themes[pos.week]}` : ""}`
               : weeksLabel}
@@ -92,7 +92,7 @@ export default function HomeHero({
       <dl className="relative mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/10 ring-1 ring-white/10 sm:grid-cols-4">
         {stats.map((s) => (
           <div key={s.label} className="bg-white/[0.04] px-4 py-3">
-            <dt className="mt-0.5 block text-[11px] font-medium tracking-wide text-white/65 uppercase">
+            <dt className="mt-0.5 block text-xs font-medium tracking-wide text-white/65 uppercase">
               {s.label}
             </dt>
             <dd className="font-display text-xl font-semibold tabular-nums">{s.value}</dd>

@@ -52,7 +52,7 @@ export function WeekDayNav({ week, days }: { week: number; days: DayNavItem[] })
                 />
               )}
               {isToday && (
-                <span className="rounded-full bg-white/20 px-1.5 py-0.5 text-[9px] font-bold tracking-wide uppercase">
+                <span className="rounded-full bg-white/20 px-1.5 py-0.5 text-xs font-bold tracking-wide uppercase">
                   Today
                 </span>
               )}

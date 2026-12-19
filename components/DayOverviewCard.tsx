@@ -98,7 +98,7 @@ export default function DayOverviewCard({
 
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <p className="text-[10px] font-bold tracking-[0.18em] text-ink-4 uppercase">Day {day}</p>
+          <p className="text-xs font-bold tracking-[0.18em] text-ink-4 uppercase">Day {day}</p>
           <p className="font-display mt-0.5 truncate text-lg leading-tight font-semibold text-ink">
             {isRest ? "Rest" : label}
           </p>
@@ -128,7 +128,7 @@ export default function DayOverviewCard({
           <p className="text-sm leading-relaxed text-ink-3">
             No planned study. Sleep, walk, or review lightly — recovery is part of the plan.
           </p>
-          <p className="text-[11px] text-ink-4">Rest day</p>
+          <p className="text-xs text-ink-4">Rest day</p>
         </div>
       ) : (
         <>
@@ -138,7 +138,7 @@ export default function DayOverviewCard({
                 {minutes}
                 <span className="ml-1 font-sans text-xs font-medium text-ink-4">min</span>
               </p>
-              <p className="mt-1 text-[11px] text-ink-4 tabular-nums">
+              <p className="day-secondary mt-1 text-xs text-ink-4 tabular-nums">
                 {ordered.length} task{ordered.length === 1 ? "" : "s"} · {covered}/{required.length} complete
                 {counts.skipped > 0 && ` · ${counts.skipped} known`}
               </p>
@@ -154,7 +154,7 @@ export default function DayOverviewCard({
           </div>
 
           <div
-            className="mt-3 flex h-1.5 gap-0.5 overflow-hidden rounded-full bg-surface-2"
+            className="day-secondary mt-3 flex h-1.5 gap-0.5 overflow-hidden rounded-full bg-surface-2"
             role="img"
             aria-label={`Planned required work by type: ${typeSummary || "none"}`}
           >
@@ -186,13 +186,13 @@ export default function DayOverviewCard({
           </div>
 
           {isToday && (
-            <span className="mt-auto inline-flex items-center gap-1 pt-3 text-[11px] font-semibold text-accent">
+            <span className="day-secondary mt-auto inline-flex items-center gap-1 pt-3 text-xs font-semibold text-accent">
               Open today’s plan
               <ArrowUpRight className="size-3.5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
             </span>
           )}
           {!isToday && (
-            <span className="mt-auto inline-flex items-center gap-1 pt-3 text-[11px] font-semibold text-ink-4 transition group-hover:text-accent">
+            <span className="day-secondary mt-auto inline-flex items-center gap-1 pt-3 text-xs font-semibold text-ink-4 transition group-hover:text-accent">
               Open day plan
               <ArrowUpRight className="size-3.5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
             </span>

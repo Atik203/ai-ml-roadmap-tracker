@@ -37,7 +37,7 @@ export default function ProjectsPage() {
 
   return (
     <main id="main-content" className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-      <p className="text-[11px] font-bold tracking-[0.22em] text-accent uppercase">
+      <p className="text-xs font-bold tracking-[0.22em] text-accent uppercase">
         Tier 1 + Tier 2 Projects
       </p>
       <h1 className="font-display mt-2 text-3xl font-semibold text-balance text-ink sm:text-4xl">

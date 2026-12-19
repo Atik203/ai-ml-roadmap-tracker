@@ -17,7 +17,7 @@ export default function Error({
 
   return (
     <main id="main-content" className="mx-auto w-full max-w-xl px-4 py-16 text-center sm:px-6">
-      <p className="text-[11px] font-bold tracking-[0.22em] text-accent uppercase">Something went wrong</p>
+      <p className="text-xs font-bold tracking-[0.22em] text-accent uppercase">Something went wrong</p>
       <h1 className="font-display mt-2 text-3xl font-semibold text-ink">This page hit a snag</h1>
       <p className="mt-3 text-sm leading-relaxed text-ink-3">
         Your saved progress is safe on this device. Try loading the page again — if it keeps

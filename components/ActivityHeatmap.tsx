@@ -51,7 +51,7 @@ export default function ActivityHeatmap({ activity }: { activity: ActivityLog })
     <section className="rounded-3xl border border-line bg-surface p-5 shadow-[0_1px_2px_rgba(16,24,20,0.05)] sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-[11px] font-bold tracking-[0.18em] text-accent uppercase">Consistency</p>
+          <p className="text-xs font-bold tracking-[0.18em] text-accent uppercase">Consistency</p>
           <h3 className="font-display mt-1 text-xl font-semibold text-ink">Study activity</h3>
         </div>
         <div className="flex items-center gap-2 rounded-full bg-accent-soft px-3 py-1.5 ring-1 ring-accent-line">
@@ -79,7 +79,7 @@ export default function ActivityHeatmap({ activity }: { activity: ActivityLog })
               />
             ))}
           </div>
-          <div className="mt-2.5 flex items-center justify-between gap-2 text-[11px] text-ink-4">
+          <div className="mt-2.5 flex items-center justify-between gap-2 text-xs text-ink-4">
             <span>{WEEKS} weeks ago</span>
             <span className="flex items-center gap-1.5" aria-hidden="true">
               Less
@@ -95,17 +95,17 @@ export default function ActivityHeatmap({ activity }: { activity: ActivityLog })
         </div>
         <dl className="grid shrink-0 grid-cols-3 gap-3 sm:w-40 sm:grid-cols-1">
           <div className="rounded-2xl bg-surface-2 px-3 py-2.5">
-            <dt className="text-[10px] font-semibold tracking-wide text-ink-4 uppercase">Best streak</dt>
+            <dt className="text-xs font-semibold tracking-wide text-ink-4 uppercase">Best streak</dt>
             <dd className="font-display text-lg font-semibold text-ink tabular-nums">{stats.best}d</dd>
           </div>
           <div className="rounded-2xl bg-surface-2 px-3 py-2.5">
-            <dt className="text-[10px] font-semibold tracking-wide text-ink-4 uppercase">Active · 30d</dt>
+            <dt className="text-xs font-semibold tracking-wide text-ink-4 uppercase">Active · 30d</dt>
             <dd className="font-display text-lg font-semibold text-ink tabular-nums">
               {stats.active30}<span className="text-xs font-medium text-ink-4"> /30</span>
             </dd>
           </div>
           <div className="rounded-2xl bg-surface-2 px-3 py-2.5">
-            <dt className="text-[10px] font-semibold tracking-wide text-ink-4 uppercase">Logged</dt>
+            <dt className="text-xs font-semibold tracking-wide text-ink-4 uppercase">Logged</dt>
             <dd className="font-display text-lg font-semibold text-ink tabular-nums">{stats.total}</dd>
           </div>
         </dl>

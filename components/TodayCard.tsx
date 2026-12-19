@@ -122,7 +122,7 @@ export default function TodayCard({ weeks }: { weeks: SlimWeek[] }) {
     const waitDays = dayDiffISO(today, startsOn);
     return (
       <section className="animate-rise mt-6 rounded-3xl border border-line bg-surface p-5 sm:p-6">
-        <p className="text-[11px] font-bold tracking-[0.18em] text-accent uppercase">
+        <p className="text-xs font-bold tracking-[0.18em] text-accent uppercase">
           Starts {formatPrettyDate(startsOn)}
         </p>
         <h2 className="font-display mt-1 text-xl font-semibold text-ink">
@@ -141,7 +141,7 @@ export default function TodayCard({ weeks }: { weeks: SlimWeek[] }) {
   if (pos.finished) {
     return (
       <section className="animate-rise mt-6 rounded-3xl bg-[#0b130f] p-5 text-white sm:p-6">
-        <p className="text-[11px] font-bold tracking-[0.18em] text-emerald-300 uppercase">
+        <p className="text-xs font-bold tracking-[0.18em] text-emerald-300 uppercase">
           Plan complete
         </p>
         <h2 className="font-display mt-1 text-xl font-semibold">
@@ -182,7 +182,7 @@ export default function TodayCard({ weeks }: { weeks: SlimWeek[] }) {
     >
       <div className="flex flex-wrap items-center gap-4 p-5 sm:gap-5 sm:p-6">
         <div className="text-center">
-          <p className="text-[10px] font-bold tracking-[0.18em] text-ink-4 uppercase">Today</p>
+          <p className="text-xs font-bold tracking-[0.18em] text-ink-4 uppercase">Today</p>
           <p className="font-display mt-0.5 text-3xl leading-none font-semibold text-ink">
             W{week.week}·D{cycleDay}
           </p>

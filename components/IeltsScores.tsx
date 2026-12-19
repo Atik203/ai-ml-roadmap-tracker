@@ -220,7 +220,7 @@ function OverallBandCalculator({ entries }: { entries: ScoreEntry[] }) {
           <span className="text-xs text-ink-4">Pick four bands to calculate the overall score.</span>
         )}
       </p>
-      <p className="mt-1 text-[11px] leading-relaxed text-ink-4">
+      <p className="mt-1 text-xs leading-relaxed text-ink-4">
         Average of the four skills rounded to the nearest half band (.25 and .75 round up).
         Official results come from a full test — use this for mock planning.
       </p>
@@ -558,7 +558,7 @@ export default function IeltsScores() {
             </label>
           </div>
           <BandTrendChart entries={entries} skill={chartSkill} target={target} />
-          <p className="mt-2 text-[11px] leading-relaxed text-ink-4">
+          <p className="mt-2 text-xs leading-relaxed text-ink-4">
             Weeks run 1–32 on the axis; the dashed line is your Settings target band
             (overall). Solid points are your logged, externally-marked results.
           </p>

@@ -74,7 +74,7 @@ function Logo() {
       </span>
       <span className="leading-tight">
         <span className="font-display block text-lg font-semibold text-white">Roadmap</span>
-        <span className="block text-[10px] font-medium tracking-[0.18em] text-white/65 uppercase">
+        <span className="block text-xs font-medium tracking-[0.18em] text-white/65 uppercase">
           AI/ML Engineer · 32 weeks
         </span>
       </span>
@@ -186,11 +186,11 @@ export function SidebarNav({
               href={pos.href}
               className="mt-1 flex min-h-11 items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium text-emerald-200 transition hover:bg-white/5 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
             >
-              <span className="grid size-5 place-items-center rounded-full bg-emerald-500/20 text-[10px] font-bold text-emerald-300" aria-hidden>
+              <span className="grid size-5 place-items-center rounded-full bg-emerald-500/20 text-xs font-bold text-emerald-300" aria-hidden>
                 ●
               </span>
               <span className="flex-1">Jump to today</span>
-              <span className="rounded-md bg-white/10 px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-emerald-200 tabular-nums">
+              <span className="rounded-md bg-white/10 px-2 py-0.5 text-xs font-bold tracking-wide text-emerald-200 tabular-nums">
                 W{pos.week}·D{pos.day}
               </span>
             </Link>
@@ -203,7 +203,7 @@ export function SidebarNav({
           >
             <Search className="size-4 shrink-0" aria-hidden />
             <span className="flex-1">Search roadmap…</span>
-            <kbd className="rounded-md bg-white/10 px-1.5 py-0.5 font-sans text-[10px] font-semibold text-white/60">
+            <kbd className="rounded-md bg-white/10 px-2 py-0.5 font-sans text-xs font-semibold text-white/60">
               ⌘K
             </kbd>
           </button>
@@ -249,10 +249,10 @@ export function SidebarNav({
                 }
                 className="flex w-full items-center justify-between gap-2 rounded-lg px-3 pt-5 pb-1.5 text-left transition hover:bg-white/5 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
               >
-                <span className="text-[10px] font-semibold tracking-[0.18em] text-white/60 uppercase">
+                <span className="text-xs font-semibold tracking-[0.18em] text-white/60 uppercase">
                   Month {group.month} · {group.label}
                 </span>
-                <span className="flex shrink-0 items-center gap-1.5 text-[10px] font-medium text-white/55 tabular-nums">
+                <span className="flex shrink-0 items-center gap-1.5 text-xs font-medium text-white/55 tabular-nums">
                   {monthCounts.done + monthCounts.skipped}/{monthIds.length}
                   <ChevronDown
                     className={`size-3.5 transition-transform ${monthOpen ? "rotate-180" : ""}`}
@@ -281,7 +281,7 @@ export function SidebarNav({
                       >
                         <span className="flex items-center gap-2.5">
                           <span
-                            className={`grid size-6 shrink-0 place-items-center rounded-md text-[11px] font-bold ${
+                            className={`grid size-6 shrink-0 place-items-center rounded-md text-xs font-bold ${
                               active || isNow
                                 ? "bg-emerald-500 text-emerald-950"
                                 : "bg-white/10 text-white/70 group-hover:text-white"
@@ -297,7 +297,7 @@ export function SidebarNav({
                             {WEEK_SHORT_LABELS[w.week] ?? w.theme}
                           </span>
                           {isNow && !active && (
-                            <span className="rounded-full bg-emerald-500/20 px-1.5 py-0.5 text-[9px] font-bold tracking-wide text-emerald-300 uppercase">
+                            <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-xs font-bold tracking-wide text-emerald-300 uppercase">
                               Now
                             </span>
                           )}
@@ -314,7 +314,7 @@ export function SidebarNav({
                             barClassName="bg-emerald-400"
                             label={`Week ${w.week} progress`}
                           />
-                          <span className="text-[11px] text-white/55 tabular-nums">
+                          <span className="text-xs text-white/55 tabular-nums">
                             {covered}/{w.taskIds.length}
                           </span>
                         </span>
@@ -329,7 +329,7 @@ export function SidebarNav({
 
           {futureMonths.length > 0 && (
             <>
-              <p className="px-3 pt-5 pb-1.5 text-[10px] font-semibold tracking-[0.18em] text-white/60 uppercase">
+              <p className="px-3 pt-5 pb-1.5 text-xs font-semibold tracking-[0.18em] text-white/60 uppercase">
                 Coming next
               </p>
               <ul className="space-y-0.5">
@@ -383,7 +383,7 @@ export function SidebarNav({
           barClassName="bg-emerald-400"
           label="Overall progress"
         />
-        <p role="status" className="mt-1.5 text-[11px] leading-snug text-white/55">
+        <p role="status" className="mt-1.5 text-xs leading-snug text-white/55">
           {syncLabel(online, syncState, !!email, configured)}
         </p>
         <div className="mt-3">

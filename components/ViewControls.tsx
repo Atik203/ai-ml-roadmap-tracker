@@ -29,7 +29,7 @@ export default function ViewControls() {
           type="button"
           aria-pressed={compact}
           onClick={() => update({ density: "compact" })}
-          title="Compact hides task details, sub-steps and checklists so a whole week fits on one screen"
+          title="Compact hides details, book refs, sub-steps, checklists, resources, timer, lab links, reflection and secondary metadata."
           className={`inline-flex min-h-11 items-center px-3.5 text-xs font-semibold transition focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none focus-visible:ring-inset sm:min-h-9 ${
             compact ? "bg-emerald-700 text-white" : "text-ink-3 hover:bg-surface-2 hover:text-ink"
           }`}

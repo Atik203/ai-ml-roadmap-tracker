@@ -91,7 +91,7 @@ export default function LocalIeltsCourseCard() {
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="flex items-center gap-1.5 text-[11px] font-bold tracking-wide text-accent uppercase">
+          <p className="flex items-center gap-1.5 text-xs font-bold tracking-wide text-accent uppercase">
             <HardDrive className="size-3.5" aria-hidden /> Optional · owner-only files
           </p>
           <h2 id={`${baseId}-title`} className="font-display mt-1 text-xl font-semibold text-ink">
@@ -160,7 +160,7 @@ export default function LocalIeltsCourseCard() {
               Save root
             </button>
           </div>
-          <p className="mt-1.5 break-all text-[11px] text-ink-4">
+          <p className="mt-1.5 break-all text-xs text-ink-4">
             Default: {DEFAULT_LOCAL_IELTS_ROOT} · index: {indexPath}
           </p>
 
@@ -221,7 +221,7 @@ export default function LocalIeltsCourseCard() {
             </a>
           </div>
 
-          <p className="mt-3 rounded-2xl border border-dashed border-line-2 bg-surface-2 px-4 py-3 text-[11px] leading-relaxed text-ink-3">
+          <p className="mt-3 rounded-2xl border border-dashed border-line-2 bg-surface-2 px-4 py-3 text-xs leading-relaxed text-ink-3">
             <strong className="text-ink-2">Why a bridge?</strong> A hosted HTTPS page cannot
             open <code>file://</code> paths directly. Download <strong>Bridge launcher (.bat)</strong>,
             double-click it once per session, then use the bridge links — they serve the course on
@@ -229,7 +229,7 @@ export default function LocalIeltsCourseCard() {
             working without the bridge. The bridge reads local files only; nothing is uploaded.
           </p>
 
-          <p className="mt-2 rounded-2xl border border-dashed border-line-2 bg-surface-2 px-4 py-3 text-[11px] leading-relaxed text-ink-3">
+          <p className="mt-2 rounded-2xl border border-dashed border-line-2 bg-surface-2 px-4 py-3 text-xs leading-relaxed text-ink-3">
             <strong className="text-ink-2">Index setup:</strong> run{" "}
             <code>python scripts/build_local_ielts_index.py --root &quot;{DEFAULT_LOCAL_IELTS_ROOT}&quot;</code>{" "}
             once to create the searchable <code>{LOCAL_IELTS_INDEX_FILE}</code> and VLC playlists.
@@ -238,7 +238,7 @@ export default function LocalIeltsCourseCard() {
           </p>
 
           <div className="mt-5">
-            <h3 className="text-[11px] font-bold tracking-wide text-ink-4 uppercase">Module shortcuts</h3>
+            <h3 className="text-xs font-bold tracking-wide text-ink-4 uppercase">Module shortcuts</h3>
             <ul className="mt-2 divide-y divide-line rounded-2xl border border-line">
               {Object.entries(IELTS_LOCAL_MODULES).map(([key, moduleInfo]) => {
                 const modulePath = localCoursePath(root, moduleInfo.relPath);

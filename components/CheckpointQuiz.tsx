@@ -182,7 +182,7 @@ export default function CheckpointQuiz({
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="flex items-center gap-2 text-[11px] font-bold tracking-[0.18em] text-accent uppercase">
+          <p className="flex items-center gap-2 text-xs font-bold tracking-[0.18em] text-accent uppercase">
             <ListChecks className="size-3.5" aria-hidden /> Checkpoint quiz · AI-off
           </p>
           <h2 id={`quiz-title-${week}`} className="font-display mt-1 text-xl font-semibold text-ink">
