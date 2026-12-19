@@ -1,29 +1,110 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
-import { NotebookPen, Save } from "lucide-react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { Check, NotebookPen, Save } from "lucide-react";
 import { loadWeekReviews, saveWeekReview } from "@/lib/journal";
-import { toast } from "sonner";
+
+const AUTOSAVE_DELAY_MS = 600;
+
+type ReviewDraft = { wins: string; blockers: string; next: string };
+type SaveStatus = "idle" | "dirty" | "saving" | "saved";
 
 /**
  * Weekly retro journal (wins / blockers / one adjustment). Stored locally in
- * roadmap-week-reviews-v1 and included in JSON + Markdown exports.
+ * roadmap-week-reviews-v1 and included in JSON + Markdown exports. Edits are
+ * debounced to localStorage; "Save now" gives explicit confirmation.
  */
 export default function WeeklyReview({ week }: { week: number }) {
   const [wins, setWins] = useState("");
   const [blockers, setBlockers] = useState("");
   const [next, setNext] = useState("");
   const [savedAt, setSavedAt] = useState<string | null>(null);
-  const [flash, setFlash] = useState<string | null>(null);
+  const [saveStatus, setSaveStatus] = useState<SaveStatus>("idle");
   const baseId = useId();
 
+  const timerRef = useRef<number | null>(null);
+  const idleTimerRef = useRef<number | null>(null);
+  const draftRef = useRef<ReviewDraft>({ wins: "", blockers: "", next: "" });
+  const hydratedRef = useRef(false);
+  const skipNextRef = useRef(false);
+  const weekRef = useRef(week);
+
+  const persist = useCallback((draft: ReviewDraft) => {
+    const entry = saveWeekReview(weekRef.current, draft);
+    setSavedAt(entry.updatedAt);
+    setSaveStatus("saved");
+    if (idleTimerRef.current !== null) window.clearTimeout(idleTimerRef.current);
+    idleTimerRef.current = window.setTimeout(() => {
+      idleTimerRef.current = null;
+      setSaveStatus("idle");
+    }, 2000);
+  }, []);
+
+  const scheduleSave = useCallback(
+    (draft: ReviewDraft) => {
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+      if (idleTimerRef.current !== null) {
+        window.clearTimeout(idleTimerRef.current);
+        idleTimerRef.current = null;
+      }
+      setSaveStatus("dirty");
+      timerRef.current = window.setTimeout(() => {
+        timerRef.current = null;
+        setSaveStatus("saving");
+        persist(draft);
+      }, AUTOSAVE_DELAY_MS);
+    },
+    [persist],
+  );
+
+  const flush = () => {
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    persist(draftRef.current);
+  };
+
   useEffect(() => {
+    if (!hydratedRef.current) return;
+    if (skipNextRef.current) {
+      skipNextRef.current = false;
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
+      return;
+    }
+    const draft = { wins, blockers, next };
+    draftRef.current = draft;
+    scheduleSave(draft);
+  }, [wins, blockers, next, scheduleSave]);
+
+  useEffect(() => {
+    weekRef.current = week;
     const load = () => {
       const entry = loadWeekReviews()[String(week)];
-      setWins(entry?.wins ?? "");
-      setBlockers(entry?.blockers ?? "");
-      setNext(entry?.next ?? "");
+      const draft: ReviewDraft = {
+        wins: entry?.wins ?? "",
+        blockers: entry?.blockers ?? "",
+        next: entry?.next ?? "",
+      };
+      // A load only changes the fields when its values differ from the draft
+      // currently in state. Skip the field effect once in that case so local
+      // hydration and cross-tab loads never write the loaded text back.
+      if (
+        draft.wins !== draftRef.current.wins ||
+        draft.blockers !== draftRef.current.blockers ||
+        draft.next !== draftRef.current.next
+      ) {
+        skipNextRef.current = true;
+      }
+      setWins(draft.wins);
+      setBlockers(draft.blockers);
+      setNext(draft.next);
       setSavedAt(entry?.updatedAt ?? null);
+      draftRef.current = draft;
+      hydratedRef.current = true;
     };
     load();
     const onStorage = (e: StorageEvent) => {
@@ -31,7 +112,21 @@ export default function WeeklyReview({ week }: { week: number }) {
       load();
     };
     window.addEventListener("storage", onStorage);
-    return () => window.removeEventListener("storage", onStorage);
+    return () => {
+      window.removeEventListener("storage", onStorage);
+      if (idleTimerRef.current !== null) {
+        window.clearTimeout(idleTimerRef.current);
+        idleTimerRef.current = null;
+      }
+      // Flush a pending debounced save on unmount/navigation so typing and
+      // leaving immediately never loses text. Use the week from this effect's
+      // own run so the draft is saved under the week it belongs to.
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+        timerRef.current = null;
+        saveWeekReview(week, draftRef.current);
+      }
+    };
   }, [week]);
 
   const fieldCls =
@@ -58,17 +153,7 @@ export default function WeeklyReview({ week }: { week: number }) {
         )}
       </div>
 
-      <form
-        className="mt-4 grid gap-4"
-        onSubmit={(e) => {
-          e.preventDefault();
-          const entry = saveWeekReview(week, { wins, blockers, next });
-          setSavedAt(entry.updatedAt);
-          setFlash("Review saved ✓");
-          toast.success("Weekly review saved", { description: `Week ${week} retro stored on this device.` });
-          window.setTimeout(() => setFlash(null), 2500);
-        }}
-      >
+      <form className="mt-4 grid gap-4" onSubmit={(e) => e.preventDefault()}>
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="block">
             <span className="text-xs font-semibold text-ink-2">What went well this week?</span>
@@ -109,13 +194,22 @@ export default function WeeklyReview({ week }: { week: number }) {
         </label>
         <div className="flex flex-wrap items-center gap-3">
           <button
-            type="submit"
+            type="button"
+            onClick={() => flush()}
             className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-emerald-700 px-4 text-sm font-semibold text-white transition hover:bg-emerald-800 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
           >
-            <Save className="size-4" aria-hidden /> Save review
+            <Save className="size-4" aria-hidden /> Save now
           </button>
-          <span role="status" className="text-sm font-medium text-accent">
-            {flash ?? ""}
+          <span role="status" aria-live="polite" className="inline-flex items-center gap-1.5 text-xs text-accent">
+            {saveStatus === "saved" ? (
+              <>
+                <Check className="size-3.5" aria-hidden /> All changes saved ✓
+              </>
+            ) : saveStatus === "dirty" || saveStatus === "saving" ? (
+              "Saving…"
+            ) : (
+              ""
+            )}
           </span>
           <span className="text-xs text-ink-4">
             Stays on this device; included in JSON and Markdown exports.
