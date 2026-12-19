@@ -51,7 +51,8 @@ export default function FocusTimer({
         const next = Math.max(0, s - Math.max(1, elapsed));
         if (next === 0) {
           setRunning(false);
-          setAnnouncement("Focus timer finished. Take a short break, then log what you verified.");
+          // Finish is a global transition: the toast announces it once. The
+          // inline live region is reserved for in-card start/pause/reset changes.
           toast.success("Focus timer finished", { description: "Take a short break, then log what you verified." });
         }
         return next;

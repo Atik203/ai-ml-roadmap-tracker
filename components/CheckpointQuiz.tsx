@@ -1,10 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { CheckCircle2, ListChecks, RotateCcw, Timer } from "lucide-react";
 import { loadQuizResults, saveQuizResult, type QuizResult } from "@/lib/quiz";
+import { shouldGuardQuizExit, type QuizMode } from "@/lib/quiz-guard";
 import { EVENTS } from "@/lib/storage-keys";
 import { toast } from "sonner";
+import Modal from "./Modal";
+
+export { shouldGuardQuizExit, type QuizMode } from "@/lib/quiz-guard";
 
 const QUESTION_SECONDS = 90;
 
@@ -134,10 +138,14 @@ export default function CheckpointQuiz({
   taskCheckpoints: { taskId: string; title: string; items: string[] }[];
 }) {
   const [results, setResults] = useState<Record<string, QuizResult>>({});
-  const [mode, setMode] = useState<"idle" | "running" | "done">("idle");
+  const [mode, setMode] = useState<QuizMode>("idle");
   const [idx, setIdx] = useState(0);
   const [recalled, setRecalled] = useState<number[]>([]);
   const [needs, setNeeds] = useState<number[]>([]);
+  const [confirm, setConfirm] = useState<"exit" | "retake" | null>(null);
+  const confirmTitleId = useId();
+  const confirmDescId = useId();
+  const keepWorkingRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const load = () => setResults(loadQuizResults());
@@ -152,12 +160,27 @@ export default function CheckpointQuiz({
 
   if (!questions || questions.length === 0) return null;
   const last = results[String(week)];
+  const answered = recalled.length + needs.length;
 
   const start = () => {
     setRecalled([]);
     setNeeds([]);
     setIdx(0);
     setMode("running");
+  };
+
+  // Discard only in-memory attempt state; the saved result (if any) is untouched.
+  const discardAttempt = () => {
+    setRecalled([]);
+    setNeeds([]);
+    setIdx(0);
+    setMode("idle");
+    setConfirm(null);
+  };
+
+  const retake = () => {
+    start();
+    setConfirm(null);
   };
 
   const onMark = (isRecalled: boolean) => {
@@ -168,7 +191,10 @@ export default function CheckpointQuiz({
     if (idx + 1 >= questions.length) {
       saveQuizResult(week, { recalled: nextRecalled, needs: nextNeeds });
       setResults(loadQuizResults());
-      toast.success("Checkpoint quiz saved", { description: `${nextRecalled.length}/${questions.length} recalled · ${nextNeeds.length} to revisit.` });
+      toast.success("Checkpoint quiz saved", {
+        id: `quiz-${week}`,
+        description: `${nextRecalled.length}/${questions.length} recalled · ${nextNeeds.length} to revisit.`,
+      });
       setMode("done");
     } else {
       setIdx(idx + 1);
@@ -205,10 +231,11 @@ export default function CheckpointQuiz({
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <button
             type="button"
-            onClick={start}
+            onClick={last ? () => setConfirm("retake") : start}
             className="inline-flex min-h-11 items-center gap-2 rounded-full bg-emerald-700 px-4 text-sm font-semibold text-white transition hover:bg-emerald-800 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
           >
-            <Timer className="size-4" aria-hidden /> {last ? "Retake timed quiz" : "Start timed quiz"}
+            <Timer className="size-4" aria-hidden />{" "}
+            {last ? "Retake (replaces saved result)" : "Start timed quiz"}
           </button>
           {last && last.needs.length > 0 && (
             <span className="text-xs text-ink-3">
@@ -231,7 +258,10 @@ export default function CheckpointQuiz({
           <div className="mt-4 border-t border-line pt-3">
             <button
               type="button"
-              onClick={() => setMode("idle")}
+              onClick={() => {
+                if (shouldGuardQuizExit(mode, answered)) setConfirm("exit");
+                else discardAttempt();
+              }}
               className="inline-flex min-h-11 items-center text-xs font-medium text-ink-4 underline-offset-2 hover:text-ink-2 hover:underline focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
             >
               Exit quiz (progress not saved)
@@ -262,20 +292,56 @@ export default function CheckpointQuiz({
           <div className="mt-4 flex flex-wrap gap-2">
             <button
               type="button"
-              onClick={start}
+              onClick={last ? () => setConfirm("retake") : retake}
               className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line-2 bg-surface px-4 text-sm font-semibold text-ink-2 transition hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
             >
-              <RotateCcw className="size-4" aria-hidden /> Retake
+              <RotateCcw className="size-4" aria-hidden />{" "}
+              {last ? "Retake (replaces saved result)" : "Retake"}
             </button>
             <button
               type="button"
-              onClick={() => setMode("idle")}
+              onClick={discardAttempt}
               className="inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
             >
               Done
             </button>
           </div>
         </div>
+      )}
+
+      {confirm && (
+        <Modal
+          labelledBy={confirmTitleId}
+          describedBy={confirmDescId}
+          onClose={() => setConfirm(null)}
+          initialFocusRef={keepWorkingRef}
+        >
+          <h3 id={confirmTitleId} className="text-base font-semibold text-ink">
+            {confirm === "exit" ? "Discard this quiz attempt?" : "Replace saved result?"}
+          </h3>
+          <p id={confirmDescId} className="mt-2 text-sm leading-relaxed text-ink-3">
+            {confirm === "exit"
+              ? `Your ${answered} answered question${answered === 1 ? "" : "s"} will be lost. The last saved result stays unchanged.`
+              : "The current result stays until you finish."}
+          </p>
+          <div className="mt-5 flex flex-wrap justify-end gap-2">
+            <button
+              ref={keepWorkingRef}
+              type="button"
+              onClick={() => setConfirm(null)}
+              className="inline-flex min-h-11 items-center rounded-full border border-line-2 bg-surface px-4 text-sm font-semibold text-ink-2 transition hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+            >
+              Keep working
+            </button>
+            <button
+              type="button"
+              onClick={confirm === "exit" ? discardAttempt : retake}
+              className="inline-flex min-h-11 items-center rounded-full bg-danger px-4 text-sm font-semibold text-white transition hover:bg-danger/90 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+            >
+              {confirm === "exit" ? "Discard attempt" : "Retake quiz"}
+            </button>
+          </div>
+        </Modal>
       )}
     </section>
   );
