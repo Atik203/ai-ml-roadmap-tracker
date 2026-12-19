@@ -26,7 +26,12 @@ test("non-object settings export safe defaults", () => {
     weeklyHours: null,
     ieltsTarget: null,
     scheduleMode: "block",
-    weekShape: { focusDays: 5, focusWeekdays: [1, 2, 3, 4, 5], reviewWeekday: 6 },
+    weekShape: {
+      focusDays: 5,
+      focusWeekdays: [1, 2, 3, 4, 5],
+      reviewWeekday: 6,
+      weekStart: 1,
+    },
   };
   assert.deepEqual(normalizeSettingsForBackup(null), defaults);
   assert.deepEqual(normalizeSettingsForBackup("broken"), defaults);

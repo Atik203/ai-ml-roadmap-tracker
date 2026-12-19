@@ -5,16 +5,21 @@ import path from "node:path";
 import {
   DEFAULT_SCHEDULE_MODE,
   DEFAULT_WEEK_SHAPE,
+  DEFAULT_WEEK_START,
   compareScheduledTasks,
   normalizeScheduleMode,
   normalizeWeekShape,
+  orderedFocusWeekdays,
   scheduleDayLabels,
   scheduleWeek,
   slotWeekdayMap,
   taskLocationMap,
   validateWeekShape,
+  weekSerial,
+  weekdaySerialIndex,
   weekdaySlotMap,
   type BlockScheduleFile,
+  type WeekShape,
 } from "../lib/schedule";
 import type { Task, WeekFile } from "../lib/content";
 
@@ -266,7 +271,12 @@ test("week shape maps focus weekdays, review and rest onto study slots", () => {
     focusWeekdays: [1, 3, 5],
     reviewWeekday: 6,
   });
-  assert.deepEqual(shape, { focusDays: 3, focusWeekdays: [1, 3, 5], reviewWeekday: 6 });
+  assert.deepEqual(shape, {
+    focusDays: 3,
+    focusWeekdays: [1, 3, 5],
+    reviewWeekday: 6,
+    weekStart: DEFAULT_WEEK_START,
+  });
   assert.equal(validateWeekShape(shape), null);
   // slots 1..3 = focus Mon/Wed/Fri, slot 4 = review Sat, slots 5..7 = rest Tue/Thu/Sun
   assert.deepEqual(slotWeekdayMap(shape), [0, 1, 3, 5, 6, 2, 4, 7]);
@@ -277,7 +287,7 @@ test("week shape normalises bad values and rejects a review day before focus day
   assert.deepEqual(normalizeWeekShape(undefined), DEFAULT_WEEK_SHAPE);
   assert.deepEqual(
     normalizeWeekShape({ focusDays: 9, focusWeekdays: [3, 3, 8], reviewWeekday: 3 }),
-    { focusDays: 5, focusWeekdays: [1, 2, 3, 4, 5], reviewWeekday: 6 },
+    { focusDays: 5, focusWeekdays: [1, 2, 3, 4, 5], reviewWeekday: 6, weekStart: DEFAULT_WEEK_START },
   );
   const midday = normalizeWeekShape({
     focusDays: 3,
@@ -285,9 +295,72 @@ test("week shape normalises bad values and rejects a review day before focus day
     reviewWeekday: 3,
   });
   // A review day that is not after the last focus day is moved after it.
-  assert.deepEqual(midday, { focusDays: 3, focusWeekdays: [2, 5, 6], reviewWeekday: 7 });
+  assert.deepEqual(midday, {
+    focusDays: 3,
+    focusWeekdays: [2, 5, 6],
+    reviewWeekday: 7,
+    weekStart: DEFAULT_WEEK_START,
+  });
   assert.match(
     validateWeekShape({ focusDays: 3, focusWeekdays: [2, 4, 6], reviewWeekday: 3 }) ?? "",
     /review day after/,
   );
+});
+
+test("a Saturday-start week orders focus days Sat-first and accepts Sunday as a focus day", () => {
+  // The reported case: 5 focus days Sat, Sun, Tue, Wed, Thu with a Sat-first
+  // serial. ISO "max focus = Sunday" must not produce the bogus
+  // "review day after Sunday, e.g. Sun" error.
+  const shape = normalizeWeekShape({
+    focusDays: 5,
+    focusWeekdays: [2, 3, 4, 6, 7],
+    reviewWeekday: 6,
+    weekStart: 6,
+  });
+  assert.deepEqual(shape, {
+    focusDays: 5,
+    focusWeekdays: [2, 3, 4, 6, 7],
+    reviewWeekday: 5, // Friday follows Thursday in the Sat-first serial
+    weekStart: 6,
+  });
+  assert.equal(validateWeekShape(shape), null);
+
+  assert.deepEqual(weekSerial(shape), [6, 7, 1, 2, 3, 4, 5]);
+  assert.deepEqual(orderedFocusWeekdays(shape), [6, 7, 2, 3, 4]);
+  assert.equal(orderedFocusWeekdays(shape).at(-1), 4); // last focus day is Thursday
+  // Slot 1 is Saturday; focus days come first in serial order, then Friday
+  // review, then the remaining weekday (Monday) as rest.
+  assert.deepEqual(slotWeekdayMap(shape), [0, 6, 7, 2, 3, 4, 5, 1]);
+  assert.deepEqual(weekdaySlotMap(shape), { 6: 1, 7: 2, 2: 3, 3: 4, 4: 5, 5: 6, 1: 7 });
+  assert.equal(weekdaySerialIndex(1, 6), 2); // Monday is the 3rd day of a Sat-first week
+  assert.equal(weekdaySerialIndex(5, 6), 6); // Friday is the 7th
+});
+
+test("review-day validation uses week order, not ISO weekday numbers", () => {
+  const shape: WeekShape = {
+    focusDays: 5,
+    focusWeekdays: [2, 3, 4, 6, 7],
+    reviewWeekday: 1, // Monday sits before Thursday in a Sat-first serial
+    weekStart: 6,
+  };
+  const error = validateWeekShape(shape);
+  assert.match(error ?? "", /review day after your last focus day \(Thursday\)/);
+  assert.match(error ?? "", /e\.g\. Fri/);
+  assert.doesNotMatch(error ?? "", /Sunday/);
+
+  // A Monday-start week with the same focus set still reports the last focus
+  // day as Sunday, because that is last in the Monday-first serial.
+  const mondayFirst = validateWeekShape({ ...shape, weekStart: 1, reviewWeekday: 1 });
+  assert.match(mondayFirst ?? "", /last focus day \(Sunday\)/);
+});
+
+test("legacy shapes without weekStart keep the Monday-first behaviour", () => {
+  const shape = normalizeWeekShape({
+    focusDays: 5,
+    focusWeekdays: [1, 2, 3, 4, 5],
+    reviewWeekday: 6,
+  });
+  assert.equal(shape.weekStart, DEFAULT_WEEK_START);
+  assert.deepEqual(slotWeekdayMap(shape), [0, 1, 2, 3, 4, 5, 6, 7]);
+  assert.equal(validateWeekShape(shape), null);
 });

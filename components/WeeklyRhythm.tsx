@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { useStudyLayout } from "@/lib/use-schedule-mode";
 import {
+  orderedFocusWeekdays,
   slotWeekdayMap,
   weekdayLong,
   weekdayShort,
@@ -102,7 +103,7 @@ export default function WeeklyRhythm({
     .map((segment) => `${segment.label} about ${formatRhythmMinutes(segment.minutes)}`)
     .join(", ")}.`;
 
-  const focusLabel = weekShape.focusWeekdays.map(weekdayShort).join(" · ");
+  const focusLabel = orderedFocusWeekdays(weekShape).map(weekdayShort).join(" · ");
   const restWeekdays: number[] = [];
   for (let slot = focusDays + 2; slot <= 7; slot += 1) {
     restWeekdays.push(weekdayForSlot[slot] ?? slot);

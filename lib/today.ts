@@ -2,10 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { useSettings } from "./settings";
-import { addDaysStr, dayDiffISO, localDateStr, mondayOfYmd, weekdayOfYmd } from "./dates";
+import { addDaysStr, dayDiffISO, localDateStr, weekStartOfYmd, weekdayOfYmd } from "./dates";
 import {
   DEFAULT_FOCUS_DAYS,
   DEFAULT_WEEK_SHAPE,
+  normalizeWeekStart,
   weekdaySlotMap,
   type FocusDays,
   type WeekShape,
@@ -70,10 +71,10 @@ export function planAnchor(startDate: string, shape: WeekShape): string {
 }
 
 /**
- * Where the learner is on the calendar. Weeks are calendar weeks (Monday
- * based) from the first focus day on/after the start date, and each date maps
- * to its study slot through the learner's chosen focus weekdays, review day
- * and rest days.
+ * Where the learner is on the calendar. Weeks begin on the chosen week start
+ * (Monday by default) from the first focus day on/after the start date, and
+ * each date maps to its study slot through the learner's chosen focus days in
+ * study-week order, review day and rest days.
  */
 export function positionForDate(
   startDate: string,
@@ -93,8 +94,8 @@ export function positionForDate(
   if (today < anchor) {
     return { ...EMPTY_POSITION(today), hasStart: true, planStart: anchor };
   }
-  const monday = mondayOfYmd(anchor);
-  const week = Math.floor(dayDiffISO(monday, today) / 7) + 1;
+  const weekStart = weekStartOfYmd(anchor, normalizeWeekStart(shape.weekStart));
+  const week = Math.floor(dayDiffISO(weekStart, today) / 7) + 1;
   if (week > totalWeeks) {
     return {
       hasStart: true,

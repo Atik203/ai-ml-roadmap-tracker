@@ -46,6 +46,12 @@ export function mondayOfYmd(ymd: string): string {
   return addDaysStr(ymd, -(weekdayOfYmd(ymd) - 1));
 }
 
+/** Start of the study week containing `ymd`, which may begin on any weekday. */
+export function weekStartOfYmd(ymd: string, weekStart: number): string {
+  const offset = (weekdayOfYmd(ymd) - weekStart + 7) % 7;
+  return addDaysStr(ymd, -offset);
+}
+
 /** Whole calendar days from `startYmd` to `endYmd` (negative if end is earlier). */
 export function dayDiffISO(startYmd: string, endYmd: string = localDateStr()): number {
   const a = parseYmd(startYmd);

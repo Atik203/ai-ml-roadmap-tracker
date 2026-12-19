@@ -6,11 +6,12 @@ The tracker defaults to a **Block week** layout: 2–3 subjects per day instead 
 
 The weekly study pattern is the learner's choice (**Settings → Study week**):
 
+- **Week start:** any weekday (Monday by default). The seven-day serial runs from it, wrapping at Sunday — choosing Saturday gives `Sat · Sun · Mon · Tue · Wed · Thu · Fri`.
 - **Focus days per week:** 5 (default), 4 or 3.
-- **Focus weekdays:** exactly N weekdays, e.g. `Mon · Wed · Fri`.
-- **Review day:** one of the remaining weekdays, after the last focus day. Every other weekday is rest.
+- **Focus weekdays:** exactly N weekdays, e.g. `Sat · Sun · Tue · Wed · Thu`. Their plan order follows the week serial, not ISO weekday numbers.
+- **Review day:** one of the remaining weekdays, after the last focus day **in week order**. Every other weekday is rest.
 
-Weeks are calendar weeks (Monday based) from the first focus day on/after the start date. Study slots map to weekdays in order: focus slots 1..N get the chosen focus weekdays (ascending), slot N+1 is the review day, and the rest fill the remaining weekdays. Day 1 is the learner's first focus day of the week.
+Weeks begin on the chosen week start from the first focus day on/after the start date. Study slots map to weekdays in order: focus slots 1..N get the chosen focus weekdays in week order, slot N+1 is the review day, and the rest fill the remaining weekdays. Day 1 is the learner's first focus day of the week. For a Saturday-start week with `Sat · Sun · Tue · Wed · Thu` as focus days, the last focus day is **Thursday**, so **Friday** is the review day and **Monday** is rest — the old ISO rule that reported "after Sunday, e.g. Sun" was wrong.
 
 | Focus count | Focus-day template | Review / gate |
 |---|---|---|
@@ -37,7 +38,7 @@ Tasks that move days keep their stable task IDs (which include the original cano
 - **Block week (recommended, default)** — the layout above, following your focus days.
 - **Balanced week — all tracks daily** — the original layout (AI/ML, Software, Core CS, DSA and IELTS spread across each focus day).
 
-The layout choice (`scheduleMode: "block" | "balanced"`), focus-day count, weekdays and review day (`weekShape`) are stored in `roadmap-settings-v1`, sync inside the existing `user_settings.schedule` JSONB column (no schema migration), and are included in JSON backups. Missing/unknown values resolve to Block, 5 focus days, Mon–Fri, Saturday review. Switching layouts never clears progress because progress is keyed by task ID. Today, catch-up, the command palette, calendar `.ics`, Markdown study log and DSA review links all follow the active layout and week shape.
+The layout choice (`scheduleMode: "block" | "balanced"`), focus-day count, weekdays, week start and review day (`weekShape`) are stored in `roadmap-settings-v1`, sync inside the existing `user_settings.schedule` JSONB column (no schema migration), and are included in JSON backups. Missing/unknown values resolve to Block, 5 focus days, Monday week start, Mon–Fri focus, Saturday review, so older saved settings and backups keep their Monday-first behaviour. Switching layouts never clears progress because progress is keyed by task ID. Today, catch-up, the command palette, calendar `.ics`, Markdown study log and DSA review links all follow the active layout and week shape.
 
 ## Files and generator
 

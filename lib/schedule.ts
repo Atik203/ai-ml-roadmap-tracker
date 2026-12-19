@@ -21,15 +21,20 @@ export const WEEKDAY_SHORT = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] a
 
 export type WeekShape = {
   focusDays: FocusDays;
-  /** One weekday per focus day, sorted ascending. */
+  /** One weekday per focus day (stored ascending; order is derived from weekStart). */
   focusWeekdays: number[];
   reviewWeekday: number;
+  /** Weekday the study week begins on (1 = Monday … 7 = Sunday). */
+  weekStart?: number;
 };
+
+export const DEFAULT_WEEK_START = 1;
 
 export const DEFAULT_WEEK_SHAPE: WeekShape = {
   focusDays: DEFAULT_FOCUS_DAYS,
   focusWeekdays: [1, 2, 3, 4, 5],
   reviewWeekday: 6,
+  weekStart: DEFAULT_WEEK_START,
 };
 
 export function normalizeFocusDays(value: unknown): FocusDays {
@@ -44,6 +49,29 @@ export function weekdayShort(weekday: number): string {
   return WEEKDAY_SHORT[weekday - 1] ?? `D${weekday}`;
 }
 
+export function normalizeWeekStart(value: unknown): number {
+  return isWeekday(value) ? value : DEFAULT_WEEK_START;
+}
+
+/** The seven weekdays in study-week order, beginning at `weekStart` and wrapping. */
+export function weekSerial(shape: Pick<WeekShape, "weekStart">): number[] {
+  const start = normalizeWeekStart(shape.weekStart);
+  return Array.from({ length: 7 }, (_, index) => ((start - 1 + index) % 7) + 1);
+}
+
+/** Position (0-based) of a weekday in the study week's serial order. */
+export function weekdaySerialIndex(weekday: number, weekStart: unknown): number {
+  const start = normalizeWeekStart(weekStart);
+  return (weekday - start + 7) % 7;
+}
+
+/** Focus weekdays in study-week order (not ISO order). */
+export function orderedFocusWeekdays(shape: WeekShape): number[] {
+  const serial = weekSerial(shape);
+  const focus = new Set(shape.focusWeekdays);
+  return serial.filter((weekday) => focus.has(weekday));
+}
+
 /** Zero-based index of a focus count's generated schedule: 5 → 0, 4 → 1, 3 → 2. */
 export function layoutIndex(focusDays: FocusDays): number {
   return 5 - focusDays;
@@ -55,9 +83,10 @@ function isWeekday(value: unknown): value is number {
 
 /**
  * Resolve a stored week shape. Missing or malformed values fall back to the
- * default (Mon–Fri focus, Saturday review); duplicates and out-of-range
- * weekdays are dropped, and the review day moves after the last focus day when
- * it would break the week's chronological order.
+ * default (Monday start, Mon–Fri focus, Saturday review). Focus weekdays are
+ * kept as an ascending set; their display/plan order, the "last focus day",
+ * the review-day check and all week boundaries derive from `weekStart`, so a
+ * Saturday-start week can legitimately end its focus block on Thursday.
  */
 export function normalizeWeekShape(raw: unknown): WeekShape {
   const record =
@@ -75,25 +104,36 @@ export function normalizeWeekShape(raw: unknown): WeekShape {
   focusWeekdays.length = focusDays;
   focusWeekdays.sort((a, b) => a - b);
 
+  const weekStart = normalizeWeekStart(record.weekStart);
+  const serial = weekSerial({ weekStart });
+  const lastFocusIndex = Math.max(
+    ...focusWeekdays.map((weekday) => weekdaySerialIndex(weekday, weekStart)),
+  );
+
   let reviewWeekday = isWeekday(record.reviewWeekday) ? record.reviewWeekday : 0;
-  const maxFocus = focusWeekdays[focusWeekdays.length - 1] ?? 0;
+  const reviewIndex = reviewWeekday ? weekdaySerialIndex(reviewWeekday, weekStart) : -1;
   if (
     !reviewWeekday ||
     focusWeekdays.includes(reviewWeekday) ||
-    reviewWeekday <= maxFocus
+    reviewIndex <= lastFocusIndex
   ) {
     reviewWeekday = 0;
-    for (let weekday = maxFocus + 1; weekday <= 7; weekday += 1) {
-      if (!focusWeekdays.includes(weekday)) {
-        reviewWeekday = weekday;
+    for (let index = lastFocusIndex + 1; index < serial.length; index += 1) {
+      if (!focusWeekdays.includes(serial[index])) {
+        reviewWeekday = serial[index];
         break;
       }
     }
-    for (let weekday = 1; !reviewWeekday && weekday <= 7; weekday += 1) {
-      if (!focusWeekdays.includes(weekday)) reviewWeekday = weekday;
+    if (!reviewWeekday) {
+      for (const weekday of serial) {
+        if (!focusWeekdays.includes(weekday)) {
+          reviewWeekday = weekday;
+          break;
+        }
+      }
     }
   }
-  return { focusDays, focusWeekdays, reviewWeekday };
+  return { focusDays, focusWeekdays, reviewWeekday, weekStart };
 }
 
 /** Human-readable problem with a week shape, or null when it is usable. */
@@ -107,25 +147,26 @@ export function validateWeekShape(shape: WeekShape): string | null {
   if (shape.focusWeekdays.includes(shape.reviewWeekday)) {
     return "The review day must differ from your focus days.";
   }
-  const maxFocus = Math.max(...shape.focusWeekdays);
-  if (shape.reviewWeekday <= maxFocus) {
-    return `Pick a review day after your last focus day (${weekdayLong(maxFocus)}), e.g. ${weekdayShort(maxFocus + 1 <= 7 ? maxFocus + 1 : 7)}.`;
+  const weekStart = normalizeWeekStart(shape.weekStart);
+  const lastFocus = orderedFocusWeekdays(shape).at(-1) ?? 1;
+  const lastFocusIndex = weekdaySerialIndex(lastFocus, weekStart);
+  if (weekdaySerialIndex(shape.reviewWeekday, weekStart) <= lastFocusIndex) {
+    const serial = weekSerial({ weekStart });
+    const suggestion = serial[(lastFocusIndex + 1) % serial.length];
+    return `Pick a review day after your last focus day (${weekdayLong(lastFocus)}), e.g. ${weekdayShort(suggestion)}.`;
   }
   return null;
 }
 
 /**
  * Slot → weekday for the seven-day study cycle: focus slots 1..N get the chosen
- * focus weekdays in ascending order, slot N+1 is the review day and the rest
+ * focus weekdays in study-week order, slot N+1 is the review day and the rest
  * fill the remaining weekdays. Day 1 is the learner's first focus day.
  */
 export function slotWeekdayMap(shape: WeekShape): number[] {
-  const focus = [...shape.focusWeekdays].sort((a, b) => a - b);
+  const focus = orderedFocusWeekdays(shape);
   const used = new Set([...focus, shape.reviewWeekday]);
-  const rest: number[] = [];
-  for (let weekday = 1; weekday <= 7; weekday += 1) {
-    if (!used.has(weekday)) rest.push(weekday);
-  }
+  const rest = weekSerial(shape).filter((weekday) => !used.has(weekday));
   const slots = [0, ...focus, shape.reviewWeekday, ...rest];
   return slots.slice(0, 8);
 }

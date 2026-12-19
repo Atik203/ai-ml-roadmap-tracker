@@ -6,8 +6,14 @@ import { toast } from "sonner";
 import { useSettings } from "@/lib/settings";
 import { useScheduleMode } from "@/lib/use-schedule-mode";
 import { useTodayPosition } from "@/lib/today";
-import { addDaysStr, mondayOfYmd, parseYmd } from "@/lib/dates";
-import { compareScheduledTasks, slotWeekdayMap, type WeekShape } from "@/lib/schedule";
+import { addDaysStr, parseYmd, weekStartOfYmd } from "@/lib/dates";
+import {
+  compareScheduledTasks,
+  normalizeWeekStart,
+  slotWeekdayMap,
+  weekdaySerialIndex,
+  type WeekShape,
+} from "@/lib/schedule";
 import { buildScheduleIcs, type CalendarDay } from "@/lib/ics";
 import type { SearchIndex } from "@/lib/search-types";
 
@@ -42,7 +48,8 @@ export default function CalendarExport() {
       const themeByWeek = new Map(index.weeks.map((w) => [w.week, w.theme]));
       const focusDays = settings.weekShape?.focusDays ?? 5;
       const shape: WeekShape = settings.weekShape;
-      const anchorMonday = mondayOfYmd(pos.planStart ?? settings.startDate);
+      const weekStart = normalizeWeekStart(shape.weekStart);
+      const anchorWeekStart = weekStartOfYmd(pos.planStart ?? settings.startDate, weekStart);
       const weekdayForSlot = slotWeekdayMap(shape);
       const byDay = new Map<string, CalendarDay>();
       const orderedTasks = [...index.tasks]
@@ -51,7 +58,10 @@ export default function CalendarExport() {
       for (const t of orderedTasks) {
         const slot = mode === "block" ? t.blockDays?.[5 - focusDays] ?? t.day : t.day;
         const weekday = weekdayForSlot[slot] ?? slot;
-        const date = addDaysStr(anchorMonday, (t.week - 1) * 7 + (weekday - 1));
+        const date = addDaysStr(
+          anchorWeekStart,
+          (t.week - 1) * 7 + weekdaySerialIndex(weekday, weekStart),
+        );
         const key = `${t.week}:${slot}`;
         const existing = byDay.get(key);
         if (existing) existing.titles.push({ title: t.title, minutes: t.minutes });

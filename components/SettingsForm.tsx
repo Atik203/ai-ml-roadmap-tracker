@@ -6,10 +6,14 @@ import { useSettings } from "@/lib/settings";
 import {
   DEFAULT_FOCUS_DAYS,
   DEFAULT_WEEK_SHAPE,
+  DEFAULT_WEEK_START,
   FOCUS_DAY_OPTIONS,
-  WEEKDAY_SHORT,
   normalizeWeekShape,
   validateWeekShape,
+  weekSerial,
+  weekdayLong,
+  weekdaySerialIndex,
+  weekdayShort,
   type FocusDays,
   type ScheduleMode,
 } from "@/lib/schedule";
@@ -26,6 +30,7 @@ export default function SettingsForm() {
   const [focusDays, setFocusDays] = useState<FocusDays>(DEFAULT_FOCUS_DAYS);
   const [focusWeekdays, setFocusWeekdays] = useState<number[]>(DEFAULT_WEEK_SHAPE.focusWeekdays);
   const [reviewWeekday, setReviewWeekday] = useState<number>(DEFAULT_WEEK_SHAPE.reviewWeekday);
+  const [weekStart, setWeekStart] = useState<number>(DEFAULT_WEEK_START);
   const [dirty, setDirty] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -42,6 +47,7 @@ export default function SettingsForm() {
     setFocusDays(settings.weekShape.focusDays);
     setFocusWeekdays(settings.weekShape.focusWeekdays);
     setReviewWeekday(settings.weekShape.reviewWeekday);
+    setWeekStart(settings.weekShape.weekStart ?? DEFAULT_WEEK_START);
   }, [
     settings.startDate,
     settings.weeklyHours,
@@ -60,27 +66,46 @@ export default function SettingsForm() {
   const inputCls =
     "mt-1.5 min-h-11 w-full rounded-xl border border-line-2 bg-surface px-3 py-2.5 text-sm text-ink placeholder:text-ink-4 focus:border-accent focus:ring-2 focus:ring-accent/30 focus:outline-none";
 
+  // Store focus weekdays ascending for stability; order is derived from the
+  // week start so a Saturday-start week reads Sat · Sun · Tue · Wed · Thu.
+  const storeOrdered = (weekdays: number[], serial: number[]) =>
+    weekdays
+      .slice()
+      .sort((a, b) => serial.indexOf(a) - serial.indexOf(b))
+      .slice(0, focusDays)
+      .sort((a, b) => a - b);
+
   const toggleFocusWeekday = (weekday: number) => {
     setDirty(true);
+    const serial = weekSerial({ weekStart });
     setFocusWeekdays((current) => {
       if (current.includes(weekday)) return current.filter((d) => d !== weekday);
-      const next = [...current, weekday].sort((a, b) => a - b);
-      // Keep exactly focusDays selected: adding one drops the earliest pick.
-      return next.length > focusDays ? next.slice(next.length - focusDays) : next;
+      return storeOrdered([...current, weekday], serial);
     });
   };
 
   const changeFocusDays = (count: FocusDays) => {
     setDirty(true);
     setFocusDays(count);
+    const serial = weekSerial({ weekStart });
     setFocusWeekdays((current) => {
-      const next = [...current].slice(0, count);
-      for (let weekday = 1; next.length < count && weekday <= 7; weekday += 1) {
-        if (!next.includes(weekday)) next.push(weekday);
+      const ordered = current
+        .slice()
+        .sort((a, b) => serial.indexOf(a) - serial.indexOf(b))
+        .slice(0, count);
+      for (const weekday of serial) {
+        if (ordered.length >= count) break;
+        if (!ordered.includes(weekday)) ordered.push(weekday);
       }
-      return next.sort((a, b) => a - b);
+      return ordered.sort((a, b) => a - b);
     });
   };
+
+  const serial = weekSerial({ weekStart });
+  const orderedFocus = serial.filter((weekday) => focusWeekdays.includes(weekday));
+  const lastFocus = orderedFocus[orderedFocus.length - 1] ?? serial[0];
+  const lastFocusIndex = weekdaySerialIndex(lastFocus, weekStart);
+  const suggestion = serial[(lastFocusIndex + 1) % 7];
 
   return (
     <form
@@ -112,7 +137,7 @@ export default function SettingsForm() {
             return;
           }
         }
-        const weekShape = normalizeWeekShape({ focusDays, focusWeekdays, reviewWeekday });
+        const weekShape = normalizeWeekShape({ focusDays, focusWeekdays, reviewWeekday, weekStart });
         const shapeError = validateWeekShape(weekShape);
         if (shapeError) {
           setError(shapeError);
@@ -285,6 +310,27 @@ export default function SettingsForm() {
       >
         <legend className="px-1 text-sm font-semibold text-ink-2">Study week</legend>
         <div className="flex flex-wrap items-center gap-2">
+          <label htmlFor={`${baseId}-week-start`} className="text-xs font-semibold text-ink-3">
+            Week starts on:
+          </label>
+          <select
+            id={`${baseId}-week-start`}
+            name="weekStart"
+            value={weekStart}
+            onChange={(e) => {
+              setWeekStart(Number(e.target.value));
+              setDirty(true);
+            }}
+            className="min-h-11 sm:min-h-9 rounded-full border border-line-2 bg-surface px-3 text-xs font-semibold text-ink-2 focus:border-accent focus:ring-2 focus:ring-accent/30 focus:outline-none"
+          >
+            {[1, 2, 3, 4, 5, 6, 7].map((weekday) => (
+              <option key={weekday} value={weekday}>
+                {weekdayLong(weekday)}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
           <span className="text-xs font-semibold text-ink-3">Focus days per week:</span>
           {FOCUS_DAY_OPTIONS.map((count) => (
             <label
@@ -312,8 +358,8 @@ export default function SettingsForm() {
             aria-labelledby={`${baseId}-weekdays-label`}
             className="mt-1.5 flex flex-wrap gap-1.5"
           >
-            {WEEKDAY_SHORT.map((label, index) => {
-              const weekday = index + 1;
+            {serial.map((weekday) => {
+              const label = weekdayShort(weekday);
               const checked = focusWeekdays.includes(weekday);
               return (
                 <label
@@ -348,23 +394,29 @@ export default function SettingsForm() {
             }}
             className="min-h-11 sm:min-h-9 rounded-full border border-line-2 bg-surface px-3 text-xs font-semibold text-ink-2 focus:border-accent focus:ring-2 focus:ring-accent/30 focus:outline-none"
           >
-            {WEEKDAY_SHORT.map((label, index) => {
-              const weekday = index + 1;
-              return (
-                <option key={weekday} value={weekday} disabled={focusWeekdays.includes(weekday)}>
-                  {label}
-                </option>
-              );
-            })}
+            {serial.map((weekday) => (
+              <option
+                key={weekday}
+                value={weekday}
+                disabled={
+                  focusWeekdays.includes(weekday) ||
+                  weekdaySerialIndex(weekday, weekStart) <= lastFocusIndex
+                }
+              >
+                {weekdayShort(weekday)}
+              </option>
+            ))}
           </select>
           <span className="text-xs text-ink-4">
-            after your last focus day
+            after your last focus day ({weekdayLong(lastFocus)}), e.g. {weekdayShort(suggestion)}
           </span>
         </div>
         <p id={`${baseId}-week-help`} className="mt-2 text-xs leading-relaxed text-ink-4">
-          Your focus days carry the same weekly syllabus redistributed across the days you pick.
-          Fewer focus days means longer days (5 days ≈ 4 h/day, 4 days ≈ 5 h/day, 3 days ≈ 6.5 h/day).
-          Every other weekday is rest; the review day holds review tasks and the monthly gate.
+          The week starts on the day you choose and runs through the following six; focus days
+          follow that order. Your focus days carry the same weekly syllabus redistributed across
+          the days you pick. Fewer focus days means longer days (5 days ≈ 4 h/day, 4 days ≈ 5
+          h/day, 3 days ≈ 6.5 h/day). Every other weekday is rest; the review day follows your
+          last focus day in this order and holds review tasks and the monthly gate.
         </p>
       </fieldset>
 

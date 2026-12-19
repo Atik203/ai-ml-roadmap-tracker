@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { LayoutGrid } from "lucide-react";
 import { useStudyLayout } from "@/lib/use-schedule-mode";
-import { weekdayShort } from "@/lib/schedule";
+import { orderedFocusWeekdays, weekdayShort } from "@/lib/schedule";
 
 /** Compact week-header chip showing the active study layout and week shape. */
 export default function ScheduleModeBadge() {
   const { mode, focusDays, weekShape } = useStudyLayout();
-  const focusLabel = weekShape.focusWeekdays.map(weekdayShort).join(" · ");
+  const focusLabel = orderedFocusWeekdays(weekShape).map(weekdayShort).join(" · ");
   return (
     <Link
       href="/settings#study-week"
