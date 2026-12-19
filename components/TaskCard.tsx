@@ -1,3 +1,5 @@
+"use client";
+
 import {
   ArrowUpRight,
   BookOpen,
@@ -21,7 +23,7 @@ import {
 import { GITHUB_REPO } from "@/lib/repo";
 import type { Task } from "@/lib/content";
 import StatusToggle from "./StatusToggle";
-import TaskReflection from "./TaskReflection";
+import TaskNoteSummary from "./TaskNoteSummary";
 import YoutubeEmbed from "./YoutubeEmbed";
 import FocusTimer from "./FocusTimer";
 import LocalIeltsTaskChip from "./LocalIeltsTaskChip";
@@ -231,12 +233,7 @@ export default function TaskCard({ task }: { task: Task }) {
         </div>
       )}
 
-      <TaskReflection
-        taskId={task.id}
-        taskType={task.type}
-        title={task.title}
-        details={task.details}
-      />
+      <TaskNoteSummary taskId={task.id} taskType={task.type} title={task.title} />
     </article>
   );
 }

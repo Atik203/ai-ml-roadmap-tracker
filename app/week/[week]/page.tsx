@@ -131,7 +131,7 @@ export default async function WeekPage({
                   How statuses work
                 </summary>
                 <p className="mt-1 max-w-md">
-                  Done asks for a logged attempt + verification · Known skips with evidence ·
+                  Done requires a logged attempt + verification · Known skips with evidence ·
                   both count separately.
                 </p>
               </details>
