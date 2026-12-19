@@ -24,6 +24,7 @@ import {
   type ScheduleMode,
 } from "@/lib/schedule";
 import { buildRhythmSummary, type RhythmSummary } from "@/lib/rhythm";
+import { getBookCoverUrl } from "@/lib/book-covers";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -129,6 +130,9 @@ export default function Home() {
     buyMonth: b.buyMonth,
     category: (b.category ?? "tech") as BookView["category"],
     url: b.url ?? null,
+    year: b.year ?? null,
+    isbn: b.isbn ?? null,
+    coverUrl: getBookCoverUrl(b.isbn),
     chapters: b.chapters
       ? b.chapters.map((c) => ({
           number: c.number,

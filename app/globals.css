@@ -586,6 +586,10 @@ a,
   [data-books-legend][hidden] {
     display: block !important;
   }
+  /* Book covers are decorative and network-dependent: skip them on paper. */
+  .book-cover {
+    display: none !important;
+  }
   /* Week cards: print every artifact inline under its card (the toggle and
      hover-only overlay are screen affordances). */
   .week-artifact {
@@ -619,6 +623,10 @@ a,
   .month-chapter[data-current="true"] {
     outline: 2px solid Highlight;
     outline-offset: 1px;
+  }
+  /* Decorative cover thumbnail (real image or monogram): keep its frame visible. */
+  .book-cover {
+    border: 1px solid CanvasText !important;
   }
 }
 

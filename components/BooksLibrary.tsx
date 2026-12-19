@@ -9,6 +9,7 @@ import {
   type BookProgressMap,
 } from "@/lib/books-progress";
 import { EVENTS } from "@/lib/storage-keys";
+import BookCover from "./BookCover";
 import ProgressBar from "./ProgressBar";
 
 export type BookView = {
@@ -20,6 +21,9 @@ export type BookView = {
   buyMonth: number;
   category: "tech" | "ielts" | "reference";
   url?: string | null;
+  year?: number | null;
+  isbn?: string | null;
+  coverUrl?: string | null;
   chapters?: { number: number; title?: string; printedPages?: string }[] | null;
 };
 
@@ -264,43 +268,51 @@ export default function BooksLibrary({ books }: { books: BookView[] }) {
                 return (
                   <li key={b.slug} id={`book-${b.slug}`} className="scroll-mt-28 px-4 py-3 sm:px-5">
                     <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-                      <div className="min-w-52 flex-1">
-                        {b.url ? (
-                          <a
-                            href={b.url}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex min-h-8 items-center gap-1 rounded-md text-sm font-medium text-ink underline-offset-2 transition hover:text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
-                          >
-                            {b.title}
-                            <ArrowUpRight className="size-3.5 shrink-0 text-accent" aria-hidden />
-                            <span className="sr-only">(opens in new tab)</span>
-                          </a>
-                        ) : (
-                          <span className={`text-sm font-medium ${done ? "text-ink-4 line-through" : "text-ink"}`}>
-                            {b.title}
-                          </span>
-                        )}
-                        <span
-                          className="mt-0.5 block truncate text-xs text-ink-4 sm:text-sm"
-                          title={`${b.author} · ${b.editionFound}`}
-                        >
-                          {b.author}
-                        </span>
-                        {chapters.length > 0 && (
-                          <div className="mt-2 flex max-w-xs items-center gap-2.5">
-                            <ProgressBar
-                              done={readCount}
-                              total={chapters.length}
-                              className="h-1 flex-1"
-                              barClassName="bg-accent"
-                              label={`${b.title} chapters read`}
-                            />
-                            <span className="text-xs font-medium text-ink-4 tabular-nums">
-                              {readCount}/{chapters.length} ch.
+                      <div className="flex min-w-0 flex-1 items-start gap-3">
+                        <BookCover
+                          title={b.title}
+                          author={b.author}
+                          coverUrl={b.coverUrl}
+                          category={b.category}
+                        />
+                        <div className="min-w-0 flex-1">
+                          {b.url ? (
+                            <a
+                              href={b.url}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex min-h-8 items-center gap-1 rounded-md text-sm font-medium text-ink underline-offset-2 transition hover:text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+                            >
+                              {b.title}
+                              <ArrowUpRight className="size-3.5 shrink-0 text-accent" aria-hidden />
+                              <span className="sr-only">(opens in new tab)</span>
+                            </a>
+                          ) : (
+                            <span className={`text-sm font-medium ${done ? "text-ink-4 line-through" : "text-ink"}`}>
+                              {b.title}
                             </span>
-                          </div>
-                        )}
+                          )}
+                          <span
+                            className="mt-0.5 block truncate text-xs text-ink-4 sm:text-sm"
+                            title={`${b.author} · ${b.editionFound}`}
+                          >
+                            {b.author}
+                          </span>
+                          {chapters.length > 0 && (
+                            <div className="mt-2 flex max-w-xs items-center gap-2.5">
+                              <ProgressBar
+                                done={readCount}
+                                total={chapters.length}
+                                className="h-1 flex-1"
+                                barClassName="bg-accent"
+                                label={`${b.title} chapters read`}
+                              />
+                              <span className="text-xs font-medium text-ink-4 tabular-nums">
+                                {readCount}/{chapters.length} ch.
+                              </span>
+                            </div>
+                          )}
+                        </div>
                       </div>
 
                       <div className="flex flex-wrap items-center justify-end gap-1.5">
