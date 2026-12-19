@@ -256,7 +256,7 @@ export default function BooksLibrary({ books }: { books: BookView[] }) {
               id={`books-shelf-${key}`}
               data-books-shelf={key}
               hidden={!shelfOpen}
-              className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 xl:grid-cols-4 print:grid-cols-1 print:gap-2"
+              className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 xl:grid-cols-4 print:grid-cols-1 print:gap-2"
             >
               {group.map((b) => {
                 const bp = progress[b.slug];
@@ -267,65 +267,43 @@ export default function BooksLibrary({ books }: { books: BookView[] }) {
                 const done = bp?.done === true;
                 return (
                   <li key={b.slug} id={`book-${b.slug}`} className="flex scroll-mt-28">
-                    <article className="group flex h-full w-full flex-col rounded-3xl border border-line bg-surface p-3 shadow-[0_1px_2px_rgba(16,24,20,0.05)] transition hover:border-accent/60 hover:shadow-md">
-                      <BookCover
-                        title={b.title}
-                        author={b.author}
-                        coverUrl={b.coverUrl}
-                        category={b.category}
-                      />
-                      <div className="mt-3 min-w-0">
-                        {b.url ? (
-                          <a
-                            href={b.url}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-start gap-1 rounded-md text-sm leading-snug font-semibold text-ink underline-offset-2 transition hover:text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
-                          >
-                            <span className={`line-clamp-2 ${done ? "text-ink-4 line-through" : ""}`}>{b.title}</span>
-                            <ArrowUpRight className="mt-0.5 size-3.5 shrink-0 text-accent" aria-hidden />
-                            <span className="sr-only">(opens in new tab)</span>
-                          </a>
-                        ) : (
-                          <span className={`line-clamp-2 block text-sm leading-snug font-semibold ${done ? "text-ink-4 line-through" : "text-ink"}`}>
-                            {b.title}
-                          </span>
-                        )}
-                        <span
-                          className="mt-1 block truncate text-xs text-ink-4"
-                          title={`${b.author} · ${b.editionFound}`}
-                        >
-                          {b.author}
-                        </span>
-                        {(b.category === "tech" || chapters.length > 0) && (
-                          <div className="mt-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
-                            {b.category === "tech" ? (
-                              <span
-                                className="chip chip-emerald"
-                                title={`Priority ${b.priority} · ${b.buyMonth >= 9 ? "After Month 8" : `Buy Month ${b.buyMonth}`}`}
-                              >
-                                {b.priority} · {b.buyMonth >= 9 ? "After M8" : `Buy M${b.buyMonth}`}
-                              </span>
-                            ) : (
-                              <span />
-                            )}
-                            {chapters.length > 0 && (
-                              <span className="text-xs font-medium text-ink-4 tabular-nums">
-                                {readCount}/{chapters.length} ch.
-                              </span>
-                            )}
-                          </div>
-                        )}
-                        {chapters.length > 0 && (
-                          <ProgressBar
-                            done={readCount}
-                            total={chapters.length}
-                            className="mt-1.5 h-1 w-full"
-                            barClassName="bg-accent"
-                            label={`${b.title} chapters read`}
-                          />
-                        )}
+                    <article className="group flex h-full w-full flex-col rounded-3xl border border-line bg-surface p-4 shadow-[0_1px_2px_rgba(16,24,20,0.05)] transition hover:border-accent/60 hover:shadow-md">
+                      <div title={`${b.title} by ${b.author}`}>
+                        <BookCover
+                          title={b.title}
+                          author={b.author}
+                          coverUrl={b.coverUrl}
+                          category={b.category}
+                        />
                       </div>
+                      {(b.category === "tech" || chapters.length > 0) && (
+                        <div className="mt-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                          {b.category === "tech" ? (
+                            <span
+                              className="chip chip-emerald"
+                              title={`Priority ${b.priority} · ${b.buyMonth >= 9 ? "After Month 8" : `Buy Month ${b.buyMonth}`}`}
+                            >
+                              {b.priority} · {b.buyMonth >= 9 ? "After M8" : `Buy M${b.buyMonth}`}
+                            </span>
+                          ) : (
+                            <span />
+                          )}
+                          {chapters.length > 0 && (
+                            <span className="text-xs font-medium text-ink-4 tabular-nums">
+                              {readCount}/{chapters.length} ch.
+                            </span>
+                          )}
+                        </div>
+                      )}
+                      {chapters.length > 0 && (
+                        <ProgressBar
+                          done={readCount}
+                          total={chapters.length}
+                          className="mt-1.5 h-1 w-full"
+                          barClassName="bg-accent"
+                          label={`${b.title} chapters read`}
+                        />
+                      )}
 
                       <div className="mt-auto pt-3">
                         <button
@@ -335,6 +313,7 @@ export default function BooksLibrary({ books }: { books: BookView[] }) {
                           onClick={() =>
                             setOpenDetails((prev) => ({ ...prev, [b.slug]: !prev[b.slug] }))
                           }
+                          aria-label={detailOpen ? `Hide details for ${b.title}` : `Details for ${b.title}`}
                           className="inline-flex min-h-11 w-full items-center justify-center gap-1 rounded-full border border-line-2 bg-surface px-3 text-xs font-semibold text-ink-2 transition hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none sm:min-h-9"
                         >
                           {detailOpen ? "Hide details" : "Details"}
