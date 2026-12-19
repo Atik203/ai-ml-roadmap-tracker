@@ -6,32 +6,7 @@ import { BOOK_COVERS, getBookCoverUrl } from "../lib/book-covers";
 
 const ROOT = process.cwd();
 
-// Frozen list of ISBNs verified (2026-12-20) to return HTTP 200 from
-// https://covers.openlibrary.org/b/isbn/<isbn>-M.jpg?default=false.
-// These tests stay offline: update this list only after re-verifying live.
-const VERIFIED_ISBNS = [
-  "9781098151249", // beck — Tidy First?
-  "9781098102937", // nield — Essential Math for Data Science
-  "9781492072942", // bruce — Practical Statistics for Data Scientists
-  "9781633437166", // raschka — Build a Large Language Model (From Scratch)
-  "9781098166304", // ai-engineering — AI Engineering
-  "9781098150969", // hands-on-llms — Hands-On Large Language Models
-  "9781680502398", // release-it — Release It!
-  "9781098175511", // fundamentals-software-architecture — Fundamentals of Software Architecture
-  "9781492056355", // fluent-python-2e-ramalho — Fluent Python
-];
-
-// ISBNs present in content/books.json whose cover lookup returned HTTP 404.
-const KNOWN_MISSING_ISBNS = [
-  "9798341607989", // geron
-  "9798341660724", // evals-ai-engineers
-  "9798341662698", // illustrated-guide-agents
-  "9781492045113", // building-ml-apps
-  "9781098119065", // ddia
-  "9781633434677", // building-reasoning-model
-];
-
-type BookRow = { slug: string; isbn?: string | null };
+type BookRow = { slug: string; title: string };
 
 function loadBooks(): BookRow[] {
   return JSON.parse(
@@ -39,70 +14,88 @@ function loadBooks(): BookRow[] {
   ) as BookRow[];
 }
 
-function digits(isbn: string): string {
-  return isbn.replace(/[^0-9Xx]/g, "").toUpperCase();
-}
+// Frozen list of cover URLs verified (2026-12-20) to return HTTP 200 with image
+// bytes. Tests stay offline: update this list only after re-verifying live.
+const VERIFIED_SLUGS = [
+  "geron",
+  "beck",
+  "nield",
+  "bruce",
+  "raschka",
+  "ai-engineering",
+  "evals-ai-engineers",
+  "hands-on-llms",
+  "illustrated-guide-agents",
+  "building-ml-apps",
+  "ddia",
+  "release-it",
+  "fundamentals-software-architecture",
+  "ml-system-design-interview",
+  "system-design-interview",
+  "building-reasoning-model",
+  "designing-machine-learning-systems",
+  "staff-engineers-path",
+  "fluent-python-2e-ramalho",
+  "database-internals",
+  "domain-specific-slms",
+  "cambridge-ielts-21-academic",
+  "official-cambridge-guide-to-ielts",
+  "ielts-advantage-writing-skills",
+  "ielts-advantage-speaking-listening",
+  "mathematics-for-machine-learning",
+  "operating-systems-three-easy-pieces",
+  "dive-into-deep-learning",
+  "understanding-deep-learning",
+  "software-engineering-at-google",
+  "think-stats",
+  "statistical-learning-python",
+  "speech-and-language-processing",
+  "architecture-patterns-python",
+  "llm-engineers-handbook",
+  "site-reliability-engineering",
+  "observability-engineering",
+  "cuda-for-llms",
+  "ai-systems-performance-engineering",
+  "acing-system-design-interview",
+];
 
-test("BOOK_COVERS keys match the frozen verified allow-list and are well-formed", () => {
-  assert.deepEqual(Object.keys(BOOK_COVERS).sort(), [...VERIFIED_ISBNS].sort());
+test("BOOK_COVERS maps exactly the frozen verified slugs with https URLs", () => {
+  assert.deepEqual(Object.keys(BOOK_COVERS).sort(), [...VERIFIED_SLUGS].sort());
 
-  for (const [isbn, url] of Object.entries(BOOK_COVERS)) {
-    assert.match(isbn, /^\d{10,13}$/, `key ${isbn} should be 10-13 digits`);
-    assert.ok(
-      url.startsWith("https://covers.openlibrary.org/b/isbn/"),
-      `value for ${isbn} should point at Open Library covers`,
-    );
-    assert.equal(
-      url,
-      `https://covers.openlibrary.org/b/isbn/${isbn}-M.jpg?default=false`,
-    );
+  for (const [slug, url] of Object.entries(BOOK_COVERS)) {
+    assert.match(slug, /^[a-z0-9-]+$/, `slug ${slug} should be lowercase and safe`);
+    assert.ok(url.startsWith("https://"), `cover URL for ${slug} must use https`);
+    assert.ok(url.length > 20, `cover URL for ${slug} looks too short`);
   }
 });
 
-test("getBookCoverUrl returns a cover URL for every verified ISBN", () => {
+test("every book in content/books.json has a resolved cover URL", () => {
   const books = loadBooks();
+  assert.equal(books.length, 40);
 
-  for (const isbn of VERIFIED_ISBNS) {
-    const url = getBookCoverUrl(isbn);
-    assert.ok(url, `expected a cover URL for verified ISBN ${isbn}`);
-    assert.ok(url.endsWith("-M.jpg?default=false"));
-    assert.ok(url.startsWith("https://covers.openlibrary.org/b/isbn/"));
-  }
-
-  // ISBNs as formatted in content/books.json (hyphenated or plain) resolve too.
   for (const book of books) {
-    if (!book.isbn) continue;
-    const key = digits(book.isbn);
-    const url = getBookCoverUrl(book.isbn);
-    if (VERIFIED_ISBNS.includes(key)) {
-      assert.ok(url, `${book.slug} (${book.isbn}) should resolve to a cover URL`);
-      assert.ok(url.endsWith("-M.jpg?default=false"));
-    } else {
-      assert.equal(url, null, `${book.slug} (${book.isbn}) has no verified cover`);
-    }
+    const url = getBookCoverUrl(book.slug);
+    assert.ok(url, `expected a cover URL for ${book.slug}`);
+    assert.equal(url, BOOK_COVERS[book.slug]);
   }
-});
 
-test("getBookCoverUrl returns null for unknown, missing, or unverified ISBNs", () => {
-  for (const isbn of KNOWN_MISSING_ISBNS) {
-    assert.equal(getBookCoverUrl(isbn), null);
-  }
-  // Hyphenated form of an unverified ISBN from content/books.json.
-  assert.equal(getBookCoverUrl("979-8-341-60798-9"), null);
-  assert.equal(getBookCoverUrl("0000000000000"), null);
-  assert.equal(getBookCoverUrl("not-an-isbn"), null);
-  assert.equal(getBookCoverUrl(""), null);
-  assert.equal(getBookCoverUrl(undefined), null);
-  assert.equal(getBookCoverUrl(null), null);
-});
-
-test("every allow-listed cover ISBN comes from content/books.json", () => {
-  const known = new Set(
-    loadBooks()
-      .map((b) => (b.isbn ? digits(b.isbn) : ""))
-      .filter(Boolean),
+  assert.deepEqual(
+    Object.keys(BOOK_COVERS).sort(),
+    books.map((b) => b.slug).sort(),
+    "cover map should match the content slugs with no extras or gaps",
   );
-  for (const isbn of Object.keys(BOOK_COVERS)) {
-    assert.ok(known.has(isbn), `allow-list entry ${isbn} is not in content/books.json`);
+});
+
+test("getBookCoverUrl returns null for unknown, missing, or prototype keys", () => {
+  for (const input of [
+    "",
+    undefined,
+    null,
+    "not-a-book",
+    "__proto__",
+    "constructor",
+    "toString",
+  ]) {
+    assert.equal(getBookCoverUrl(input), null);
   }
 });

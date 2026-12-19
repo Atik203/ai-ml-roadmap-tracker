@@ -132,7 +132,7 @@ export default function Home() {
     url: b.url ?? null,
     year: b.year ?? null,
     isbn: b.isbn ?? null,
-    coverUrl: getBookCoverUrl(b.isbn),
+    coverUrl: getBookCoverUrl(b.slug),
     chapters: b.chapters
       ? b.chapters.map((c) => ({
           number: c.number,

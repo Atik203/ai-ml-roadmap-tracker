@@ -37,10 +37,10 @@ function titleInitials(title: string): string {
 }
 
 /**
- * Decorative 2:3 cover thumbnail for a book row. Shows the hotlinked Open
- * Library cover when available and falls back to a local monogram when the
- * ISBN is unlisted, the image fails to load, or the user is offline. The
- * adjacent title/author text already names the book, so the whole wrapper is
+ * Decorative 2:3 cover thumbnail for a book row. Shows the verified hotlinked
+ * cover when available and falls back to a local monogram when the slug is
+ * unlisted, the image fails to load, or the user is offline. The adjacent
+ * title/author text already names the book, so the whole wrapper is
  * aria-hidden and the image uses an empty alt.
  */
 export default function BookCover({ title, coverUrl, category }: BookCoverProps) {
@@ -48,7 +48,7 @@ export default function BookCover({ title, coverUrl, category }: BookCoverProps)
 
   return (
     <div
-      className="book-cover relative aspect-[2/3] w-12 shrink-0 overflow-hidden rounded-[4px] border border-line bg-surface-2 sm:w-14"
+      className="book-cover relative aspect-[2/3] w-14 shrink-0 overflow-hidden rounded-[4px] border border-line bg-surface-2 sm:w-16"
       data-category={category}
       aria-hidden="true"
     >
@@ -59,8 +59,9 @@ export default function BookCover({ title, coverUrl, category }: BookCoverProps)
           alt=""
           loading="lazy"
           decoding="async"
-          width={96}
-          height={144}
+          width={128}
+          height={192}
+          referrerPolicy="no-referrer"
           className="size-full object-cover"
           onError={() => setBroken(true)}
         />
