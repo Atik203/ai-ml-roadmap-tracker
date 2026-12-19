@@ -175,7 +175,7 @@ export default function SettingsForm() {
       }}
     >
       <div className="grid gap-5 sm:grid-cols-3">
-        <div>
+        <div id="start-date" className="scroll-mt-28">
           <label htmlFor={`${baseId}-start`} className="block text-sm font-semibold text-ink-2">
             Start date (Day 1 of Week 1)
           </label>

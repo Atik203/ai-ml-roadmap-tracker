@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, BookOpen, CalendarRange, CloudUpload } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Dashboard from "@/components/Dashboard";
 import HomeHero from "@/components/HomeHero";
 import CurrentWeekSpotlight from "@/components/CurrentWeekSpotlight";
@@ -9,6 +9,7 @@ import BooksLibrary, { type BookView } from "@/components/BooksLibrary";
 import WeekProgress from "@/components/WeekProgress";
 import MonthProgress from "@/components/MonthProgress";
 import WeeklyRhythm from "@/components/WeeklyRhythm";
+import CurriculumAtGlance from "@/components/CurriculumAtGlance";
 import { MONTH_NAMES, getAvailableWeeks, getBlockSchedule, getBooks } from "@/lib/content";
 import {
   FOCUS_DAY_OPTIONS,
@@ -153,6 +154,8 @@ export default function Home() {
 
       <WeeklyRhythm summaries={rhythmSummaries} />
 
+      <CurriculumAtGlance />
+
       {/* Months & weeks */}
       <section id="weeks" className="mt-10 scroll-mt-24">
         <CurrentWeekSpotlight />
@@ -241,38 +244,6 @@ export default function Home() {
             </section>
           );
         })}
-      </section>
-
-      {/* How it works */}
-      <section aria-labelledby="how-heading" className="mt-14">
-        <h2 id="how-heading" className="font-display text-2xl font-semibold text-ink">
-          How this plan works
-        </h2>
-        <div className="mt-4 grid gap-4 sm:grid-cols-3">
-          {[
-            {
-              icon: CalendarRange,
-              title: "Timed day plans",
-              text: "Each focus day is a 5-hour block split into theory, lab, DSA, IELTS, software and core CS — with sub-steps down to 5-minute increments.",
-            },
-            {
-              icon: BookOpen,
-              title: "Exact pages to study",
-              text: "Reading tasks name the chapter, section and printed + PDF page ranges verified against your purchased copies — no guessing, no cover-to-cover traps.",
-            },
-            {
-              icon: CloudUpload,
-              title: "Syncs after login",
-              text: "Continue with GitHub from the sidebar or menu and every Todo / In Progress / Done / Known moves to Supabase, so phone and laptop stay in step. Offline changes queue and sync when you reconnect.",
-            },
-          ].map((c) => (
-            <div key={c.title} className="rounded-3xl border border-line bg-surface p-5 shadow-[0_1px_2px_rgba(16,24,20,0.05)]">
-              <c.icon className="size-5 text-accent" aria-hidden />
-              <h3 className="mt-3 font-semibold text-ink">{c.title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-3">{c.text}</p>
-            </div>
-          ))}
-        </div>
       </section>
 
       <BooksLibrary books={bookViews} />

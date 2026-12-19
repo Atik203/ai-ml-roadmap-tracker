@@ -149,6 +149,31 @@ export function getBooks(): Book[] {
   return JSON.parse(readFileSync(path, "utf-8")) as Book[];
 }
 
+/** Mirrors the exact persisted shape of content/projects.json (read-only source). */
+export type ProjectsFile = {
+  tier1: {
+    id: string;
+    title: string;
+    objective: string;
+    milestones: { month: number; weeks: string; deliverable: string }[];
+  };
+  tier2: {
+    id: string;
+    month: number;
+    title: string;
+    objective: string;
+    deliverables: string[];
+    seniorSignals: string[];
+    estimatedHours: string;
+    extends: string;
+  }[];
+};
+
+export function getProjects(): ProjectsFile {
+  const path = join(root, "content", "projects.json");
+  return JSON.parse(readFileSync(path, "utf-8")) as ProjectsFile;
+}
+
 export function tasksByDay(week: WeekFile, day: number): Task[] {
   return week.tasks
     .filter((t) => t.day === day)

@@ -565,3 +565,11 @@ a,
     outline-offset: 1px;
   }
 }
+
+/* The curriculum primer collapses on screen for returning learners; on paper
+   print the full band. Its toggle carries .no-print, so it stays hidden. */
+@media print {
+  #curriculum-glance-body[hidden] {
+    display: block !important;
+  }
+}
