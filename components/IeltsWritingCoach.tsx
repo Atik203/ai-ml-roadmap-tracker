@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { PenLine, Pause, Play, RotateCcw } from "lucide-react";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
+import SettingsDetails from "./SettingsDetails";
 
 const TASK2_SECONDS = 40 * 60;
 
@@ -62,9 +63,14 @@ export default function IeltsWritingCoach() {
     <section className="rounded-3xl border border-line bg-surface p-5 shadow-sm sm:p-6">
       <h2 className="font-display text-xl font-semibold text-ink">Writing Task 2 drill</h2>
       <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-ink-3">
-        A 40-minute exam-style countdown with a live word count (250-word minimum).
-        Write here or in your own editor — the draft is kept on this device only.
+        40-minute countdown, 250-word minimum; draft stays on this device.
       </p>
+      <SettingsDetails summary="About the drill" className="mt-0.5 max-w-2xl">
+        <p>
+          A 40-minute exam-style countdown with a live word count (250-word minimum).
+          Write here or in your own editor — the draft is kept on this device only.
+        </p>
+      </SettingsDetails>
 
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <span
@@ -128,10 +134,15 @@ export default function IeltsWritingCoach() {
         className="mt-4 w-full resize-y rounded-2xl border border-line-2 bg-surface px-3.5 py-3 text-sm leading-relaxed text-ink placeholder:text-ink-4 focus:border-accent focus:ring-2 focus:ring-accent/30 focus:outline-none"
       />
       <p className="mt-2 text-xs text-ink-4">
-        Self-check after the timer: answer all parts of the question, one clear position,
-        paragraphing, linking words, range + accuracy. Then get external feedback (Write
-        &amp; Improve / examiner) before logging a band above.
+        Self-check, then get external feedback before logging a band.
       </p>
+      <SettingsDetails className="mt-0.5">
+        <p>
+          Self-check after the timer: answer all parts of the question, one clear position,
+          paragraphing, linking words, range + accuracy. Then get external feedback (Write
+          &amp; Improve / examiner) before logging a band above.
+        </p>
+      </SettingsDetails>
     </section>
   );
 }

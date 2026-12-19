@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { GITHUB_REPO } from "@/lib/repo";
+import SettingsDetails from "./SettingsDetails";
 import {
   DEFAULT_LOCAL_IELTS_ROOT,
   IELTS_LOCAL_MODULES,
@@ -98,12 +99,17 @@ export default function LocalIeltsCourseCard() {
             IELTS Advantage (local copy)
           </h2>
           <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-ink-3">
-            If you downloaded the IELTS Advantage VIP course on this PC, enable local shortcuts
-            to open its Writing, Speaking, Listening, Reading, Grammar, Vocabulary and
-            Pronunciation modules. <span className="text-ink-4">Files stay on this device — they are
-            never uploaded, synced or committed to the public repo.</span> Off by default, so other
-            learners never see broken local links.
+            Optional shortcuts to local course files; nothing is uploaded or synced.
           </p>
+          <SettingsDetails summary="About the local IELTS library" className="mt-0.5 max-w-2xl">
+            <p>
+              If you downloaded the IELTS Advantage VIP course on this PC, enable local shortcuts
+              to open its Writing, Speaking, Listening, Reading, Grammar, Vocabulary and
+              Pronunciation modules. <span className="text-ink-4">Files stay on this device — they are
+              never uploaded, synced or committed to the public repo.</span> Off by default, so other
+              learners never see broken local links.
+            </p>
+          </SettingsDetails>
         </div>
         <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-line-2 bg-surface px-4 text-xs font-semibold text-ink-2 transition hover:border-accent focus-within:ring-2 focus-within:ring-accent">
           <input
@@ -121,12 +127,19 @@ export default function LocalIeltsCourseCard() {
       </div>
 
       {!enabled ? (
-        <p className="mt-4 rounded-2xl border border-dashed border-line-2 bg-surface-2 px-4 py-3 text-xs leading-relaxed text-ink-3">
-          The course is not bundled. When enabled, the 22 curated IELTS anchor tasks show a small
-          “IELTS Advantage · local” chip in their resources, and this card can download the local
-          bridge, folder/index shortcuts or copy paths into Explorer. Do not enable this on a device
-          that does not have the files.
-        </p>
+        <div className="mt-4 rounded-2xl border border-dashed border-line-2 bg-surface-2 px-4 py-3">
+          <p className="text-xs leading-relaxed text-ink-3">
+            Course not enabled — turn on only on a device that has the files.
+          </p>
+          <SettingsDetails summary="What enabling does" className="mt-0.5">
+            <p>
+              The course is not bundled. When enabled, the 22 curated IELTS anchor tasks show a small
+              “IELTS Advantage · local” chip in their resources, and this card can download the local
+              bridge, folder/index shortcuts or copy paths into Explorer. Do not enable this on a device
+              that does not have the files.
+            </p>
+          </SettingsDetails>
+        </div>
       ) : (
         <>
           <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-end">
@@ -221,21 +234,36 @@ export default function LocalIeltsCourseCard() {
             </a>
           </div>
 
-          <p className="mt-3 rounded-2xl border border-dashed border-line-2 bg-surface-2 px-4 py-3 text-xs leading-relaxed text-ink-3">
-            <strong className="text-ink-2">Why a bridge?</strong> A hosted HTTPS page cannot
-            open <code>file://</code> paths directly. Download <strong>Bridge launcher (.bat)</strong>,
-            double-click it once per session, then use the bridge links — they serve the course on
-            <code>127.0.0.1</code> only. The <code>.url</code> shortcuts and copy-path buttons keep
-            working without the bridge. The bridge reads local files only; nothing is uploaded.
-          </p>
+          <div className="mt-3 rounded-2xl border border-dashed border-line-2 bg-surface-2 px-4 py-3">
+            <p className="text-xs leading-relaxed text-ink-3">
+              Double-click the launcher once per session to open local files.
+            </p>
+            <SettingsDetails summary="Why a bridge?" className="mt-0.5">
+              <p>
+                A hosted HTTPS page cannot
+                open <code>file://</code> paths directly. Download <strong>Bridge launcher (.bat)</strong>,
+                double-click it once per session, then use the bridge links — they serve the course on
+                <code>127.0.0.1</code> only. The <code>.url</code> shortcuts and copy-path buttons keep
+                working without the bridge. The bridge reads local files only; nothing is uploaded.
+              </p>
+            </SettingsDetails>
+          </div>
 
-          <p className="mt-2 rounded-2xl border border-dashed border-line-2 bg-surface-2 px-4 py-3 text-xs leading-relaxed text-ink-3">
-            <strong className="text-ink-2">Index setup:</strong> run{" "}
-            <code>python scripts/build_local_ielts_index.py --root &quot;{DEFAULT_LOCAL_IELTS_ROOT}&quot;</code>{" "}
-            once to create the searchable <code>{LOCAL_IELTS_INDEX_FILE}</code> and VLC playlists.
-            If the bridge is running, opening the index uses HTTP; otherwise the file shortcut opens
-            it locally.
-          </p>
+          <div className="mt-2 rounded-2xl border border-dashed border-line-2 bg-surface-2 px-4 py-3">
+            <p className="text-xs leading-relaxed text-ink-3">
+              <strong className="text-ink-2">Index setup:</strong> run the generator once for the
+              searchable index and VLC playlists.
+            </p>
+            <SettingsDetails summary="Index setup command" className="mt-0.5">
+              <p>
+                <strong className="text-ink-2">Index setup:</strong> run{" "}
+                <code>python scripts/build_local_ielts_index.py --root &quot;{DEFAULT_LOCAL_IELTS_ROOT}&quot;</code>{" "}
+                once to create the searchable <code>{LOCAL_IELTS_INDEX_FILE}</code> and VLC playlists.
+                If the bridge is running, opening the index uses HTTP; otherwise the file shortcut opens
+                it locally.
+              </p>
+            </SettingsDetails>
+          </div>
 
           <div className="mt-5">
             <h3 className="text-xs font-bold tracking-wide text-ink-4 uppercase">Module shortcuts</h3>

@@ -20,6 +20,7 @@ import {
 import { DEFAULT_SCHEDULE_MODE } from "@/lib/schedule";
 import { localDateStr, parseYmd } from "@/lib/dates";
 import { toast } from "sonner";
+import SettingsDetails from "./SettingsDetails";
 
 export default function SettingsForm() {
   const { settings, save, ready } = useSettings();
@@ -192,7 +193,7 @@ export default function SettingsForm() {
             className={inputCls}
           />
           <p id={`${baseId}-start-help`} className="mt-1 text-xs leading-relaxed text-ink-4">
-            Your plan starts on the first focus day on/after this date.{" "}
+            First focus day on/after this date.{" "}
             <button
               type="button"
               onClick={() => {
@@ -204,6 +205,9 @@ export default function SettingsForm() {
               Use today
             </button>
           </p>
+          <SettingsDetails className="mt-0.5">
+            <p>Your plan starts on the first focus day on/after this date.</p>
+          </SettingsDetails>
         </div>
         <div>
           <label htmlFor={`${baseId}-hours`} className="block text-sm font-semibold text-ink-2">
@@ -227,9 +231,14 @@ export default function SettingsForm() {
             className={inputCls}
           />
           <p id={`${baseId}-hours-help`} className="mt-1 text-xs leading-relaxed text-ink-4">
-            Drives the dashboard finishing projection. The roadmap budgets ~22 h/week; set your
-            realistic number. Minimum-viable weeks keep the lab + 1 DSA + 1 speaking recording.
+            1–60 whole hours. Empty = roadmap default (22).
           </p>
+          <SettingsDetails className="mt-0.5">
+            <p>
+              Drives the dashboard finishing projection. The roadmap budgets ~22 h/week; set your
+              realistic number. Minimum-viable weeks keep the lab + 1 DSA + 1 speaking recording.
+            </p>
+          </SettingsDetails>
         </div>
         <div>
           <label htmlFor={`${baseId}-ielts`} className="block text-sm font-semibold text-ink-2">
@@ -253,10 +262,15 @@ export default function SettingsForm() {
             className={inputCls}
           />
           <p id={`${baseId}-ielts-help`} className="mt-1 text-xs leading-relaxed text-ink-4">
-            Shown on the IELTS scores card and as the dashed target line on your band trend
-            chart. Set it from your Week 1 diagnostic. Writing and Speaking only improve with
-            external feedback (Write &amp; Improve / examiner-style review).
+            4.0–9.0 in 0.5 steps (e.g. 7.0).
           </p>
+          <SettingsDetails className="mt-0.5">
+            <p>
+              Shown on the IELTS scores card and as the dashed target line on your band trend
+              chart. Set it from your Week 1 diagnostic. Writing and Speaking only improve with
+              external feedback (Write &amp; Improve / examiner-style review).
+            </p>
+          </SettingsDetails>
         </div>
       </div>
 
@@ -283,8 +297,7 @@ export default function SettingsForm() {
                 Block week — 2–3 subjects/day (recommended)
               </span>
               <span className="mt-0.5 block text-xs leading-relaxed text-ink-3">
-                AI/ML every focus day, grouped with DSA + IELTS or Software + Core CS. Fewer
-                context switches, deeper blocks.
+                AI/ML every day with DSA + IELTS or Software + Core CS.
               </span>
             </span>
           </label>
@@ -305,16 +318,27 @@ export default function SettingsForm() {
                 Balanced week — all tracks daily
               </span>
               <span className="mt-0.5 block text-xs leading-relaxed text-ink-3">
-                The original layout: AI/ML, Software, Core CS, DSA and IELTS spread across each
-                focus day.
+                AI/ML, Software, Core CS, DSA and IELTS every focus day.
               </span>
             </span>
           </label>
         </div>
-        <p className="mt-2 text-xs leading-relaxed text-ink-4">
-          Only the day each task appears on changes — all 1,066 tasks, planned minutes, resources,
-          prerequisites and your completed work stay the same.
-        </p>
+        <SettingsDetails className="mt-1">
+          <ul className="space-y-1">
+            <li>
+              <span className="font-semibold text-ink-3">Block week:</span> AI/ML every focus day,
+              grouped with DSA + IELTS or Software + Core CS. Fewer context switches, deeper blocks.
+            </li>
+            <li>
+              <span className="font-semibold text-ink-3">Balanced week:</span> The original
+              layout: AI/ML, Software, Core CS, DSA and IELTS spread across each focus day.
+            </li>
+          </ul>
+          <p className="mt-1">
+            Only the day each task appears on changes — all 1,066 tasks, planned minutes, resources,
+            prerequisites and your completed work stay the same.
+          </p>
+        </SettingsDetails>
       </fieldset>
 
       <fieldset
@@ -423,13 +447,18 @@ export default function SettingsForm() {
           )}
         </div>
         <p id={`${baseId}-week-help`} className="mt-2 text-xs leading-relaxed text-ink-4">
-          The week starts on the day you choose and runs through the following six; focus days
-          follow that order. Your focus days carry the same weekly syllabus redistributed across
-          the days you pick. More focus days mean shorter days (6 days ≈ 3.5 h/day, 5 days ≈ 4
-          h/day, 4 days ≈ 5 h/day, 3 days ≈ 6.5 h/day). With 6 focus days the one remaining weekday
-          is your review day and there is no rest day; otherwise the review day follows your last
-          focus day in this order and holds review tasks and the monthly gate.
+          More focus days, shorter days: 6d≈3.5h · 5d≈4h · 4d≈5h · 3d≈6.5h.
         </p>
+        <SettingsDetails className="mt-0.5">
+          <p>
+            The week starts on the day you choose and runs through the following six; focus days
+            follow that order. Your focus days carry the same weekly syllabus redistributed across
+            the days you pick. More focus days mean shorter days (6 days ≈ 3.5 h/day, 5 days ≈ 4
+            h/day, 4 days ≈ 5 h/day, 3 days ≈ 6.5 h/day). With 6 focus days the one remaining weekday
+            is your review day and there is no rest day; otherwise the review day follows your last
+            focus day in this order and holds review tasks and the monthly gate.
+          </p>
+        </SettingsDetails>
       </fieldset>
 
       {error && (

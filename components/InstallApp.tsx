@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Download, Smartphone } from "lucide-react";
+import SettingsDetails from "./SettingsDetails";
 
 type BeforeInstallPromptEvent = Event & {
   prompt: () => Promise<void>;
@@ -77,12 +78,18 @@ export default function InstallApp() {
         )}
       </div>
       <p className="mt-3 text-xs leading-relaxed text-ink-4">
-        <span className="font-semibold text-ink-3">iPhone / iPad:</span> Share → Add to Home Screen.{" "}
-        <span className="font-semibold text-ink-3">Android / desktop Chrome or Edge:</span> browser menu →
-        Install app (or the install icon in the address bar). Once installed, the app shell
-        and pages you have visited open offline; task completions, reflections and DSA
-        reviews queue on this device and sync when you reconnect.
+        <span className="font-semibold text-ink-3">iPhone/iPad:</span> Share → Add to Home Screen.{" "}
+        <span className="font-semibold text-ink-3">Android/desktop:</span> browser menu → Install app.
       </p>
+      <SettingsDetails summary="Install steps & offline behaviour" className="mt-0.5">
+        <p>
+          <span className="font-semibold text-ink-3">iPhone / iPad:</span> Share → Add to Home Screen.{" "}
+          <span className="font-semibold text-ink-3">Android / desktop Chrome or Edge:</span> browser menu →
+          Install app (or the install icon in the address bar). Once installed, the app shell
+          and pages you have visited open offline; task completions, reflections and DSA
+          reviews queue on this device and sync when you reconnect.
+        </p>
+      </SettingsDetails>
     </div>
   );
 }

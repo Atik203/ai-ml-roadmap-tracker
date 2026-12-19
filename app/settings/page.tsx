@@ -8,6 +8,8 @@ import LocalIeltsCourseCard from "@/components/LocalIeltsCourseCard";
 import CalendarExport from "@/components/CalendarExport";
 import InstallApp from "@/components/InstallApp";
 import SettingsForm from "@/components/SettingsForm";
+import SettingsDetails from "@/components/SettingsDetails";
+import PrintOpenDetails from "@/components/PrintOpenDetails";
 import AccountCard from "@/components/AccountCard";
 
 export const metadata: Metadata = {
@@ -20,6 +22,7 @@ export const metadata: Metadata = {
 export default function SettingsPage() {
   return (
     <main id="main-content" className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+      <PrintOpenDetails />
       <p className="text-xs font-bold tracking-[0.22em] text-accent uppercase">Settings</p>
       <h1 className="font-display mt-2 text-3xl font-semibold text-ink">Your study rhythm</h1>
       <p className="mt-2 max-w-2xl leading-relaxed text-ink-3">
@@ -73,38 +76,63 @@ export default function SettingsPage() {
         <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink-3">
           <li>
             <span className="font-semibold text-ink-2">Attempt first (AI-off):</span> 20–30
-            min solo or closed-book recall before using AI — required for core theory, DSA re-solves
-            and checkpoint questions.
+            min solo or closed-book recall before using AI.
           </li>
           <li>
             <span className="font-semibold text-ink-2">AI as tutor:</span> hint → skeleton →
-            critique my attempt → full solution only after logging the attempt. Use “Copy AI-tutor
-            prompt” on any In Progress task to start from your own attempt.
+            critique → full solution, only after your attempt.
           </li>
           <li>
-            <span className="font-semibold text-ink-2">AI full-send + verify:</span> free
-            generation for boilerplate/plumbing, but every output gets run, edge-tested and measured.
+            <span className="font-semibold text-ink-2">AI full-send + verify:</span> boilerplate/plumbing
+            only — still run, edge-test and measure every output.
           </li>
           <li>
-            Start a task (<span className="font-semibold text-ink-2">In Progress</span>) and log your
-            attempt before touching AI; marking{" "}
-            <span className="font-semibold text-ink-2">Done</span> now opens a short gate asking for
-            the attempt + verified-by reflection — blank is refused.{" "}
-            <span className="font-semibold text-ink-2">Known</span> skips a topic only with
-            recorded evidence of prior mastery, and is counted separately from Done.
+            <span className="font-semibold text-ink-2">In Progress / Done / Known:</span> log your
+            attempt before AI; Done and Known both require recorded evidence.
           </li>
         </ul>
+        <SettingsDetails summary="Full protocol examples" className="mt-3">
+          <ul className="list-disc space-y-1.5 pl-5">
+            <li>
+              <span className="font-semibold text-ink-2">Attempt first (AI-off):</span> 20–30
+              min solo or closed-book recall before using AI — required for core theory, DSA re-solves
+              and checkpoint questions.
+            </li>
+            <li>
+              <span className="font-semibold text-ink-2">AI as tutor:</span> hint → skeleton →
+              critique my attempt → full solution only after logging the attempt. Use “Copy AI-tutor
+              prompt” on any In Progress task to start from your own attempt.
+            </li>
+            <li>
+              <span className="font-semibold text-ink-2">AI full-send + verify:</span> free
+              generation for boilerplate/plumbing, but every output gets run, edge-tested and measured.
+            </li>
+            <li>
+              Start a task (<span className="font-semibold text-ink-2">In Progress</span>) and log your
+              attempt before touching AI; marking{" "}
+              <span className="font-semibold text-ink-2">Done</span> now opens a short gate asking for
+              the attempt + verified-by reflection — blank is refused.{" "}
+              <span className="font-semibold text-ink-2">Known</span> skips a topic only with
+              recorded evidence of prior mastery, and is counted separately from Done.
+            </li>
+          </ul>
+        </SettingsDetails>
       </section>
 
       <section id="backup" className="mt-6 scroll-mt-28 rounded-3xl border border-line bg-surface p-5 shadow-sm sm:p-6">
         <h2 className="font-display text-xl font-semibold text-ink">Backup &amp; export</h2>
         <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-ink-3">
-          Download everything as one JSON file — task statuses, reflections and Known evidence,
-          settings, DSA reviews, IELTS scores, activity + focus logs, weekly reviews, and
-          book/project checklists. Import restores it on any device and pushes it to your account
-          when logged in. The Markdown export builds a portable study log; the calendar export
-          turns your start date into 224 all-day events.
+          One JSON file backs up everything; import restores it on any device.
         </p>
+        <SettingsDetails summary="What the backup & exports contain" className="mt-0.5 max-w-3xl">
+          <p>
+            Download everything as one JSON file — task statuses, reflections and Known evidence,
+            settings, DSA reviews, IELTS scores, activity + focus logs, weekly reviews, and
+            book/project checklists. Import restores it on any device and pushes it to your account
+            when logged in. The Markdown export builds a portable study log; the calendar export
+            turns your start date into 224 all-day events.
+          </p>
+        </SettingsDetails>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <ExportProgress />
           <ImportProgress />

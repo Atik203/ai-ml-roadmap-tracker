@@ -5,6 +5,7 @@ import { Cloud, CloudOff, LogIn } from "lucide-react";
 import { getSyncStatus, SYNC_EVENT } from "@/lib/progress";
 import { useAuthEmail } from "@/lib/use-auth";
 import AuthButton from "./AuthButton";
+import SettingsDetails from "./SettingsDetails";
 
 /**
  * Account & sync status card for Settings: makes local-only vs synced
@@ -59,12 +60,14 @@ export default function AccountCard() {
       <p role="status" className="mt-3 text-sm leading-relaxed text-ink-3">
         {status}
       </p>
-      <p className="mt-2 text-xs leading-relaxed text-ink-4">
-        Progress, reflections, DSA reviews, IELTS scores, settings and study logs sync per
-        GitHub account. Signing out clears the copy on this device after confirmation;
-        the account copy stays in Supabase and returns when you sign in again. Export a
-        JSON backup from Backup &amp; export if you want a portable copy.
-      </p>
+      <SettingsDetails summary="How sync works" className="mt-1.5">
+        <p>
+          Progress, reflections, DSA reviews, IELTS scores, settings and study logs sync per
+          GitHub account. Signing out clears the copy on this device after confirmation;
+          the account copy stays in Supabase and returns when you sign in again. Export a
+          JSON backup from Backup &amp; export if you want a portable copy.
+        </p>
+      </SettingsDetails>
       {!email && configured && (
         <p className="mt-2 inline-flex items-center gap-1.5 text-xs text-ink-4">
           <LogIn className="size-3.5" aria-hidden /> Sign-in is optional — everything works locally first.

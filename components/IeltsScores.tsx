@@ -6,6 +6,7 @@ import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import { useSettings } from "@/lib/settings";
 import { EVENTS, STORAGE_KEYS } from "@/lib/storage-keys";
 import { toast } from "sonner";
+import SettingsDetails from "./SettingsDetails";
 
 type ScoreEntry = { week: number; skill: string; band: number; source: string };
 
@@ -221,9 +222,14 @@ function OverallBandCalculator({ entries }: { entries: ScoreEntry[] }) {
         )}
       </p>
       <p className="mt-1 text-xs leading-relaxed text-ink-4">
-        Average of the four skills rounded to the nearest half band (.25 and .75 round up).
-        Official results come from a full test — use this for mock planning.
+        Average of four skills, rounded to nearest half band.
       </p>
+      <SettingsDetails className="mt-0.5">
+        <p>
+          Average of the four skills rounded to the nearest half band (.25 and .75 round up).
+          Official results come from a full test — use this for mock planning.
+        </p>
+      </SettingsDetails>
     </div>
   );
 }
@@ -415,10 +421,15 @@ export default function IeltsScores() {
         <div>
           <h2 className="font-display text-xl font-semibold text-ink">IELTS weekly scores</h2>
           <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-ink-3">
-            Log externally-marked bands (Write &amp; Improve, Cambridge mocks, examiner
-            feedback) — never self-scores. Writing Task 2 and Speaking only move with real
-            feedback. Syncs to Supabase when logged in; otherwise stays on this device.
+            Log externally-marked bands only — never self-scores.
           </p>
+          <SettingsDetails summary="About IELTS scores" className="mt-0.5 max-w-2xl">
+            <p>
+              Log externally-marked bands (Write &amp; Improve, Cambridge mocks, examiner
+              feedback) — never self-scores. Writing Task 2 and Speaking only move with real
+              feedback. Syncs to Supabase when logged in; otherwise stays on this device.
+            </p>
+          </SettingsDetails>
         </div>
         {target != null && (
           <span className="chip chip-cyan">Target overall: {target.toFixed(1)}</span>
@@ -559,9 +570,14 @@ export default function IeltsScores() {
           </div>
           <BandTrendChart entries={entries} skill={chartSkill} target={target} />
           <p className="mt-2 text-xs leading-relaxed text-ink-4">
-            Weeks run 1–32 on the axis; the dashed line is your Settings target band
-            (overall). Solid points are your logged, externally-marked results.
+            Dashed line = Settings target; points = logged results.
           </p>
+          <SettingsDetails className="mt-0.5">
+            <p>
+              Weeks run 1–32 on the axis; the dashed line is your Settings target band
+              (overall). Solid points are your logged, externally-marked results.
+            </p>
+          </SettingsDetails>
         </div>
         <OverallBandCalculator entries={entries} />
       </div>
