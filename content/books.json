@@ -2519,7 +2519,7 @@
       }
     ],
     "category": "tech",
-    "url": null
+    "url": "https://www.oreilly.com/library/view/tidy-first/9781098151232/"
   },
   {
     "slug": "nield",
@@ -3381,7 +3381,7 @@
       }
     ],
     "category": "tech",
-    "url": null
+    "url": "https://www.oreilly.com/library/view/essential-math-for/9781098102920"
   },
   {
     "slug": "bruce",
@@ -4675,7 +4675,7 @@
       }
     ],
     "category": "tech",
-    "url": null
+    "url": "https://www.oreilly.com/library/view/practical-statistics-for/9781492072935"
   },
   {
     "slug": "raschka",
@@ -6047,7 +6047,7 @@
       }
     ],
     "category": "tech",
-    "url": null
+    "url": "https://www.oreilly.com/library/view/ai-engineering/9781098166298/"
   },
   {
     "slug": "evals-ai-engineers",
@@ -6336,7 +6336,7 @@
       }
     ],
     "category": "tech",
-    "url": null
+    "url": "https://www.oreilly.com/library/view/evals-for-ai/9798341660717/"
   },
   {
     "slug": "hands-on-llms",
@@ -6473,7 +6473,7 @@
       }
     ],
     "category": "tech",
-    "url": null
+    "url": "https://www.oreilly.com/library/view/hands-on-large-language/9781098150952"
   },
   {
     "slug": "illustrated-guide-agents",
@@ -6590,7 +6590,7 @@
       }
     ],
     "category": "tech",
-    "url": null
+    "url": "https://www.oreilly.com/library/view/an-illustrated-guide/9798341662681/"
   },
   {
     "slug": "building-ml-apps",
@@ -7398,7 +7398,7 @@
       }
     ],
     "category": "tech",
-    "url": null
+    "url": "https://www.oreilly.com/library/view/building-machine-learning/9781492045106/"
   },
   {
     "slug": "ddia",
@@ -8649,7 +8649,7 @@
       }
     ],
     "category": "tech",
-    "url": null
+    "url": "https://www.oreilly.com/library/view/designing-data-intensive-applications/9781098119058/"
   },
   {
     "slug": "release-it",
@@ -9417,7 +9417,7 @@
       }
     ],
     "category": "tech",
-    "url": null
+    "url": "https://pragprog.com/titles/mnee2/release-it-second-edition/"
   },
   {
     "slug": "fundamentals-software-architecture",
@@ -9969,7 +9969,7 @@
       }
     ],
     "category": "tech",
-    "url": null
+    "url": "https://www.oreilly.com/library/view/fundamentals-of-software/9781098175504"
   },
   {
     "slug": "ml-system-design-interview",
@@ -10381,7 +10381,7 @@
       }
     ],
     "category": "tech",
-    "url": null
+    "url": "https://bytebytego.com/courses/machine-learning-system-design-interview"
   },
   {
     "slug": "system-design-interview",
@@ -10900,7 +10900,7 @@
       }
     ],
     "category": "tech",
-    "url": "https://livebook.manning.com/book/build-a-reasoning-model-from-scratch"
+    "url": "https://www.manning.com/books/build-a-reasoning-model-from-scratch"
   },
   {
     "slug": "designing-machine-learning-systems",
@@ -10916,7 +10916,7 @@
     "pdfPageOffset": null,
     "offsetConfidence": "low",
     "chapters": [],
-    "url": null
+    "url": "https://www.oreilly.com/library/view/designing-machine-learning/9781098107956/"
   },
   {
     "slug": "staff-engineers-path",
@@ -10932,7 +10932,7 @@
     "pdfPageOffset": null,
     "offsetConfidence": "low",
     "chapters": [],
-    "url": null
+    "url": "https://www.oreilly.com/library/view/the-staff-engineers/9781098118723/"
   },
   {
     "slug": "fluent-python-2e-ramalho",
@@ -11063,7 +11063,7 @@
     "pdfPageOffset": null,
     "offsetConfidence": "low",
     "chapters": [],
-    "url": null
+    "url": "https://www.cambridge.org/gb/cambridgeenglish/catalog/cambridge-english-exams-ielts/ielts-21-practice-tests"
   },
   {
     "slug": "official-cambridge-guide-to-ielts",
@@ -11079,7 +11079,7 @@
     "pdfPageOffset": null,
     "offsetConfidence": "low",
     "chapters": [],
-    "url": null
+    "url": "https://www.cambridge.org/us/cambridgeenglish/catalog/cambridge-english-exams-ielts/official-cambridge-guide-ielts"
   },
   {
     "slug": "ielts-advantage-writing-skills",
@@ -11095,7 +11095,7 @@
     "pdfPageOffset": null,
     "offsetConfidence": "low",
     "chapters": [],
-    "url": null
+    "url": "https://www.klett-sprachen.de/ielts-advantage-writing-skills/t-1/9783125015760"
   },
   {
     "slug": "ielts-advantage-speaking-listening",
@@ -11111,7 +11111,7 @@
     "pdfPageOffset": null,
     "offsetConfidence": "low",
     "chapters": [],
-    "url": null
+    "url": "https://www.klett-international.com/en/ielts-advantage-speaking-and-listening-skills/t-1/9783125015753"
   },
   {
     "slug": "mathematics-for-machine-learning",
@@ -11175,7 +11175,7 @@
     "pdfPageOffset": null,
     "offsetConfidence": "low",
     "chapters": [],
-    "url": null
+    "url": "https://udlbook.github.io/udlbook/"
   },
   {
     "slug": "software-engineering-at-google",
@@ -11255,7 +11255,7 @@
     "pdfPageOffset": null,
     "offsetConfidence": "low",
     "chapters": [],
-    "url": null
+    "url": "https://www.oreilly.com/library/view/architecture-patterns-with/9781492052197/"
   },
   {
     "slug": "llm-engineers-handbook",
@@ -11271,7 +11271,7 @@
     "pdfPageOffset": null,
     "offsetConfidence": "low",
     "chapters": [],
-    "url": null
+    "url": "https://www.oreilly.com/library/view/llm-engineers-handbook/9781836200079/"
   },
   {
     "slug": "site-reliability-engineering",
@@ -11287,7 +11287,7 @@
     "pdfPageOffset": null,
     "offsetConfidence": "low",
     "chapters": [],
-    "url": "https://sre.google/books/"
+    "url": "https://www.oreilly.com/library/view/site-reliability-engineering/9798341607675/"
   },
   {
     "slug": "observability-engineering",
@@ -11303,7 +11303,7 @@
     "pdfPageOffset": null,
     "offsetConfidence": "low",
     "chapters": [],
-    "url": null
+    "url": "https://www.oreilly.com/library/view/observability-engineering/9781492076438/"
   },
   {
     "slug": "cuda-for-llms",
@@ -11319,7 +11319,7 @@
     "pdfPageOffset": null,
     "offsetConfidence": "low",
     "chapters": [],
-    "url": null
+    "url": "https://www.manning.com/books/cuda-for-llms"
   },
   {
     "slug": "ai-systems-performance-engineering",
@@ -11335,7 +11335,7 @@
     "pdfPageOffset": null,
     "offsetConfidence": "low",
     "chapters": [],
-    "url": null
+    "url": "https://www.oreilly.com/library/view/ai-systems-performance/9798341627772/"
   },
   {
     "slug": "acing-system-design-interview",
@@ -11351,6 +11351,6 @@
     "pdfPageOffset": null,
     "offsetConfidence": "low",
     "chapters": [],
-    "url": null
+    "url": "https://www.manning.com/books/acing-the-system-design-interview-second-edition"
   }
 ]
