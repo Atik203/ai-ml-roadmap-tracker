@@ -200,6 +200,40 @@ a,
 .week-card[data-current="true"] .week-now {
   display: inline-flex !important;
 }
+/* Week-card artifact preview: an absolute bottom overlay inside the card, so
+   the resting card keeps its height. Revealed on hover, keyboard focus or when
+   the Artifact toggle pins it open (`data-artifact-open="true"`). Hidden with
+   display:none, so it leaves the accessibility tree and has no focusables. */
+.week-artifact {
+  display: none;
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 10;
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  pointer-events: none;
+}
+.week-card:hover .week-artifact,
+.week-card:focus-within .week-artifact,
+.week-card[data-artifact-open="true"] .week-artifact {
+  display: block;
+}
+.week-card[data-artifact-open="true"] .week-artifact {
+  pointer-events: auto;
+}
+/* After an explicit "Hide artifact" click/keypress the preview stays hidden
+   even though the pointer or button focus is still on the card; hovering out
+   and back in (or focusing the week link) brings the hover preview back. */
+.week-card[data-artifact-dismissed="true"]:not([data-artifact-open="true"]):hover .week-artifact,
+.week-card[data-artifact-dismissed="true"]:not([data-artifact-open="true"]):focus-within .week-artifact {
+  display: none;
+}
+/* Keep the resting progress bar clear of the Artifact toggle in the corner. */
+.week-card .week-progress-slot [role="progressbar"] {
+  margin-right: 4.75rem;
+}
 .month-chapter[data-current="true"] {
   border-color: var(--accent-line);
   background:
@@ -551,6 +585,21 @@ a,
   [data-book-details][hidden],
   [data-books-legend][hidden] {
     display: block !important;
+  }
+  /* Week cards: print every artifact inline under its card (the toggle and
+     hover-only overlay are screen affordances). */
+  .week-artifact {
+    display: block !important;
+    position: static !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin-top: 0.5rem !important;
+    padding-bottom: 0.625rem !important;
+    pointer-events: auto !important;
+    box-shadow: none !important;
+  }
+  .week-card .week-progress-slot [role="progressbar"] {
+    margin-right: 0 !important;
   }
 }
 

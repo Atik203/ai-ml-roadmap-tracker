@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import Dashboard from "@/components/Dashboard";
 import HomeHero from "@/components/HomeHero";
 import CurrentWeekSpotlight from "@/components/CurrentWeekSpotlight";
 import DsaReviewQueue from "@/components/DsaReviewQueue";
 import BooksLibrary, { type BookView } from "@/components/BooksLibrary";
-import WeekProgress from "@/components/WeekProgress";
+import WeekCard from "@/components/WeekCard";
 import MonthProgress from "@/components/MonthProgress";
 import WeeklyRhythm from "@/components/WeeklyRhythm";
 import CurriculumAtGlance from "@/components/CurriculumAtGlance";
@@ -236,33 +234,19 @@ export default function Home() {
                 {monthWeeks.map((w, i) => {
                   const mins = w.tasks.reduce((n, t) => n + t.plannedMinutes, 0);
                   return (
-                    <Link
+                    <WeekCard
                       key={w.week}
-                      href={`/week/${w.week}`}
-                      data-week={w.week}
-                      style={{ animationDelay: `${i * 60}ms` }}
-                      className="week-card animate-rise group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-surface p-4 shadow-[0_1px_2px_rgba(16,24,20,0.04)] transition hover:-translate-y-0.5 hover:border-accent/70 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
-                    >
-                      <p className="flex flex-wrap items-center gap-1.5 text-xs font-bold tracking-[0.16em] text-accent uppercase">
-                        Week {w.week} · {w.tasks.length} tasks · {mins}m
-                        <span className="week-now chip chip-emerald hidden">This week</span>
-                      </p>
-                      <h4 className="font-display relative mt-1.5 pr-6 text-base leading-snug font-semibold text-ink">
-                        {w.theme}
-                      </h4>
-                      <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-ink-3">{w.goal}</p>
-                      <div className="mt-auto pt-3">
-                        <WeekProgress
-                          taskIds={w.tasks
-                            .filter((t) => t.type !== "rest" && !t.optional)
-                            .map((t) => t.id)}
-                        />
-                      </div>
-                      <span className="mt-2.5 inline-flex items-center gap-1 text-xs font-semibold text-accent">
-                        Open week
-                        <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
-                      </span>
-                    </Link>
+                      week={w.week}
+                      theme={w.theme}
+                      goal={w.goal}
+                      taskCount={w.tasks.length}
+                      mins={mins}
+                      taskIds={w.tasks
+                        .filter((t) => t.type !== "rest" && !t.optional)
+                        .map((t) => t.id)}
+                      artifact={w.artifact ?? null}
+                      animationDelay={`${i * 60}ms`}
+                    />
                   );
                 })}
               </div>
