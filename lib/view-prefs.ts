@@ -6,7 +6,7 @@ import { EVENTS, STORAGE_KEYS, emit, readJson, writeJson } from "./storage-keys"
 export type Density = "comfortable" | "compact";
 export type ViewPrefs = { density: Density; hideDone: boolean; todayOnly: boolean };
 
-const DEFAULT_PREFS: ViewPrefs = { density: "comfortable", hideDone: false, todayOnly: false };
+const DEFAULT_PREFS: ViewPrefs = { density: "compact", hideDone: false, todayOnly: false };
 
 // Nodes compact mode removes from layout. Moving focus out of them first keeps
 // keyboard focus on a visible control instead of letting it fall back to <body>.
@@ -65,7 +65,10 @@ function applyViewPrefs(p: ViewPrefs) {
 function readPrefs(): ViewPrefs {
   const raw = readJson<Partial<ViewPrefs>>(STORAGE_KEYS.view, {});
   return {
-    density: raw.density === "compact" ? "compact" : "comfortable",
+    density:
+      raw.density === "comfortable" || raw.density === "compact"
+        ? raw.density
+        : DEFAULT_PREFS.density,
     hideDone: raw.hideDone === true,
     todayOnly: raw.todayOnly === true,
   };

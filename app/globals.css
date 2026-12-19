@@ -254,7 +254,7 @@ a,
     gap: 0.25rem;
     border-radius: 9999px;
     padding: 0.125rem 0.625rem;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     line-height: 1.45;
     white-space: nowrap;
@@ -558,7 +558,8 @@ a,
   [data-density="compact"] .task-details,
   [data-density="compact"] .task-bookref,
   [data-density="compact"] .task-substeps,
-  [data-density="compact"] .task-checklist {
+  [data-density="compact"] .task-checklist,
+  [data-density="compact"] .task-ielts {
     display: block !important;
   }
   [data-density="compact"] .task-resources,

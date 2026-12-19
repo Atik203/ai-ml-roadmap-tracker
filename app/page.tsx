@@ -149,7 +149,7 @@ export default function Home() {
 
   const stats = [
     { value: String(totalTasks), label: "timed tasks" },
-    { value: String(dsaCount), label: "DSA tasks · NeetCode 150" },
+    { value: String(dsaCount), label: "DSA · NeetCode 150" },
     { value: String(ieltsCount), label: "IELTS tasks" },
     { value: `${Math.round(totalMins / 60)}h`, label: "planned hours" },
   ];

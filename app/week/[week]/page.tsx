@@ -62,7 +62,7 @@ export default async function WeekPage({
   }
   const totalMins = data.tasks.reduce((n, t) => n + t.plannedMinutes, 0);
   const maxWeek = getAvailableWeeks().at(-1)?.week ?? week;
-  const weekInMonth = ((week - 1) % 4) + 1;
+  const plannedTime = totalMins >= 60 ? `${Math.round(totalMins / 60)}h` : `${totalMins}m`;
   const isDeload = week % 4 === 0;
   const requiredIds = (tasks: typeof data.tasks) =>
     tasks.filter((t) => t.type !== "rest" && !t.optional).map((t) => t.id);
@@ -111,16 +111,14 @@ export default async function WeekPage({
               <span aria-hidden>/</span>{" "}
               <span className="font-semibold text-ink-3">Week {week}</span>
             </p>
-            <p className="mt-3 text-xs font-bold tracking-[0.22em] text-accent uppercase">
-              Week {week} · Month {data.month} — {MONTH_NAMES[data.month]} (week {weekInMonth} of month)
-            </p>
             <h1 className="font-display mt-2 text-3xl leading-tight font-semibold text-balance text-ink sm:text-4xl">
               {data.theme}
             </h1>
             <p className="mt-3 line-clamp-2 max-w-3xl leading-relaxed text-ink-3">{data.goal}</p>
             <div className="mt-5 flex flex-wrap items-center gap-2 text-xs font-medium">
-              <span className="chip chip-neutral">{data.tasks.length} tasks</span>
-              <span className="chip chip-neutral">{totalMins}m planned</span>
+              <span className="chip chip-neutral">
+                {data.tasks.length} tasks · {plannedTime}
+              </span>
               {isDeload && <span className="chip chip-lime">Deload week · gate on your last focus day</span>}
             </div>
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
