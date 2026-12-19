@@ -174,7 +174,7 @@ export default function CommandPalette() {
       { key: "action-home", group: "Jump", title: "Open dashboard", subtitle: "Today, momentum, DSA reviews and all 32 weeks", href: "/", kind: "action" },
       { key: "action-week1", group: "Jump", title: "Open Week 1", subtitle: "Baseline & setup — Day 1", href: "/week/1", kind: "action" },
       { key: "action-books", group: "Jump", title: "Books library", subtitle: "40 titles with chapter trackers", href: "/#books", kind: "action" },
-      { key: "action-projects", group: "Jump", title: "Tier projects", subtitle: "Capstone spine + 8 Tier-2 briefs", href: "/projects", kind: "action" },
+      { key: "action-projects", group: "Jump", title: "Portfolio projects", subtitle: "Tier 1 capstone spine + 8 monthly Tier 2 briefs", href: "/projects", kind: "action" },
       { key: "action-settings", group: "Jump", title: "Settings & backup", subtitle: "Start date, IELTS target, export / import", href: "/settings", kind: "action" },
     );
 
@@ -245,7 +245,7 @@ export default function CommandPalette() {
         key: `project-${p.id}`,
         group: "Projects",
         title: p.title,
-        subtitle: `${p.kind === "tier1" ? "Tier 1 capstone" : `Tier 2 · Month ${p.month}`} — ${p.objective.length > 80 ? `${p.objective.slice(0, 77)}…` : p.objective}`,
+        subtitle: `${p.kind === "tier1" ? "Tier 1 capstone" : `Monthly Tier 2 brief · Month ${p.month}`} — ${p.objective.length > 80 ? `${p.objective.slice(0, 77)}…` : p.objective}`,
         href: `/projects#${p.id}`,
         kind: "project",
       });

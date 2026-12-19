@@ -4,6 +4,10 @@ import Link from "next/link";
 import { ArrowRight, Award, Hammer } from "lucide-react";
 import StatusToggle from "@/components/StatusToggle";
 import ProjectChecklist from "@/components/ProjectChecklist";
+import PortfolioNext from "@/components/PortfolioNext";
+import PortfolioReadiness from "@/components/PortfolioReadiness";
+import { getAvailableWeeks } from "@/lib/content";
+import { resolveExtendsLink } from "@/lib/project-links";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -47,6 +51,25 @@ export default function ProjectsPage() {
     ? `${Math.min(...tier2HourNumbers)}–${Math.max(...tier2HourNumbers)}h`
     : "6–12h";
   const tier2Duration = `1 month · ${tier2Hours}`;
+
+  // Week tasks for resolving each brief's "Extends" line to a real week/step anchor.
+  const weeks = getAvailableWeeks().map((w) => ({
+    week: w.week,
+    tasks: w.tasks.map((t) => ({ id: t.id, title: t.title })),
+  }));
+
+  // Derived inputs for the read-only "Do this next" band and readiness meter.
+  const milestoneMonths = data.tier1.milestones.map((m) => m.month);
+  const milestoneDeliverables = Object.fromEntries(
+    data.tier1.milestones.map((m) => [m.month, m.deliverable]),
+  );
+  const briefs = data.tier2.map((p) => ({
+    id: p.id,
+    month: p.month,
+    title: p.title,
+    deliverableCount: p.deliverables.length,
+  }));
+  const artifactIds = [data.tier1.id, ...data.tier2.map((p) => p.id)];
 
   return (
     <main id="main-content" className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
@@ -293,6 +316,23 @@ export default function ProjectsPage() {
         </ol>
       </section>
 
+      {/* Portfolio readiness + next action */}
+      <div className="mt-12 space-y-4">
+        <PortfolioReadiness
+          tier1Id={data.tier1.id}
+          milestoneMonths={milestoneMonths}
+          briefs={briefs}
+          artifactIds={artifactIds}
+          artifactCount={artifactIds.length}
+        />
+        <PortfolioNext
+          tier1Id={data.tier1.id}
+          milestoneMonths={milestoneMonths}
+          briefs={briefs}
+          milestoneDeliverables={milestoneDeliverables}
+        />
+      </div>
+
       {/* Tier 1 spine */}
       <section id={data.tier1.id} className="animate-rise mt-12 scroll-mt-28 overflow-hidden rounded-[28px] bg-[#0b130f] text-white">
         <div className="bg-grid-dark p-6 sm:p-8">
@@ -318,10 +358,12 @@ export default function ProjectsPage() {
               projectId={data.tier1.id}
               tone="dark"
               artifactLabel="Capstone artifact link (repo / case study / demo)"
+              artifactPlaceholder="https://github.com/you/capstone-case-study"
               items={data.tier1.milestones.map((m) => ({
                 key: `m${m.month}`,
                 tag: `M${m.month} · ${m.weeks}`,
                 label: m.deliverable,
+                anchorId: `milestone-m${m.month}`,
               }))}
             />
           </div>
@@ -341,41 +383,58 @@ export default function ProjectsPage() {
           interview follow-up.
         </p>
         <div className="mt-6 grid gap-4 xl:grid-cols-2">
-          {data.tier2.map((p, i) => (
-            <article
-              key={p.id}
-              id={p.id}
-              style={{ animationDelay: `${i * 60}ms` }}
-              className="animate-rise flex scroll-mt-28 flex-col rounded-3xl border border-line bg-surface p-6 shadow-[0_1px_2px_rgba(16,24,20,0.05)]"
-            >
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="chip chip-emerald">Month {p.month} · Tier 2</span>
-                  <span className="chip chip-neutral">{p.estimatedHours}</span>
-                </div>
-                <StatusToggle taskId={p.id} title={p.title} />
-              </div>
-              <h3 className="font-display mt-3 text-lg font-semibold text-ink">{p.title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-3">{p.objective}</p>
-              <ProjectChecklist
-                projectId={p.id}
-                items={p.deliverables.map((d, di) => ({ key: `d${di}`, label: d }))}
-              />
-              <p className="mt-3 text-xs leading-relaxed text-ink-4">
-                <span className="font-semibold text-ink-3">Senior signals:</span>{" "}
-                {p.seniorSignals.join(" · ")}
-              </p>
-              <p className="mt-4 border-t border-dashed border-line pt-3 text-xs text-ink-4">
-                Extends: {p.extends}
-              </p>
-              <Link
-                href={`/week/${(p.month - 1) * 4 + 1}`}
-                className="-ml-1 mt-3 inline-flex min-h-11 items-center gap-1.5 self-start rounded-md px-1 text-sm font-semibold text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+          {data.tier2.map((p, i) => {
+            const extendsLink = resolveExtendsLink(p.extends, weeks);
+            return (
+              <article
+                key={p.id}
+                id={p.id}
+                style={{ animationDelay: `${i * 60}ms` }}
+                className="animate-rise flex scroll-mt-28 flex-col rounded-3xl border border-line bg-surface p-6 shadow-[0_1px_2px_rgba(16,24,20,0.05)]"
               >
-                Open Month {p.month} labs <ArrowRight className="size-4" aria-hidden />
-              </Link>
-            </article>
-          ))}
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="chip chip-emerald">Month {p.month} · Tier 2</span>
+                    <span className="chip chip-neutral">{p.estimatedHours}</span>
+                  </div>
+                  <StatusToggle taskId={p.id} title={p.title} />
+                </div>
+                <h3 className="font-display mt-3 text-lg font-semibold text-ink">{p.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-3">{p.objective}</p>
+                <ProjectChecklist
+                  projectId={p.id}
+                  artifactLabel="Brief artifact link (repo / demo / report)"
+                  artifactPlaceholder={`https://github.com/you/month-${p.month}-brief`}
+                  items={p.deliverables.map((d, di) => ({ key: `d${di}`, label: d }))}
+                />
+                <p className="mt-3 text-xs leading-relaxed text-ink-4">
+                  <span className="font-semibold text-ink-3">Senior signals:</span>{" "}
+                  {p.seniorSignals.join(" · ")}
+                </p>
+                <p className="mt-4 border-t border-dashed border-line pt-3 text-xs text-ink-4">
+                  Extends:{" "}
+                  {extendsLink ? (
+                    <Link
+                      href={extendsLink.href}
+                      aria-label={`Open ${extendsLink.label}`}
+                      className="inline-flex min-h-11 items-center gap-1 rounded-md font-semibold text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+                    >
+                      {extendsLink.label}
+                      <ArrowRight className="size-4 shrink-0" aria-hidden />
+                    </Link>
+                  ) : (
+                    p.extends
+                  )}
+                </p>
+                <Link
+                  href={`/week/${(p.month - 1) * 4 + 1}`}
+                  className="-ml-1 mt-3 inline-flex min-h-11 items-center gap-1.5 self-start rounded-md px-1 text-sm font-semibold text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+                >
+                  Open Month {p.month} labs <ArrowRight className="size-4" aria-hidden />
+                </Link>
+              </article>
+            );
+          })}
         </div>
       </section>
     </main>

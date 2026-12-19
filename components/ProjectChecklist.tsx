@@ -11,7 +11,16 @@ import {
 } from "@/lib/project-progress";
 import { EVENTS } from "@/lib/storage-keys";
 
-export type ProjectItem = { key: string; label: string; tag?: string };
+export type ProjectItem = {
+  key: string;
+  label: string;
+  tag?: string;
+  /** Optional DOM id so other surfaces can deep-link straight to this row. */
+  anchorId?: string;
+};
+
+const DEFAULT_ARTIFACT_HINT =
+  "Link one artifact a reviewer can open: a repo with a README and clean-checkout steps, a live demo, or a written report. A folder of drafts is not evidence.";
 
 /**
  * Tickable milestone / deliverable list for a Tier 1 or Tier 2 project, plus
@@ -23,11 +32,15 @@ export default function ProjectChecklist({
   items,
   tone = "light",
   artifactLabel = "Artifact link (repo, demo or report)",
+  artifactPlaceholder = "https://github.com/you/your-artifact",
+  artifactHint = DEFAULT_ARTIFACT_HINT,
 }: {
   projectId: string;
   items: ProjectItem[];
   tone?: "light" | "dark";
   artifactLabel?: string;
+  artifactPlaceholder?: string;
+  artifactHint?: string;
 }) {
   const [checks, setChecks] = useState<Record<string, boolean>>({});
   const [savedUrl, setSavedUrl] = useState("");
@@ -89,7 +102,7 @@ export default function ProjectChecklist({
           const checked = checks[key] === true;
           const inputId = `${baseId}-${item.key}`;
           return (
-            <li key={item.key}>
+            <li key={item.key} id={item.anchorId} className="scroll-mt-28">
               <label
                 htmlFor={inputId}
                 className={`flex cursor-pointer items-start gap-2.5 rounded-xl px-2.5 py-2 text-sm leading-relaxed transition ${
@@ -135,13 +148,13 @@ export default function ProjectChecklist({
             autoComplete="off"
             value={urlDraft}
             aria-invalid={urlError ? true : undefined}
-            aria-describedby={urlError ? `${baseId}-artifact-error` : undefined}
+            aria-describedby={`${baseId}-artifact-hint${urlError ? ` ${baseId}-artifact-error` : ""}`}
             onChange={(e) => {
               dirtyUrlRef.current = true;
               setUrlDraft(e.target.value);
               if (urlError) setUrlError(null);
             }}
-            placeholder="https://github.com/you/project"
+            placeholder={artifactPlaceholder}
             className={`mt-1.5 block min-h-11 w-full rounded-xl border px-3 py-2 text-sm focus:border-accent focus:ring-2 focus:ring-accent/30 focus:outline-none ${
               dark
                 ? "border-white/15 bg-white/5 text-white placeholder:text-white/40"
@@ -182,6 +195,12 @@ export default function ProjectChecklist({
             {urlError}
           </span>
         )}
+        <p
+          id={`${baseId}-artifact-hint`}
+          className={`mt-1 basis-full text-xs leading-relaxed ${dark ? "text-white/65" : "text-ink-4"}`}
+        >
+          {artifactHint}
+        </p>
       </form>
     </div>
   );
