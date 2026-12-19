@@ -545,6 +545,13 @@ a,
   [data-day-body][hidden] {
     display: block !important;
   }
+  /* Books library: collapsed shelves, per-book details and the legend still
+     print in full. Their toggle buttons are hidden by the `button` rule above. */
+  [data-books-shelf][hidden],
+  [data-book-details][hidden],
+  [data-books-legend][hidden] {
+    display: block !important;
+  }
 }
 
 @media (forced-colors: active) {
