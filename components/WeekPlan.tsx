@@ -10,9 +10,10 @@ import {
   type ScheduleMode,
 } from "@/lib/schedule";
 import { useStudyLayout } from "@/lib/use-schedule-mode";
+import { useTodayPosition } from "@/lib/today";
+import { useViewPrefs } from "@/lib/view-prefs";
 import DayOverviewCard from "./DayOverviewCard";
-import TaskCard from "./TaskCard";
-import TaskShell from "./TaskShell";
+import DayTaskList from "./DayTaskList";
 import { WeekDayNav, DayTodayBadge, type DayNavItem } from "./WeekDayNav";
 
 export type PlanDay = {
@@ -50,6 +51,9 @@ export default function WeekPlan({
   labMetric?: string | null;
 }) {
   const { mode, focusDays, weekShape, ready } = useStudyLayout();
+  const pos = useTodayPosition();
+  const { prefs, update } = useViewPrefs();
+  const isTodayWeek = prefs.todayOnly && pos.week === week;
   const schedule = schedules[focusDays]?.[mode] ?? schedules[5].block;
   const byId = useMemo(() => new Map(tasks.map((t) => [t.id, t])), [tasks]);
   const weekdayForSlot = useMemo(() => slotWeekdayMap(weekShape), [weekShape]);
@@ -177,47 +181,69 @@ export default function WeekPlan({
       </div>
 
       {/* Sticky day navigator with today highlight */}
-      <WeekDayNav week={week} days={navDays} />
+      <WeekDayNav
+        week={week}
+        days={navDays}
+        onDaySelect={prefs.todayOnly ? () => update({ todayOnly: false }) : undefined}
+      />
 
-      {resolved.map((d) => (
-        <section
-          key={`${mode}-${focusDays}-${d.day}`}
-          id={`day-${d.day}`}
-          className="day-section mt-10 scroll-mt-36"
-        >
-          <div className="flex gap-4 sm:gap-5">
-            <div className="hidden flex-col items-center sm:flex" aria-hidden>
-              <span
-                className={`font-display grid size-11 shrink-0 place-items-center rounded-full text-lg font-semibold ${
-                  d.label === "Rest" ? "bg-surface-3 text-ink-3" : "bg-[#0b130f] text-emerald-300"
-                }`}
-              >
-                {d.day}
-              </span>
-              <span className="mt-2 w-px flex-1 bg-line" />
-            </div>
-            <div className="min-w-0 flex-1">
-              <h2 className="font-display flex flex-wrap items-center justify-between gap-2 text-xl font-semibold text-ink">
-                <span className="flex flex-wrap items-center gap-2">
-                  Day {d.day} <span className="text-ink-3">· {weekdayShort(d.weekday)}</span>
-                  <span className="text-ink-3">— {d.label}</span>
-                  <DayTodayBadge week={week} day={d.day} />
-                </span>
-                <span className="font-sans text-sm font-normal text-ink-4 tabular-nums">
-                  {d.minutes}m planned
-                </span>
-              </h2>
-              <div className="mt-4 grid gap-3">
-                {d.tasks.map((t) => (
-                  <TaskShell key={t.id} taskId={t.id}>
-                    <TaskCard task={t} />
-                  </TaskShell>
-                ))}
+      {isTodayWeek && (
+        <div className="no-print mt-8 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-accent-line bg-accent-soft px-4 py-2.5 text-sm text-ink-2">
+          <span className="font-semibold text-ink">Showing only today — Day {pos.day}</span>
+          <button
+            type="button"
+            onClick={() => update({ todayOnly: false })}
+            className="inline-flex min-h-11 items-center rounded-full border border-accent bg-surface px-3.5 text-xs font-semibold text-accent transition hover:bg-accent-soft focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none sm:min-h-9"
+          >
+            Show full week
+          </button>
+        </div>
+      )}
+
+      {resolved.map((d) => {
+        const isTodayDay = pos.week === week && pos.day === d.day;
+        const collapsed = isTodayWeek && !isTodayDay;
+        return (
+          <section
+            key={`${mode}-${focusDays}-${d.day}`}
+            id={`day-${d.day}`}
+            className="day-section mt-10 scroll-mt-36"
+            data-day-collapsed={collapsed ? "true" : undefined}
+            inert={collapsed || undefined}
+            aria-hidden={collapsed || undefined}
+          >
+            {/* Keep the section (and every task inside it) mounted; only the
+                body is hidden for non-today days so the DOM stays complete. */}
+            <div hidden={collapsed} data-day-body>
+              <div className="flex gap-4 sm:gap-5">
+                <div className="hidden flex-col items-center sm:flex" aria-hidden>
+                  <span
+                    className={`font-display grid size-11 shrink-0 place-items-center rounded-full text-lg font-semibold ${
+                      d.label === "Rest" ? "bg-surface-3 text-ink-3" : "bg-[#0b130f] text-emerald-300"
+                    }`}
+                  >
+                    {d.day}
+                  </span>
+                  <span className="mt-2 w-px flex-1 bg-line" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <h2 className="font-display flex flex-wrap items-center justify-between gap-2 text-xl font-semibold text-ink">
+                    <span className="flex flex-wrap items-center gap-2">
+                      Day {d.day} <span className="text-ink-3">· {weekdayShort(d.weekday)}</span>
+                      <span className="text-ink-3">— {d.label}</span>
+                      <DayTodayBadge week={week} day={d.day} />
+                    </span>
+                    <span className="font-sans text-sm font-normal text-ink-4 tabular-nums">
+                      {d.minutes}m planned
+                    </span>
+                  </h2>
+                  <DayTaskList week={week} day={d.day} tasks={d.tasks} isTodayDay={isTodayDay} />
+                </div>
               </div>
             </div>
-          </div>
-        </section>
-      ))}
+          </section>
+        );
+      })}
     </>
   );
 }

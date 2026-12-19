@@ -8,7 +8,15 @@ import { useTodayPosition } from "@/lib/today";
 export type DayNavItem = { day: number; label: string; minutes: number; taskIds: string[] };
 
 /** Sticky day rail for the week page, highlighting today's day and complete days. */
-export function WeekDayNav({ week, days }: { week: number; days: DayNavItem[] }) {
+export function WeekDayNav({
+  week,
+  days,
+  onDaySelect,
+}: {
+  week: number;
+  days: DayNavItem[];
+  onDaySelect?: (day: number) => void;
+}) {
   const pos = useTodayPosition();
   const { map } = useTaskProgress();
   const activeRef = useRef<HTMLAnchorElement | null>(null);
@@ -36,6 +44,7 @@ export function WeekDayNav({ week, days }: { week: number; days: DayNavItem[] })
               key={day}
               ref={isToday ? activeRef : undefined}
               href={`#day-${day}`}
+              onClick={() => onDaySelect?.(day)}
               aria-current={isToday ? "location" : undefined}
               className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none ${
                 isToday

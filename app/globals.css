@@ -153,6 +153,10 @@ a,
   content-visibility: auto;
   contain-intrinsic-size: auto 1200px;
 }
+/* Today-only mode hides a day's body; don't reserve space for it. */
+.day-section[data-day-collapsed="true"] {
+  contain-intrinsic-size: auto 0px;
+}
 
 /* Current week card on the dashboard (CurrentWeekSpotlight sets the attribute). */
 .week-card[data-current="true"] {
@@ -449,6 +453,11 @@ a,
   }
   [data-density="compact"] .task-reflection,
   [data-density="compact"] .day-secondary {
+    display: block !important;
+  }
+  /* Progressive disclosure is a screen-only convenience: print every task. */
+  [data-day-extra][hidden],
+  [data-day-body][hidden] {
     display: block !important;
   }
 }

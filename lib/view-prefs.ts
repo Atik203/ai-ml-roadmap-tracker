@@ -4,9 +4,9 @@ import { useCallback, useEffect, useState } from "react";
 import { EVENTS, STORAGE_KEYS, emit, readJson, writeJson } from "./storage-keys";
 
 export type Density = "comfortable" | "compact";
-export type ViewPrefs = { density: Density; hideDone: boolean };
+export type ViewPrefs = { density: Density; hideDone: boolean; todayOnly: boolean };
 
-const DEFAULT_PREFS: ViewPrefs = { density: "comfortable", hideDone: false };
+const DEFAULT_PREFS: ViewPrefs = { density: "comfortable", hideDone: false, todayOnly: false };
 
 // Nodes compact mode removes from layout. Moving focus out of them first keeps
 // keyboard focus on a visible control instead of letting it fall back to <body>.
@@ -59,6 +59,7 @@ function applyViewPrefs(p: ViewPrefs) {
   if (typeof document === "undefined") return;
   document.documentElement.dataset.density = p.density;
   document.documentElement.dataset.hideDone = p.hideDone ? "true" : "false";
+  document.documentElement.dataset.todayOnly = p.todayOnly ? "true" : "false";
 }
 
 function readPrefs(): ViewPrefs {
@@ -66,6 +67,7 @@ function readPrefs(): ViewPrefs {
   return {
     density: raw.density === "compact" ? "compact" : "comfortable",
     hideDone: raw.hideDone === true,
+    todayOnly: raw.todayOnly === true,
   };
 }
 

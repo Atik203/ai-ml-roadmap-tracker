@@ -1,12 +1,14 @@
 "use client";
 
-import { Eye, EyeOff } from "lucide-react";
+import { CalendarDays, Eye, EyeOff } from "lucide-react";
 import { useViewPrefs } from "@/lib/view-prefs";
 
 /**
  * Density controls for week pages. "Compact" hides details, "exact to study"
- * boxes, sub-steps and checklists; "Hide completed" folds Done + Known tasks.
- * Preferences persist per device (roadmap-view-v1) and are ignored when printing.
+ * boxes, sub-steps and checklists; "Hide completed" folds Done + Known tasks;
+ * "Today only" folds the other day sections while keeping every task reachable
+ * through the day pills. Preferences persist per device (roadmap-view-v1) and
+ * are ignored when printing.
  */
 export default function ViewControls() {
   const { prefs, update } = useViewPrefs();
@@ -49,6 +51,20 @@ export default function ViewControls() {
       >
         {prefs.hideDone ? <EyeOff className="size-3.5" aria-hidden /> : <Eye className="size-3.5" aria-hidden />}
         Hide completed
+      </button>
+      <button
+        type="button"
+        aria-pressed={prefs.todayOnly}
+        onClick={() => update({ todayOnly: !prefs.todayOnly })}
+        title="Show only today's day section; every task stays reachable by the day pills"
+        className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none sm:min-h-9 ${
+          prefs.todayOnly
+            ? "border-emerald-700 bg-emerald-700 text-white"
+            : "border-line-2 bg-surface text-ink-2 hover:border-accent hover:text-accent"
+        }`}
+      >
+        <CalendarDays className="size-3.5" aria-hidden />
+        Today only
       </button>
     </div>
   );
