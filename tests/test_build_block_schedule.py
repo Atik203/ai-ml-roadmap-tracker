@@ -2,6 +2,7 @@ import contextlib
 import copy
 import importlib.util
 import io
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -24,10 +25,26 @@ class BuildBlockScheduleTests(unittest.TestCase):
 
     def test_six_focus_schedule_validates_against_content(self):
         weeks = m.load_weeks()
-        schedule = m.build_schedule(weeks, 6)
+        schedule = json.loads(
+            (ROOT / "content" / "block-schedule-6.json").read_text(encoding="utf-8")
+        )
         stats = m.validate_schedule(weeks, schedule, 6)
         self.assertEqual(stats["weeks"], 32)
         self.assertEqual(stats["tasks"], 1066)
+
+    def test_six_focus_solver_reproduces_a_representative_week(self):
+        # Exercise the solver without regenerating all 32 weeks (which made the
+        # unit suite take ~40s); full 32-week validation runs in the test above.
+        week = m.load_weeks()[0]
+        days = m.solve_week(week, 6)
+        schedule = json.loads(
+            (ROOT / "content" / "block-schedule-6.json").read_text(encoding="utf-8")
+        )
+        committed = {
+            int(day): ids
+            for day, ids in schedule["weeks"][str(week["week"])]["days"].items()
+        }
+        self.assertEqual(days, committed)
 
     def test_solve_week_rejects_unsupported_skill_to_skill_prerequisite(self):
         week = copy.deepcopy(m.load_weeks()[0])

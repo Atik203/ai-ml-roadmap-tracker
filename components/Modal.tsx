@@ -93,6 +93,10 @@ export default function Modal({
 
   if (typeof document === "undefined") return null;
 
+  // A caller-provided max-w-* class replaces the compact default width
+  // (Tailwind output order, not class order, decides which would otherwise win).
+  const hasMaxWidth = /(^|\s)max-w-/.test(className);
+
   return createPortal(
     <div
       className="fixed inset-0 z-[70] flex items-center justify-center bg-black/60 p-4 backdrop-blur-[2px]"
@@ -107,7 +111,7 @@ export default function Modal({
         aria-labelledby={labelledBy}
         aria-describedby={describedBy}
         tabIndex={-1}
-        className={`max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl bg-surface p-5 text-ink shadow-2xl outline-none sm:p-6 ${className}`}
+        className={`max-h-[90vh] w-full ${hasMaxWidth ? "" : "max-w-md"} overflow-y-auto rounded-3xl bg-surface p-5 text-ink shadow-2xl outline-none sm:p-6 ${className}`}
       >
         {children}
       </div>

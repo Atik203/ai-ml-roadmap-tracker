@@ -60,7 +60,7 @@ export default function BookDetailsModal({
       labelledBy={titleId}
       describedBy={descId}
       onClose={onClose}
-      className="max-w-3xl"
+      className="max-w-4xl lg:max-w-5xl"
     >
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
@@ -84,8 +84,8 @@ export default function BookDetailsModal({
         </button>
       </div>
 
-      <div className="mt-4 grid gap-5 sm:grid-cols-[150px_1fr]">
-        <div className="mx-auto w-32 shrink-0 overflow-hidden rounded-xl border border-line bg-surface-2 shadow-[0_2px_10px_rgba(16,24,20,0.10)] sm:mx-0 sm:w-full">
+      <div className="mt-4 grid gap-5 sm:grid-cols-[180px_1fr] sm:gap-6">
+        <div className="mx-auto w-36 shrink-0 overflow-hidden rounded-xl border border-line bg-surface-2 shadow-[0_2px_10px_rgba(16,24,20,0.10)] sm:mx-0 sm:w-full">
           <BookCover
             title={book.title}
             author={book.author}
@@ -146,7 +146,7 @@ export default function BookDetailsModal({
               barClassName="bg-accent"
               label={`${book.title} chapters read`}
             />
-            <ul className="mt-3 grid max-h-64 gap-1 overflow-y-auto pr-1 sm:grid-cols-2">
+            <ul className="mt-3 grid max-h-72 gap-1 overflow-y-auto pr-1 sm:grid-cols-2">
               {chapters.map((c) => {
                 const key = String(c.number);
                 const checked = progress?.chapters?.includes(key) === true;
