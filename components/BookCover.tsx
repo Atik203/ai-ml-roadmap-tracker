@@ -37,18 +37,18 @@ function titleInitials(title: string): string {
 }
 
 /**
- * Decorative 2:3 cover thumbnail for a book row. Shows the verified hotlinked
- * cover when available and falls back to a local monogram when the slug is
- * unlisted, the image fails to load, or the user is offline. The adjacent
- * title/author text already names the book, so the whole wrapper is
- * aria-hidden and the image uses an empty alt.
+ * Decorative 3:4 cover thumbnail for a book card/modal. Shows the verified
+ * hotlinked cover with `object-contain` so every trim size fits without
+ * cropping, and falls back to a local monogram when the slug is unlisted, the
+ * image fails to load, or the user is offline. The wrapper is aria-hidden; the
+ * Details button/dialog carry the book title for assistive tech.
  */
 export default function BookCover({ title, coverUrl, category }: BookCoverProps) {
   const [broken, setBroken] = useState(false);
 
   return (
     <div
-      className="book-cover relative aspect-[2/3] w-full overflow-hidden rounded-xl border border-line bg-surface-2 shadow-[0_2px_8px_rgba(16,24,20,0.08)]"
+      className="book-cover relative aspect-[3/4] w-full overflow-hidden bg-surface-2"
       data-category={category}
       aria-hidden="true"
     >
@@ -59,10 +59,10 @@ export default function BookCover({ title, coverUrl, category }: BookCoverProps)
           alt=""
           loading="lazy"
           decoding="async"
-          width={240}
-          height={360}
+          width={300}
+          height={400}
           referrerPolicy="no-referrer"
-          className="size-full object-cover transition-transform duration-200 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          className="size-full object-contain"
           onError={() => setBroken(true)}
         />
       ) : (
