@@ -72,8 +72,8 @@ visible in the plan but cannot hold a week below 100%.
   prompt, focus timer, status/reflection dialogs), interview focus + minimum-viable week,
   timed checkpoint quiz, weekly review journal. A client `WeekPlan` island renders the active
   study-day layout (Block week default or Balanced) with a layout badge linking to Settings.
-- **Tier projects (`/projects`)** — capstone milestones + Tier-2 deliverables as
-  checklists with artifact links; status toggles.
+- **Portfolio projects (`/projects`)** — Tier 1 capstone milestones + Tier 2 monthly
+  briefs as checklists with artifact links; portfolio readiness + next action; status toggles.
 - **Settings & backup (`/settings`)** — start date, weekly-hours + IELTS target, study-day
   layout (Block week vs Balanced week), account & sync status, IELTS
   scores/trend/calculator/writing drill, JSON backup/restore, Markdown study-log export,

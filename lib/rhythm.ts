@@ -30,7 +30,7 @@ export type RhythmSummary = {
 const SUBJECT_SPECS: { id: RhythmSubjectId; label: string; types: Set<string> }[] = [
   {
     id: "ai-ml",
-    label: "AI/ML",
+    label: "AI/ML core",
     types: new Set(["reading", "theory", "lab", "math"]),
   },
   { id: "dsa", label: "DSA", types: new Set(["dsa"]) },

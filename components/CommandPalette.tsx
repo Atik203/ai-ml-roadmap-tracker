@@ -172,8 +172,9 @@ export default function CommandPalette() {
     }
     actions.push(
       { key: "action-home", group: "Jump", title: "Open dashboard", subtitle: "Today, momentum, DSA reviews and all 32 weeks", href: "/", kind: "action" },
+      { key: "action-curriculum", group: "Jump", title: "Curriculum at a glance", subtitle: "8 phases · 5 tracks · evidence ladder", href: "/#curriculum-glance", kind: "action" },
       { key: "action-week1", group: "Jump", title: "Open Week 1", subtitle: "Baseline & setup — Day 1", href: "/week/1", kind: "action" },
-      { key: "action-books", group: "Jump", title: "Books library", subtitle: "40 titles with chapter trackers", href: "/#books", kind: "action" },
+      { key: "action-books", group: "Jump", title: "Books library", subtitle: "All titles with chapter trackers", href: "/#books", kind: "action" },
       { key: "action-projects", group: "Jump", title: "Portfolio projects", subtitle: "Tier 1 capstone spine + 8 monthly Tier 2 briefs", href: "/projects", kind: "action" },
       { key: "action-settings", group: "Jump", title: "Settings & backup", subtitle: "Start date, IELTS target, export / import", href: "/settings", kind: "action" },
     );

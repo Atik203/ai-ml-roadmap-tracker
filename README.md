@@ -16,13 +16,15 @@ A complete, day-by-day execution system for the 32-week **AI/ML Engineer Roadmap
   task card with GitHub view, one-click **Open in Colab**, and a raw `.ipynb` link.
 - **40-book library** — 17 page-indexed tech books, 23 catalogue entries (no local copy indexed — no pages invented), IELTS shelf, and free reference shelf; 15 titles link to verified publisher/free pages, with per-chapter reading trackers
   (book *metadata only* is stored here; PDFs are never committed — see `content/books.json`).
-- **Tier 1/2 projects** (`/projects`) — a production capstone spine plus one
-  senior-signal build brief per month, with tickable milestones/deliverables and an artifact link per project.
+- **Portfolio projects** (`/projects`) — a Tier 1 capstone spine plus one
+  monthly Tier 2 brief, with tickable milestones/deliverables, portfolio readiness
+  and an artifact link per project.
 - **AI-native learning protocol** — per-task Attempt-first / Full-send+verify tags,
   attempt + verification required before **Done** (gated dialog, saved with the task), an
   evidence-gated **Known** status (editable evidence; reported separately from Done), a
   copy-ready **AI-tutor prompt**, embedded YouTube previews with segments, and progress synced across devices after GitHub login.
-- **A real daily driver** — start-date-driven Today list with inline status controls,
+- **A real daily driver** — a **Curriculum at a glance** band (8 phases, 5 tracks,
+  evidence ladder), start-date-driven Today list with inline status controls,
   13-week activity heatmap + streak, pace projection from your weekly-hours target,
   focus-time logging, catch-up planner, weekly review journal, timed checkpoint quiz,
   DSA spaced-repetition grading (Again/Hard/Good/Easy), IELTS band trend vs target,

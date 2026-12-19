@@ -127,7 +127,7 @@ function MoreLinks({
           aria-current={pathname === "/projects" ? "page" : undefined}
           className={`${item} ${state(pathname === "/projects")}`}
         >
-          <FolderGit2 className="size-4 shrink-0" aria-hidden /> Tier projects
+          <FolderGit2 className="size-4 shrink-0" aria-hidden /> Portfolio projects
         </Link>
       </li>
       <li>
