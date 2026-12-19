@@ -10,7 +10,15 @@ import WeekProgress from "@/components/WeekProgress";
 import MonthProgress from "@/components/MonthProgress";
 import WeeklyRhythm from "@/components/WeeklyRhythm";
 import CurriculumAtGlance from "@/components/CurriculumAtGlance";
-import { MONTH_NAMES, getAvailableWeeks, getBlockSchedule, getBooks } from "@/lib/content";
+import MonthMeta from "@/components/MonthMeta";
+import {
+  MONTH_NAMES,
+  getAvailableWeeks,
+  getBlockSchedule,
+  getBooks,
+  getProjects,
+  type Book,
+} from "@/lib/content";
 import {
   FOCUS_DAY_OPTIONS,
   taskLocationMap,
@@ -38,6 +46,15 @@ const MONTH_BLURBS: Record<number, string> = {
 export default function Home() {
   const weeks = getAvailableWeeks();
   const books = getBooks();
+  const projects = getProjects();
+  const milestoneByMonth = new Map(projects.tier1.milestones.map((m) => [m.month, m]));
+  const briefByMonth = new Map(projects.tier2.map((b) => [b.month, b]));
+  const booksByMonth = new Map<number, Book[]>();
+  for (const book of books) {
+    const list = booksByMonth.get(book.buyMonth);
+    if (list) list.push(book);
+    else booksByMonth.set(book.buyMonth, [book]);
+  }
   const totalTasks = weeks.reduce((n, w) => n + w.tasks.length, 0);
   const totalMins = weeks.reduce(
     (n, w) => n + w.tasks.reduce((m, t) => m + t.plannedMinutes, 0),
@@ -182,29 +199,37 @@ export default function Home() {
               data-month={month}
               className="month-chapter mt-6 rounded-[26px] border border-line bg-surface/60 p-4 sm:p-5"
             >
-              <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-4">
-                <div className="flex min-w-0 items-start gap-3.5">
-                  <span className="font-display grid size-12 shrink-0 place-items-center rounded-2xl bg-[#0b130f] text-lg font-semibold text-emerald-300 tabular-nums">
-                    {String(month).padStart(2, "0")}
-                  </span>
-                  <div className="min-w-0">
-                    <p className="flex flex-wrap items-center gap-2 text-xs font-bold tracking-[0.18em] text-ink-4 uppercase">
-                      Phase {month} · Weeks {(month - 1) * 4 + 1}–{month * 4}
-                      <span className="month-now chip chip-emerald hidden">Current month</span>
-                    </p>
-                    <h3 className="font-display mt-0.5 text-xl leading-tight font-semibold text-ink">
-                      Month {month} — {MONTH_NAMES[month]}
-                    </h3>
-                    <p className="mt-0.5 text-xs leading-relaxed text-ink-3">{MONTH_BLURBS[month]}</p>
+              <div className="border-b border-line pb-4">
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div className="flex min-w-0 items-start gap-3.5">
+                    <span className="font-display grid size-12 shrink-0 place-items-center rounded-2xl bg-[#0b130f] text-lg font-semibold text-emerald-300 tabular-nums">
+                      {String(month).padStart(2, "0")}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="flex flex-wrap items-center gap-2 text-xs font-bold tracking-[0.18em] text-ink-4 uppercase">
+                        Phase {month} · Weeks {(month - 1) * 4 + 1}–{month * 4}
+                        <span className="month-now chip chip-emerald hidden">Current month</span>
+                      </p>
+                      <h3 className="font-display mt-0.5 text-xl leading-tight font-semibold text-ink">
+                        Month {month} — {MONTH_NAMES[month]}
+                      </h3>
+                      <p className="mt-0.5 text-xs leading-relaxed text-ink-3">{MONTH_BLURBS[month]}</p>
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-4">
+                    <MonthProgress taskIds={monthRequiredIds} label={`Month ${month} progress`} />
+                    <div className="text-right text-xs text-ink-4 tabular-nums">
+                      <p>{monthTasks} tasks</p>
+                      <p>{Math.round(monthMins / 60)}h planned</p>
+                    </div>
                   </div>
                 </div>
-                <div className="flex flex-wrap items-center gap-4">
-                  <MonthProgress taskIds={monthRequiredIds} label={`Month ${month} progress`} />
-                  <div className="text-right text-xs text-ink-4 tabular-nums">
-                    <p>{monthTasks} tasks</p>
-                    <p>{Math.round(monthMins / 60)}h planned</p>
-                  </div>
-                </div>
+                <MonthMeta
+                  month={month}
+                  milestone={milestoneByMonth.get(month) ?? null}
+                  brief={briefByMonth.get(month) ?? null}
+                  books={booksByMonth.get(month) ?? []}
+                />
               </div>
 
               <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
