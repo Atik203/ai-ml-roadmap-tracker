@@ -20,10 +20,10 @@ const OPTIONS: { value: TaskStatus; label: string; short: string; icon: typeof C
 ];
 
 const ACTIVE: Record<TaskStatus, string> = {
-  todo: "bg-surface-3 text-ink",
-  in_progress: "bg-amber-400 text-amber-950",
-  done: "bg-emerald-700 text-white",
-  skipped: "bg-slate-600 text-white",
+  todo: "bg-status-todo text-status-todo-ink",
+  in_progress: "bg-status-progress text-status-progress-ink",
+  done: "bg-status-done text-status-done-ink",
+  skipped: "bg-status-known text-status-known-ink",
 };
 
 type DialogKind = "known" | "done" | "edit" | null;

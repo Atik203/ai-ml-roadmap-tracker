@@ -21,10 +21,24 @@
   --color-accent-line: var(--accent-line);
   --color-warn: var(--warn);
   --color-danger: var(--danger);
+  --color-status-todo: var(--status-todo);
+  --color-status-todo-ink: var(--status-todo-ink);
+  --color-status-progress: var(--status-progress);
+  --color-status-progress-ink: var(--status-progress-ink);
+  --color-status-done: var(--status-done);
+  --color-status-done-ink: var(--status-done-ink);
+  --color-status-known: var(--status-known);
+  --color-status-known-ink: var(--status-known-ink);
 }
 
 /* ---------------------------------------------------------------------------
    Theme tokens — warm paper light / deep forest dark
+
+   Colour semantics: accent = current/selection + Done; warn = in-progress /
+   attention; danger = error; neutral = rest/review/optional/known.
+   sky/amber/violet/orange/teal/rose/cyan/lime are CATEGORICAL subject colours
+   only — never status. The `--status-*` tokens below are the single source of
+   truth for status colouring (StatusToggle, progress counts, status chips).
    --------------------------------------------------------------------------- */
 :root {
   color-scheme: light;
@@ -46,6 +60,15 @@
   --danger: #b91c1c;
   --selection-bg: #a7f3d0;
   --selection-ink: #022c22;
+  /* Status semantics (light) — Todo neutral, In Progress warn/amber, Done emerald, Known slate. */
+  --status-todo: var(--surface-3);
+  --status-todo-ink: var(--ink);
+  --status-progress: var(--warn);
+  --status-progress-ink: #ffffff;
+  --status-done: #047857;
+  --status-done-ink: #ffffff;
+  --status-known: #475569;
+  --status-known-ink: #ffffff;
 }
 
 [data-theme="dark"] {
@@ -68,6 +91,15 @@
   --danger: #fca5a5;
   --selection-bg: #065f46;
   --selection-ink: #ecfdf5;
+  /* Status semantics (dark) — Done stays emerald-700 + white in both themes. */
+  --status-todo: var(--surface-3);
+  --status-todo-ink: var(--ink);
+  --status-progress: var(--warn);
+  --status-progress-ink: #451a03;
+  --status-done: #047857;
+  --status-done-ink: #ffffff;
+  --status-known: #334155;
+  --status-known-ink: #ffffff;
 }
 
 html {
@@ -201,6 +233,33 @@ a,
     --chip-ink: var(--ink-2);
     --chip-line: var(--line-2);
   }
+  /* Semantic status chips — driven by the --status-* tokens, not subject colours.
+     They all use `.chip`, so the forced-colors border rule below still applies. */
+  .chip-todo {
+    --chip-bg: var(--status-todo);
+    --chip-ink: var(--status-todo-ink);
+    --chip-line: var(--line-2);
+  }
+  .chip-progress {
+    --chip-bg: var(--status-progress);
+    --chip-ink: var(--status-progress-ink);
+    --chip-line: var(--status-progress-ink);
+  }
+  .chip-done {
+    --chip-bg: var(--status-done);
+    --chip-ink: var(--status-done-ink);
+    --chip-line: var(--status-done-ink);
+  }
+  .chip-known {
+    --chip-bg: var(--status-known);
+    --chip-ink: var(--status-known-ink);
+    --chip-line: var(--status-known-ink);
+  }
+  .chip-danger {
+    --chip-bg: var(--danger);
+    --chip-ink: #ffffff;
+    --chip-line: var(--danger);
+  }
   .chip-sky {
     --chip-bg: #f0f9ff;
     --chip-ink: #0369a1;
@@ -262,6 +321,32 @@ a,
   --chip-bg: var(--surface-2);
   --chip-ink: var(--ink-2);
   --chip-line: var(--line-2);
+}
+/* Dark overrides still resolve through the status tokens (which flip per theme). */
+[data-theme="dark"] .chip-todo {
+  --chip-bg: var(--status-todo);
+  --chip-ink: var(--status-todo-ink);
+  --chip-line: var(--line-2);
+}
+[data-theme="dark"] .chip-progress {
+  --chip-bg: var(--status-progress);
+  --chip-ink: var(--status-progress-ink);
+  --chip-line: var(--status-progress-ink);
+}
+[data-theme="dark"] .chip-done {
+  --chip-bg: var(--status-done);
+  --chip-ink: var(--status-done-ink);
+  --chip-line: var(--status-done-ink);
+}
+[data-theme="dark"] .chip-known {
+  --chip-bg: var(--status-known);
+  --chip-ink: var(--status-known-ink);
+  --chip-line: var(--status-known-ink);
+}
+[data-theme="dark"] .chip-danger {
+  --chip-bg: rgba(248, 113, 113, 0.12);
+  --chip-ink: var(--danger);
+  --chip-line: var(--danger);
 }
 [data-theme="dark"] .chip-sky {
   --chip-bg: rgba(56, 189, 248, 0.12);

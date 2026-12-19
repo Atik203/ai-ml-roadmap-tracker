@@ -87,7 +87,7 @@ function drawShareCard(stats: ShareStats, canvas: HTMLCanvasElement) {
 
   ctx.fillStyle = "rgba(255,255,255,0.74)";
   ctx.font = "500 30px Arial, Helvetica, sans-serif";
-  ctx.fillText("of the 32-week roadmap complete", 72, 350);
+  ctx.fillText("of the 32-week roadmap done", 72, 350);
 
   ctx.strokeStyle = "rgba(255,255,255,0.14)";
   ctx.lineWidth = 1.5;
@@ -202,7 +202,7 @@ export default function ShareProgressButton({ stats }: { stats: ShareStats }) {
               AI/ML Engineer Roadmap · 32 weeks
             </p>
             <p className="font-display mt-1 text-5xl leading-none font-semibold">{pct}%</p>
-            <p className="mt-1 text-sm text-white/70">of the 32-week roadmap complete</p>
+            <p className="mt-1 text-sm text-white/70">of the 32-week roadmap done</p>
             <div className="mt-4 grid grid-cols-2 gap-2 border-t border-white/10 pt-3 text-xs sm:grid-cols-4">
               <div><span className="font-display block text-lg font-semibold">{stats.done}</span><span className="text-white/60">tasks done</span></div>
               <div><span className="font-display block text-lg font-semibold">{stats.known}</span><span className="text-white/60">proven Known</span></div>

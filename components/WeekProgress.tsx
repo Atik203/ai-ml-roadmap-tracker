@@ -17,10 +17,10 @@ export default function WeekProgress({
     <div>
       <div className="flex items-baseline justify-between gap-2 text-xs">
         <span className="font-medium text-ink-3">
-          {covered}/{taskIds.length} complete
+          {covered} of {taskIds.length} done
           {counts.skipped > 0 && <span className="text-ink-4"> · {counts.skipped} known</span>}
           {counts.in_progress > 0 && (
-            <span className="text-warn"> · {counts.in_progress} in progress</span>
+            <span className="text-status-progress"> · {counts.in_progress} in progress</span>
           )}
         </span>
         <span className="font-semibold text-accent tabular-nums">

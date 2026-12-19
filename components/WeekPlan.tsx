@@ -108,7 +108,7 @@ export default function WeekPlan({
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="font-display text-xl font-semibold text-ink">Week at a glance</h2>
           <p className="text-xs text-ink-4">
-            Ring = required tasks complete · bar = planned time by task type
+            Ring = required tasks done · bar = planned time by task type
           </p>
         </div>
         <div

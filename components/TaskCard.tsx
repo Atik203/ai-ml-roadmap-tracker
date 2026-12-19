@@ -28,6 +28,7 @@ import YoutubeEmbed from "./YoutubeEmbed";
 import FocusTimer from "./FocusTimer";
 import LocalIeltsTaskChip from "./LocalIeltsTaskChip";
 
+// Subject/category colours only — not status colours (those live in the status tokens).
 const TYPE_STYLES: Record<string, { label: string; icon: LucideIcon; chip: string; bar: string }> = {
   theory: { label: "Theory", icon: GraduationCap, chip: "chip chip-sky", bar: "bg-sky-500" },
   reading: { label: "Reading", icon: BookOpen, chip: "chip chip-amber", bar: "bg-amber-500" },

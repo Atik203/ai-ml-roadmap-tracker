@@ -77,7 +77,7 @@ export default function DsaReviewQueue({
       <div className="flex flex-wrap items-center gap-2.5">
         <CalendarClock className="size-5 text-accent" aria-hidden />
         <h2 className="font-display text-xl font-semibold text-ink">DSA spaced reviews</h2>
-        {due.length > 0 && <span className="chip chip-rose">{due.length} due</span>}
+        {due.length > 0 && <span className="chip chip-danger">{due.length} due</span>}
       </div>
       <p role="status" aria-live="polite" className={flash ? "mt-2 text-xs font-medium text-accent" : "sr-only"}>
         {flash ?? ""}

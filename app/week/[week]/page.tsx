@@ -211,7 +211,7 @@ export default async function WeekPage({
             Week {week + 1} <ArrowRight className="size-4" aria-hidden />
           </Link>
         ) : (
-          <span className="text-ink-3">Roadmap complete</span>
+          <span className="text-ink-3">Roadmap done</span>
         )}
       </nav>
     </main>

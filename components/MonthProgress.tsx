@@ -26,7 +26,7 @@ export default function MonthProgress({
       />
       <div className="text-left">
         <p className="text-xs font-semibold text-ink-2 tabular-nums">
-          {covered}/{taskIds.length} complete
+          {covered} of {taskIds.length} done
         </p>
         <p className="text-xs text-ink-4">
           {counts.skipped > 0 ? `${counts.skipped} known` : label}

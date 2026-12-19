@@ -7,7 +7,7 @@ import { useTodayPosition } from "@/lib/today";
 
 export type DayNavItem = { day: number; label: string; minutes: number; taskIds: string[] };
 
-/** Sticky day rail for the week page, highlighting today's day and complete days. */
+/** Sticky day rail for the week page, highlighting today's day and done days. */
 export function WeekDayNav({
   week,
   days,
@@ -38,7 +38,7 @@ export function WeekDayNav({
         {days.map(({ day, label, minutes, taskIds }) => {
           const isToday = pos.week === week && pos.day === day;
           const counts = countByStatus(map, taskIds);
-          const complete = taskIds.length > 0 && counts.done + counts.skipped === taskIds.length;
+          const dayDone = taskIds.length > 0 && counts.done + counts.skipped === taskIds.length;
           return (
             <a
               key={day}
@@ -53,11 +53,11 @@ export function WeekDayNav({
               }`}
             >
               {label} · {minutes}m
-              {complete && (
+              {dayDone && (
                 <CheckCircle2
                   className={`size-3.5 ${isToday ? "text-white" : "text-accent"}`}
                   role="img"
-                  aria-label="complete"
+                  aria-label="day done"
                 />
               )}
               {isToday && (

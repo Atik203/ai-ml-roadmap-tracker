@@ -71,7 +71,7 @@ export default function ActivityHeatmap({ activity }: { activity: ActivityLog })
             {cells.map((c) => (
               <span
                 key={c.date}
-                title={c.future ? "" : `${formatShortDate(c.date)} — ${c.count} completed`}
+                title={c.future ? "" : `${formatShortDate(c.date)} — ${c.count} done`}
                 aria-hidden="true"
                 className={`aspect-square w-full rounded-[4px] ${
                   c.future ? "opacity-0" : levelClass(c.count)

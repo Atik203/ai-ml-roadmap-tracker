@@ -26,7 +26,7 @@ export function ProgressRing({
       className="relative shrink-0"
       style={{ width: size, height: size }}
       role="img"
-      aria-label={`${pct}% complete (${done} done, ${known} known of ${total})`}
+      aria-label={`${pct}% of required tasks done (${done} done, ${known} known of ${total})`}
     >
       <svg width={size} height={size} className="-rotate-90">
         <circle
@@ -66,7 +66,7 @@ export function WeekRing({ taskIds }: { taskIds: string[] }) {
     <div className="flex flex-col items-center gap-1.5">
       <ProgressRing done={counts.done} known={counts.skipped} total={taskIds.length} size={84} stroke={7} />
       <span className="text-xs font-medium text-ink-3 tabular-nums">
-        {covered}/{taskIds.length} complete
+        {covered} of {taskIds.length} done
         {counts.skipped > 0 ? ` · ${counts.skipped} known` : ""}
       </span>
     </div>

@@ -302,7 +302,7 @@ export function SidebarNav({
                             </span>
                           )}
                           {covered === w.taskIds.length && w.taskIds.length > 0 && (
-                            <CheckCircle2 className="size-4 shrink-0 text-emerald-400" role="img" aria-label="Week complete" />
+                            <CheckCircle2 className="size-4 shrink-0 text-emerald-400" role="img" aria-label="Week done" />
                           )}
                         </span>
                         <span className="mt-2 flex items-center gap-2 pl-8.5">
@@ -369,10 +369,10 @@ export function SidebarNav({
       <div className="shrink-0 border-t border-white/10 px-5 py-4">
         <p className="text-xs font-medium text-white/60">
           Progress ·{" "}
-          <span className="text-white">
-            {overallCovered}/{allIds.length} complete
+          <span className="text-status-done-ink">
+            {overallCovered} of {allIds.length} done
           </span>
-          {overall.in_progress > 0 && <span className="text-amber-300"> · {overall.in_progress} doing</span>}
+          {overall.in_progress > 0 && <span className="text-status-progress"> · {overall.in_progress} doing</span>}
           {overall.skipped > 0 && <span className="text-white/60"> · {overall.skipped} known</span>}
         </p>
         <ProgressBar

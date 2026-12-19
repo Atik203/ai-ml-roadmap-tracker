@@ -14,6 +14,7 @@ export type DayCardTask = {
   order: number;
 };
 
+// Subject/category colours only — not status colours (those live in the status tokens).
 const TYPE_META: Record<string, { label: string; bar: string }> = {
   theory: { label: "Theory", bar: "bg-sky-500" },
   reading: { label: "Reading", bar: "bg-amber-500" },
@@ -109,7 +110,7 @@ export default function DayOverviewCard({
           <span
             className="grid size-7 shrink-0 place-items-center rounded-full bg-accent-soft text-accent ring-1 ring-accent-line"
             role="img"
-            aria-label="Day complete"
+            aria-label="Day done"
           >
             <CheckCircle2 className="size-4" aria-hidden />
           </span>
@@ -139,7 +140,7 @@ export default function DayOverviewCard({
                 <span className="ml-1 font-sans text-xs font-medium text-ink-4">min</span>
               </p>
               <p className="day-secondary mt-1 text-xs text-ink-4 tabular-nums">
-                {ordered.length} task{ordered.length === 1 ? "" : "s"} · {covered}/{required.length} complete
+                {ordered.length} task{ordered.length === 1 ? "" : "s"} · {covered} of {required.length} done
                 {counts.skipped > 0 && ` · ${counts.skipped} known`}
               </p>
             </div>
@@ -171,7 +172,7 @@ export default function DayOverviewCard({
           <div className="mt-2.5 flex min-h-8 flex-1 items-start gap-1.5">
             {isComplete ? (
               <p className="text-xs leading-snug font-medium text-accent">
-                Required work complete
+                Required work done
                 {counts.skipped > 0 ? ` — ${counts.done} done, ${counts.skipped} known.` : "."}
               </p>
             ) : nextTask ? (
@@ -203,7 +204,7 @@ export default function DayOverviewCard({
       <span className="sr-only">
         {isRest
           ? `Day ${day}: rest day.`
-          : `Day ${day}, ${label}: ${minutes} minutes, ${ordered.length} tasks, ${covered} of ${required.length} required tasks complete.${isToday ? " This is today." : ""}`}
+          : `Day ${day}, ${label}: ${minutes} minutes, ${ordered.length} tasks, ${covered} of ${required.length} required tasks done.${isToday ? " This is today." : ""}`}
       </span>
     </a>
   );

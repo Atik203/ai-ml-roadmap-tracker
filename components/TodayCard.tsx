@@ -31,6 +31,7 @@ export type SlimWeek = {
   tasks: SlimTask[];
 };
 
+// Subject/category colours only — not status colours (those live in the status tokens).
 const TYPE_CHIP: Record<string, { label: string; chip: string }> = {
   theory: { label: "Theory", chip: "chip-sky" },
   reading: { label: "Reading", chip: "chip-amber" },
@@ -142,7 +143,7 @@ export default function TodayCard({ weeks }: { weeks: SlimWeek[] }) {
     return (
       <section className="animate-rise mt-6 rounded-3xl bg-[#0b130f] p-5 text-white sm:p-6">
         <p className="text-xs font-bold tracking-[0.18em] text-emerald-300 uppercase">
-          Plan complete
+          Plan done
         </p>
         <h2 className="font-display mt-1 text-xl font-semibold">
           You’ve reached the end of the 32-week plan.
@@ -201,10 +202,10 @@ export default function TodayCard({ weeks }: { weeks: SlimWeek[] }) {
             <>
               <p className="mt-1 text-sm text-ink-3">
                 {dayTasks.length} task{dayTasks.length === 1 ? "" : "s"} · {mins}m planned ·{" "}
-                {covered}/{requiredTasks.length} complete
+                {covered} of {requiredTasks.length} done
                 {counts.skipped > 0 && <span> · {counts.skipped} known</span>}
                 {counts.in_progress > 0 && (
-                  <span className="text-warn"> · {counts.in_progress} in progress</span>
+                  <span className="text-status-progress"> · {counts.in_progress} in progress</span>
                 )}
                 {optionalCount > 0 && <span> · {optionalCount} optional</span>}
               </p>

@@ -35,6 +35,7 @@ type SubjectMeta = {
   description: string;
 };
 
+// Subject/category colours only — not status colours (those live in the status tokens).
 const SUBJECT_META: Record<RhythmSubjectId, SubjectMeta> = {
   "ai-ml": {
     icon: FlaskConical,

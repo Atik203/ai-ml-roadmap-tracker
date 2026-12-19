@@ -5,7 +5,7 @@ import { useViewPrefs } from "@/lib/view-prefs";
 
 /**
  * Density controls for week pages. "Compact" hides details, "exact to study"
- * boxes, sub-steps and checklists; "Hide completed" folds Done + Known tasks;
+ * boxes, sub-steps and checklists; "Hide done & known" folds Done + Known tasks;
  * "Today only" folds the other day sections while keeping every task reachable
  * through the day pills. Preferences persist per device (roadmap-view-v1) and
  * are ignored when printing.
@@ -50,7 +50,7 @@ export default function ViewControls() {
         }`}
       >
         {prefs.hideDone ? <EyeOff className="size-3.5" aria-hidden /> : <Eye className="size-3.5" aria-hidden />}
-        Hide completed
+        Hide done &amp; known
       </button>
       <button
         type="button"

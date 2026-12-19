@@ -102,7 +102,7 @@ export default function CatchUpCard({ weeks }: { weeks: DashWeek[] }) {
                 >
                   {t.title}
                 </Link>
-                {t.optional && <span className="chip chip-amber">Optional</span>}
+                {t.optional && <span className="chip chip-neutral">Optional</span>}
                 <span className="text-xs text-ink-4 tabular-nums">{t.plannedMinutes}m</span>
               </li>
             ))}
@@ -127,7 +127,7 @@ export default function CatchUpCard({ weeks }: { weeks: DashWeek[] }) {
                   <li key={t.id}>
                     <Link
                       href={`/week/${week.week}#task-${t.id}`}
-                      className="chip chip-amber min-h-9 underline-offset-2 hover:underline"
+                      className="chip chip-neutral min-h-9 underline-offset-2 hover:underline"
                     >
                       D{schedDay(t)} · {t.title.length > 46 ? `${t.title.slice(0, 43)}…` : t.title} · {t.plannedMinutes}m
                     </Link>

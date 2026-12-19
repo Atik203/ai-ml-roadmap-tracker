@@ -103,7 +103,7 @@ export default function PaceCard({
             <div className="h-3 w-48 rounded bg-surface-2" />
           </div>
         ) : model.weeksLeft === 0 ? (
-          <p className="font-display text-2xl font-semibold text-ink">Plan complete 🎉</p>
+          <p className="font-display text-2xl font-semibold text-ink">Plan done 🎉</p>
         ) : (
           <>
             <p className="font-display text-3xl leading-none font-semibold text-ink tabular-nums">
