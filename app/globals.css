@@ -573,3 +573,23 @@ a,
     display: block !important;
   }
 }
+
+/* Sidebar compact controls: flat surfaces on screen (no layout-affecting
+   borders) stay visible when Windows High Contrast removes backgrounds.
+   The sidebar itself is already hidden in print via `aside { display: none }`. */
+@media (forced-colors: active) {
+  .sidebar-control,
+  .sidebar-compact-auth > button,
+  .sidebar-compact-auth > span,
+  .sidebar-compact-theme > button {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+  /* State-bearing controls (month folds, More disclosure, current links) get a
+     Highlight outline like the existing aria-current / progressbar rules. */
+  [aria-expanded],
+  [aria-current] {
+    outline: 2px solid Highlight;
+    outline-offset: 1px;
+  }
+}

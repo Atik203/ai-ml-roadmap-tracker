@@ -1,15 +1,20 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   CheckCircle2,
   ChevronDown,
+  CloudCheck,
+  Ellipsis,
   ExternalLink,
   FolderGit2,
+  HardDrive,
   LayoutDashboard,
+  Library,
+  LoaderCircle,
   Lock,
   Menu,
   PanelLeftClose,
@@ -17,6 +22,8 @@ import {
   Route,
   Search,
   Settings as SettingsIcon,
+  TriangleAlert,
+  WifiOff,
   X,
 } from "lucide-react";
 import { countByStatus, getSyncStatus, SYNC_EVENT, useTaskProgress } from "@/lib/progress";
@@ -72,18 +79,122 @@ function Logo() {
   return (
     <Link
       href="/"
-      className="flex min-h-11 items-center gap-3 rounded-xl focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
+      className="flex min-h-11 min-w-0 items-center gap-2.5 rounded-xl focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
     >
       <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-emerald-500 text-emerald-950 shadow-lg shadow-emerald-500/20">
         <Route className="size-5" aria-hidden />
       </span>
-      <span className="leading-tight">
+      <span className="min-w-0 leading-tight">
         <span className="font-display block text-lg font-semibold text-white">Roadmap</span>
-        <span className="block text-xs font-medium tracking-[0.18em] text-white/65 uppercase">
+        <span className="block truncate text-xs font-medium text-white/65">
           AI/ML Engineer · 32 weeks
         </span>
       </span>
     </Link>
+  );
+}
+
+const GITHUB_REPO_URL = "https://github.com/Atik203/ai-ml-roadmap-tracker";
+
+/** Utility links folded behind the compact "More" disclosure. */
+function MoreLinks({
+  pathname,
+  onNavigate,
+}: {
+  pathname: string;
+  onNavigate?: () => void;
+}) {
+  const item =
+    "flex min-h-11 items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-medium transition focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none sm:min-h-9";
+  const state = (active: boolean) =>
+    active ? "bg-emerald-500/15 text-emerald-300" : "text-white/70 hover:bg-white/5 hover:text-white";
+  return (
+    <ul className="flex flex-col gap-0.5">
+      <li>
+        <Link
+          href="/settings"
+          onClick={onNavigate}
+          aria-current={pathname === "/settings" ? "page" : undefined}
+          className={`${item} ${state(pathname === "/settings")}`}
+        >
+          <SettingsIcon className="size-4 shrink-0" aria-hidden /> Settings &amp; backup
+        </Link>
+      </li>
+      <li>
+        <Link
+          href="/projects"
+          onClick={onNavigate}
+          aria-current={pathname === "/projects" ? "page" : undefined}
+          className={`${item} ${state(pathname === "/projects")}`}
+        >
+          <FolderGit2 className="size-4 shrink-0" aria-hidden /> Tier projects
+        </Link>
+      </li>
+      <li>
+        <Link href="/#books" onClick={onNavigate} className={`${item} ${state(false)}`}>
+          <Library className="size-4 shrink-0" aria-hidden /> Books library
+        </Link>
+      </li>
+      <li>
+        <a
+          href={GITHUB_REPO_URL}
+          target="_blank"
+          rel="noreferrer"
+          onClick={onNavigate}
+          className={`${item} ${state(false)}`}
+        >
+          <ExternalLink className="size-4 shrink-0" aria-hidden />
+          <span className="flex-1">GitHub repo</span>
+          <span className="sr-only">(opens in new tab)</span>
+        </a>
+      </li>
+    </ul>
+  );
+}
+
+/** Tiny sync status icon; the full status text stays available to AT + tooltip. */
+function SyncIndicator({
+  online,
+  state,
+  signedIn,
+  configured,
+}: {
+  online: boolean;
+  state: "synced" | "pending" | "failed";
+  signedIn: boolean;
+  configured: boolean;
+}) {
+  const label = syncLabel(online, state, signedIn, configured);
+  let icon: ReactNode;
+  let tone = "text-white/55";
+  if (!online) {
+    icon = <WifiOff className="size-3.5" aria-hidden />;
+  } else if (state === "pending") {
+    icon = <LoaderCircle className="size-3.5 motion-safe:animate-spin" aria-hidden />;
+    tone = "text-emerald-300";
+  } else if (state === "failed") {
+    icon = <TriangleAlert className="size-3.5" aria-hidden />;
+    tone = "text-status-progress";
+  } else if (configured && signedIn) {
+    icon = <CloudCheck className="size-3.5" aria-hidden />;
+    tone = "text-emerald-300";
+  } else {
+    icon = <HardDrive className="size-3.5" aria-hidden />;
+  }
+  return (
+    <>
+      <span
+        role="img"
+        aria-label={label}
+        title={label}
+        className={`grid size-5 shrink-0 place-items-center ${tone}`}
+      >
+        {icon}
+      </span>
+      <span role="status" aria-live="polite" className="sr-only">
+        {label}
+      </span>
+    </>
   );
 }
 
@@ -136,15 +247,18 @@ export function SidebarNav({
   groups,
   futureMonths,
   navId,
-  collapseToggle,
+  headerAction,
 }: {
   groups: NavGroup[];
   futureMonths: FutureMonth[];
   /** Only the desktop instance owns the stable id targeted by the toggle. */
   navId?: string;
-  collapseToggle?: ReactNode;
+  /** Collapse toggle rendered in the sidebar header next to the brand. */
+  headerAction?: ReactNode;
 }) {
   const pathname = usePathname();
+  const instanceId = useId();
+  const navRef = useRef<HTMLElement>(null);
   const { map } = useTaskProgress();
   const { online, state: syncState } = useSyncState();
   const { email, configured } = useAuthEmail();
@@ -152,33 +266,58 @@ export function SidebarNav({
   const allIds = groups.flatMap((g) => g.weeks.flatMap((w) => w.taskIds));
   const overall = countByStatus(map, allIds);
   const overallCovered = overall.done + overall.skipped;
+  const overallPct = allIds.length === 0 ? 0 : Math.min(100, Math.round((overallCovered / allIds.length) * 100));
+  const overallTitle = `Overall progress: ${overall.done} done${
+    overall.skipped > 0 ? `, ${overall.skipped} known` : ""
+  }${overall.in_progress > 0 ? `, ${overall.in_progress} in progress` : ""} of ${allIds.length}`;
 
-  // Month accordions: month of the open week (or of "today") is expanded by
-  // default; user toggles are kept as explicit overrides so navigating never
-  // fights the learner.
+  // Month accordions: only the month of the routed week (or of "today", else
+  // month 1) is open by default. User toggles are ephemeral overrides scoped to
+  // the current pathname, so any navigation/deep link re-opens the target month
+  // and nothing is persisted.
   const routeWeekMatch = /^\/week\/(\d+)/.exec(pathname);
   const routeWeek = routeWeekMatch ? Number(routeWeekMatch[1]) : null;
   const routeMonth = routeWeek ? Math.floor((routeWeek - 1) / 4) + 1 : null;
   const todayMonth = pos.week ? Math.floor((pos.week - 1) / 4) + 1 : null;
   const defaultOpenMonth = routeMonth ?? todayMonth ?? groups[0]?.month ?? 1;
-  const [monthOverrides, setMonthOverrides] = useState<Record<number, boolean>>({});
+  const [monthOverrideState, setMonthOverrideState] = useState<{
+    path: string;
+    map: Record<number, boolean>;
+  }>(() => ({ path: pathname, map: {} }));
+  const monthOverrides = monthOverrideState.path === pathname ? monthOverrideState.map : {};
   const isMonthOpen = (month: number) => monthOverrides[month] ?? month === defaultOpenMonth;
+  const toggleMonth = (month: number, open: boolean) => {
+    setMonthOverrideState((prev) => ({
+      path: pathname,
+      map: { ...(prev.path === pathname ? prev.map : {}), [month]: !open },
+    }));
+  };
+  const monthListId = (month: number) => `${instanceId}-month-${month}-weeks`;
+  const morePanelId = `${instanceId}-more-panel`;
+  const [moreOpen, setMoreOpen] = useState(false);
+  const moreActive = pathname === "/settings" || pathname === "/projects";
 
-  // Keep the active week visible in the (scrollable) nav on deep links.
+  // Keep the active week visible in this instance's (scrollable) nav on deep links.
   useEffect(() => {
-    const el = document.querySelector('[aria-current="page"]');
+    const el = navRef.current?.querySelector('[aria-current="page"]');
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     el?.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
   }, [pathname, defaultOpenMonth]);
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="shrink-0 px-5 pt-6 pb-2">
+      <div className="flex shrink-0 items-center justify-between gap-1 px-3 pt-5 pb-2">
         <Logo />
+        {headerAction}
       </div>
 
       <div className="relative min-h-0 flex-1">
-        <nav id={navId} aria-label="Primary" className="sidebar-scroll h-full overflow-y-auto overscroll-contain px-3 pt-3 pb-4">
+        <nav
+          ref={navRef}
+          id={navId}
+          aria-label="Primary"
+          className="sidebar-scroll h-full overflow-y-auto overscroll-contain px-3 pt-3 pb-4"
+        >
           <Link
             href="/"
             aria-current={pathname === "/" ? "page" : undefined}
@@ -221,96 +360,126 @@ export function SidebarNav({
           {groups.map((group) => {
             const monthIds = group.weeks.flatMap((w) => w.taskIds);
             const monthCounts = countByStatus(map, monthIds);
+            const monthCovered = monthCounts.done + monthCounts.skipped;
             const monthOpen = isMonthOpen(group.month);
+            const listId = monthListId(group.month);
             return (
-            <div key={group.month}>
-              <button
-                type="button"
-                aria-expanded={monthOpen}
-                aria-controls={`month-${group.month}-weeks`}
-                onClick={() =>
-                  setMonthOverrides((prev) => ({
-                    ...prev,
-                    [group.month]: !(prev[group.month] ?? group.month === defaultOpenMonth),
-                  }))
-                }
-                className="flex w-full items-center justify-between gap-2 rounded-lg px-3 pt-5 pb-1.5 text-left transition hover:bg-white/5 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
-              >
-                <span className="text-xs font-semibold tracking-[0.18em] text-white/60 uppercase">
-                  Month {group.month} · {group.label}
-                </span>
-                <span className="flex shrink-0 items-center gap-1.5 text-xs font-medium text-white/55 tabular-nums">
-                  {monthCounts.done + monthCounts.skipped}/{monthIds.length}
-                  <ChevronDown
-                    className={`size-3.5 transition-transform ${monthOpen ? "rotate-180" : ""}`}
-                    aria-hidden
-                  />
-                </span>
-              </button>
-              <ul id={`month-${group.month}-weeks`} className={monthOpen ? "space-y-1" : "hidden"}>
-                {group.weeks.map((w) => {
-                  const counts = countByStatus(map, w.taskIds);
-                  const covered = counts.done + counts.skipped;
-                  const active = pathname === `/week/${w.week}`;
-                  const isNow = pos.week === w.week;
-                  return (
-                    <li key={w.week}>
-                      <Link
-                        href={`/week/${w.week}`}
-                        aria-current={active ? "page" : undefined}
-                        className={`group block rounded-xl px-3 py-2 transition focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none ${
-                          active
-                            ? "bg-emerald-500/15"
-                            : isNow
-                              ? "bg-white/[0.06] ring-1 ring-emerald-400/25"
-                              : "hover:bg-white/5"
-                        }`}
-                      >
-                        <span className="flex items-center gap-2.5">
-                          <span
-                            className={`grid size-6 shrink-0 place-items-center rounded-md text-xs font-bold ${
-                              active || isNow
-                                ? "bg-emerald-500 text-emerald-950"
-                                : "bg-white/10 text-white/70 group-hover:text-white"
-                            }`}
-                          >
-                            {w.week}
+              <div key={group.month} className="mt-1">
+                <button
+                  type="button"
+                  aria-expanded={monthOpen}
+                  aria-controls={listId}
+                  onClick={() => toggleMonth(group.month, monthOpen)}
+                  className={`flex min-h-11 w-full flex-col justify-center gap-0.5 rounded-lg px-3 py-1 text-left transition hover:bg-white/5 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none sm:min-h-9 ${
+                    monthOpen ? "bg-white/[0.03]" : ""
+                  }`}
+                >
+                  <span className="flex w-full items-center justify-between gap-2">
+                    <span
+                      className={`min-w-0 flex-1 text-xs leading-tight font-semibold tracking-wide ${
+                        monthOpen ? "text-white/90" : "text-white/70"
+                      }`}
+                    >
+                      Month {group.month} · {group.label}
+                    </span>
+                    <ChevronDown
+                      className={`size-3.5 shrink-0 text-white/55 transition-transform ${monthOpen ? "rotate-180" : ""}`}
+                      aria-hidden
+                    />
+                  </span>
+                  <span className="flex w-full items-center gap-1.5 text-xs leading-tight font-medium text-white/50 tabular-nums">
+                    <span>{group.weeks.length} weeks</span>
+                    <span aria-hidden>·</span>
+                    <span>
+                      {monthCovered}/{monthIds.length} done
+                    </span>
+                  </span>
+                </button>
+                <ul id={listId} className={monthOpen ? "mt-0.5 space-y-0.5" : "hidden"}>
+                  {group.weeks.map((w) => {
+                    const counts = countByStatus(map, w.taskIds);
+                    const covered = counts.done + counts.skipped;
+                    const active = pathname === `/week/${w.week}`;
+                    const isNow = pos.week === w.week;
+                    // Only the current week / routed week spends vertical space on a bar.
+                    const showBar = active || isNow;
+                    const weekDone = w.taskIds.length > 0 && covered === w.taskIds.length;
+                    return (
+                      <li key={w.week}>
+                        <Link
+                          href={`/week/${w.week}`}
+                          aria-current={active ? "page" : undefined}
+                          className={`group flex min-h-11 flex-col justify-center rounded-xl px-3 py-2 transition focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none sm:min-h-9 sm:py-1.5 ${
+                            active
+                              ? "bg-emerald-500/15"
+                              : isNow
+                                ? "bg-white/[0.06] ring-1 ring-emerald-400/25"
+                                : "hover:bg-white/5"
+                          }`}
+                        >
+                          <span className="flex items-center gap-2.5">
+                            <span
+                              className={`grid size-6 shrink-0 place-items-center rounded-md text-xs font-bold ${
+                                active || isNow
+                                  ? "bg-emerald-500 text-emerald-950"
+                                  : "bg-white/10 text-white/70 group-hover:text-white"
+                              }`}
+                            >
+                              {w.week}
+                            </span>
+                            <span
+                              className={`min-w-0 flex-1 text-[13px] leading-snug font-medium ${
+                                active ? "text-emerald-200" : "text-white/75 group-hover:text-white"
+                              }`}
+                            >
+                              {WEEK_SHORT_LABELS[w.week] ?? w.theme}
+                            </span>
+                            {isNow && !active && (
+                              <span className="rounded-full bg-emerald-500/20 px-1.5 py-0.5 text-xs font-bold tracking-wide text-emerald-300 uppercase">
+                                Now
+                              </span>
+                            )}
+                            {!showBar && counts.in_progress > 0 && (
+                              <span
+                                role="img"
+                                aria-label="In progress"
+                                className="size-1.5 shrink-0 rounded-full bg-status-progress"
+                              />
+                            )}
+                            {!showBar && weekDone && (
+                              <CheckCircle2 className="size-4 shrink-0 text-emerald-400" role="img" aria-label="Week done" />
+                            )}
+                            {!showBar && (
+                              <span
+                                className={`shrink-0 text-xs font-medium tabular-nums ${
+                                  weekDone ? "text-emerald-300" : "text-white/50"
+                                }`}
+                              >
+                                {covered}/{w.taskIds.length}
+                              </span>
+                            )}
                           </span>
-                          <span
-                            className={`min-w-0 flex-1 text-[13px] leading-snug font-medium ${
-                              active ? "text-emerald-200" : "text-white/75 group-hover:text-white"
-                            }`}
-                          >
-                            {WEEK_SHORT_LABELS[w.week] ?? w.theme}
-                          </span>
-                          {isNow && !active && (
-                            <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-xs font-bold tracking-wide text-emerald-300 uppercase">
-                              Now
+                          {showBar && (
+                            <span className="mt-1.5 flex items-center gap-2 pl-8.5">
+                              <ProgressBar
+                                done={counts.done}
+                                known={counts.skipped}
+                                total={w.taskIds.length}
+                                className="h-1 flex-1 bg-white/10"
+                                barClassName="bg-emerald-400"
+                                label={`Week ${w.week} progress`}
+                              />
+                              <span className="text-xs text-white/55 tabular-nums">
+                                {covered}/{w.taskIds.length}
+                              </span>
                             </span>
                           )}
-                          {covered === w.taskIds.length && w.taskIds.length > 0 && (
-                            <CheckCircle2 className="size-4 shrink-0 text-emerald-400" role="img" aria-label="Week done" />
-                          )}
-                        </span>
-                        <span className="mt-2 flex items-center gap-2 pl-8.5">
-                          <ProgressBar
-                            done={counts.done}
-                            known={counts.skipped}
-                            total={w.taskIds.length}
-                            className="h-1 flex-1 bg-white/10"
-                            barClassName="bg-emerald-400"
-                            label={`Week ${w.week} progress`}
-                          />
-                          <span className="text-xs text-white/55 tabular-nums">
-                            {covered}/{w.taskIds.length}
-                          </span>
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
             );
           })}
 
@@ -342,72 +511,194 @@ export function SidebarNav({
         />
       </div>
 
-      <div className="shrink-0 border-t border-white/10 px-5 py-4">
-        <p className="text-xs font-medium text-white/60">
-          Progress ·{" "}
-          <span className="text-status-done-ink">
-            {overallCovered} of {allIds.length} done
+      <div className="sidebar-footer shrink-0 border-t border-white/10 px-3 py-2.5">
+        {/* One compact stats row: progress ring + done/total (+ doing) + sync icon. */}
+        <div className="flex items-center justify-between gap-2 px-1">
+          <p
+            className="flex min-w-0 items-center gap-1.5 text-xs font-medium text-white/70 tabular-nums"
+            title={overallTitle}
+          >
+            <span
+              role="progressbar"
+              aria-label="Overall progress"
+              aria-valuemin={0}
+              aria-valuemax={allIds.length}
+              aria-valuenow={overallCovered}
+              aria-valuetext={overallTitle}
+              title={overallTitle}
+              className="relative grid size-4 shrink-0 place-items-center rounded-full"
+              style={{ background: `conic-gradient(#34d399 ${overallPct}%, rgba(255,255,255,0.16) 0)` }}
+            >
+              <span className="size-2 rounded-full bg-[#0b130f]" aria-hidden />
+            </span>
+            <span className="font-semibold text-white/85">
+              {overall.done}/{allIds.length}
+            </span>
+            {overall.in_progress > 0 && (
+              <span className="truncate text-status-progress">· {overall.in_progress} doing</span>
+            )}
+          </p>
+          <span className="flex shrink-0 items-center">
+            <SyncIndicator
+              online={online}
+              state={syncState}
+              signedIn={!!email}
+              configured={configured}
+            />
           </span>
-          {overall.in_progress > 0 && <span className="text-status-progress"> · {overall.in_progress} doing</span>}
-          {overall.skipped > 0 && <span className="text-white/60"> · {overall.skipped} known</span>}
-        </p>
-        <ProgressBar
-          done={overall.done}
-          known={overall.skipped}
-          total={allIds.length}
-          className="mt-2 bg-white/10"
-          barClassName="bg-emerald-400"
-          label="Overall progress"
-        />
-        <p role="status" className="mt-1.5 text-xs leading-snug text-white/55">
-          {syncLabel(online, syncState, !!email, configured)}
-        </p>
+        </div>
 
-        {/* Utility links live with the account/theme controls, not in Primary. */}
-        <div className="mt-4 border-t border-white/10 pt-3">
-          <h2 className="sr-only">More</h2>
-          <nav aria-label="More" className="flex flex-col">
-            <Link
-              href="/settings"
-              aria-current={pathname === "/settings" ? "page" : undefined}
-              className={`mt-1 flex min-h-11 items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium transition focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none ${
-                pathname === "/settings"
-                  ? "bg-emerald-500/15 text-emerald-300"
-                  : "text-white/70 hover:bg-white/5 hover:text-white"
-              }`}
-            >
-              <SettingsIcon className="size-4" aria-hidden /> Settings &amp; backup
-            </Link>
-            <Link
-              href="/projects"
-              aria-current={pathname === "/projects" ? "page" : undefined}
-              className={`mt-1 flex min-h-11 items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium transition focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none ${
-                pathname === "/projects"
-                  ? "bg-emerald-500/15 text-emerald-300"
-                  : "text-white/70 hover:bg-white/5 hover:text-white"
-              }`}
-            >
-              <FolderGit2 className="size-4" aria-hidden /> Tier projects
-            </Link>
-            <a
-              href="https://github.com/Atik203/ai-ml-roadmap-tracker"
-              target="_blank"
-              rel="noreferrer"
-              className="mt-1 inline-flex min-h-11 items-center gap-1.5 rounded-md px-3 text-xs font-medium text-white/70 transition hover:text-emerald-300 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
-            >
-              GitHub repo <ExternalLink className="size-3.5" aria-hidden />
-              <span className="sr-only">(opens in new tab)</span>
-            </a>
+        {/* Compact controls row: More disclosure + account + theme. */}
+        <div className="mt-1.5 flex items-center gap-1">
+          <button
+            type="button"
+            onClick={() => setMoreOpen((open) => !open)}
+            aria-expanded={moreOpen}
+            aria-controls={morePanelId}
+            className={`sidebar-control flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-xs font-medium transition hover:bg-white/5 hover:text-white focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none sm:min-h-9 ${
+              moreOpen || moreActive ? "bg-white/5 text-emerald-300" : "text-white/70"
+            }`}
+          >
+            <Ellipsis className="size-4 shrink-0" aria-hidden />
+            More
+            <ChevronDown
+              className={`size-3.5 transition-transform ${moreOpen ? "rotate-180" : ""}`}
+              aria-hidden
+            />
+          </button>
+          <div className="ml-auto flex items-center gap-1">
+            <span className="sidebar-compact-auth flex items-center">
+              <AuthButton compact />
+            </span>
+            <span className="sidebar-compact-theme flex items-center">
+              <ThemeToggle variant="icon" />
+            </span>
+          </div>
+        </div>
+
+        {/* Utility links stay inline inside the same footer, folded by default. */}
+        <div
+          id={morePanelId}
+          hidden={!moreOpen}
+          className="mt-1.5 border-t border-white/10 pt-1.5"
+        >
+          <nav aria-label="More">
+            <MoreLinks pathname={pathname} onNavigate={() => setMoreOpen(false)} />
           </nav>
         </div>
+      </div>
+    </div>
+  );
+}
 
-        {collapseToggle && <div className="mt-2">{collapseToggle}</div>}
-        <div className="mt-3">
-          <AuthButton />
+/** Collapsed w-16 rail: logo, search, expand, and minimal icon controls. */
+function CollapsedRail({
+  pathname,
+  onExpand,
+}: {
+  pathname: string;
+  onExpand: () => void;
+}) {
+  const [moreOpen, setMoreOpen] = useState(false);
+  const moreButtonRef = useRef<HTMLButtonElement>(null);
+  const moreWrapRef = useRef<HTMLDivElement>(null);
+  const railMorePanelId = "rail-more-panel";
+
+  useEffect(() => {
+    if (!moreOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || e.defaultPrevented) return;
+      setMoreOpen(false);
+      moreButtonRef.current?.focus();
+    };
+    const onPointerDown = (e: PointerEvent) => {
+      if (!moreWrapRef.current?.contains(e.target as Node)) setMoreOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [moreOpen]);
+
+  const railButton =
+    "sidebar-control grid size-11 place-items-center rounded-xl transition focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none";
+
+  return (
+    <div className="flex h-full flex-col items-center gap-1.5 overflow-visible py-5">
+      <Link
+        href="/"
+        aria-label="Roadmap home"
+        title="Roadmap home"
+        className="grid size-10 shrink-0 place-items-center rounded-xl bg-emerald-500 text-emerald-950 shadow-lg shadow-emerald-500/20 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
+      >
+        <Route className="size-5" aria-hidden />
+      </Link>
+      <div className="mt-2 flex flex-col items-center gap-1">
+        <button
+          type="button"
+          onClick={openPalette}
+          aria-label="Search roadmap"
+          title="Search roadmap (Ctrl/⌘ K)"
+          className={`${railButton} text-white/70 hover:bg-white/10 hover:text-white`}
+        >
+          <Search className="size-4" aria-hidden />
+        </button>
+        <button
+          type="button"
+          onClick={onExpand}
+          aria-expanded={false}
+          aria-controls="desktop-nav"
+          aria-label="Expand navigation"
+          title="Expand navigation"
+          className={`${railButton} text-white/70 hover:bg-white/10 hover:text-white`}
+        >
+          <PanelLeftOpen className="size-5" aria-hidden />
+        </button>
+        <Link
+          href="/"
+          aria-label="Dashboard"
+          title="Dashboard"
+          aria-current={pathname === "/" ? "page" : undefined}
+          className={`${railButton} ${
+            pathname === "/"
+              ? "bg-emerald-500/15 text-emerald-300"
+              : "text-white/70 hover:bg-white/10 hover:text-white"
+          }`}
+        >
+          <LayoutDashboard className="size-4" aria-hidden />
+        </Link>
+        <div ref={moreWrapRef} className="relative">
+          <button
+            ref={moreButtonRef}
+            type="button"
+            onClick={() => setMoreOpen((open) => !open)}
+            aria-expanded={moreOpen}
+            aria-controls={railMorePanelId}
+            aria-label="More"
+            title="More"
+            className={`${railButton} ${
+              moreOpen
+                ? "bg-white/10 text-white"
+                : "text-white/70 hover:bg-white/10 hover:text-white"
+            }`}
+          >
+            <Ellipsis className="size-5" aria-hidden />
+          </button>
+          <div
+            id={railMorePanelId}
+            hidden={!moreOpen}
+            className="absolute top-0 left-full z-50 ml-4 w-56 rounded-xl border border-white/10 bg-[#0b130f] p-1.5"
+          >
+            <nav aria-label="More">
+              <MoreLinks pathname={pathname} onNavigate={() => setMoreOpen(false)} />
+            </nav>
+          </div>
         </div>
-        <div className="mt-2">
-          <ThemeToggle />
-        </div>
+        <span className="sidebar-compact-theme flex items-center">
+          <ThemeToggle variant="icon" />
+        </span>
       </div>
     </div>
   );
@@ -415,6 +706,7 @@ export function SidebarNav({
 
 export function DesktopSidebar(props: { groups: NavGroup[]; futureMonths: FutureMonth[] }) {
   const { collapsed, setCollapsed } = useSidebarCollapsed();
+  const pathname = usePathname();
 
   const collapseToggle = (
     <button
@@ -424,9 +716,9 @@ export function DesktopSidebar(props: { groups: NavGroup[]; futureMonths: Future
       aria-controls="desktop-nav"
       aria-label="Collapse navigation"
       title="Collapse navigation"
-      className="flex min-h-11 w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium text-white/70 transition hover:bg-white/5 hover:text-white focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
+      className="sidebar-control grid size-11 shrink-0 place-items-center rounded-lg text-white/65 transition hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
     >
-      <PanelLeftClose className="size-4" aria-hidden /> Collapse navigation
+      <PanelLeftClose className="size-5" aria-hidden />
     </button>
   );
 
@@ -437,38 +729,9 @@ export function DesktopSidebar(props: { groups: NavGroup[]; futureMonths: Future
       }`}
     >
       {collapsed ? (
-        <div className="flex h-full flex-col items-center gap-2 py-6">
-          <Link
-            href="/"
-            aria-label="Roadmap home"
-            title="Roadmap home"
-            className="grid size-10 shrink-0 place-items-center rounded-xl bg-emerald-500 text-emerald-950 shadow-lg shadow-emerald-500/20 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
-          >
-            <Route className="size-5" aria-hidden />
-          </Link>
-          <button
-            type="button"
-            onClick={openPalette}
-            aria-label="Search roadmap"
-            title="Search roadmap (Ctrl/⌘ K)"
-            className="grid size-11 place-items-center rounded-xl text-white/70 transition hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
-          >
-            <Search className="size-4" aria-hidden />
-          </button>
-          <button
-            type="button"
-            onClick={() => setCollapsed(false)}
-            aria-expanded={false}
-            aria-controls="desktop-nav"
-            aria-label="Expand navigation"
-            title="Expand navigation"
-            className="grid size-11 place-items-center rounded-xl text-white/70 transition hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
-          >
-            <PanelLeftOpen className="size-5" aria-hidden />
-          </button>
-        </div>
+        <CollapsedRail pathname={pathname} onExpand={() => setCollapsed(false)} />
       ) : (
-        <SidebarNav {...props} navId="desktop-nav" collapseToggle={collapseToggle} />
+        <SidebarNav {...props} navId="desktop-nav" headerAction={collapseToggle} />
       )}
     </aside>
   );
