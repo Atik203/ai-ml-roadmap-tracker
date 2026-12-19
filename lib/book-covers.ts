@@ -14,7 +14,7 @@
 // components/BookCover.tsx.
 
 const OL = (kind: "isbn" | "id", value: string) =>
-  `https://covers.openlibrary.org/b/${kind}/${value}-M.jpg?default=false`;
+  `https://covers.openlibrary.org/b/${kind}/${value}-L.jpg?default=false`;
 
 export const BOOK_COVERS: Record<string, string> = {
   // Month 1–2 · foundations, ML and deep learning

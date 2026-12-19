@@ -48,7 +48,7 @@ export default function BookCover({ title, coverUrl, category }: BookCoverProps)
 
   return (
     <div
-      className="book-cover relative aspect-[2/3] w-14 shrink-0 overflow-hidden rounded-[4px] border border-line bg-surface-2 sm:w-16"
+      className="book-cover relative aspect-[2/3] w-full overflow-hidden rounded-xl border border-line bg-surface-2 shadow-[0_2px_8px_rgba(16,24,20,0.08)]"
       data-category={category}
       aria-hidden="true"
     >
@@ -59,14 +59,14 @@ export default function BookCover({ title, coverUrl, category }: BookCoverProps)
           alt=""
           loading="lazy"
           decoding="async"
-          width={128}
-          height={192}
+          width={240}
+          height={360}
           referrerPolicy="no-referrer"
-          className="size-full object-cover"
+          className="size-full object-cover transition-transform duration-200 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
           onError={() => setBroken(true)}
         />
       ) : (
-        <span className="flex size-full items-center justify-center bg-surface-2 text-xs font-semibold tracking-wide text-ink-3 select-none">
+        <span className="flex size-full items-center justify-center bg-surface-2 text-2xl font-semibold tracking-wide text-ink-3 select-none">
           {titleInitials(title)}
         </span>
       )}

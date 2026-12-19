@@ -256,7 +256,7 @@ export default function BooksLibrary({ books }: { books: BookView[] }) {
               id={`books-shelf-${key}`}
               data-books-shelf={key}
               hidden={!shelfOpen}
-              className="mt-2 divide-y divide-line overflow-hidden rounded-3xl border border-line bg-surface shadow-[0_1px_2px_rgba(16,24,20,0.05)]"
+              className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 xl:grid-cols-4 print:grid-cols-1 print:gap-2"
             >
               {group.map((b) => {
                 const bp = progress[b.slug];
@@ -266,64 +266,68 @@ export default function BooksLibrary({ books }: { books: BookView[] }) {
                 const detailOpen = openDetails[b.slug] === true;
                 const done = bp?.done === true;
                 return (
-                  <li key={b.slug} id={`book-${b.slug}`} className="scroll-mt-28 px-4 py-3 sm:px-5">
-                    <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-                      <div className="flex min-w-0 flex-1 items-start gap-3">
-                        <BookCover
-                          title={b.title}
-                          author={b.author}
-                          coverUrl={b.coverUrl}
-                          category={b.category}
-                        />
-                        <div className="min-w-0 flex-1">
-                          {b.url ? (
-                            <a
-                              href={b.url}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="inline-flex min-h-8 items-center gap-1 rounded-md text-sm font-medium text-ink underline-offset-2 transition hover:text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
-                            >
-                              {b.title}
-                              <ArrowUpRight className="size-3.5 shrink-0 text-accent" aria-hidden />
-                              <span className="sr-only">(opens in new tab)</span>
-                            </a>
-                          ) : (
-                            <span className={`text-sm font-medium ${done ? "text-ink-4 line-through" : "text-ink"}`}>
-                              {b.title}
-                            </span>
-                          )}
-                          <span
-                            className="mt-0.5 block truncate text-xs text-ink-4 sm:text-sm"
-                            title={`${b.author} · ${b.editionFound}`}
+                  <li key={b.slug} id={`book-${b.slug}`} className="flex scroll-mt-28">
+                    <article className="group flex h-full w-full flex-col rounded-3xl border border-line bg-surface p-3 shadow-[0_1px_2px_rgba(16,24,20,0.05)] transition hover:border-accent/60 hover:shadow-md">
+                      <BookCover
+                        title={b.title}
+                        author={b.author}
+                        coverUrl={b.coverUrl}
+                        category={b.category}
+                      />
+                      <div className="mt-3 min-w-0">
+                        {b.url ? (
+                          <a
+                            href={b.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-start gap-1 rounded-md text-sm leading-snug font-semibold text-ink underline-offset-2 transition hover:text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
                           >
-                            {b.author}
+                            <span className={`line-clamp-2 ${done ? "text-ink-4 line-through" : ""}`}>{b.title}</span>
+                            <ArrowUpRight className="mt-0.5 size-3.5 shrink-0 text-accent" aria-hidden />
+                            <span className="sr-only">(opens in new tab)</span>
+                          </a>
+                        ) : (
+                          <span className={`line-clamp-2 block text-sm leading-snug font-semibold ${done ? "text-ink-4 line-through" : "text-ink"}`}>
+                            {b.title}
                           </span>
-                          {chapters.length > 0 && (
-                            <div className="mt-2 flex max-w-xs items-center gap-2.5">
-                              <ProgressBar
-                                done={readCount}
-                                total={chapters.length}
-                                className="h-1 flex-1"
-                                barClassName="bg-accent"
-                                label={`${b.title} chapters read`}
-                              />
+                        )}
+                        <span
+                          className="mt-1 block truncate text-xs text-ink-4"
+                          title={`${b.author} · ${b.editionFound}`}
+                        >
+                          {b.author}
+                        </span>
+                        {(b.category === "tech" || chapters.length > 0) && (
+                          <div className="mt-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                            {b.category === "tech" ? (
+                              <span
+                                className="chip chip-emerald"
+                                title={`Priority ${b.priority} · ${b.buyMonth >= 9 ? "After Month 8" : `Buy Month ${b.buyMonth}`}`}
+                              >
+                                {b.priority} · {b.buyMonth >= 9 ? "After M8" : `Buy M${b.buyMonth}`}
+                              </span>
+                            ) : (
+                              <span />
+                            )}
+                            {chapters.length > 0 && (
                               <span className="text-xs font-medium text-ink-4 tabular-nums">
                                 {readCount}/{chapters.length} ch.
                               </span>
-                            </div>
-                          )}
-                        </div>
+                            )}
+                          </div>
+                        )}
+                        {chapters.length > 0 && (
+                          <ProgressBar
+                            done={readCount}
+                            total={chapters.length}
+                            className="mt-1.5 h-1 w-full"
+                            barClassName="bg-accent"
+                            label={`${b.title} chapters read`}
+                          />
+                        )}
                       </div>
 
-                      <div className="flex flex-wrap items-center justify-end gap-1.5">
-                        {b.category === "tech" && (
-                          <span
-                            className="chip chip-emerald"
-                            title={`Priority ${b.priority} · ${b.buyMonth >= 9 ? "After Month 8" : `Buy Month ${b.buyMonth}`}`}
-                          >
-                            {b.priority} · {b.buyMonth >= 9 ? "After M8" : `Buy M${b.buyMonth}`}
-                          </span>
-                        )}
+                      <div className="mt-auto pt-3">
                         <button
                           type="button"
                           aria-expanded={detailOpen}
@@ -331,7 +335,7 @@ export default function BooksLibrary({ books }: { books: BookView[] }) {
                           onClick={() =>
                             setOpenDetails((prev) => ({ ...prev, [b.slug]: !prev[b.slug] }))
                           }
-                          className="inline-flex min-h-11 items-center gap-1 rounded-full border border-line-2 bg-surface px-3 text-xs font-semibold text-ink-2 transition hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none sm:min-h-9"
+                          className="inline-flex min-h-11 w-full items-center justify-center gap-1 rounded-full border border-line-2 bg-surface px-3 text-xs font-semibold text-ink-2 transition hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none sm:min-h-9"
                         >
                           {detailOpen ? "Hide details" : "Details"}
                           <ChevronDown
@@ -339,22 +343,95 @@ export default function BooksLibrary({ books }: { books: BookView[] }) {
                             aria-hidden
                           />
                         </button>
-                        {chapters.length > 0 ? (
-                          <button
-                            type="button"
-                            aria-expanded={isOpen}
-                            aria-controls={`chapters-${b.slug}`}
-                            onClick={() => setExpanded((prev) => ({ ...prev, [b.slug]: !prev[b.slug] }))}
-                            className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line-2 bg-surface px-3.5 text-xs font-semibold text-ink-2 transition hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none sm:min-h-9"
+                      </div>
+
+                      <div
+                        id={`book-details-${b.slug}`}
+                        data-book-details
+                        hidden={!detailOpen}
+                        className="mt-2 rounded-2xl border border-line bg-surface-2 p-3 text-xs text-ink-3"
+                      >
+                        <p className="leading-snug font-semibold text-ink">{b.title}</p>
+                        <p className="mt-1 leading-relaxed text-ink-2">
+                          {b.author} · {b.editionFound}
+                        </p>
+                        <p className="mt-1 text-ink-4">
+                          Priority {b.priority} · {b.buyMonth >= 9 ? "After Month 8" : `Buy Month ${b.buyMonth}`}
+                        </p>
+                        {b.url && (
+                          <a
+                            href={b.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="mt-2 flex min-h-11 w-fit max-w-full items-start gap-1 text-xs font-medium text-accent underline underline-offset-2 transition hover:text-accent-strong focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none sm:min-h-9"
                           >
-                            {isOpen ? "Hide chapters" : `Track chapters (${chapters.length})`}
-                            <ChevronDown
-                              className={`size-3.5 transition-transform ${isOpen ? "rotate-180" : ""}`}
-                              aria-hidden
-                            />
-                          </button>
+                            <span className="min-w-0 break-all">{b.url}</span>
+                            <ArrowUpRight className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+                            <span className="sr-only">(opens in new tab)</span>
+                          </a>
+                        )}
+
+                        {chapters.length > 0 ? (
+                          <>
+                            <button
+                              type="button"
+                              aria-expanded={isOpen}
+                              aria-controls={`chapters-${b.slug}`}
+                              onClick={() => setExpanded((prev) => ({ ...prev, [b.slug]: !prev[b.slug] }))}
+                              className="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full border border-line-2 bg-surface px-3 text-xs font-semibold text-ink-2 transition hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none sm:min-h-9"
+                            >
+                              {isOpen ? "Hide chapters" : `Track chapters (${chapters.length})`}
+                              <ChevronDown
+                                className={`size-3.5 transition-transform ${isOpen ? "rotate-180" : ""}`}
+                                aria-hidden
+                              />
+                            </button>
+                            {isOpen && (
+                              <div id={`chapters-${b.slug}`} className="mt-2 rounded-xl border border-line bg-surface p-2.5">
+                                <ul className="grid max-h-72 gap-1 overflow-y-auto pr-1">
+                                  {chapters.map((c) => {
+                                    const chapterKey = String(c.number);
+                                    const checked = bp?.chapters?.includes(chapterKey) === true;
+                                    return (
+                                      <li key={chapterKey}>
+                                        <label className="flex cursor-pointer items-start gap-2 rounded-lg px-1.5 py-1.5 text-xs transition hover:bg-surface-2">
+                                          <input
+                                            type="checkbox"
+                                            checked={checked}
+                                            onChange={() => toggleBookChapter(b.slug, chapterKey)}
+                                            className="mt-0.5 size-4 shrink-0 accent-emerald-600"
+                                          />
+                                          <span className={`min-w-0 flex-1 leading-snug ${checked ? "text-ink-4 line-through" : "text-ink-2"}`}>
+                                            <span className="font-semibold">Ch. {c.number}</span>
+                                            {c.title ? ` — ${c.title}` : ""}
+                                            {c.printedPages ? (
+                                              <span className="block text-xs text-ink-4">printed pp. {c.printedPages}</span>
+                                            ) : null}
+                                          </span>
+                                        </label>
+                                      </li>
+                                    );
+                                  })}
+                                </ul>
+                                <div className="mt-2 flex flex-col gap-2 border-t border-line px-1 pt-2">
+                                  <span className="text-xs text-ink-4">
+                                    {readCount} of {chapters.length} chapters ticked — reading tasks in the weekly plan point to exact pages.
+                                  </span>
+                                  <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-ink-2">
+                                    <input
+                                      type="checkbox"
+                                      checked={done}
+                                      onChange={() => toggleBookDone(b.slug)}
+                                      className="size-4 accent-emerald-600"
+                                    />
+                                    Mark whole book finished
+                                  </label>
+                                </div>
+                              </div>
+                            )}
+                          </>
                         ) : (
-                          <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-line-2 bg-surface px-3.5 text-xs font-semibold text-ink-2 transition hover:border-accent focus-within:ring-2 focus-within:ring-accent sm:min-h-9">
+                          <label className="mt-2 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-line-2 bg-surface px-3 text-xs font-semibold text-ink-2 transition hover:border-accent focus-within:ring-2 focus-within:ring-accent sm:min-h-9">
                             <input
                               type="checkbox"
                               checked={done}
@@ -365,72 +442,7 @@ export default function BooksLibrary({ books }: { books: BookView[] }) {
                           </label>
                         )}
                       </div>
-                    </div>
-
-                    <div
-                      id={`book-details-${b.slug}`}
-                      data-book-details
-                      hidden={!detailOpen}
-                      className="mt-2 rounded-2xl border border-line bg-surface-2 px-3 py-2 text-xs text-ink-3"
-                    >
-                      <p className="leading-relaxed text-ink-2">{b.editionFound}</p>
-                      {b.url && (
-                        <a
-                          href={b.url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="mt-1 flex min-h-11 w-fit max-w-full items-center gap-1 text-xs font-medium text-accent underline underline-offset-2 transition hover:text-accent-strong focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none sm:min-h-9"
-                        >
-                          <span className="min-w-0 break-all">{b.url}</span>
-                          <ArrowUpRight className="size-3.5 shrink-0" aria-hidden />
-                          <span className="sr-only">(opens in new tab)</span>
-                        </a>
-                      )}
-                    </div>
-
-                    {chapters.length > 0 && isOpen && (
-                      <div id={`chapters-${b.slug}`} className="mt-3 rounded-2xl border border-line bg-surface-2 p-3">
-                        <ul className="grid gap-1.5 sm:grid-cols-2">
-                          {chapters.map((c) => {
-                            const key = String(c.number);
-                            const checked = bp?.chapters?.includes(key) === true;
-                            return (
-                              <li key={key}>
-                                <label className="flex cursor-pointer items-start gap-2.5 rounded-lg px-2 py-1.5 text-sm transition hover:bg-surface">
-                                  <input
-                                    type="checkbox"
-                                    checked={checked}
-                                    onChange={() => toggleBookChapter(b.slug, key)}
-                                    className="mt-0.5 size-4 shrink-0 accent-emerald-600"
-                                  />
-                                  <span className={`min-w-0 flex-1 leading-snug ${checked ? "text-ink-4 line-through" : "text-ink-2"}`}>
-                                    <span className="font-semibold">Ch. {c.number}</span>
-                                    {c.title ? ` — ${c.title}` : ""}
-                                    {c.printedPages ? (
-                                      <span className="block text-xs text-ink-4">printed pp. {c.printedPages}</span>
-                                    ) : null}
-                                  </span>
-                                </label>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-line px-2 pt-2.5">
-                          <span className="text-xs text-ink-4">
-                            {readCount} of {chapters.length} chapters ticked — reading tasks in the weekly plan point to exact pages.
-                          </span>
-                          <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-ink-2">
-                            <input
-                              type="checkbox"
-                              checked={done}
-                              onChange={() => toggleBookDone(b.slug)}
-                              className="size-4 accent-emerald-600"
-                            />
-                            Mark whole book finished
-                          </label>
-                        </div>
-                      </div>
-                    )}
+                    </article>
                   </li>
                 );
               })}
