@@ -28,7 +28,7 @@ export type PlanSchedule = Record<ScheduleMode, PlanDay[]>;
 
 /**
  * Day-plan surface for a week. Static pages pass every schedule combination
- * (3/4/5 focus days × block/balanced) as compact day lists; this island picks
+ * (3/4/5/6 focus days × block/balanced) as compact day lists; this island picks
  * the device's study layout so week pages stay statically generated.
  */
 export default function WeekPlan({

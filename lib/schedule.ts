@@ -3,8 +3,8 @@ import type { Task, WeekFile } from "./content";
 export type ScheduleMode = "block" | "balanced";
 export const DEFAULT_SCHEDULE_MODE: ScheduleMode = "block";
 
-export type FocusDays = 5 | 4 | 3;
-export const FOCUS_DAY_OPTIONS: FocusDays[] = [5, 4, 3];
+export type FocusDays = 5 | 4 | 3 | 6;
+export const FOCUS_DAY_OPTIONS: FocusDays[] = [5, 4, 3, 6];
 export const DEFAULT_FOCUS_DAYS: FocusDays = 5;
 
 /** One-based weekday numbers, Monday = 1 … Sunday = 7 (matches content days). */
@@ -38,7 +38,9 @@ export const DEFAULT_WEEK_SHAPE: WeekShape = {
 };
 
 export function normalizeFocusDays(value: unknown): FocusDays {
-  return value === 4 || value === 3 || value === 5 ? value : DEFAULT_FOCUS_DAYS;
+  return value === 4 || value === 3 || value === 5 || value === 6
+    ? value
+    : DEFAULT_FOCUS_DAYS;
 }
 
 export function weekdayLong(weekday: number): string {
@@ -72,9 +74,16 @@ export function orderedFocusWeekdays(shape: WeekShape): number[] {
   return serial.filter((weekday) => focus.has(weekday));
 }
 
-/** Zero-based index of a focus count's generated schedule: 5 → 0, 4 → 1, 3 → 2. */
+/**
+ * Generated-schedule order. Existing layouts keep their original index so
+ * persisted/derived arrays never shift when the 6-focus option was added:
+ * 5 → 0, 4 → 1, 3 → 2, 6 → 3.
+ */
+export const LAYOUT_ORDER: FocusDays[] = [5, 4, 3, 6];
+
+/** Zero-based index of a focus count's generated schedule. */
 export function layoutIndex(focusDays: FocusDays): number {
-  return 5 - focusDays;
+  return LAYOUT_ORDER.indexOf(focusDays);
 }
 
 function isWeekday(value: unknown): value is number {
@@ -110,9 +119,14 @@ export function normalizeWeekShape(raw: unknown): WeekShape {
     ...focusWeekdays.map((weekday) => weekdaySerialIndex(weekday, weekStart)),
   );
 
+  const freeWeekdays = serial.filter((weekday) => !focusWeekdays.includes(weekday));
   let reviewWeekday = isWeekday(record.reviewWeekday) ? record.reviewWeekday : 0;
   const reviewIndex = reviewWeekday ? weekdaySerialIndex(reviewWeekday, weekStart) : -1;
-  if (
+  if (focusDays === 6 || freeWeekdays.length === 0) {
+    // With six focus days exactly one weekday is left over. It is the review
+    // day even when it falls before the last focus day in study-week order.
+    reviewWeekday = freeWeekdays[0] ?? reviewWeekday;
+  } else if (
     !reviewWeekday ||
     focusWeekdays.includes(reviewWeekday) ||
     reviewIndex <= lastFocusIndex
@@ -147,13 +161,25 @@ export function validateWeekShape(shape: WeekShape): string | null {
   if (shape.focusWeekdays.includes(shape.reviewWeekday)) {
     return "The review day must differ from your focus days.";
   }
-  const weekStart = normalizeWeekStart(shape.weekStart);
-  const lastFocus = orderedFocusWeekdays(shape).at(-1) ?? 1;
-  const lastFocusIndex = weekdaySerialIndex(lastFocus, weekStart);
-  if (weekdaySerialIndex(shape.reviewWeekday, weekStart) <= lastFocusIndex) {
-    const serial = weekSerial({ weekStart });
-    const suggestion = serial[(lastFocusIndex + 1) % serial.length];
-    return `Pick a review day after your last focus day (${weekdayLong(lastFocus)}), e.g. ${weekdayShort(suggestion)}.`;
+  if (shape.focusDays === 6) {
+    const remaining = weekSerial(shape).filter(
+      (weekday) => !shape.focusWeekdays.includes(weekday),
+    );
+    if (remaining.length !== 1 || shape.reviewWeekday !== remaining[0]) {
+      return "Pick the remaining weekday as your review day.";
+    }
+  }
+  // Six focus days leave only one weekday for review, so its serial position
+  // cannot matter. The "after the last focus day" rule stays for 5/4/3.
+  if (shape.focusDays !== 6 && shape.focusWeekdays.length < 7) {
+    const weekStart = normalizeWeekStart(shape.weekStart);
+    const lastFocus = orderedFocusWeekdays(shape).at(-1) ?? 1;
+    const lastFocusIndex = weekdaySerialIndex(lastFocus, weekStart);
+    if (weekdaySerialIndex(shape.reviewWeekday, weekStart) <= lastFocusIndex) {
+      const serial = weekSerial({ weekStart });
+      const suggestion = serial[(lastFocusIndex + 1) % serial.length];
+      return `Pick a review day after your last focus day (${weekdayLong(lastFocus)}), e.g. ${weekdayShort(suggestion)}.`;
+    }
   }
   return null;
 }
@@ -192,7 +218,7 @@ export type TaskLocation = {
   day: number;
   blockDay: number;
   blockOrder: number;
-  /** Block day/order for each focus count, indexed by layoutIndex(): 5, 4, 3. */
+  /** Block day/order for each focus count, indexed by layoutIndex(): 5, 4, 3, 6. */
   blockDays: number[];
   blockOrders: number[];
 };
@@ -416,8 +442,8 @@ function locationMapFor(
 
 /**
  * Per-task location for every focus-count layout. `block` is the 5-focus
- * schedule; `blockByFocusDays` optionally supplies the 4- and 3-focus ones so
- * exports and the search index can follow the learner's chosen week shape.
+ * schedule; `blockByFocusDays` optionally supplies the 6-, 4- and 3-focus ones
+ * so exports and the search index can follow the learner's chosen week shape.
  */
 export function taskLocationMap(
   weeks: WeekFile[],

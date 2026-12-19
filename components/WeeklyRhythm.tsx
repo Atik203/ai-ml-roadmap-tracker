@@ -227,7 +227,7 @@ export default function WeeklyRhythm({
             <Moon className="size-3.5 shrink-0 text-ink-4" aria-hidden />
             <span>
               <strong className="font-semibold text-ink-2">Rest:</strong>{" "}
-              {restWeekdays.map(weekdayLong).join(", ")}
+              {restWeekdays.length > 0 ? restWeekdays.map(weekdayLong).join(", ") : "None"}
             </span>
           </span>
           <span className="inline-flex items-center gap-1.5">

@@ -9,6 +9,7 @@ import { useTodayPosition } from "@/lib/today";
 import { addDaysStr, parseYmd, weekStartOfYmd } from "@/lib/dates";
 import {
   compareScheduledTasks,
+  layoutIndex,
   normalizeWeekStart,
   slotWeekdayMap,
   weekdaySerialIndex,
@@ -56,7 +57,7 @@ export default function CalendarExport() {
         .filter((t) => t.type !== "rest")
         .sort((a, b) => a.week - b.week || compareScheduledTasks(a, b, mode, focusDays));
       for (const t of orderedTasks) {
-        const slot = mode === "block" ? t.blockDays?.[5 - focusDays] ?? t.day : t.day;
+        const slot = mode === "block" ? t.blockDays?.[layoutIndex(focusDays)] ?? t.day : t.day;
         const weekday = weekdayForSlot[slot] ?? slot;
         const date = addDaysStr(
           anchorWeekStart,

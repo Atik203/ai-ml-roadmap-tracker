@@ -159,12 +159,12 @@ const blockScheduleCache: Partial<Record<number, BlockScheduleFile>> = {};
 
 /**
  * Generated block-week schedule for one focus count (5 → block-schedule.json,
- * 4 → block-schedule-4.json, 3 → block-schedule-3.json). Never mutates content
- * JSON; a missing/invalid file returns an empty mapping so callers fall back to
- * canonical days.
+ * 4 → block-schedule-4.json, 3 → block-schedule-3.json,
+ * 6 → block-schedule-6.json). Never mutates content JSON; a missing/invalid
+ * file returns an empty mapping so callers fall back to canonical days.
  */
 export function getBlockSchedule(focusDays: number = 5): BlockScheduleFile {
-  const key = focusDays === 4 || focusDays === 3 ? focusDays : 5;
+  const key = focusDays === 4 || focusDays === 3 || focusDays === 6 ? focusDays : 5;
   const cached = blockScheduleCache[key];
   if (cached) return cached;
   const fallback: BlockScheduleFile = { version: 1, source: "", template: "", weeks: {} };

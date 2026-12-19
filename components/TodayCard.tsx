@@ -6,7 +6,12 @@ import { countByStatus, useTaskProgress } from "@/lib/progress";
 import { useSettings } from "@/lib/settings";
 import { useScheduleMode } from "@/lib/use-schedule-mode";
 import { positionForDate } from "@/lib/today";
-import { scheduleDayLabels, scheduledDayOf, scheduledOrderOf } from "@/lib/schedule";
+import {
+  normalizeFocusDays,
+  scheduleDayLabels,
+  scheduledDayOf,
+  scheduledOrderOf,
+} from "@/lib/schedule";
 import { dayDiffISO, formatPrettyDate, localDateStr } from "@/lib/dates";
 import ProgressBar from "./ProgressBar";
 import StatusToggle from "./StatusToggle";
@@ -52,7 +57,7 @@ function dayLabel(week: number, cycleDay: number, tasks: SlimTask[], focusDays: 
     cycleDay,
     tasks,
     false,
-    focusDays === 4 || focusDays === 3 ? focusDays : 5,
+    normalizeFocusDays(focusDays),
   );
   return label === `Focus day ${cycleDay}` ? "Focus day" : label;
 }

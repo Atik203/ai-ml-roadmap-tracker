@@ -8,13 +8,15 @@ task is scheduled on. The weekly study pattern is configurable:
   5 focus days  Day 1/3/4: AI/ML + DSA + IELTS, Day 2/5: AI/ML + Software + Core CS
   4 focus days  Day 1/2/3: AI/ML + DSA + IELTS, Day 4: AI/ML + Software + Core CS
   3 focus days  Day 1/2:   AI/ML + DSA + IELTS, Day 3: AI/ML + Software + Core CS
+  6 focus days  Day 1/3/5: AI/ML + DSA + IELTS, Day 2/4/6: AI/ML + Software and/or Core CS
   Review day    Day <focus + 1>   (review tasks and the monthly gate)
-  Rest days     every remaining day
+  Rest days     every remaining day (none for 6 focus days)
 
 Outputs (one file per focus count):
   content/block-schedule.json   5 focus days
   content/block-schedule-4.json 4 focus days
   content/block-schedule-3.json 3 focus days
+  content/block-schedule-6.json 6 focus days
 
 Usage:
   python scripts/build_block_schedule.py --write [--focus-days 5]
@@ -37,6 +39,7 @@ SCHEDULE_PATHS = {
     5: ROOT / "content" / "block-schedule.json",
     4: ROOT / "content" / "block-schedule-4.json",
     3: ROOT / "content" / "block-schedule-3.json",
+    6: ROOT / "content" / "block-schedule-6.json",
 }
 # Backwards-compatible alias for tooling/tests that target the default 5-day file.
 SCHEDULE_PATH = SCHEDULE_PATHS[5]
@@ -50,6 +53,9 @@ ALL_DAYS = (1, 2, 3, 4, 5, 6, 7)
 # - 5 focus days: skills on 1/3/4, Software+Core CS on 2/5
 # - 4 focus days: skills on 1/2/3, Software+Core CS on 4
 # - 3 focus days: skills on 1/2, Software+Core CS on 3
+# - 6 focus days: skills on 1/3/5, Software/Core CS on 2/4/6 (each SW day only
+#   needs one of the two subjects because the prerequisite chains of the last
+#   AI labs cannot populate three days with both)
 # Review/gate tasks sit on the review slot (N+1); rest tasks on rest slots.
 # Minute caps grow as focus days shrink because the same syllabus is
 # redistributed into fewer days (5 days ~4h, 4 days ~5h, 3 days ~6.5h).
@@ -57,6 +63,7 @@ FOCUS_CONFIG = {
     5: {"skill_days": (1, 3, 4), "sw_days": (2, 5), "chunk_cap": 220, "focus_min_cap": 300},
     4: {"skill_days": (1, 2, 3), "sw_days": (4,), "chunk_cap": 340, "focus_min_cap": 480},
     3: {"skill_days": (1, 2), "sw_days": (3,), "chunk_cap": 420, "focus_min_cap": 540},
+    6: {"skill_days": (1, 3, 5), "sw_days": (2, 4, 6), "chunk_cap": 180, "focus_min_cap": 260},
 }
 FOCUS_COUNTS = tuple(sorted(FOCUS_CONFIG))
 
@@ -66,11 +73,18 @@ def review_day_for(focus_count: int) -> int:
 
 
 def rest_days_for(focus_count: int) -> list[int]:
-    # Day 6/7 are the calendar's weekend and always carry at least one rest
-    # task; with fewer focus days the days between the review day and the
-    # weekend are rest as well.
+    # Six focus days plus the review day fill the week, so there are no rest
+    # days at all. Every other layout keeps its existing rest slots: day 6/7
+    # are the calendar weekend, plus any day between the review day and the
+    # weekend. A focus day is never a rest day.
     review_day = review_day_for(focus_count)
-    return sorted(set(range(review_day + 1, 8)) | {6, 7})
+    if focus_count == 6:
+        return []
+    return sorted(
+        day
+        for day in set(range(review_day + 1, 8)) | {6, 7}
+        if day not in range(1, focus_count + 1)
+    )
 
 
 def allowed_four_subject_day(focus_count: int) -> tuple[int, int]:
@@ -175,10 +189,15 @@ def subject_groups(tasks: list[dict]) -> set[str]:
     return {SUBJECT_GROUP[t["type"]] for t in tasks if t["type"] not in ("review", "gate", "rest")}
 
 
-def expected_groups(focus_count: int, day: int, week: int) -> set[str]:
+def expected_groups(focus_count: int, day: int, week: int) -> set[str] | None:
     if (week, day) == allowed_four_subject_day(focus_count):
         return {"AI/ML", "Software", "Core CS", "DSA"}
     if day in FOCUS_CONFIG[focus_count]["sw_days"]:
+        if focus_count == 6:
+            # With six focus days the SW tasks must share three days, so a day
+            # carries AI/ML plus at least one of Software / Core CS. Any mix of
+            # the two is allowed as long as the whole syllabus is preserved.
+            return None
         return {"AI/ML", "Software", "Core CS"}
     return {"AI/ML", "DSA", "IELTS"}
 
@@ -204,9 +223,15 @@ def solve_week(week: dict, focus_count: int = 5) -> dict[int, list[str]]:
         if t["type"] == "review":
             fixed[t["id"]] = review_day
         elif t["type"] == "rest":
-            # Deload weeks carry rest tasks on multiple days; keep each rest
-            # task on its canonical day so the weekend structure is unchanged.
-            fixed[t["id"]] = t["day"]
+            if focus_count == 6:
+                # No rest slots: the single non-focus weekday (day 7) holds
+                # both review and rest tasks, together with the monthly gate.
+                fixed[t["id"]] = review_day
+            else:
+                # Deload weeks carry rest tasks on multiple days; keep each
+                # rest task on its canonical day so the weekend structure is
+                # unchanged.
+                fixed[t["id"]] = t["day"]
         elif t["type"] == "gate":
             # Month gate stays on the last focus day (deload Friday for 5 days).
             fixed[t["id"]] = sw_days[-1]
@@ -243,12 +268,18 @@ def solve_week(week: dict, focus_count: int = 5) -> dict[int, list[str]]:
                 days.update(assignment)
                 days.update(sw_assign)
                 # Every SW day must carry Software and Core CS so each focus
-                # day has its template's three learning subjects.
+                # day has its template's three learning subjects. The 6-focus
+                # layout only has three SW days for six SW tasks, so each of
+                # those days needs at least one (the two subjects together
+                # still cover the full syllabus across the three days).
                 for day in sw_days:
                     day_types = {
                         by_id[tid]["type"] for tid, assigned in sw_assign.items() if assigned == day
                     }
-                    if "software" not in day_types or "core-cs" not in day_types:
+                    if focus_count == 6:
+                        if not ({"software", "core-cs"} & day_types):
+                            return
+                    elif "software" not in day_types or "core-cs" not in day_types:
                         return
                 # Check every edge whose dependent is not a skill yet; skill
                 # prerequisites are enforced while picking their day below.
@@ -432,11 +463,15 @@ def validate_schedule(weeks: list[dict], schedule: dict, focus_count: int = 5) -
             ty = t["type"]
             expected_day = {"review": review_day, "gate": sw_days[-1]}.get(ty)
             if ty == "rest":
-                expected_day = t["day"]
-                if day_of[tid] not in rest_days:
-                    raise AssertionError(
-                        f"Week {wn}: rest task {tid} must be on a rest day {rest_days}"
-                    )
+                if focus_count == 6:
+                    # The single review/rest weekday is the only non-focus day.
+                    expected_day = review_day
+                else:
+                    expected_day = t["day"]
+                    if day_of[tid] not in rest_days:
+                        raise AssertionError(
+                            f"Week {wn}: rest task {tid} must be on a rest day {rest_days}"
+                        )
             if expected_day is not None and day_of[tid] != expected_day:
                 raise AssertionError(f"Week {wn}: {ty} task {tid} must be on day {expected_day}")
             if ty in AI_TYPES and day_of[tid] not in focus_days:
@@ -453,7 +488,17 @@ def validate_schedule(weeks: list[dict], schedule: dict, focus_count: int = 5) -
                 raise AssertionError(f"Week {wn} day {d}: missing AI/ML deep block")
             groups = subject_groups([by_id[tid] for tid in ids])
             expected = expected_groups(focus_count, d, wn)
-            if groups != expected:
+            if expected is None:
+                # Six focus days: an SW day carries AI/ML plus at least one of
+                # Software / Core CS; no skill or rest subjects leak in.
+                if not (
+                    {"AI/ML"} <= groups <= {"AI/ML", "Software", "Core CS"}
+                    and {"Software", "Core CS"} & groups
+                ):
+                    raise AssertionError(
+                        f"Week {wn} day {d}: subjects {sorted(groups)} do not match 6-focus template"
+                    )
+            elif groups != expected:
                 raise AssertionError(
                     f"Week {wn} day {d}: subjects {sorted(groups)} do not match template {sorted(expected)}"
                 )
@@ -491,7 +536,7 @@ def main(argv: list[str] | None = None) -> int:
         type=int,
         choices=FOCUS_COUNTS,
         default=5,
-        help="Focus days per week (default 5; also 4 or 3)",
+        help="Focus days per week (default 5; also 6, 4 or 3)",
     )
     args = parser.parse_args(argv)
     schedule_path = SCHEDULE_PATHS[args.focus_days]

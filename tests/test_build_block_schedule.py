@@ -16,6 +16,19 @@ _SPEC.loader.exec_module(m)
 
 
 class BuildBlockScheduleTests(unittest.TestCase):
+    def test_rest_days_never_include_a_focus_day(self):
+        self.assertEqual(m.rest_days_for(6), [])
+        for focus_count in (3, 4, 5):
+            rest = set(m.rest_days_for(focus_count))
+            self.assertFalse(rest & set(range(1, focus_count + 1)))
+
+    def test_six_focus_schedule_validates_against_content(self):
+        weeks = m.load_weeks()
+        schedule = m.build_schedule(weeks, 6)
+        stats = m.validate_schedule(weeks, schedule, 6)
+        self.assertEqual(stats["weeks"], 32)
+        self.assertEqual(stats["tasks"], 1066)
+
     def test_solve_week_rejects_unsupported_skill_to_skill_prerequisite(self):
         week = copy.deepcopy(m.load_weeks()[0])
         tasks = sorted(week["tasks"], key=lambda t: (t["day"], t.get("order", 0)))

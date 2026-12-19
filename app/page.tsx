@@ -53,7 +53,8 @@ export default function Home() {
   const block = getBlockSchedule(5);
   const block4 = getBlockSchedule(4);
   const block3 = getBlockSchedule(3);
-  const locations = taskLocationMap(weeks, block, { 4: block4, 3: block3 });
+  const block6 = getBlockSchedule(6);
+  const locations = taskLocationMap(weeks, block, { 4: block4, 3: block3, 6: block6 });
   const rhythmSummaries = Object.fromEntries(
     FOCUS_DAY_OPTIONS.map((focusDays) => [
       focusDays,
@@ -72,7 +73,7 @@ export default function Home() {
         dsaLocations[t.id] = {
           week: w.week,
           day: t.day,
-          blockDays: locations[t.id]?.blockDays ?? [t.day, t.day, t.day],
+          blockDays: locations[t.id]?.blockDays ?? [t.day, t.day, t.day, t.day],
         };
       }
     }

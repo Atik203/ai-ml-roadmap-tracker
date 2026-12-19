@@ -88,17 +88,22 @@ export default function SettingsForm() {
     setDirty(true);
     setFocusDays(count);
     const serial = weekSerial({ weekStart });
-    setFocusWeekdays((current) => {
-      const ordered = current
-        .slice()
-        .sort((a, b) => serial.indexOf(a) - serial.indexOf(b))
-        .slice(0, count);
-      for (const weekday of serial) {
-        if (ordered.length >= count) break;
-        if (!ordered.includes(weekday)) ordered.push(weekday);
-      }
-      return ordered.sort((a, b) => a - b);
-    });
+    const ordered = focusWeekdays
+      .slice()
+      .sort((a, b) => serial.indexOf(a) - serial.indexOf(b))
+      .slice(0, count);
+    for (const weekday of serial) {
+      if (ordered.length >= count) break;
+      if (!ordered.includes(weekday)) ordered.push(weekday);
+    }
+    const nextFocus = ordered.sort((a, b) => a - b);
+    setFocusWeekdays(nextFocus);
+    const free = serial.filter((weekday) => !nextFocus.includes(weekday));
+    // With six focus days there is exactly one free weekday; it has to be the
+    // review day even if it sits before the last focus day in week order.
+    if (free.length === 1 || nextFocus.includes(reviewWeekday)) {
+      setReviewWeekday(free[0] ?? reviewWeekday);
+    }
   };
 
   const serial = weekSerial({ weekStart });
@@ -106,6 +111,15 @@ export default function SettingsForm() {
   const lastFocus = orderedFocus[orderedFocus.length - 1] ?? serial[0];
   const lastFocusIndex = weekdaySerialIndex(lastFocus, weekStart);
   const suggestion = serial[(lastFocusIndex + 1) % 7];
+  const singleReviewDay = focusDays === 6;
+  const reviewChoices = serial.filter(
+    (weekday) =>
+      !focusWeekdays.includes(weekday) &&
+      (singleReviewDay || weekdaySerialIndex(weekday, weekStart) > lastFocusIndex),
+  );
+  const shownReviewWeekday = reviewChoices.includes(reviewWeekday)
+    ? reviewWeekday
+    : (reviewChoices[0] ?? reviewWeekday);
 
   return (
     <form
@@ -387,7 +401,7 @@ export default function SettingsForm() {
           <select
             id={`${baseId}-review`}
             name="reviewWeekday"
-            value={reviewWeekday}
+            value={shownReviewWeekday}
             onChange={(e) => {
               setReviewWeekday(Number(e.target.value));
               setDirty(true);
@@ -395,28 +409,26 @@ export default function SettingsForm() {
             className="min-h-11 sm:min-h-9 rounded-full border border-line-2 bg-surface px-3 text-xs font-semibold text-ink-2 focus:border-accent focus:ring-2 focus:ring-accent/30 focus:outline-none"
           >
             {serial.map((weekday) => (
-              <option
-                key={weekday}
-                value={weekday}
-                disabled={
-                  focusWeekdays.includes(weekday) ||
-                  weekdaySerialIndex(weekday, weekStart) <= lastFocusIndex
-                }
-              >
+              <option key={weekday} value={weekday} disabled={!reviewChoices.includes(weekday)}>
                 {weekdayShort(weekday)}
               </option>
             ))}
           </select>
-          <span className="text-xs text-ink-4">
-            after your last focus day ({weekdayLong(lastFocus)}), e.g. {weekdayShort(suggestion)}
-          </span>
+          {singleReviewDay ? (
+            <span className="text-xs text-ink-4">the one remaining weekday — no rest day</span>
+          ) : (
+            <span className="text-xs text-ink-4">
+              after your last focus day ({weekdayLong(lastFocus)}), e.g. {weekdayShort(suggestion)}
+            </span>
+          )}
         </div>
         <p id={`${baseId}-week-help`} className="mt-2 text-xs leading-relaxed text-ink-4">
           The week starts on the day you choose and runs through the following six; focus days
           follow that order. Your focus days carry the same weekly syllabus redistributed across
-          the days you pick. Fewer focus days means longer days (5 days ≈ 4 h/day, 4 days ≈ 5
-          h/day, 3 days ≈ 6.5 h/day). Every other weekday is rest; the review day follows your
-          last focus day in this order and holds review tasks and the monthly gate.
+          the days you pick. More focus days mean shorter days (6 days ≈ 3.5 h/day, 5 days ≈ 4
+          h/day, 4 days ≈ 5 h/day, 3 days ≈ 6.5 h/day). With 6 focus days the one remaining weekday
+          is your review day and there is no rest day; otherwise the review day follows your last
+          focus day in this order and holds review tasks and the monthly gate.
         </p>
       </fieldset>
 

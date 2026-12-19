@@ -3,10 +3,14 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import {
+  DEFAULT_FOCUS_DAYS,
   DEFAULT_SCHEDULE_MODE,
   DEFAULT_WEEK_SHAPE,
   DEFAULT_WEEK_START,
+  FOCUS_DAY_OPTIONS,
   compareScheduledTasks,
+  layoutIndex,
+  normalizeFocusDays,
   normalizeScheduleMode,
   normalizeWeekShape,
   orderedFocusWeekdays,
@@ -19,6 +23,7 @@ import {
   weekdaySerialIndex,
   weekdaySlotMap,
   type BlockScheduleFile,
+  type FocusDays,
   type WeekShape,
 } from "../lib/schedule";
 import type { Task, WeekFile } from "../lib/content";
@@ -235,24 +240,24 @@ test("taskLocationMap resolves block day/order and falls back per task", () => {
     day: 1,
     blockDay: 1,
     blockOrder: 2,
-    blockDays: [1, 1, 1],
-    blockOrders: [2, 1, 1],
+    blockDays: [1, 1, 1, 1],
+    blockOrders: [2, 1, 1, 1],
   });
   assert.deepEqual(map.b, {
     week: 1,
     day: 1,
     blockDay: 1,
     blockOrder: 1,
-    blockDays: [1, 1, 1],
-    blockOrders: [1, 2, 2],
+    blockDays: [1, 1, 1, 1],
+    blockOrders: [1, 2, 2, 2],
   });
   assert.deepEqual(map.c, {
     week: 1,
     day: 2,
     blockDay: 3,
     blockOrder: 1,
-    blockDays: [3, 2, 2],
-    blockOrders: [1, 1, 1],
+    blockDays: [3, 2, 2, 2],
+    blockOrders: [1, 1, 1, 1],
   });
   // d is missing from the map: fall back to its canonical day and order.
   assert.deepEqual(map.d, {
@@ -260,8 +265,8 @@ test("taskLocationMap resolves block day/order and falls back per task", () => {
     day: 2,
     blockDay: 2,
     blockOrder: 2,
-    blockDays: [2, 2, 2],
-    blockOrders: [2, 2, 2],
+    blockDays: [2, 2, 2, 2],
+    blockOrders: [2, 2, 2, 2],
   });
 });
 
@@ -363,4 +368,94 @@ test("legacy shapes without weekStart keep the Monday-first behaviour", () => {
   assert.equal(shape.weekStart, DEFAULT_WEEK_START);
   assert.deepEqual(slotWeekdayMap(shape), [0, 1, 2, 3, 4, 5, 6, 7]);
   assert.equal(validateWeekShape(shape), null);
+});
+
+test("six focus days are a supported option with stable layout indices", () => {
+  assert.deepEqual(FOCUS_DAY_OPTIONS, [5, 4, 3, 6]);
+  assert.equal(normalizeFocusDays(6), 6);
+  assert.equal(normalizeFocusDays("6"), DEFAULT_FOCUS_DAYS);
+  assert.equal(normalizeFocusDays(7), DEFAULT_FOCUS_DAYS);
+  const counts: FocusDays[] = [5, 4, 3, 6];
+  assert.deepEqual(counts.map(layoutIndex), [0, 1, 2, 3]);
+});
+
+test("six focus days make the only free weekday the review day", () => {
+  const shape = normalizeWeekShape({
+    focusDays: 6,
+    focusWeekdays: [1, 2, 3, 4, 5, 6],
+    reviewWeekday: 1, // a focus day: replaced by the sole free weekday
+  });
+  assert.deepEqual(shape, {
+    focusDays: 6,
+    focusWeekdays: [1, 2, 3, 4, 5, 6],
+    reviewWeekday: 7,
+    weekStart: DEFAULT_WEEK_START,
+  });
+  assert.equal(validateWeekShape(shape), null);
+
+  // A review day before the last focus day in serial order is fine with six
+  // focus days — the old 5/4/3 constraint must be skipped.
+  const satFirst = normalizeWeekShape({
+    focusDays: 6,
+    focusWeekdays: [2, 3, 4, 5, 6, 7],
+    reviewWeekday: 1,
+    weekStart: 6,
+  });
+  assert.deepEqual(satFirst, {
+    focusDays: 6,
+    focusWeekdays: [2, 3, 4, 5, 6, 7],
+    reviewWeekday: 1,
+    weekStart: 6,
+  });
+  assert.equal(validateWeekShape(satFirst), null);
+  assert.match(
+    validateWeekShape({ ...satFirst, reviewWeekday: 2 }) ?? "",
+    /review day must differ/,
+  );
+  assert.match(
+    validateWeekShape({ ...satFirst, reviewWeekday: 0 }) ?? "",
+    /remaining weekday/,
+  );
+});
+
+test("six-focus slot map covers all seven weekdays with no rest slots", () => {
+  const shape = normalizeWeekShape({
+    focusDays: 6,
+    focusWeekdays: [1, 2, 3, 4, 5, 6],
+    reviewWeekday: 7,
+  });
+  const slots = slotWeekdayMap(shape);
+  assert.deepEqual(slots, [0, 1, 2, 3, 4, 5, 6, 7]);
+  assert.equal(slots.length, 8);
+  assert.equal(new Set(slots.slice(1)).size, 7);
+  assert.deepEqual(weekdaySlotMap(shape), { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7 });
+
+  const rotated = normalizeWeekShape({
+    focusDays: 6,
+    focusWeekdays: [2, 3, 4, 5, 6, 7],
+    reviewWeekday: 1,
+    weekStart: 6,
+  });
+  const rotatedSlots = slotWeekdayMap(rotated);
+  assert.equal(new Set(rotatedSlots.slice(1)).size, 7);
+  assert.equal(rotatedSlots[7], 1); // review sits in the last slot
+});
+
+test("six-focus day labels keep Review and Focus day N naming", () => {
+  assert.deepEqual(
+    scheduleDayLabels(1, 7, [{ type: "review" }, { type: "rest" }], false, 6),
+    { label: "Review", compactLabel: "Review" },
+  );
+  assert.deepEqual(scheduleDayLabels(1, 7, [], false, 6), {
+    label: "Review",
+    compactLabel: "Review",
+  });
+  assert.deepEqual(scheduleDayLabels(1, 6, [{ type: "theory" }], false, 6), {
+    label: "Focus day 6",
+    compactLabel: "Day 6",
+  });
+  assert.deepEqual(scheduleDayLabels(4, 6, [{ type: "gate" }], false, 6), {
+    label: "Month gate",
+    compactLabel: "Gate",
+  });
 });

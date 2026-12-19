@@ -1,0 +1,1650 @@
+{
+  "version": 1,
+  "source": "content/month-*/week-*.json",
+  "template": "block-3-subject-v1-focus6",
+  "focusDays": 6,
+  "weeks": {
+    "1": {
+      "days": {
+        "1": [
+          "m1-w1-d1-read-geron-ch1",
+          "m1-w1-d1-theory-1-1-python-numpy-pandas",
+          "m1-w1-d1-theory-1-1b-python-pandas",
+          "m1-w1-d1-theory-1-2-splits-leakage",
+          "m1-w1-d5-dsa-top-k-frequent-elements",
+          "m1-w1-d5-ielts-speaking"
+        ],
+        "2": [
+          "m1-w1-d1-lab-step1-load-clean-inspect",
+          "m1-w1-d2-read-geron-ch2",
+          "m1-w1-d1-software-repo-env-layout",
+          "m1-w1-d3-software-typescript-structure",
+          "m1-w1-d2-core-cs-oop-big-o"
+        ],
+        "3": [
+          "m1-w1-d2-theory-1-3-linear-algebra",
+          "m1-w1-d1-dsa-contains-duplicate",
+          "m1-w1-d4-dsa-group-anagrams",
+          "m1-w1-d1-ielts-writing-t1",
+          "m1-w1-d4-ielts-writing-t2"
+        ],
+        "4": [
+          "m1-w1-d2-lab-step2-sqlite-ingest-joins",
+          "m1-w1-d3-theory-1-4-probability",
+          "m1-w1-d3-theory-1-5-calculus",
+          "m1-w1-d3-lab-step3-split-vectorise",
+          "m1-w1-d4-core-cs-sql-keys-joins"
+        ],
+        "5": [
+          "m1-w1-d4-read-fluent-python-ch1",
+          "m1-w1-d2-dsa-valid-anagram",
+          "m1-w1-d3-dsa-two-sum",
+          "m1-w1-d2-ielts-listening",
+          "m1-w1-d3-ielts-reading"
+        ],
+        "6": [
+          "m1-w1-d4-math-shapes-gradient",
+          "m1-w1-d4-lab-step4-gd-closed-form-bootstrap",
+          "m1-w1-d5-lab-step5-capstone-brief-report",
+          "m1-w1-d5-software-readme-first-test-calendar",
+          "m1-w1-d5-core-cs-groupby-transactions"
+        ],
+        "7": [
+          "m1-w1-d6-review-dsa-resolve",
+          "m1-w1-d6-review-writing-speaking",
+          "m1-w1-d6-review-mock-checkpoint",
+          "m1-w1-d7-rest"
+        ]
+      }
+    },
+    "2": {
+      "days": {
+        "1": [
+          "m1-w2-d1-read-geron-ch3",
+          "m1-w2-d5-dsa-valid-palindrome",
+          "m1-w2-d1-ielts-writing-t1",
+          "m1-w2-d5-ielts-speaking"
+        ],
+        "2": [
+          "m1-w2-d1-theory-1-1-loss-functions",
+          "m1-w2-d1-theory-1-2-linear-regression",
+          "m1-w2-d2-read-geron-ch4",
+          "m1-w2-d2-theory-1-3-logistic-regression",
+          "m1-w2-d2-math-sigmoid-ce-normal",
+          "m1-w2-d1-software-ts-generics-narrowing"
+        ],
+        "3": [
+          "m1-w2-d3-theory-1-4-gradient-descent",
+          "m1-w2-d1-dsa-encode-and-decode-strings",
+          "m1-w2-d2-dsa-product-of-array-except-self",
+          "m1-w2-d4-dsa-longest-consecutive-sequence",
+          "m1-w2-d4-ielts-writing-t2"
+        ],
+        "4": [
+          "m1-w2-d3-theory-1-5-regularization-preprocessing",
+          "m1-w2-d3-lab-step1-linear-gd-closedform",
+          "m1-w2-d4-theory-1-6-pipeline-discipline",
+          "m1-w2-d3-software-async-api-validation",
+          "m1-w2-d2-core-cs-normalization-btree",
+          "m1-w2-d4-core-cs-acid-isolation"
+        ],
+        "5": [
+          "m1-w2-d4-lab-step2-logistic-stable-sigmoid",
+          "m1-w2-d3-dsa-valid-sudoku",
+          "m1-w2-d2-ielts-listening",
+          "m1-w2-d3-ielts-reading"
+        ],
+        "6": [
+          "m1-w2-d5-lab-step3-compare-sklearn-pipeline",
+          "m1-w2-d5-lab-step4-learning-curves-failure-report",
+          "m1-w2-d5-software-boundary-error-tests",
+          "m1-w2-d5-core-cs-btrees-in-practice"
+        ],
+        "7": [
+          "m1-w2-d6-review-dsa-resolve",
+          "m1-w2-d6-review-writing-speaking",
+          "m1-w2-d6-review-mock-checkpoint",
+          "m1-w2-d7-rest"
+        ]
+      }
+    },
+    "3": {
+      "days": {
+        "1": [
+          "m1-w3-d1-read-geron-ch5",
+          "m1-w3-d2-dsa-3sum",
+          "m1-w3-d5-dsa-best-time-to-buy-and-sell-stock",
+          "m1-w3-d2-ielts-listening",
+          "m1-w3-d5-ielts-speaking"
+        ],
+        "2": [
+          "m1-w3-d1-read-statquest-bias-variance",
+          "m1-w3-d1-theory-1-1-bias-variance",
+          "m1-w3-d1-lab-step1-imbalanced-dataset-audit",
+          "m1-w3-d2-read-geron-ch6",
+          "m1-w3-d2-read-statquest-cross-validation",
+          "m1-w3-d1-software-react-state-dataflow",
+          "m1-w3-d2-core-cs-processes-threads"
+        ],
+        "3": [
+          "m1-w3-d2-theory-1-2-cv-splits",
+          "m1-w3-d1-dsa-two-sum-ii-input-array-is-sorted",
+          "m1-w3-d4-dsa-trapping-rain-water",
+          "m1-w3-d1-ielts-writing-t1",
+          "m1-w3-d4-ielts-writing-t2"
+        ],
+        "4": [
+          "m1-w3-d2-theory-1-3-data-leakage",
+          "m1-w3-d3-read-statquest-roc-auc",
+          "m1-w3-d3-theory-1-4-trees-forests-boosting",
+          "m1-w3-d3-math-probability-confusion",
+          "m1-w3-d3-lab-step2-train-three-models",
+          "m1-w3-d3-software-react-forms-loading-error",
+          "m1-w3-d3-core-cs-stack-heap"
+        ],
+        "5": [
+          "m1-w3-d4-theory-1-5-metrics-imbalance",
+          "m1-w3-d4-theory-1-6-calibration-threshold",
+          "m1-w3-d4-lab-step3-pr-roc-curves",
+          "m1-w3-d3-dsa-container-with-most-water",
+          "m1-w3-d3-ielts-reading"
+        ],
+        "6": [
+          "m1-w3-d5-lab-step4-threshold-cost",
+          "m1-w3-d5-lab-step5-calibration-report",
+          "m1-w3-d5-software-react-boundaries-uncertainty-ui",
+          "m1-w3-d4-core-cs-http-lifecycle"
+        ],
+        "7": [
+          "m1-w3-d6-review-dsa-resolve",
+          "m1-w3-d6-review-writing-speaking",
+          "m1-w3-d6-review-mock-checkpoint",
+          "m1-w3-d7-rest"
+        ]
+      }
+    },
+    "4": {
+      "days": {
+        "1": [
+          "m1-w4-d1-read-geron-ch9",
+          "m1-w4-d2-dsa-longest-repeating-character-replacement",
+          "m1-w4-d5-dsa-sliding-window-maximum",
+          "m1-w4-d3-ielts-reading",
+          "m1-w4-d5-ielts-speaking"
+        ],
+        "2": [
+          "m1-w4-d1-theory-1-1-perceptron-activations",
+          "m1-w4-d1-lab-step1-forward-ce-backward",
+          "m1-w4-d2-theory-1-2-chain-rule",
+          "m1-w4-d1-software-api-request-schema",
+          "m1-w4-d2-software-api-validation-errors",
+          "m1-w4-d1-core-cs-memory-hierarchy-stack-heap"
+        ],
+        "3": [
+          "m1-w4-d2-theory-1-3-backpropagation",
+          "m1-w4-d2-math-chainrule-jacobian-gradcheck",
+          "m1-w4-d1-dsa-longest-substring-without-repeating-characters",
+          "m1-w4-d4-dsa-minimum-window-substring",
+          "m1-w4-d1-ielts-writing-t1",
+          "m1-w4-d4-ielts-writing-t2"
+        ],
+        "4": [
+          "m1-w4-d2-lab-step2-gradient-check",
+          "m1-w4-d3-read-karpathy-micrograd",
+          "m1-w4-d4-core-cs-cache-locality"
+        ],
+        "5": [
+          "m1-w4-d3-theory-1-4-softmax-ce",
+          "m1-w4-d3-lab-step3-train-mnist-plot",
+          "m1-w4-d4-theory-1-5-numpy-mlp",
+          "m1-w4-d4-theory-1-6-numerical-stability",
+          "m1-w4-d3-dsa-permutation-in-string",
+          "m1-w4-d2-ielts-listening"
+        ],
+        "6": [
+          "m1-w4-d4-lab-step4-pytorch-reproduction-report",
+          "m1-w4-d4-software-api-integration-test",
+          "m1-w4-d4-core-cs-array-layout",
+          "m1-w4-d5-gate-month1-review"
+        ],
+        "7": [
+          "m1-w4-d6-rest",
+          "m1-w4-d7-rest"
+        ]
+      }
+    },
+    "5": {
+      "days": {
+        "1": [
+          "m2-w5-d1-read-geron-ch10",
+          "m2-w5-d2-dsa-min-stack",
+          "m2-w5-d5-dsa-car-fleet",
+          "m2-w5-d5-ielts-speaking"
+        ],
+        "2": [
+          "m2-w5-d1-read-raschka-appendix-a",
+          "m2-w5-d1-theory-1-1-tensor-anatomy",
+          "m2-w5-d1-theory-1-2-broadcasting",
+          "m2-w5-d1-lab-step1-tensor-ops",
+          "m2-w5-d2-read-pytorch-basics",
+          "m2-w5-d1-software-product-meaningful-test"
+        ],
+        "3": [
+          "m2-w5-d2-theory-1-3-devices",
+          "m2-w5-d1-dsa-valid-parentheses",
+          "m2-w5-d4-dsa-daily-temperatures",
+          "m2-w5-d2-ielts-listening",
+          "m2-w5-d4-ielts-writing-t2"
+        ],
+        "4": [
+          "m2-w5-d2-math-broadcast-conv-shapes",
+          "m2-w5-d2-lab-step2-matmul-timing",
+          "m2-w5-d3-theory-1-5-dataloader",
+          "m2-w5-d3-software-api-error-path",
+          "m2-w5-d2-core-cs-cpu-ram-cache",
+          "m2-w5-d4-core-cs-gpu-basics"
+        ],
+        "5": [
+          "m2-w5-d3-lab-step3-dataset-dataloader",
+          "m2-w5-d3-dsa-evaluate-reverse-polish-notation",
+          "m2-w5-d1-ielts-writing-t1",
+          "m2-w5-d3-ielts-reading"
+        ],
+        "6": [
+          "m2-w5-d4-theory-1-4-autograd",
+          "m2-w5-d4-lab-step4-linear-autograd",
+          "m2-w5-d5-lab-step5-profile-writeup",
+          "m2-w5-d5-software-product-regression-pass",
+          "m2-w5-d5-core-cs-process-memory"
+        ],
+        "7": [
+          "m2-w5-d6-review-dsa-resolve",
+          "m2-w5-d6-review-writing-speaking",
+          "m2-w5-d6-review-mock-checkpoint",
+          "m2-w5-d7-rest"
+        ]
+      }
+    },
+    "6": {
+      "days": {
+        "1": [
+          "m2-w6-d1-read-geron-ch11",
+          "m2-w6-d1-theory-1-1-chain-rule",
+          "m2-w6-d1-theory-1-2-forward-backward",
+          "m2-w6-d5-dsa-koko-eating-bananas",
+          "m2-w6-d5-ielts-speaking"
+        ],
+        "2": [
+          "m2-w6-d1-lab-step1-numpy-mlp",
+          "m2-w6-d2-read-karpathy-makemore2",
+          "m2-w6-d2-theory-1-3-activations",
+          "m2-w6-d1-software-node-event-loop",
+          "m2-w6-d3-software-async-error-propagation",
+          "m2-w6-d2-core-cs-threads-races"
+        ],
+        "3": [
+          "m2-w6-d2-math-dl-dw-derivations",
+          "m2-w6-d1-dsa-largest-rectangle-in-histogram",
+          "m2-w6-d4-dsa-search-a-2d-matrix",
+          "m2-w6-d1-ielts-writing-t1",
+          "m2-w6-d4-ielts-writing-t2"
+        ],
+        "4": [
+          "m2-w6-d2-lab-step2-autograd-compare",
+          "m2-w6-d3-theory-1-5-optimizers",
+          "m2-w6-d3-lab-step3-sgd-adam-lrs",
+          "m2-w6-d4-core-cs-mutex-locks"
+        ],
+        "5": [
+          "m2-w6-d4-theory-1-4-initialization",
+          "m2-w6-d2-dsa-generate-parentheses",
+          "m2-w6-d3-dsa-binary-search",
+          "m2-w6-d2-ielts-listening",
+          "m2-w6-d3-ielts-reading"
+        ],
+        "6": [
+          "m2-w6-d4-lab-step4-activation-swap",
+          "m2-w6-d5-lab-step5-failed-config-writeup",
+          "m2-w6-d5-software-async-chain-check",
+          "m2-w6-d5-core-cs-deadlocks"
+        ],
+        "7": [
+          "m2-w6-d6-review-dsa-resolve",
+          "m2-w6-d6-review-writing-speaking",
+          "m2-w6-d6-review-mock-checkpoint",
+          "m2-w6-d7-rest"
+        ]
+      }
+    },
+    "7": {
+      "days": {
+        "1": [
+          "m2-w7-d1-read-geron-ch12",
+          "m2-w7-d1-theory-1-1-learning-rate",
+          "m2-w7-d5-dsa-reverse-linked-list",
+          "m2-w7-d5-ielts-speaking"
+        ],
+        "2": [
+          "m2-w7-d1-theory-1-2-batch-size",
+          "m2-w7-d1-lab-step1-cnn-curves",
+          "m2-w7-d2-read-pytorch-transfer",
+          "m2-w7-d2-theory-1-4-normalization",
+          "m2-w7-d1-software-authn-authz",
+          "m2-w7-d2-core-cs-os-scheduling"
+        ],
+        "3": [
+          "m2-w7-d2-math-conv-gap",
+          "m2-w7-d1-dsa-find-minimum-in-rotated-sorted-array",
+          "m2-w7-d4-dsa-median-of-two-sorted-arrays",
+          "m2-w7-d1-ielts-writing-t1",
+          "m2-w7-d4-ielts-writing-t2"
+        ],
+        "4": [
+          "m2-w7-d2-lab-step2-sgd-vs-adam",
+          "m2-w7-d3-theory-1-3-regularization",
+          "m2-w7-d3-lab-step3-regularizers",
+          "m2-w7-d3-software-secure-sessions",
+          "m2-w7-d4-core-cs-virtual-memory"
+        ],
+        "5": [
+          "m2-w7-d4-theory-1-5-cnn-transfer-theory",
+          "m2-w7-d2-dsa-search-in-rotated-sorted-array",
+          "m2-w7-d3-dsa-time-based-key-value-store",
+          "m2-w7-d2-ielts-listening",
+          "m2-w7-d3-ielts-reading"
+        ],
+        "6": [
+          "m2-w7-d4-lab-step4-transfer-finetune",
+          "m2-w7-d5-lab-step5-diagnosis-writeup",
+          "m2-w7-d5-software-input-validation",
+          "m2-w7-d5-core-cs-scheduling-vm-applied"
+        ],
+        "7": [
+          "m2-w7-d6-review-dsa-resolve",
+          "m2-w7-d6-review-writing-speaking",
+          "m2-w7-d6-review-mock-checkpoint",
+          "m2-w7-d7-rest"
+        ]
+      }
+    },
+    "8": {
+      "days": {
+        "1": [
+          "m2-w8-d1-read-pytorch-saveload",
+          "m2-w8-d1-theory-1-1-seeds",
+          "m2-w8-d1-lab-step1-seeds-twice",
+          "m2-w8-d5-dsa-add-two-numbers",
+          "m2-w8-d4-ielts-writing-t2"
+        ],
+        "2": [
+          "m2-w8-d2-read-mlflow-quickstart",
+          "m2-w8-d2-theory-1-3-checkpoints",
+          "m2-w8-d2-math-seed-variance",
+          "m2-w8-d2-lab-step2-checkpoint-reload",
+          "m2-w8-d1-software-pytest-fixtures",
+          "m2-w8-d1-core-cs-explain-plans"
+        ],
+        "3": [
+          "m2-w8-d3-theory-1-5-tracking-tests",
+          "m2-w8-d1-dsa-merge-two-sorted-lists",
+          "m2-w8-d4-dsa-copy-list-with-random-pointer",
+          "m2-w8-d1-ielts-writing-t1",
+          "m2-w8-d3-ielts-reading"
+        ],
+        "4": [
+          "m2-w8-d3-lab-step3-mlflow-run",
+          "m2-w8-d3-lab-step4-dvc-version",
+          "m2-w8-d2-software-mocked-provider",
+          "m2-w8-d4-core-cs-btree-indexes",
+          "m2-w8-d4-core-cs-indexes-in-practice"
+        ],
+        "5": [
+          "m2-w8-d4-theory-1-2-train-eval-mode",
+          "m2-w8-d4-theory-1-4-gpu-memory",
+          "m2-w8-d2-dsa-reorder-list",
+          "m2-w8-d3-dsa-remove-nth-node-from-end-of-list",
+          "m2-w8-d2-ielts-listening",
+          "m2-w8-d5-ielts-speaking"
+        ],
+        "6": [
+          "m2-w8-d4-lab-step5-pytest-suite",
+          "m2-w8-d4-software-coverage-ci",
+          "m2-w8-d5-gate-month2-review"
+        ],
+        "7": [
+          "m2-w8-d6-rest",
+          "m2-w8-d7-rest"
+        ]
+      }
+    },
+    "9": {
+      "days": {
+        "1": [
+          "m3-w9-d1-read-raschka-ch2",
+          "m3-w9-d1-read-raschka-ch1",
+          "m3-w9-d5-dsa-invert-binary-tree",
+          "m3-w9-d5-ielts-speaking"
+        ],
+        "2": [
+          "m3-w9-d1-theory-1-3-bpe",
+          "m3-w9-d1-lab-step1-bpe-merge-loop",
+          "m3-w9-d2-read-hf-ch1",
+          "m3-w9-d2-theory-1-2-tokenization",
+          "m3-w9-d1-software-upload-contract",
+          "m3-w9-d2-core-cs-http-lifecycle-tls"
+        ],
+        "3": [
+          "m3-w9-d2-math-vocab-coverage",
+          "m3-w9-d1-dsa-linked-list-cycle",
+          "m3-w9-d4-dsa-merge-k-sorted-lists",
+          "m3-w9-d1-ielts-writing-t1",
+          "m3-w9-d4-ielts-writing-t2"
+        ],
+        "4": [
+          "m3-w9-d2-lab-step2-tokenize-compare",
+          "m3-w9-d3-theory-1-1-cleaning",
+          "m3-w9-d3-theory-1-4-embeddings",
+          "m3-w9-d3-lab-step3-embedding-classifier",
+          "m3-w9-d3-software-processing-contract",
+          "m3-w9-d4-core-cs-pagination"
+        ],
+        "5": [
+          "m3-w9-d3-lab-step3b-tfidf-baseline",
+          "m3-w9-d2-dsa-find-the-duplicate-number",
+          "m3-w9-d3-dsa-lru-cache",
+          "m3-w9-d2-ielts-listening",
+          "m3-w9-d3-ielts-reading"
+        ],
+        "6": [
+          "m3-w9-d4-theory-1-5-context-window",
+          "m3-w9-d4-lab-step4-padding-masks",
+          "m3-w9-d5-lab-step5-tokenizer-card-writeup",
+          "m3-w9-d5-software-contract-tests",
+          "m3-w9-d5-core-cs-rate-limiting"
+        ],
+        "7": [
+          "m3-w9-d6-review-dsa-resolve",
+          "m3-w9-d6-review-writing-speaking",
+          "m3-w9-d6-review-mock-checkpoint",
+          "m3-w9-d7-rest"
+        ]
+      }
+    },
+    "10": {
+      "days": {
+        "1": [
+          "m3-w10-d1-read-raschka-ch3",
+          "m3-w10-d1-theory-1-1-qkv",
+          "m3-w10-d5-dsa-subtree-of-another-tree",
+          "m3-w10-d5-ielts-speaking"
+        ],
+        "2": [
+          "m3-w10-d1-lab-step1-scaled-dot-product",
+          "m3-w10-d2-read-karpathy-gpt-attention",
+          "m3-w10-d2-theory-1-2-scaled-dot-product",
+          "m3-w10-d1-software-typed-client",
+          "m3-w10-d2-core-cs-memory-allocation"
+        ],
+        "3": [
+          "m3-w10-d2-math-attention-3x3",
+          "m3-w10-d1-dsa-maximum-depth-of-binary-tree",
+          "m3-w10-d4-dsa-same-tree",
+          "m3-w10-d1-ielts-writing-t1",
+          "m3-w10-d4-ielts-writing-t2"
+        ],
+        "4": [
+          "m3-w10-d2-lab-step2-verify-sdpa",
+          "m3-w10-d3-theory-1-3-softmax-masking",
+          "m3-w10-d3-theory-1-4-causal-mask",
+          "m3-w10-d3-lab-step3-causal-mask-test",
+          "m3-w10-d3-software-loading-states"
+        ],
+        "5": [
+          "m3-w10-d4-theory-1-5-multi-head",
+          "m3-w10-d2-dsa-diameter-of-binary-tree",
+          "m3-w10-d3-dsa-balanced-binary-tree",
+          "m3-w10-d2-ielts-listening",
+          "m3-w10-d3-ielts-reading"
+        ],
+        "6": [
+          "m3-w10-d4-lab-step4-multi-head",
+          "m3-w10-d5-lab-step5-visualize-writeup",
+          "m3-w10-d5-software-error-states",
+          "m3-w10-d4-core-cs-concurrency-hazards",
+          "m3-w10-d5-core-cs-synchronization-review"
+        ],
+        "7": [
+          "m3-w10-d6-review-dsa-resolve",
+          "m3-w10-d6-review-writing-speaking",
+          "m3-w10-d6-review-mock-checkpoint",
+          "m3-w10-d7-rest"
+        ]
+      }
+    },
+    "11": {
+      "days": {
+        "1": [
+          "m3-w11-d1-read-raschka-ch4",
+          "m3-w11-d1-theory-1-2-residuals",
+          "m3-w11-d5-dsa-validate-binary-search-tree",
+          "m3-w11-d5-ielts-speaking"
+        ],
+        "2": [
+          "m3-w11-d1-lab-step1-pre-norm-block",
+          "m3-w11-d2-read-geron-ch15",
+          "m3-w11-d2-theory-1-3-layernorm",
+          "m3-w11-d1-software-migration-review",
+          "m3-w11-d2-core-cs-storage-indexing"
+        ],
+        "3": [
+          "m3-w11-d2-math-block-params",
+          "m3-w11-d1-dsa-lowest-common-ancestor-of-a-binary-search-tree",
+          "m3-w11-d4-dsa-count-good-nodes-in-binary-tree",
+          "m3-w11-d1-ielts-writing-t1",
+          "m3-w11-d4-ielts-writing-t2"
+        ],
+        "4": [
+          "m3-w11-d2-lab-step2-stack-two-blocks",
+          "m3-w11-d3-theory-1-1-positional-info",
+          "m3-w11-d3-theory-1-4-feed-forward",
+          "m3-w11-d3-lab-step3-train-char-lm",
+          "m3-w11-d3-lab-step3b-train-char-lm-run",
+          "m3-w11-d3-software-server-side-fetching"
+        ],
+        "5": [
+          "m3-w11-d4-theory-1-5-stacking",
+          "m3-w11-d2-dsa-binary-tree-level-order-traversal",
+          "m3-w11-d3-dsa-binary-tree-right-side-view",
+          "m3-w11-d2-ielts-listening",
+          "m3-w11-d3-ielts-reading"
+        ],
+        "6": [
+          "m3-w11-d4-lab-step4-remove-positional",
+          "m3-w11-d5-lab-step5-postnorm-diagram-writeup",
+          "m3-w11-d5-lab-step5b-diagram-writeup",
+          "m3-w11-d5-software-migration-fetch-smoke",
+          "m3-w11-d4-core-cs-relational-vs-vector-indexes",
+          "m3-w11-d5-core-cs-index-choice-applied"
+        ],
+        "7": [
+          "m3-w11-d6-review-dsa-resolve",
+          "m3-w11-d6-review-writing-speaking",
+          "m3-w11-d6-review-mock-checkpoint",
+          "m3-w11-d7-rest"
+        ]
+      }
+    },
+    "12": {
+      "days": {
+        "1": [
+          "m3-w12-d1-read-raschka-ch5",
+          "m3-w12-d5-dsa-implement-trie",
+          "m3-w12-d4-ielts-writing-t2",
+          "m3-w12-d5-ielts-speaking"
+        ],
+        "2": [
+          "m3-w12-d1-theory-1-1-next-token",
+          "m3-w12-d1-lab-step1-train-small-gpt",
+          "m3-w12-d2-read-reasoning-ch2",
+          "m3-w12-d1-software-endpoint-contract",
+          "m3-w12-d3-software-web-app-integration",
+          "m3-w12-d2-core-cs-sorting-searching-complexity"
+        ],
+        "3": [
+          "m3-w12-d2-theory-1-2-decoding",
+          "m3-w12-d1-dsa-kth-smallest-element-in-a-bst",
+          "m3-w12-d2-dsa-construct-binary-tree-from-preorder-and-inorder-traversal",
+          "m3-w12-d4-dsa-serialize-and-deserialize-binary-tree",
+          "m3-w12-d3-ielts-reading"
+        ],
+        "4": [
+          "m3-w12-d2-math-temperature-perplexity",
+          "m3-w12-d2-lab-step2-decoding-strategies",
+          "m3-w12-d3-theory-1-3-kv-cache",
+          "m3-w12-d3-theory-1-4-perplexity",
+          "m3-w12-d3-lab-step3-kv-cache-speed",
+          "m3-w12-d4-core-cs-process-thread-behavior"
+        ],
+        "5": [
+          "m3-w12-d3-lab-step4-temperature-samples",
+          "m3-w12-d4-theory-1-5-evaluation",
+          "m3-w12-d3-dsa-binary-tree-maximum-path-sum",
+          "m3-w12-d1-ielts-writing-t1",
+          "m3-w12-d2-ielts-listening"
+        ],
+        "6": [
+          "m3-w12-d4-lab-step5-memorization-writeup",
+          "m3-w12-d4-software-endpoint-smoke-test",
+          "m3-w12-d4-core-cs-latency-percentiles",
+          "m3-w12-d5-gate-month3-review"
+        ],
+        "7": [
+          "m3-w12-d6-rest",
+          "m3-w12-d7-rest"
+        ]
+      }
+    },
+    "13": {
+      "days": {
+        "1": [
+          "m4-w13-d1-read-ai-engineering-ch1-2",
+          "m4-w13-d1-theory-1-1-model-selection",
+          "m4-w13-d5-dsa-k-closest-points-to-origin",
+          "m4-w13-d5-ielts-speaking"
+        ],
+        "2": [
+          "m4-w13-d1-lab-step1-eval-set",
+          "m4-w13-d2-read-ai-engineering-ch5",
+          "m4-w13-d2-theory-1-2-prompting",
+          "m4-w13-d1-software-endpoint-contract",
+          "m4-w13-d2-core-cs-api-design"
+        ],
+        "3": [
+          "m4-w13-d2-math-context-cost",
+          "m4-w13-d1-dsa-design-add-and-search-words-data-structure",
+          "m4-w13-d4-dsa-last-stone-weight",
+          "m4-w13-d1-ielts-writing-t1",
+          "m4-w13-d4-ielts-writing-t2"
+        ],
+        "4": [
+          "m4-w13-d2-lab-step2-compare-models-prompts",
+          "m4-w13-d3-theory-1-3-structured-output",
+          "m4-w13-d3-theory-1-5-failure-modes",
+          "m4-w13-d3-lab-step3-json-schema-validator",
+          "m4-w13-d3-software-endpoint-errors"
+        ],
+        "5": [
+          "m4-w13-d4-theory-1-4-context-cost",
+          "m4-w13-d2-dsa-word-search-ii",
+          "m4-w13-d3-dsa-kth-largest-element-in-an-array",
+          "m4-w13-d2-ielts-listening",
+          "m4-w13-d3-ielts-reading"
+        ],
+        "6": [
+          "m4-w13-d4-lab-step4-latency-cost",
+          "m4-w13-d5-lab-step5-failure-taxonomy-writeup",
+          "m4-w13-d5-software-endpoint-smoke-test",
+          "m4-w13-d4-core-cs-auth-review",
+          "m4-w13-d5-core-cs-latency-budgets"
+        ],
+        "7": [
+          "m4-w13-d6-review-dsa-resolve",
+          "m4-w13-d6-review-writing-speaking",
+          "m4-w13-d6-review-mock-checkpoint",
+          "m4-w13-d7-rest"
+        ]
+      }
+    },
+    "14": {
+      "days": {
+        "1": [
+          "m4-w14-d1-read-ai-engineering-ch6",
+          "m4-w14-d5-dsa-subsets",
+          "m4-w14-d2-ielts-listening",
+          "m4-w14-d5-ielts-speaking"
+        ],
+        "2": [
+          "m4-w14-d1-theory-1-2-chunking",
+          "m4-w14-d1-lab-step1-chunk-corpus",
+          "m4-w14-d2-read-pgvector-docs",
+          "m4-w14-d2-theory-1-1-embeddings",
+          "m4-w14-d2-math-cosine-topk",
+          "m4-w14-d1-software-ingestion-status"
+        ],
+        "3": [
+          "m4-w14-d2-lab-step2-embed-pgvector",
+          "m4-w14-d2-dsa-task-scheduler",
+          "m4-w14-d4-dsa-find-median-from-data-stream",
+          "m4-w14-d4-ielts-writing-t2"
+        ],
+        "4": [
+          "m4-w14-d3-theory-1-5-pgvector",
+          "m4-w14-d3-theory-1-4-lexical-retrieval",
+          "m4-w14-d3-lab-step3-topk-bm25",
+          "m4-w14-d3-software-search-states",
+          "m4-w14-d2-core-cs-pg-indexes-explain",
+          "m4-w14-d4-core-cs-transactions-pooling"
+        ],
+        "5": [
+          "m4-w14-d4-theory-1-3-indexes",
+          "m4-w14-d1-dsa-kth-largest-element-in-a-stream",
+          "m4-w14-d3-dsa-design-twitter",
+          "m4-w14-d1-ielts-writing-t1",
+          "m4-w14-d3-ielts-reading"
+        ],
+        "6": [
+          "m4-w14-d4-lab-step4-compare-recall-mrr",
+          "m4-w14-d5-lab-step5-failures-chunking-writeup",
+          "m4-w14-d5-lab-step5b-writeup",
+          "m4-w14-d5-software-ingestion-search-smoke",
+          "m4-w14-d5-core-cs-index-choice-applied"
+        ],
+        "7": [
+          "m4-w14-d6-review-dsa-resolve",
+          "m4-w14-d6-review-writing-speaking",
+          "m4-w14-d6-review-mock-checkpoint",
+          "m4-w14-d7-rest"
+        ]
+      }
+    },
+    "15": {
+      "days": {
+        "1": [
+          "m4-w15-d1-read-ai-engineering-ch3-4",
+          "m4-w15-d2-dsa-permutations",
+          "m4-w15-d5-dsa-word-search",
+          "m4-w15-d5-ielts-speaking"
+        ],
+        "2": [
+          "m4-w15-d1-theory-1-1-hybrid-retrieval",
+          "m4-w15-d1-lab-step1-hybrid-retrieval",
+          "m4-w15-d1-lab-step1b-hybrid-compare",
+          "m4-w15-d2-read-evals-ch7",
+          "m4-w15-d2-theory-1-2-reranking",
+          "m4-w15-d2-math-rrf-fusion",
+          "m4-w15-d1-software-evidence-display-contract"
+        ],
+        "3": [
+          "m4-w15-d2-lab-step2-reranker",
+          "m4-w15-d4-dsa-combination-sum-ii",
+          "m4-w15-d1-ielts-writing-t1",
+          "m4-w15-d4-ielts-writing-t2"
+        ],
+        "4": [
+          "m4-w15-d3-theory-1-3-context-construction",
+          "m4-w15-d3-theory-1-4-citations",
+          "m4-w15-d3-lab-step3-citations",
+          "m4-w15-d3-software-authorization-checks",
+          "m4-w15-d2-core-cs-caching",
+          "m4-w15-d4-core-cs-queues-retries"
+        ],
+        "5": [
+          "m4-w15-d4-theory-1-5-grounding",
+          "m4-w15-d1-dsa-combination-sum",
+          "m4-w15-d3-dsa-subsets-ii",
+          "m4-w15-d2-ielts-listening",
+          "m4-w15-d3-ielts-reading"
+        ],
+        "6": [
+          "m4-w15-d4-lab-step4-abstain-path",
+          "m4-w15-d5-lab-step5-faithfulness-writeup",
+          "m4-w15-d5-software-evidence-authz-smoke",
+          "m4-w15-d5-core-cs-idempotency-applied"
+        ],
+        "7": [
+          "m4-w15-d6-review-dsa-resolve",
+          "m4-w15-d6-review-writing-speaking",
+          "m4-w15-d6-review-mock-checkpoint",
+          "m4-w15-d7-rest"
+        ]
+      }
+    },
+    "16": {
+      "days": {
+        "1": [
+          "m4-w16-d1-read-ai-engineering-ch3-4",
+          "m4-w16-d1-theory-1-1-retrieval-metrics",
+          "m4-w16-d5-dsa-clone-graph",
+          "m4-w16-d1-ielts-writing-t1",
+          "m4-w16-d4-ielts-writing-t2"
+        ],
+        "2": [
+          "m4-w16-d1-lab-step1-eval-harness",
+          "m4-w16-d2-read-evals-ch5",
+          "m4-w16-d2-theory-1-2-answer-metrics",
+          "m4-w16-d2-math-failure-split",
+          "m4-w16-d1-software-contract-test-design",
+          "m4-w16-d2-core-cs-requirements-data-model"
+        ],
+        "3": [
+          "m4-w16-d2-lab-step2-metrics",
+          "m4-w16-d2-lab-step2b-judge-validation",
+          "m4-w16-d3-theory-1-4-latency-cost",
+          "m4-w16-d4-dsa-number-of-islands",
+          "m4-w16-d3-ielts-reading",
+          "m4-w16-d5-ielts-speaking"
+        ],
+        "4": [
+          "m4-w16-d3-theory-1-5-contract-tests",
+          "m4-w16-d3-lab-step3-contract-tests",
+          "m4-w16-d3-lab-step4-ci-regression",
+          "m4-w16-d3-software-ci-eval-job",
+          "m4-w16-d4-core-cs-bottlenecks"
+        ],
+        "5": [
+          "m4-w16-d4-theory-1-3-faithfulness",
+          "m4-w16-d1-dsa-palindrome-partitioning",
+          "m4-w16-d2-dsa-letter-combinations-of-a-phone-number",
+          "m4-w16-d3-dsa-n-queens",
+          "m4-w16-d2-ielts-listening"
+        ],
+        "6": [
+          "m4-w16-d4-lab-step5-error-report-writeup",
+          "m4-w16-d4-software-gate-run",
+          "m4-w16-d4-core-cs-failure-modes",
+          "m4-w16-d5-gate-month4-review"
+        ],
+        "7": [
+          "m4-w16-d6-rest",
+          "m4-w16-d7-rest"
+        ]
+      }
+    },
+    "17": {
+      "days": {
+        "1": [
+          "m5-w17-d1-read-illustrated-ch5",
+          "m5-w17-d2-dsa-pacific-atlantic-water-flow",
+          "m5-w17-d5-dsa-walls-and-gates",
+          "m5-w17-d5-ielts-speaking"
+        ],
+        "2": [
+          "m5-w17-d1-theory-1-1-tool-contracts",
+          "m5-w17-d1-lab-step1-tool-schemas",
+          "m5-w17-d2-read-hf-agents-unit1",
+          "m5-w17-d2-theory-1-2-agent-loop",
+          "m5-w17-d2-math-step-budget",
+          "m5-w17-d1-software-tool-boundary"
+        ],
+        "3": [
+          "m5-w17-d2-lab-step2-bounded-loop",
+          "m5-w17-d4-dsa-rotting-oranges",
+          "m5-w17-d1-ielts-writing-t1",
+          "m5-w17-d4-ielts-writing-t2"
+        ],
+        "4": [
+          "m5-w17-d3-theory-1-4-permissions",
+          "m5-w17-d3-theory-1-3-state",
+          "m5-w17-d3-lab-step3-allowlist-sandbox",
+          "m5-w17-d3-software-output-validation-secrets",
+          "m5-w17-d2-core-cs-input-validation"
+        ],
+        "5": [
+          "m5-w17-d4-theory-1-5-retries",
+          "m5-w17-d1-dsa-max-area-of-island",
+          "m5-w17-d3-dsa-surrounded-regions",
+          "m5-w17-d2-ielts-listening",
+          "m5-w17-d3-ielts-reading"
+        ],
+        "6": [
+          "m5-w17-d4-lab-step4-run-20-tasks",
+          "m5-w17-d5-lab-step5-failure-classification-writeup",
+          "m5-w17-d5-software-boundary-smoke",
+          "m5-w17-d4-core-cs-timeouts-retries",
+          "m5-w17-d5-core-cs-tool-authz-review"
+        ],
+        "7": [
+          "m5-w17-d6-review-dsa-resolve",
+          "m5-w17-d6-review-writing-speaking",
+          "m5-w17-d6-review-mock-checkpoint",
+          "m5-w17-d7-rest"
+        ]
+      }
+    },
+    "18": {
+      "days": {
+        "1": [
+          "m5-w18-d1-read-illustrated-ch4",
+          "m5-w18-d1-theory-1-1-planner-executor",
+          "m5-w18-d5-dsa-graph-valid-tree",
+          "m5-w18-d1-ielts-writing-t1",
+          "m5-w18-d5-ielts-speaking"
+        ],
+        "2": [
+          "m5-w18-d1-lab-step1-typed-graph",
+          "m5-w18-d2-read-illustrated-ch6",
+          "m5-w18-d2-theory-1-2-state-machines",
+          "m5-w18-d2-theory-1-4-checkpoints",
+          "m5-w18-d1-software-service-contract"
+        ],
+        "3": [
+          "m5-w18-d2-math-resume-duplicates",
+          "m5-w18-d1-dsa-course-schedule",
+          "m5-w18-d4-dsa-number-of-connected-components-in-an-undirected-graph",
+          "m5-w18-d2-ielts-listening",
+          "m5-w18-d4-ielts-writing-t2"
+        ],
+        "4": [
+          "m5-w18-d2-lab-step2-checkpoint-resume",
+          "m5-w18-d3-theory-1-3-idempotency",
+          "m5-w18-d3-lab-step3-idempotency-key",
+          "m5-w18-d4-theory-1-5-human-approval",
+          "m5-w18-d2-core-cs-state-transitions"
+        ],
+        "5": [
+          "m5-w18-d4-lab-step4-approval-gate",
+          "m5-w18-d2-dsa-course-schedule-ii",
+          "m5-w18-d3-dsa-redundant-connection",
+          "m5-w18-d3-ielts-reading"
+        ],
+        "6": [
+          "m5-w18-d5-lab-step5-duplicate-proof-writeup",
+          "m5-w18-d3-software-checkpoint-approval-store",
+          "m5-w18-d5-software-resume-smoke",
+          "m5-w18-d4-core-cs-structured-logs-failures",
+          "m5-w18-d5-core-cs-idempotency-applied"
+        ],
+        "7": [
+          "m5-w18-d6-review-dsa-resolve",
+          "m5-w18-d6-review-writing-speaking",
+          "m5-w18-d6-review-mock-checkpoint",
+          "m5-w18-d7-rest"
+        ]
+      }
+    },
+    "19": {
+      "days": {
+        "1": [
+          "m5-w19-d1-read-raschka-ch7",
+          "m5-w19-d1-read-raschka-ch6",
+          "m5-w19-d5-dsa-swim-in-rising-water",
+          "m5-w19-d5-ielts-speaking"
+        ],
+        "2": [
+          "m5-w19-d1-theory-1-1-intervention-order",
+          "m5-w19-d1-lab-step1-curate-split",
+          "m5-w19-d2-read-domain-slms-ch2",
+          "m5-w19-d2-theory-1-2-dataset-curation",
+          "m5-w19-d2-math-lora-params-split",
+          "m5-w19-d1-software-run-manifest"
+        ],
+        "3": [
+          "m5-w19-d2-lab-step2-prompt-baseline",
+          "m5-w19-d2-dsa-reconstruct-itinerary",
+          "m5-w19-d4-dsa-network-delay-time",
+          "m5-w19-d2-ielts-listening",
+          "m5-w19-d4-ielts-writing-t2"
+        ],
+        "4": [
+          "m5-w19-d3-theory-1-3-supervised-fine-tuning",
+          "m5-w19-d3-theory-1-4-lora",
+          "m5-w19-d3-lab-step3-train-lora",
+          "m5-w19-d3-software-adapter-versioning",
+          "m5-w19-d2-core-cs-gpu-memory"
+        ],
+        "5": [
+          "m5-w19-d4-theory-1-5-serving-evaluation",
+          "m5-w19-d1-dsa-word-ladder",
+          "m5-w19-d3-dsa-min-cost-to-connect-all-points",
+          "m5-w19-d1-ielts-writing-t1",
+          "m5-w19-d3-ielts-reading"
+        ],
+        "6": [
+          "m5-w19-d4-lab-step4-evaluate-vs-baseline",
+          "m5-w19-d5-lab-step5-serve-writeup",
+          "m5-w19-d5-software-model-card-gate",
+          "m5-w19-d4-core-cs-precision-quantization",
+          "m5-w19-d5-core-cs-adapter-versioning-applied"
+        ],
+        "7": [
+          "m5-w19-d6-review-dsa-resolve",
+          "m5-w19-d6-review-writing-speaking",
+          "m5-w19-d6-review-mock-checkpoint",
+          "m5-w19-d7-rest"
+        ]
+      }
+    },
+    "20": {
+      "days": {
+        "1": [
+          "m5-w20-d1-read-evals-ch8",
+          "m5-w20-d1-theory-1-1-outcome-evaluation",
+          "m5-w20-d5-dsa-house-robber",
+          "m5-w20-d4-ielts-writing-t2",
+          "m5-w20-d5-ielts-speaking"
+        ],
+        "2": [
+          "m5-w20-d1-lab-step1-end-state-checks",
+          "m5-w20-d2-read-illustrated-ch7",
+          "m5-w20-d2-read-owasp-llm-top10",
+          "m5-w20-d2-theory-1-2-tool-call-accuracy",
+          "m5-w20-d1-software-run-manifest",
+          "m5-w20-d2-core-cs-reproducible-config"
+        ],
+        "3": [
+          "m5-w20-d2-math-pass-at-k",
+          "m5-w20-d2-lab-step2-trajectory-logging",
+          "m5-w20-d4-dsa-min-cost-climbing-stairs",
+          "m5-w20-d1-ielts-writing-t1",
+          "m5-w20-d3-ielts-reading"
+        ],
+        "4": [
+          "m5-w20-d3-theory-1-3-pass-at-k",
+          "m5-w20-d3-theory-1-5-red-teaming",
+          "m5-w20-d3-lab-step3-pass-at-k-runs",
+          "m5-w20-d3-lab-step4-redteam-suite",
+          "m5-w20-d3-software-harness-logging"
+        ],
+        "5": [
+          "m5-w20-d4-theory-1-4-trajectory-metrics",
+          "m5-w20-d1-dsa-alien-dictionary",
+          "m5-w20-d2-dsa-cheapest-flights-within-k-stops",
+          "m5-w20-d3-dsa-climbing-stairs",
+          "m5-w20-d2-ielts-listening"
+        ],
+        "6": [
+          "m5-w20-d4-lab-step5-safety-report-writeup",
+          "m5-w20-d4-software-harness-smoke",
+          "m5-w20-d4-core-cs-audit-approvals",
+          "m5-w20-d4-core-cs-secrets-management",
+          "m5-w20-d5-gate-month5-review"
+        ],
+        "7": [
+          "m5-w20-d6-rest",
+          "m5-w20-d7-rest"
+        ]
+      }
+    },
+    "21": {
+      "days": {
+        "1": [
+          "m6-w21-d1-read-evals-ch2",
+          "m6-w21-d2-dsa-longest-palindromic-substring",
+          "m6-w21-d5-dsa-coin-change",
+          "m6-w21-d5-ielts-speaking"
+        ],
+        "2": [
+          "m6-w21-d1-theory-1.1-confusion-matrix",
+          "m6-w21-d1-lab-step1-confusion-thresholds",
+          "m6-w21-d2-read-sklearn-metrics",
+          "m6-w21-d2-theory-1.2-roc-versus-pr",
+          "m6-w21-d2-math-worked-example-confusion",
+          "m6-w21-d1-software-results-table-manifest"
+        ],
+        "3": [
+          "m6-w21-d2-lab-step2-roc-pr-curves",
+          "m6-w21-d4-dsa-decode-ways",
+          "m6-w21-d1-ielts-writing-t1",
+          "m6-w21-d4-ielts-writing-t2"
+        ],
+        "4": [
+          "m6-w21-d3-theory-1.3-calibration",
+          "m6-w21-d3-lab-step3-calibrate-platt-isotonic",
+          "m6-w21-d4-theory-1.5-uncertainty",
+          "m6-w21-d4-lab-step4-bootstrap-interval",
+          "m6-w21-d2-core-cs-data-integrity-immutable"
+        ],
+        "5": [
+          "m6-w21-d5-theory-1.4-thresholds-cost",
+          "m6-w21-d1-dsa-house-robber-ii",
+          "m6-w21-d3-dsa-palindromic-substrings",
+          "m6-w21-d2-ielts-listening",
+          "m6-w21-d3-ielts-reading"
+        ],
+        "6": [
+          "m6-w21-d5-lab-step5-threshold-cost-writeup",
+          "m6-w21-d3-software-plots-provenance",
+          "m6-w21-d5-software-results-table-smoke",
+          "m6-w21-d4-core-cs-reproducibility-manifest",
+          "m6-w21-d5-core-cs-immutable-audit-applied"
+        ],
+        "7": [
+          "m6-w21-d6-review-dsa-resolve",
+          "m6-w21-d6-review-writing-speaking",
+          "m6-w21-d6-review-mock-checkpoint",
+          "m6-w21-d7-rest"
+        ]
+      }
+    },
+    "22": {
+      "days": {
+        "1": [
+          "m6-w22-d1-read-evals-ch11",
+          "m6-w22-d2-dsa-word-break",
+          "m6-w22-d5-dsa-unique-paths",
+          "m6-w22-d5-ielts-speaking"
+        ],
+        "2": [
+          "m6-w22-d1-theory-1.1-hypothesis-testing",
+          "m6-w22-d1-theory-1.2-paired-tests",
+          "m6-w22-d1-lab-step1-paired-bootstrap",
+          "m6-w22-d2-read-scipy-stats",
+          "m6-w22-d2-theory-1.3-effect-size",
+          "m6-w22-d1-software-experiment-runner-config"
+        ],
+        "3": [
+          "m6-w22-d2-math-worked-example-discordant",
+          "m6-w22-d1-dsa-maximum-product-subarray",
+          "m6-w22-d4-dsa-partition-equal-subset-sum",
+          "m6-w22-d2-ielts-listening",
+          "m6-w22-d4-ielts-writing-t2"
+        ],
+        "4": [
+          "m6-w22-d2-lab-step2-mcnemar",
+          "m6-w22-d3-theory-1.5-power",
+          "m6-w22-d3-theory-1.4-multiple-comparisons",
+          "m6-w22-d3-lab-step3-sample-size",
+          "m6-w22-d2-core-cs-versioning-inventory"
+        ],
+        "5": [
+          "m6-w22-d4-lab-step4-slice-correction",
+          "m6-w22-d3-dsa-longest-increasing-subsequence",
+          "m6-w22-d1-ielts-writing-t1",
+          "m6-w22-d3-ielts-reading"
+        ],
+        "6": [
+          "m6-w22-d5-lab-step5-decision-writeup",
+          "m6-w22-d3-software-results-manifest",
+          "m6-w22-d5-software-runner-smoke",
+          "m6-w22-d4-core-cs-preregistration-audit",
+          "m6-w22-d5-core-cs-versioning-audit-applied"
+        ],
+        "7": [
+          "m6-w22-d6-review-dsa-resolve",
+          "m6-w22-d6-review-writing-speaking",
+          "m6-w22-d6-review-mock-checkpoint",
+          "m6-w22-d7-rest"
+        ]
+      }
+    },
+    "23": {
+      "days": {
+        "1": [
+          "m6-w23-d1-read-evals-ch3",
+          "m6-w23-d2-dsa-best-time-to-buy-and-sell-stock-with-cooldown",
+          "m6-w23-d5-dsa-interleaving-string",
+          "m6-w23-d5-ielts-speaking"
+        ],
+        "2": [
+          "m6-w23-d1-theory-1.1-error-taxonomy",
+          "m6-w23-d1-lab-step1-label-200-errors",
+          "m6-w23-d2-read-sklearn-kappa",
+          "m6-w23-d2-theory-1.2-slice-analysis",
+          "m6-w23-d1-software-annotation-utility"
+        ],
+        "3": [
+          "m6-w23-d2-math-worked-example-slices-kappa",
+          "m6-w23-d1-dsa-longest-common-subsequence",
+          "m6-w23-d4-dsa-target-sum",
+          "m6-w23-d2-ielts-listening",
+          "m6-w23-d4-ielts-writing-t2"
+        ],
+        "4": [
+          "m6-w23-d2-lab-step2-slice-metrics",
+          "m6-w23-d3-theory-1.3-label-noise",
+          "m6-w23-d3-theory-1.4-agreement-kappa",
+          "m6-w23-d3-lab-step3-kappa-adjudication",
+          "m6-w23-d4-theory-1.5-robustness",
+          "m6-w23-d2-core-cs-data-validation"
+        ],
+        "5": [
+          "m6-w23-d4-lab-step4-stress-set",
+          "m6-w23-d3-dsa-coin-change-ii",
+          "m6-w23-d1-ielts-writing-t1",
+          "m6-w23-d3-ielts-reading"
+        ],
+        "6": [
+          "m6-w23-d5-lab-step5-top-fixes-writeup",
+          "m6-w23-d3-software-validation-audit-trail",
+          "m6-w23-d5-software-export-smoke",
+          "m6-w23-d4-core-cs-audit-trails-secure-keys",
+          "m6-w23-d5-core-cs-secure-handling-applied"
+        ],
+        "7": [
+          "m6-w23-d6-review-dsa-resolve",
+          "m6-w23-d6-review-writing-speaking",
+          "m6-w23-d6-review-mock-checkpoint",
+          "m6-w23-d7-rest"
+        ]
+      }
+    },
+    "24": {
+      "days": {
+        "1": [
+          "m6-w24-d1-read-evals-ch9",
+          "m6-w24-d2-dsa-distinct-subsequences",
+          "m6-w24-d5-dsa-regular-expression-matching",
+          "m6-w24-d4-ielts-writing-t2"
+        ],
+        "2": [
+          "m6-w24-d1-theory-1.1-ablation",
+          "m6-w24-d1-lab-step1-ablation-table",
+          "m6-w24-d2-read-mwml-evaluation",
+          "m6-w24-d2-theory-1.2-seed-variance",
+          "m6-w24-d2-math-worked-example-ablation-seeds",
+          "m6-w24-d1-software-package-layout"
+        ],
+        "3": [
+          "m6-w24-d2-lab-step2-multi-seed-runs",
+          "m6-w24-d4-dsa-burst-balloons",
+          "m6-w24-d3-ielts-reading",
+          "m6-w24-d5-ielts-speaking"
+        ],
+        "4": [
+          "m6-w24-d3-theory-1.3-leakage",
+          "m6-w24-d3-theory-1.4-validity",
+          "m6-w24-d3-lab-step3-leakage-audit",
+          "m6-w24-d3-lab-step4-negative-result",
+          "m6-w24-d3-software-configs-in-repo",
+          "m6-w24-d2-core-cs-versioning-inventory"
+        ],
+        "5": [
+          "m6-w24-d4-theory-1.5-negative-results",
+          "m6-w24-d1-dsa-longest-increasing-path-in-a-matrix",
+          "m6-w24-d3-dsa-edit-distance",
+          "m6-w24-d1-ielts-writing-t1",
+          "m6-w24-d2-ielts-listening"
+        ],
+        "6": [
+          "m6-w24-d4-lab-step5-result-table-writeup",
+          "m6-w24-d4-software-one-command-smoke",
+          "m6-w24-d4-core-cs-config-hash-audit",
+          "m6-w24-d4-core-cs-environment-reproducibility",
+          "m6-w24-d5-gate-month6-review"
+        ],
+        "7": [
+          "m6-w24-d6-rest",
+          "m6-w24-d7-rest"
+        ]
+      }
+    },
+    "25": {
+      "days": {
+        "1": [
+          "m7-w25-d1-read-huyen-ch9",
+          "m7-w25-d6-dsa-hand-of-straights",
+          "m7-w25-d2-ielts-listening",
+          "m7-w25-d5-ielts-speaking"
+        ],
+        "2": [
+          "m7-w25-d1-theory-1.1-serving",
+          "m7-w25-d1-lab-step1-containerize-pin",
+          "m7-w25-d2-read-domain-slms-ch6",
+          "m7-w25-d2-theory-1.4-gpu-memory",
+          "m7-w25-d1-software-docker-health"
+        ],
+        "3": [
+          "m7-w25-d2-math-worked-example-cost",
+          "m7-w25-d2-dsa-jump-game",
+          "m7-w25-d3-dsa-jump-game-ii",
+          "m7-w25-d4-dsa-maximum-subarray",
+          "m7-w25-d4-ielts-writing-t2"
+        ],
+        "4": [
+          "m7-w25-d2-lab-step2-serve-vllm",
+          "m7-w25-d3-read-vllm-openai-api",
+          "m7-w25-d3-theory-1.2-batching",
+          "m7-w25-d3-lab-step3-load-test",
+          "m7-w25-d2-core-cs-containers-ports-limits"
+        ],
+        "5": [
+          "m7-w25-d4-theory-1.3-concurrency",
+          "m7-w25-d4-lab-step4-bounds",
+          "m7-w25-d4-dsa-gas-station",
+          "m7-w25-d1-ielts-writing-t1",
+          "m7-w25-d3-ielts-reading"
+        ],
+        "6": [
+          "m7-w25-d5-theory-1.5-service-metrics",
+          "m7-w25-d5-lab-step5-cost-saturation-writeup",
+          "m7-w25-d3-software-timeouts-retries",
+          "m7-w25-d5-software-clean-smoke",
+          "m7-w25-d4-core-cs-networking-coldstart",
+          "m7-w25-d5-core-cs-limits-audit"
+        ],
+        "7": [
+          "m7-w25-d6-review-dsa-resolve",
+          "m7-w25-d6-review-writing-speaking",
+          "m7-w25-d6-review-mock-checkpoint",
+          "m7-w25-d7-rest"
+        ]
+      }
+    },
+    "26": {
+      "days": {
+        "1": [
+          "m7-w26-d1-read-ddia-ch1-2",
+          "m7-w26-d5-dsa-merge-intervals",
+          "m7-w26-d1-ielts-writing-t1",
+          "m7-w26-d5-ielts-speaking"
+        ],
+        "2": [
+          "m7-w26-d1-theory-1.1-queues",
+          "m7-w26-d1-lab-step1-queue-worker",
+          "m7-w26-d2-read-db-internals-ch8-9",
+          "m7-w26-d2-theory-1.2-backoff-jitter",
+          "m7-w26-d1-software-queue-skeleton"
+        ],
+        "3": [
+          "m7-w26-d2-math-worked-example-backoff",
+          "m7-w26-d1-dsa-merge-triplets",
+          "m7-w26-d4-dsa-insert-interval",
+          "m7-w26-d2-ielts-listening",
+          "m7-w26-d4-ielts-writing-t2"
+        ],
+        "4": [
+          "m7-w26-d2-lab-step2-backoff-jitter",
+          "m7-w26-d3-theory-1.3-idempotency",
+          "m7-w26-d3-lab-step3-idempotency",
+          "m7-w26-d2-core-cs-delivery-poison-pools",
+          "m7-w26-d3-software-idempotency-dlq-limiter"
+        ],
+        "5": [
+          "m7-w26-d4-theory-1.4-dlq",
+          "m7-w26-d4-theory-1.5-circuit-breaker",
+          "m7-w26-d2-dsa-partition-labels",
+          "m7-w26-d3-dsa-valid-parenthesis-string",
+          "m7-w26-d3-ielts-reading"
+        ],
+        "6": [
+          "m7-w26-d4-lab-step4-dlq",
+          "m7-w26-d5-lab-step5-inject-proof-writeup",
+          "m7-w26-d5-software-circuit-breaker-smoke",
+          "m7-w26-d4-core-cs-backpressure-pools",
+          "m7-w26-d5-core-cs-reliability-audit"
+        ],
+        "7": [
+          "m7-w26-d6-review-dsa-resolve",
+          "m7-w26-d6-review-writing-speaking",
+          "m7-w26-d6-review-mock-checkpoint",
+          "m7-w26-d7-rest"
+        ]
+      }
+    },
+    "27": {
+      "days": {
+        "1": [
+          "m7-w27-d1-read-evals-ch11",
+          "m7-w27-d1-theory-1.1-tracing",
+          "m7-w27-d5-dsa-rotate-image",
+          "m7-w27-d1-ielts-writing-t1",
+          "m7-w27-d5-ielts-speaking"
+        ],
+        "2": [
+          "m7-w27-d1-lab-step1-correlation-spans",
+          "m7-w27-d2-read-otel-python",
+          "m7-w27-d2-theory-1.3-logs",
+          "m7-w27-d2-lab-step2-structured-logs",
+          "m7-w27-d1-software-instrumentation"
+        ],
+        "3": [
+          "m7-w27-d3-theory-1.2-metrics",
+          "m7-w27-d1-dsa-non-overlapping-intervals",
+          "m7-w27-d4-dsa-minimum-interval",
+          "m7-w27-d2-ielts-listening",
+          "m7-w27-d4-ielts-writing-t2"
+        ],
+        "4": [
+          "m7-w27-d3-lab-step3-dashboards",
+          "m7-w27-d4-theory-1.4-drift",
+          "m7-w27-d2-core-cs-slo-foundations",
+          "m7-w27-d4-theory-1.5-slo-eval-ci",
+          "m7-w27-d4-math-worked-example-slo"
+        ],
+        "5": [
+          "m7-w27-d4-lab-step4-slo-budget",
+          "m7-w27-d2-dsa-meeting-rooms",
+          "m7-w27-d3-dsa-meeting-rooms-ii",
+          "m7-w27-d3-ielts-reading"
+        ],
+        "6": [
+          "m7-w27-d5-lab-step5-eval-gate-ci-writeup",
+          "m7-w27-d3-software-alerts-slos",
+          "m7-w27-d4-core-cs-alerting-incident",
+          "m7-w27-d5-software-runbook",
+          "m7-w27-d5-core-cs-incident-audit"
+        ],
+        "7": [
+          "m7-w27-d6-review-dsa-resolve",
+          "m7-w27-d6-review-writing-speaking",
+          "m7-w27-d6-review-mock-checkpoint",
+          "m7-w27-d7-rest"
+        ]
+      }
+    },
+    "28": {
+      "days": {
+        "1": [
+          "m7-w28-d1-read-huyen-ch10",
+          "m7-w28-d1-theory-1.1-cicd",
+          "m7-w28-d5-dsa-powx-n-optional",
+          "m7-w28-d1-ielts-writing-t1",
+          "m7-w28-d4-ielts-writing-t2"
+        ],
+        "2": [
+          "m7-w28-d1-lab-step1-build-scan",
+          "m7-w28-d2-read-terraform-tutorials",
+          "m7-w28-d2-theory-1.3-iac",
+          "m7-w28-d2-lab-step2-staging-smoke",
+          "m7-w28-d1-software-pipeline"
+        ],
+        "3": [
+          "m7-w28-d3-theory-1.2-canary",
+          "m7-w28-d3-math-worked-example-canary",
+          "m7-w28-d2-dsa-set-matrix-zeroes",
+          "m7-w28-d3-dsa-happy-number",
+          "m7-w28-d3-ielts-reading"
+        ],
+        "4": [
+          "m7-w28-d3-lab-step3-canary",
+          "m7-w28-d4-lab-step4-rollback",
+          "m7-w28-d4-theory-1.4-migrations",
+          "m7-w28-d3-software-canary-rollback",
+          "m7-w28-d2-core-cs-iam-networking"
+        ],
+        "5": [
+          "m7-w28-d4-theory-1.5-security",
+          "m7-w28-d1-dsa-spiral-matrix",
+          "m7-w28-d2-dsa-plus-one",
+          "m7-w28-d2-ielts-listening",
+          "m7-w28-d5-ielts-speaking"
+        ],
+        "6": [
+          "m7-w28-d4-lab-step5-runbook-migration-writeup",
+          "m7-w28-d4-software-secrets-iam-drill",
+          "m7-w28-d4-core-cs-backups-cost",
+          "m7-w28-d4-core-cs-release-audit",
+          "m7-w28-d5-gate-month7-review"
+        ],
+        "7": [
+          "m7-w28-d6-rest",
+          "m7-w28-d7-rest"
+        ]
+      }
+    },
+    "29": {
+      "days": {
+        "1": [
+          "m8-w29-d1-read-domain-slms-ch4",
+          "m8-w29-d2-dsa-detect-squares",
+          "m8-w29-d5-dsa-counting-bits",
+          "m8-w29-d5-ielts-speaking"
+        ],
+        "2": [
+          "m8-w29-d1-theory-1.1-load-testing",
+          "m8-w29-d1-lab-step1-load-test-knee",
+          "m8-w29-d2-read-evidently-drift",
+          "m8-w29-d2-theory-1.2-failure-injection",
+          "m8-w29-d2-math-worked-example-load-cost",
+          "m8-w29-d1-software-failure-harness"
+        ],
+        "3": [
+          "m8-w29-d2-lab-step2-failure-injection",
+          "m8-w29-d4-dsa-number-of-1-bits",
+          "m8-w29-d1-ielts-writing-t1",
+          "m8-w29-d4-ielts-writing-t2"
+        ],
+        "4": [
+          "m8-w29-d3-theory-1.3-drift",
+          "m8-w29-d3-lab-step3-drift-ks-psi",
+          "m8-w29-d4-theory-1.5-cost-control",
+          "m8-w29-d4-lab-step4-cost-breakdown",
+          "m8-w29-d2-core-cs-bottleneck-analysis"
+        ],
+        "5": [
+          "m8-w29-d5-theory-1.4-model-registry",
+          "m8-w29-d1-dsa-multiply-strings",
+          "m8-w29-d3-dsa-single-number",
+          "m8-w29-d2-ielts-listening",
+          "m8-w29-d3-ielts-reading"
+        ],
+        "6": [
+          "m8-w29-d5-lab-step5-registry-decision",
+          "m8-w29-d3-software-drift-report",
+          "m8-w29-d5-software-rollback-drill",
+          "m8-w29-d4-core-cs-query-plans-caching",
+          "m8-w29-d5-core-cs-capacity-10x"
+        ],
+        "7": [
+          "m8-w29-d6-review-dsa-resolve",
+          "m8-w29-d6-review-writing-speaking",
+          "m8-w29-d6-review-mock-checkpoint",
+          "m8-w29-d7-rest"
+        ]
+      }
+    },
+    "30": {
+      "days": {
+        "1": [
+          "m8-w30-d1-read-evals-ch12",
+          "m8-w30-d2-dsa-missing-number",
+          "m8-w30-d5-dsa-power-of-two",
+          "m8-w30-d5-ielts-speaking"
+        ],
+        "2": [
+          "m8-w30-d1-theory-1.1-case-study-structure",
+          "m8-w30-d1-theory-1.4-evidence",
+          "m8-w30-d1-lab-step1-case-study",
+          "m8-w30-d2-read-swe-testing-code-review",
+          "m8-w30-d2-theory-1.2-test-report",
+          "m8-w30-d1-software-readme-api-docs"
+        ],
+        "3": [
+          "m8-w30-d2-math-evidence-arithmetic",
+          "m8-w30-d1-dsa-reverse-bits",
+          "m8-w30-d4-dsa-reverse-integer",
+          "m8-w30-d2-ielts-listening",
+          "m8-w30-d4-ielts-writing-t2"
+        ],
+        "4": [
+          "m8-w30-d2-lab-step2-test-report",
+          "m8-w30-d3-theory-1.3-incident-review",
+          "m8-w30-d3-lab-step3-postmortem",
+          "m8-w30-d4-theory-1.5-narrative",
+          "m8-w30-d2-core-cs-architecture-diagram"
+        ],
+        "5": [
+          "m8-w30-d4-lab-step4-rehearse-versions",
+          "m8-w30-d3-dsa-sum-of-two-integers",
+          "m8-w30-d1-ielts-writing-t1",
+          "m8-w30-d3-ielts-reading"
+        ],
+        "6": [
+          "m8-w30-d3-software-runbook-test-docs",
+          "m8-w30-d4-core-cs-tradeoffs-security",
+          "m8-w30-d5-lab-step5-reviewer-attack",
+          "m8-w30-d5-software-demo-clean-smoke",
+          "m8-w30-d5-core-cs-security-signoff"
+        ],
+        "7": [
+          "m8-w30-d6-review-dsa-resolve",
+          "m8-w30-d6-review-writing-speaking",
+          "m8-w30-d6-review-mock-checkpoint",
+          "m8-w30-d7-rest"
+        ]
+      }
+    },
+    "31": {
+      "days": {
+        "1": [
+          "m8-w31-d1-read-ml-sdi-ch1-3",
+          "m8-w31-d5-dsa-mock-timed-detect-squares",
+          "m8-w31-d2-ielts-listening",
+          "m8-w31-d5-ielts-speaking"
+        ],
+        "2": [
+          "m8-w31-d1-theory-1.3-coding",
+          "m8-w31-d1-lab-step1-coding-mock",
+          "m8-w31-d2-read-sdi-ch1-3",
+          "m8-w31-d2-theory-1.1-ml-fundamentals",
+          "m8-w31-d1-software-coding-review-drill"
+        ],
+        "3": [
+          "m8-w31-d2-lab-step2-ml-fundamentals-mock",
+          "m8-w31-d2-dsa-mock-mixed-set-b",
+          "m8-w31-d4-dsa-mock-timed-sum",
+          "m8-w31-d4-ielts-writing-t2"
+        ],
+        "4": [
+          "m8-w31-d3-read-agents-ch8",
+          "m8-w31-d3-theory-1.2-ml-system-design",
+          "m8-w31-d3-lab-step3-system-design-mock",
+          "m8-w31-d3-software-api-db-design-drills",
+          "m8-w31-d2-core-cs-os-dbms-networks-oral",
+          "m8-w31-d4-core-cs-networks-concurrency-oop"
+        ],
+        "5": [
+          "m8-w31-d4-theory-1.4-behavioural-star",
+          "m8-w31-d1-dsa-mock-mixed-set-a",
+          "m8-w31-d3-dsa-mock-mixed-set-c",
+          "m8-w31-d1-ielts-writing-t1",
+          "m8-w31-d3-ielts-reading"
+        ],
+        "6": [
+          "m8-w31-d4-lab-step4-behavioural-mock",
+          "m8-w31-d5-theory-1.5-mock-loop",
+          "m8-w31-d5-math-rubric-arithmetic",
+          "m8-w31-d5-lab-step5-recordings-review",
+          "m8-w31-d5-software-debugging-discussion-prep",
+          "m8-w31-d5-core-cs-system-design-oral-bank"
+        ],
+        "7": [
+          "m8-w31-d6-review-dsa-resolve",
+          "m8-w31-d6-review-writing-speaking",
+          "m8-w31-d6-review-mock-checkpoint",
+          "m8-w31-d7-rest"
+        ]
+      }
+    },
+    "32": {
+      "days": {
+        "1": [
+          "m8-w32-d1-read-ml-sdi-ch8",
+          "m8-w32-d1-theory-1.1-capstone-review",
+          "m8-w32-d3-dsa-mock-timed-sum",
+          "m8-w32-d1-ielts-writing-t1",
+          "m8-w32-d4-ielts-writing-t2"
+        ],
+        "2": [
+          "m8-w32-d1-theory-1.2-postmortem",
+          "m8-w32-d1-lab-step1-audit-artifacts",
+          "m8-w32-d2-read-ml-sdi-ch10",
+          "m8-w32-d1-software-final-code-review",
+          "m8-w32-d1-core-cs-timed-system-design-assessment"
+        ],
+        "3": [
+          "m8-w32-d2-theory-1.3-skills-matrix",
+          "m8-w32-d2-math-skills-scoring",
+          "m8-w32-d2-lab-step2-score-eight-skills",
+          "m8-w32-d2-dsa-mock-mixed-set-b",
+          "m8-w32-d3-ielts-reading"
+        ],
+        "4": [
+          "m8-w32-d3-theory-1.4-next-90-days",
+          "m8-w32-d3-lab-step3-choose-three-goals",
+          "m8-w32-d3-lab-step4-build-90day-plan",
+          "m8-w32-d3-software-cv-portfolio-update",
+          "m8-w32-d2-core-cs-oral-refresh"
+        ],
+        "5": [
+          "m8-w32-d4-read-reasoning-ch1",
+          "m8-w32-d4-theory-1.5-job-search",
+          "m8-w32-d1-dsa-mock-mixed-set-a",
+          "m8-w32-d2-ielts-listening",
+          "m8-w32-d5-ielts-speaking"
+        ],
+        "6": [
+          "m8-w32-d4-lab-step5-schedule-review-application",
+          "m8-w32-d4-software-deployment-check",
+          "m8-w32-d4-core-cs-timed-newsfeed-assessment",
+          "m8-w32-d4-dsa-mock-timed-assessment",
+          "m8-w32-d5-gate-month8-review"
+        ],
+        "7": [
+          "m8-w32-d6-rest",
+          "m8-w32-d7-rest"
+        ]
+      }
+    }
+  }
+}
