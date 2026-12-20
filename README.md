@@ -14,7 +14,7 @@ A complete, day-by-day execution system for the 32-week **AI/ML Engineer Roadmap
   and optional flex tasks never block 100%, and **Known** counts as covered.
 - **32 lab notebooks** + helper modules (`labs/month-01…08/`), each linked from its
   task card with GitHub view, one-click **Open in Colab**, and a raw `.ipynb` link.
-- **40-book library** — 17 page-indexed tech books, 23 catalogue entries (no local copy indexed — no pages invented), IELTS shelf, and free reference shelf; 15 titles link to verified publisher/free pages, with per-chapter reading trackers
+- **40-book library** — 19 page-indexed books (17 core tech + 2 reference), 21 catalogue entries (no local copy indexed — no pages invented), IELTS shelf, and free reference shelf; 15 titles link to verified publisher/free pages, with per-chapter reading trackers
   (book *metadata only* is stored here; PDFs are never committed — see `content/books.json`).
 - **Portfolio projects** (`/projects`) — a Tier 1 capstone spine plus one
   monthly Tier 2 brief, with tickable milestones/deliverables, portfolio readiness
@@ -59,7 +59,8 @@ components/           Dashboard islands, task cards, command palette, review que
                       IELTS tools, book/project trackers, exports, theme + dialogs
 content/
   month-01…08/        week-01…32.json — day-by-day tasks (Day 1–7 per week) + coverage checklists
-  books.json          40-book library (17 page-indexed with verified chapter/section ranges; 23 catalogue stubs)
+  books.json          40-book library (19 page-indexed with verified chapter/section ranges; 21 catalogue stubs)
+  reading-plan.json   optional cover-to-cover extra reading for the five Month 1-3 books (generated)
   projects.json       Tier 1 capstone spine + Tier 2 monthly briefs
 labs/
   month-01…08/        weekly notebooks, helpers, READMEs, report templates

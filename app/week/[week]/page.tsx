@@ -9,7 +9,16 @@ import WeekPlan, { type PlanDay, type PlanSchedule } from "@/components/WeekPlan
 import CheckpointQuiz from "@/components/CheckpointQuiz";
 import WeeklyReview from "@/components/WeeklyReview";
 import WeekProgress from "@/components/WeekProgress";
-import { MONTH_NAMES, getAvailableWeeks, getBlockSchedule, getWeek } from "@/lib/content";
+import {
+  MONTH_NAMES,
+  getAvailableWeeks,
+  getBlockSchedule,
+  getBooks,
+  getReadingPlan,
+  getWeek,
+} from "@/lib/content";
+import { pdfPages, printedPages, shortBookTitle } from "@/lib/book-format";
+import type { WeekReadingBook } from "@/components/WeekReading";
 import {
   FOCUS_DAY_OPTIONS,
   scheduleWeek,
@@ -94,6 +103,42 @@ export default async function WeekPage({
     .filter((t) => Array.isArray(t.checkpoint) && t.checkpoint.length > 0)
     .map((t) => ({ taskId: t.id, title: t.title, items: t.checkpoint ?? [] }));
 
+  // Book titles for the "Exact to study" chips + optional cover-to-cover
+  // extra reading scheduled for this week (content/reading-plan.json).
+  const allBooks = getBooks();
+  const bookTitles: Record<string, string> = {};
+  for (const b of allBooks) bookTitles[b.slug] = shortBookTitle(b.title);
+  const bookBySlug = new Map(allBooks.map((b) => [b.slug, b]));
+  const weekReading: WeekReadingBook[] = (getReadingPlan().weeks[String(week)] ?? []).flatMap(
+    (entry) => {
+      const book = bookBySlug.get(entry.slug);
+      if (!book) return [];
+      const byKey = new Map((book.chapters ?? []).map((c) => [String(c.number), c]));
+      const chapters = entry.chapters.flatMap((key) => {
+        const c = byKey.get(key);
+        return c
+          ? [
+              {
+                number: key,
+                title: c.title,
+                printedPages: printedPages(c),
+                pdfPages: pdfPages(c),
+              },
+            ]
+          : [];
+      });
+      if (chapters.length === 0) return [];
+      return [
+        {
+          slug: book.slug,
+          title: shortBookTitle(book.title),
+          author: book.author,
+          chapters,
+        },
+      ];
+    },
+  );
+
   return (
     <main id="main-content" className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
       <Link
@@ -148,6 +193,8 @@ export default async function WeekPage({
         week={week}
         tasks={data.tasks}
         schedules={schedules}
+        bookTitles={bookTitles}
+        reading={weekReading}
         keyModel={data.keyModel}
         artifact={data.artifact}
         labSetup={data.labSetup}

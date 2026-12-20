@@ -5,7 +5,7 @@ import { ChevronDown, Eye, Library, Search } from "lucide-react";
 import { loadBookProgress, type BookProgressMap } from "@/lib/books-progress";
 import { EVENTS } from "@/lib/storage-keys";
 import BookCover from "./BookCover";
-import BookDetailsModal from "./BookDetailsModal";
+import BookDetailsModal, { type BookChapterView } from "./BookDetailsModal";
 
 export type BookView = {
   slug: string;
@@ -19,7 +19,7 @@ export type BookView = {
   year?: number | null;
   isbn?: string | null;
   coverUrl?: string | null;
-  chapters?: { number: number; title?: string; printedPages?: string }[] | null;
+  chapters?: BookChapterView[] | null;
 };
 
 type ShelfKey = BookView["category"];

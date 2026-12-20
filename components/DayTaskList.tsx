@@ -19,11 +19,13 @@ export default function DayTaskList({
   day,
   tasks,
   isTodayDay,
+  bookTitles,
 }: {
   week: number;
   day: number;
   tasks: Task[];
   isTodayDay: boolean;
+  bookTitles: Record<string, string>;
 }) {
   const initial = tasks.slice(0, INITIAL_VISIBLE);
   const extra = tasks.slice(INITIAL_VISIBLE);
@@ -46,7 +48,7 @@ export default function DayTaskList({
   const rendered = (list: Task[]) =>
     list.map((t) => (
       <TaskShell key={t.id} taskId={t.id}>
-        <TaskCard task={t} />
+        <TaskCard task={t} bookTitle={t.bookRef ? bookTitles[t.bookRef.bookSlug] : undefined} />
       </TaskShell>
     ));
 

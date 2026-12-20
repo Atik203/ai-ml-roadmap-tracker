@@ -11,7 +11,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "node --import tsx --test tests/schedule.test.ts tests/block-schedule.test.ts tests/backup.test.ts tests/rhythm.test.ts tests/type-floor.test.ts tests/progress-language.test.ts tests/quiz-guard.test.ts tests/projects-links.test.ts tests/book-covers.test.ts && python -m unittest discover -s tests -p \"test_*.py\""
+    "test": "node --import tsx --test tests/schedule.test.ts tests/block-schedule.test.ts tests/backup.test.ts tests/rhythm.test.ts tests/type-floor.test.ts tests/progress-language.test.ts tests/quiz-guard.test.ts tests/projects-links.test.ts tests/book-covers.test.ts tests/reading-plan.test.ts && python -m unittest discover -s tests -p \"test_*.py\""
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

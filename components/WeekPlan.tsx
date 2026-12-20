@@ -14,6 +14,7 @@ import { useTodayPosition } from "@/lib/today";
 import { useViewPrefs } from "@/lib/view-prefs";
 import DayOverviewCard from "./DayOverviewCard";
 import DayTaskList from "./DayTaskList";
+import WeekReading, { type WeekReadingBook } from "./WeekReading";
 import { WeekDayNav, DayTodayBadge, type DayNavItem } from "./WeekDayNav";
 
 export type PlanDay = {
@@ -35,6 +36,8 @@ export default function WeekPlan({
   week,
   tasks,
   schedules,
+  bookTitles,
+  reading,
   keyModel,
   artifact,
   labSetup,
@@ -44,6 +47,8 @@ export default function WeekPlan({
   week: number;
   tasks: Task[];
   schedules: Record<FocusDays, PlanSchedule>;
+  bookTitles: Record<string, string>;
+  reading?: WeekReadingBook[];
   keyModel?: string | null;
   artifact?: string | null;
   labSetup?: string | null;
@@ -180,6 +185,8 @@ export default function WeekPlan({
         )}
       </div>
 
+      <WeekReading books={reading ?? []} />
+
       {/* Sticky day navigator with today highlight */}
       <WeekDayNav
         week={week}
@@ -237,7 +244,13 @@ export default function WeekPlan({
                       {d.minutes}m planned
                     </span>
                   </h2>
-                  <DayTaskList week={week} day={d.day} tasks={d.tasks} isTodayDay={isTodayDay} />
+                  <DayTaskList
+                    week={week}
+                    day={d.day}
+                    tasks={d.tasks}
+                    isTodayDay={isTodayDay}
+                    bookTitles={bookTitles}
+                  />
                 </div>
               </div>
             </div>

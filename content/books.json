@@ -11013,6 +11013,236 @@
             "pdfPageStart": 48
           }
         ]
+      },
+      {
+        "number": 2,
+        "title": "An Array of Sequences",
+        "printedPageStart": 21,
+        "printedPageEnd": 76,
+        "pdfPageStart": 51,
+        "pdfPageEnd": 106,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 3,
+        "title": "Dictionaries and Sets",
+        "printedPageStart": 77,
+        "printedPageEnd": 116,
+        "pdfPageStart": 107,
+        "pdfPageEnd": 146,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 4,
+        "title": "Unicode Text Versus Bytes",
+        "printedPageStart": 117,
+        "printedPageEnd": 162,
+        "pdfPageStart": 147,
+        "pdfPageEnd": 192,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 5,
+        "title": "Data Class Builders",
+        "printedPageStart": 163,
+        "printedPageEnd": 200,
+        "pdfPageStart": 193,
+        "pdfPageEnd": 230,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 6,
+        "title": "Object References, Mutability, and Recycling",
+        "printedPageStart": 201,
+        "printedPageEnd": 230,
+        "pdfPageStart": 231,
+        "pdfPageEnd": 260,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 7,
+        "title": "Functions as First-Class Objects",
+        "printedPageStart": 231,
+        "printedPageEnd": 252,
+        "pdfPageStart": 261,
+        "pdfPageEnd": 282,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 8,
+        "title": "Type Hints in Functions",
+        "printedPageStart": 253,
+        "printedPageEnd": 302,
+        "pdfPageStart": 283,
+        "pdfPageEnd": 332,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 9,
+        "title": "Decorators and Closures",
+        "printedPageStart": 303,
+        "printedPageEnd": 340,
+        "pdfPageStart": 333,
+        "pdfPageEnd": 370,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 10,
+        "title": "Design Patterns with First-Class Functions",
+        "printedPageStart": 341,
+        "printedPageEnd": 362,
+        "pdfPageStart": 371,
+        "pdfPageEnd": 392,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 11,
+        "title": "A Pythonic Object",
+        "printedPageStart": 363,
+        "printedPageEnd": 396,
+        "pdfPageStart": 393,
+        "pdfPageEnd": 426,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 12,
+        "title": "Special Methods for Sequences",
+        "printedPageStart": 397,
+        "printedPageEnd": 430,
+        "pdfPageStart": 427,
+        "pdfPageEnd": 460,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 13,
+        "title": "Interfaces, Protocols, and ABCs",
+        "printedPageStart": 431,
+        "printedPageEnd": 486,
+        "pdfPageStart": 461,
+        "pdfPageEnd": 516,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 14,
+        "title": "Inheritance: For Better or for Worse",
+        "printedPageStart": 487,
+        "printedPageEnd": 518,
+        "pdfPageStart": 517,
+        "pdfPageEnd": 548,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 15,
+        "title": "More About Type Hints",
+        "printedPageStart": 519,
+        "printedPageEnd": 560,
+        "pdfPageStart": 549,
+        "pdfPageEnd": 590,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 16,
+        "title": "Operator Overloading",
+        "printedPageStart": 561,
+        "printedPageEnd": 592,
+        "pdfPageStart": 591,
+        "pdfPageEnd": 622,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 17,
+        "title": "Iterators, Generators, and Classic Coroutines",
+        "printedPageStart": 593,
+        "printedPageEnd": 656,
+        "pdfPageStart": 623,
+        "pdfPageEnd": 686,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 18,
+        "title": "with, match, and else Blocks",
+        "printedPageStart": 657,
+        "printedPageEnd": 694,
+        "pdfPageStart": 687,
+        "pdfPageEnd": 724,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 19,
+        "title": "Concurrency Models in Python",
+        "printedPageStart": 695,
+        "printedPageEnd": 742,
+        "pdfPageStart": 725,
+        "pdfPageEnd": 772,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 20,
+        "title": "Concurrent Executors",
+        "printedPageStart": 743,
+        "printedPageEnd": 774,
+        "pdfPageStart": 773,
+        "pdfPageEnd": 804,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 21,
+        "title": "Asynchronous Programming",
+        "printedPageStart": 775,
+        "printedPageEnd": 834,
+        "pdfPageStart": 805,
+        "pdfPageEnd": 864,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 22,
+        "title": "Dynamic Attributes and Properties",
+        "printedPageStart": 835,
+        "printedPageEnd": 878,
+        "pdfPageStart": 865,
+        "pdfPageEnd": 908,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 23,
+        "title": "Attribute Descriptors",
+        "printedPageStart": 879,
+        "printedPageEnd": 906,
+        "pdfPageStart": 909,
+        "pdfPageEnd": 936,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 24,
+        "title": "Class Metaprogramming",
+        "printedPageStart": 907,
+        "printedPageEnd": 959,
+        "pdfPageStart": 937,
+        "pdfPageEnd": 989,
+        "relevance": "reference",
+        "sections": []
       }
     ],
     "url": "https://www.oreilly.com/library/view/fluent-python-2nd/9781492056348/"
@@ -11124,9 +11354,130 @@
     "priority": "REF",
     "buyMonth": 1,
     "category": "reference",
-    "pdfPageOffset": null,
-    "offsetConfidence": "low",
-    "chapters": [],
+    "pdfPageOffset": 16,
+    "offsetConfidence": "high",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Introduction and Motivation",
+        "printedPageStart": 1,
+        "printedPageEnd": 6,
+        "pdfPageStart": 17,
+        "pdfPageEnd": 22,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 2,
+        "title": "Linear Algebra",
+        "printedPageStart": 7,
+        "printedPageEnd": 59,
+        "pdfPageStart": 23,
+        "pdfPageEnd": 75,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 3,
+        "title": "Analytic Geometry",
+        "printedPageStart": 60,
+        "printedPageEnd": 87,
+        "pdfPageStart": 76,
+        "pdfPageEnd": 103,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 4,
+        "title": "Matrix Decompositions",
+        "printedPageStart": 88,
+        "printedPageEnd": 128,
+        "pdfPageStart": 104,
+        "pdfPageEnd": 144,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 5,
+        "title": "Vector Calculus",
+        "printedPageStart": 129,
+        "printedPageEnd": 161,
+        "pdfPageStart": 145,
+        "pdfPageEnd": 177,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 6,
+        "title": "Probability and Distributions",
+        "printedPageStart": 162,
+        "printedPageEnd": 214,
+        "pdfPageStart": 178,
+        "pdfPageEnd": 230,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 7,
+        "title": "Continuous Optimization",
+        "printedPageStart": 215,
+        "printedPageEnd": 240,
+        "pdfPageStart": 231,
+        "pdfPageEnd": 256,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 8,
+        "title": "When Models Meet Data",
+        "printedPageStart": 241,
+        "printedPageEnd": 278,
+        "pdfPageStart": 257,
+        "pdfPageEnd": 294,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 9,
+        "title": "Linear Regression",
+        "printedPageStart": 279,
+        "printedPageEnd": 306,
+        "pdfPageStart": 295,
+        "pdfPageEnd": 322,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 10,
+        "title": "Dimensionality Reduction with Principal Component Analysis",
+        "printedPageStart": 307,
+        "printedPageEnd": 337,
+        "pdfPageStart": 323,
+        "pdfPageEnd": 353,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 11,
+        "title": "Density Estimation with Gaussian Mixture Models",
+        "printedPageStart": 338,
+        "printedPageEnd": 359,
+        "pdfPageStart": 354,
+        "pdfPageEnd": 375,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 12,
+        "title": "Classification with Support Vector Machines",
+        "printedPageStart": 360,
+        "printedPageEnd": 384,
+        "pdfPageStart": 376,
+        "pdfPageEnd": 400,
+        "relevance": "reference",
+        "sections": []
+      }
+    ],
     "url": "https://mml-book.github.io/"
   },
   {
@@ -11348,9 +11699,220 @@
     "priority": "REF",
     "buyMonth": 8,
     "category": "reference",
-    "pdfPageOffset": null,
-    "offsetConfidence": "low",
-    "chapters": [],
+    "pdfPageOffset": 32,
+    "offsetConfidence": "high",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "A walkthrough of system design concepts",
+        "printedPageStart": 3,
+        "printedPageEnd": 23,
+        "pdfPageStart": 35,
+        "pdfPageEnd": 55,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 2,
+        "title": "A typical system design interview flow",
+        "printedPageStart": 24,
+        "printedPageEnd": 53,
+        "pdfPageStart": 56,
+        "pdfPageEnd": 85,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 3,
+        "title": "Non-functional requirements",
+        "printedPageStart": 54,
+        "printedPageEnd": 76,
+        "pdfPageStart": 86,
+        "pdfPageEnd": 108,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 4,
+        "title": "Scaling databases",
+        "printedPageStart": 77,
+        "printedPageEnd": 108,
+        "pdfPageStart": 109,
+        "pdfPageEnd": 140,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 5,
+        "title": "Distributed transactions",
+        "printedPageStart": 109,
+        "printedPageEnd": 121,
+        "pdfPageStart": 141,
+        "pdfPageEnd": 153,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 6,
+        "title": "Common services for functional partitioning",
+        "printedPageStart": 122,
+        "printedPageEnd": 146,
+        "pdfPageStart": 154,
+        "pdfPageEnd": 178,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 7,
+        "title": "Design Craigslist",
+        "printedPageStart": 147,
+        "printedPageEnd": 170,
+        "pdfPageStart": 179,
+        "pdfPageEnd": 202,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 8,
+        "title": "Design a rate-limiting service",
+        "printedPageStart": 171,
+        "printedPageEnd": 195,
+        "pdfPageStart": 203,
+        "pdfPageEnd": 227,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 9,
+        "title": "Design a notification/alerting service",
+        "printedPageStart": 196,
+        "printedPageEnd": 222,
+        "pdfPageStart": 228,
+        "pdfPageEnd": 254,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 10,
+        "title": "Design a database batch auditing service",
+        "printedPageStart": 223,
+        "printedPageEnd": 244,
+        "pdfPageStart": 255,
+        "pdfPageEnd": 276,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 11,
+        "title": "Autocomplete/typeahead",
+        "printedPageStart": 245,
+        "printedPageEnd": 265,
+        "pdfPageStart": 277,
+        "pdfPageEnd": 297,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 12,
+        "title": "Design Flickr",
+        "printedPageStart": 266,
+        "printedPageEnd": 286,
+        "pdfPageStart": 298,
+        "pdfPageEnd": 318,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 13,
+        "title": "Design a Content Distribution Network",
+        "printedPageStart": 287,
+        "printedPageEnd": 307,
+        "pdfPageStart": 319,
+        "pdfPageEnd": 339,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 14,
+        "title": "Design a text messaging app",
+        "printedPageStart": 308,
+        "printedPageEnd": 328,
+        "pdfPageStart": 340,
+        "pdfPageEnd": 360,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 15,
+        "title": "Design Airbnb",
+        "printedPageStart": 329,
+        "printedPageEnd": 353,
+        "pdfPageStart": 361,
+        "pdfPageEnd": 385,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 16,
+        "title": "Design a news feed",
+        "printedPageStart": 354,
+        "printedPageEnd": 373,
+        "pdfPageStart": 386,
+        "pdfPageEnd": 405,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": 17,
+        "title": "Design a dashboard of top 10 products on Amazon by sales volume",
+        "printedPageStart": 374,
+        "printedPageEnd": 394,
+        "pdfPageStart": 406,
+        "pdfPageEnd": 426,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": "A",
+        "title": "Monoliths vs. microservices",
+        "printedPageStart": 395,
+        "printedPageEnd": 402,
+        "pdfPageStart": 427,
+        "pdfPageEnd": 434,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": "B",
+        "title": "OAuth 2.0 authorization and OpenID Connect authentication",
+        "printedPageStart": 403,
+        "printedPageEnd": 412,
+        "pdfPageStart": 435,
+        "pdfPageEnd": 444,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": "C",
+        "title": "C4 Model",
+        "printedPageStart": 413,
+        "printedPageEnd": 417,
+        "pdfPageStart": 445,
+        "pdfPageEnd": 449,
+        "relevance": "reference",
+        "sections": []
+      },
+      {
+        "number": "D",
+        "title": "Two-phase commit (2PC)",
+        "printedPageStart": 418,
+        "printedPageEnd": 421,
+        "pdfPageStart": 450,
+        "pdfPageEnd": 453,
+        "relevance": "reference",
+        "sections": []
+      }
+    ],
     "url": "https://www.manning.com/books/acing-the-system-design-interview-second-edition"
   }
 ]

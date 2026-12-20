@@ -15,8 +15,11 @@ import {
   getBlockSchedule,
   getBooks,
   getProjects,
+  getReadingPlan,
   type Book,
+  type ChapterUse,
 } from "@/lib/content";
+import { expandChapterRef, pdfPages, printedPages } from "@/lib/book-format";
 import {
   FOCUS_DAY_OPTIONS,
   taskLocationMap,
@@ -121,6 +124,32 @@ export default function Home() {
     })),
   }));
 
+  // Where each book chapter is read in the core plan (expanded from task
+  // bookRefs, including ranges like "1-2") and where optional extra chapters
+  // are scheduled by content/reading-plan.json.
+  const chapterUses: Record<string, Record<string, ChapterUse[]>> = {};
+  for (const w of weeks) {
+    for (const t of w.tasks) {
+      const ref = t.bookRef;
+      if (!ref) continue;
+      const byChapter = (chapterUses[ref.bookSlug] ??= {});
+      for (const key of expandChapterRef(ref.chapter)) {
+        const list = (byChapter[key] ??= []);
+        if (!list.some((u) => u.week === w.week && u.day === t.day)) {
+          list.push({ week: w.week, day: t.day });
+        }
+      }
+    }
+  }
+  const extraWeekBySlug = new Map<string, Map<string, number>>();
+  for (const [week, entries] of Object.entries(getReadingPlan().weeks)) {
+    for (const entry of entries) {
+      const byChapter = extraWeekBySlug.get(entry.slug) ?? new Map<string, number>();
+      for (const key of entry.chapters) byChapter.set(key, Number(week));
+      extraWeekBySlug.set(entry.slug, byChapter);
+    }
+  }
+
   const bookViews: BookView[] = books.map((b) => ({
     slug: b.slug,
     title: b.title,
@@ -134,16 +163,22 @@ export default function Home() {
     isbn: b.isbn ?? null,
     coverUrl: getBookCoverUrl(b.slug),
     chapters: b.chapters
-      ? b.chapters.map((c) => ({
-          number: c.number,
-          title: c.title,
-          printedPages:
-            c.printedPageStart != null
-              ? c.printedPageEnd != null && c.printedPageEnd !== c.printedPageStart
-                ? `${c.printedPageStart}–${c.printedPageEnd}`
-                : String(c.printedPageStart)
-              : undefined,
-        }))
+      ? b.chapters.map((c) => {
+          const key = String(c.number);
+          return {
+            number: c.number,
+            title: c.title,
+            printedPages: printedPages(c) ?? undefined,
+            pdfPages: pdfPages(c) ?? undefined,
+            plan: chapterUses[b.slug]?.[key] ?? [],
+            extraWeek: extraWeekBySlug.get(b.slug)?.get(key) ?? null,
+            sections: (c.sections ?? []).map((s) => ({
+              heading: s.heading,
+              printedPage: s.printedPageStart ?? null,
+              pdfPage: s.pdfPageStart ?? null,
+            })),
+          };
+        })
       : null,
   }));
 

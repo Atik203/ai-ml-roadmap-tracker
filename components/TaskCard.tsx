@@ -51,7 +51,14 @@ function hostOf(url: string): string {
   }
 }
 
-export default function TaskCard({ task }: { task: Task }) {
+export default function TaskCard({
+  task,
+  bookTitle,
+}: {
+  task: Task;
+  /** Short book title for the bookRef chip (resolved on the server). */
+  bookTitle?: string;
+}) {
   const style = TYPE_STYLES[task.type] ?? TYPE_STYLES.review;
   const Icon = style.icon;
   const ref = task.bookRef;
@@ -113,8 +120,14 @@ export default function TaskCard({ task }: { task: Task }) {
         <p className="task-bookref mt-3 flex gap-2 rounded-xl border border-accent-line bg-accent-soft px-3 py-2.5 text-xs leading-relaxed text-ink">
           <BookOpen className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
           <span>
-            <span className="font-bold">Exact to study:</span> Ch. {ref.chapter}
-            {ref.sectionLabel ? ` — ${ref.sectionLabel}` : ""}
+            <span className="font-bold">Exact to study:</span>{" "}
+            {bookTitle ? (
+              <span className="font-semibold">{bookTitle}</span>
+            ) : (
+              <span className="font-semibold">Book</span>
+            )}{" "}
+            — Ch. {ref.chapter}
+            {ref.sectionLabel ? `: ${ref.sectionLabel}` : ""}
             {ref.pagePrinted ? ` · printed ${ref.pagePrinted}` : ""}
             {ref.pagePdf ? ` · PDF ${ref.pagePdf}` : ""}
             {ref.note && !ref.note.startsWith("TODO") ? ` · ${ref.note}` : " · pages pending book audit"}
