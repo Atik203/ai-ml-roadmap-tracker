@@ -28,6 +28,8 @@ export type SlimTask = {
   type: string;
   plannedMinutes: number;
   optional?: boolean;
+  /** Compact "Book · Ch. N · pp. a–b" line for the home Today list. */
+  bookLabel?: string | null;
 };
 
 export type SlimWeek = {
@@ -248,12 +250,19 @@ export default function TodayCard({ weeks }: { weeks: SlimWeek[] }) {
                     done ? "text-ink-4 line-through decoration-line-2" : "text-ink"
                   }`}
                 >
-                  {t.title}
-                  {done && (
-                    <>
-                      <CheckCircle2 className="ml-1.5 inline size-3.5 text-accent" aria-hidden />
-                      <span className="sr-only"> (done)</span>
-                    </>
+                  <span>
+                    {t.title}
+                    {done && (
+                      <>
+                        <CheckCircle2 className="ml-1.5 inline size-3.5 text-accent" aria-hidden />
+                        <span className="sr-only"> (done)</span>
+                      </>
+                    )}
+                  </span>
+                  {t.bookLabel && (
+                    <span className="mt-0.5 block text-xs font-normal text-ink-4 no-underline">
+                      {t.bookLabel}
+                    </span>
                   )}
                 </Link>
                 <span className="shrink-0 text-xs text-ink-4 tabular-nums">{t.plannedMinutes}m</span>

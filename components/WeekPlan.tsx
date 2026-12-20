@@ -13,8 +13,9 @@ import { useStudyLayout } from "@/lib/use-schedule-mode";
 import { useTodayPosition } from "@/lib/today";
 import { useViewPrefs } from "@/lib/view-prefs";
 import DayOverviewCard from "./DayOverviewCard";
+import DayReading, { type WeekReadingBook, type WeekReadingChapter } from "./DayReading";
 import DayTaskList from "./DayTaskList";
-import WeekReading, { type WeekReadingBook } from "./WeekReading";
+import { splitContiguousByWeight } from "@/lib/book-format";
 import { WeekDayNav, DayTodayBadge, type DayNavItem } from "./WeekDayNav";
 
 export type PlanDay = {
@@ -98,6 +99,35 @@ export default function WeekPlan({
     weekday: weekdayForSlot[d.day] ?? d.day,
     tasks: d.taskIds.map((id) => byId.get(id)).filter((t): t is Task => Boolean(t)),
   }));
+
+  // Spread this week's optional extra-reading chapters across the week's
+  // study days (ordered by chapter, balanced by page count) so they appear
+  // inside each day rather than only as a week-level list.
+  const readingByDay = useMemo(() => {
+    const out = new Map<number, WeekReadingBook[]>();
+    const books = reading ?? [];
+    const days = resolved.filter((d) => d.label !== "Rest").map((d) => d.day);
+    if (books.length === 0 || days.length === 0) return out;
+    type Entry = { book: WeekReadingBook; chapter: WeekReadingChapter };
+    const entries: Entry[] = [];
+    for (const book of books) {
+      for (const chapter of book.chapters) entries.push({ book, chapter });
+    }
+    const chunks = splitContiguousByWeight(entries, (e) => e.chapter.pages ?? 1, days.length);
+    chunks.forEach((chunk, i) => {
+      if (chunk.length === 0) return;
+      const grouped = new Map<string, WeekReadingBook>();
+      for (const { book, chapter } of chunk) {
+        const cur =
+          grouped.get(book.slug) ??
+          ({ slug: book.slug, title: book.title, author: book.author, chapters: [] } as WeekReadingBook);
+        cur.chapters.push(chapter);
+        grouped.set(book.slug, cur);
+      }
+      out.set(days[i], [...grouped.values()]);
+    });
+    return out;
+  }, [reading, resolved]);
 
   const navDays: DayNavItem[] = resolved.map((d) => ({
     day: d.day,
@@ -185,8 +215,6 @@ export default function WeekPlan({
         )}
       </div>
 
-      <WeekReading books={reading ?? []} />
-
       {/* Sticky day navigator with today highlight */}
       <WeekDayNav
         week={week}
@@ -244,6 +272,7 @@ export default function WeekPlan({
                       {d.minutes}m planned
                     </span>
                   </h2>
+                  <DayReading books={readingByDay.get(d.day) ?? []} />
                   <DayTaskList
                     week={week}
                     day={d.day}

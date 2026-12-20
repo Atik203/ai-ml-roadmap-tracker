@@ -17,8 +17,13 @@ import {
   getReadingPlan,
   getWeek,
 } from "@/lib/content";
-import { pdfPages, printedPages, shortBookTitle } from "@/lib/book-format";
-import type { WeekReadingBook } from "@/components/WeekReading";
+import {
+  chapterPageCount,
+  pdfPages,
+  printedPages,
+  shortBookTitle,
+} from "@/lib/book-format";
+import type { WeekReadingBook } from "@/components/DayReading";
 import {
   FOCUS_DAY_OPTIONS,
   scheduleWeek,
@@ -123,6 +128,7 @@ export default async function WeekPage({
                 title: c.title,
                 printedPages: printedPages(c),
                 pdfPages: pdfPages(c),
+                pages: chapterPageCount(c),
               },
             ]
           : [];

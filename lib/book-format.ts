@@ -58,3 +58,42 @@ export function expandChapterRef(value: string | number): string[] {
   }
   return [s];
 }
+
+/**
+ * Split an ordered list into at most `groups` adjacent non-empty chunks whose
+ * weights are as balanced as possible (minimising the heaviest chunk). Used to
+ * spread a week's extra reading chapters across that week's study days.
+ */
+export function splitContiguousByWeight<T>(
+  items: T[],
+  weight: (item: T) => number,
+  groups: number,
+): T[][] {
+  const n = items.length;
+  if (n === 0) return [];
+  const g = Math.max(1, Math.min(groups, n));
+  const prefix = [0];
+  for (const item of items) prefix.push(prefix[prefix.length - 1] + Math.max(0, weight(item)));
+  const dp: number[][] = Array.from({ length: g + 1 }, () => new Array<number>(n + 1).fill(Infinity));
+  const cut: number[][] = Array.from({ length: g + 1 }, () => new Array<number>(n + 1).fill(0));
+  dp[0][0] = 0;
+  for (let k = 1; k <= g; k++) {
+    for (let i = k; i <= n; i++) {
+      for (let j = k - 1; j < i; j++) {
+        const cost = Math.max(dp[k - 1][j], prefix[i] - prefix[j]);
+        if (cost < dp[k][i]) {
+          dp[k][i] = cost;
+          cut[k][i] = j;
+        }
+      }
+    }
+  }
+  const chunks: T[][] = [];
+  let i = n;
+  for (let k = g; k >= 1; k--) {
+    const j = cut[k][i];
+    chunks.push(items.slice(j, i));
+    i = j;
+  }
+  return chunks.reverse();
+}

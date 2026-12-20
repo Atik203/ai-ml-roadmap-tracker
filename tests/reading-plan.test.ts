@@ -8,6 +8,7 @@ import {
   pdfPages,
   printedPages,
   shortBookTitle,
+  splitContiguousByWeight,
 } from "../lib/book-format";
 
 const ROOT = process.cwd();
@@ -166,4 +167,10 @@ test("book formatting helpers", () => {
   assert.equal(formatPageRange(109, 146), "109–146");
   assert.equal(formatPageRange(3, 3), "3");
   assert.equal(formatPageRange(null, 10), null);
+  assert.deepEqual(
+    splitContiguousByWeight([1, 2, 3, 4, 5], (n) => n, 2),
+    [[1, 2, 3], [4, 5]],
+  );
+  assert.deepEqual(splitContiguousByWeight([1, 2, 3], (n) => n, 5), [[1], [2], [3]]);
+  assert.deepEqual(splitContiguousByWeight([], () => 1, 3), []);
 });

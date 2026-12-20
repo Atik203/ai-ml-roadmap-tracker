@@ -19,7 +19,12 @@ import {
   type Book,
   type ChapterUse,
 } from "@/lib/content";
-import { expandChapterRef, pdfPages, printedPages } from "@/lib/book-format";
+import {
+  expandChapterRef,
+  pdfPages,
+  printedPages,
+  shortBookTitle,
+} from "@/lib/book-format";
 import {
   FOCUS_DAY_OPTIONS,
   taskLocationMap,
@@ -48,6 +53,7 @@ const MONTH_BLURBS: Record<number, string> = {
 export default function Home() {
   const weeks = getAvailableWeeks();
   const books = getBooks();
+  const shortTitleBySlug = new Map(books.map((b) => [b.slug, shortBookTitle(b.title)]));
   const projects = getProjects();
   const milestoneByMonth = new Map(projects.tier1.milestones.map((m) => [m.month, m]));
   const briefByMonth = new Map(projects.tier2.map((b) => [b.month, b]));
@@ -121,6 +127,15 @@ export default function Home() {
       type: t.type,
       plannedMinutes: t.plannedMinutes,
       optional: t.optional === true,
+      bookLabel: t.bookRef
+        ? `${shortTitleBySlug.get(t.bookRef.bookSlug) ?? "Book"} · Ch. ${t.bookRef.chapter}${
+            t.bookRef.pagePrinted
+              ? ` · ${t.bookRef.pagePrinted}`
+              : t.bookRef.pagePdf
+                ? ` · PDF ${t.bookRef.pagePdf}`
+                : ""
+          }`
+        : null,
     })),
   }));
 
